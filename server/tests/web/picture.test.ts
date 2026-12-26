@@ -8,7 +8,7 @@ const CITY = frameOf([]);
 const at = (v: ReturnType<typeof opening>, lng: number, lat: number) => ({ x: mercator(lng, lat).x * v.size - v.x, y: mercator(lng, lat).y * v.size - v.y });
 
 test("a phone's picture opens with the whole city inside the padding, touching it one way", () => {
-  const p = { top: 72, right: 16, bottom: 48, left: 16 };
+  const p = { top: 92, right: 76, bottom: 64, left: 28 };
   for (const [w, h] of [[360, 480], [412, 545], [430, 620]] as const) {
     const v = opening(w, h, p, wide);
     const a = at(v, CITY[0], CITY[3]), b = at(v, CITY[2], CITY[1]);
@@ -19,14 +19,14 @@ test("a phone's picture opens with the whole city inside the padding, touching i
 });
 test("a computer's never shows past the tiles", () => {
   for (const [w, h] of [[840, 800], [1480, 700], [2100, 900]] as const) {
-    const v = opening(w, h, { top: 88, right: 32, bottom: 40, left: 32 }, BOX);
+    const v = opening(w, h, { top: 100, right: 48, bottom: 56, left: 48 }, BOX);
     const a = at(v, BOX[0], BOX[3]), b = at(v, BOX[2], BOX[1]);
     expect([a.x < 0.01, a.y < 0.01, b.x > w - 0.01, b.y > h - 0.01]).toEqual([true, true, true, true]);
   }
 });
 
 const pin = (lng: number, lat: number) => ({ place: { point: { lng, lat } } }) as Pin;
-const PHONE = { top: 72, right: 16, bottom: 48, left: 16 };
+const PHONE = { top: 92, right: 76, bottom: 64, left: 28 };
 
 test("the box around the pins, and none with no pins", () => {
   expect(boxOf([pin(12.55, 55.7), pin(12.6, 55.66), pin(12.57, 55.68)])).toEqual([12.55, 55.66, 12.6, 55.7]);
@@ -41,10 +41,10 @@ test("framed on pins, they are all inside the padding, closer than the whole cit
   }
   expect(v.size).toBeGreaterThan(opening(412, 545, PHONE, wide).size);
 });
-test("one pin alone is in the middle, no closer than zoom 14", () => {
+test("one pin alone is in the middle of what the padding leaves, no closer than zoom 14", () => {
   const v = opening(412, 545, PHONE, wide, boxOf([pin(12.57, 55.68)])!);
   expect(v.size).toBe(512 * 2 ** NEAREST);
   const { x, y } = at(v, 12.57, 55.68);
-  expect(x).toBeCloseTo(412 / 2, 3);
+  expect(x).toBeCloseTo((PHONE.left + 412 - PHONE.right) / 2, 3);
   expect(y).toBeCloseTo((PHONE.top + 545 - PHONE.bottom) / 2, 3);
 });
