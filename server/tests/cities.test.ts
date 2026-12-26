@@ -97,9 +97,8 @@ test("a city's page has every city to go to, by its name in both languages", () 
 
 test("each address answers with its own city's page and events", async () => {
   const stores = CITY_IDS.map((id) => new Store(":memory:", cities[id]));
-  const point = { kbh: { lat: 55.6759, lng: 12.5694 }, svendborg: { lat: 55.0604, lng: 10.6087 } };
   const served = Object.fromEntries(CITY_IDS.map((id, i) => {
-    stores[i]!.saveDay("kultunaut", DAY, [row({ title: `Planted ${id}`, point: point[id] })], `${DAY}T08:00:00Z`);
+    stores[i]!.saveDay("kultunaut", DAY, [row({ title: `Planted ${id}`, point: CITIES[id].center })], `${DAY}T08:00:00Z`);
     const days = createDays(stores[i]!, () => Date.parse(`${DAY}T09:00:00Z`));
     return [id, { days, shared: createShared(cities[id], asset(id, "text/html", "no-cache"), days) }];
   }));
@@ -156,6 +155,6 @@ test("the cities' collectors take turns at the geocoder and at the sources", asy
     rmSync(root, { recursive: true, force: true });
   }
   expect(most).toBe(1);
-  expect(asked).toHaveLength(2);
+  expect(asked).toHaveLength(CITY_IDS.length);
   expect(asked[1]! - asked[0]!).toBeGreaterThanOrEqual(30);
 });

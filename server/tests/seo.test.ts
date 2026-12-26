@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { CITY_IDS, type CityId } from "../../skills/cities";
 import KBH from "../cities/kbh";
 import type { Day, Event } from "../src/api";
 import { createApp } from "../src/app";
@@ -30,6 +31,9 @@ const day: Day = {
 };
 
 const ldOf = (html: string) => JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]!);
+
+/** The same page for every city. */
+const pagesOf = (page: ReturnType<typeof asset>) => Object.fromEntries(CITY_IDS.map((id) => [id, page])) as Record<CityId, typeof page>;
 
 describe("the days of a page", () => {
   test("today and tomorrow", () => {
@@ -298,7 +302,7 @@ describe("a shared event's address", () => {
   test("served: the page with the event, else the page as it is", async () => {
     const page = asset(await front(), "text/html; charset=utf-8", "no-cache");
     const days = (d: string) => (d === "2026-12-11" ? asset(JSON.stringify(day), "application/json", "no-cache") : null);
-    const app = createApp({ log: () => {}, site: { pages: { kbh: page, svendborg: page }, files: new Map(), map: new Map(), headers: { "x-site": "1" } }, cities: { kbh: { days, shared: createShared(KBH, page, days) } } });
+    const app = createApp({ log: () => {}, site: { pages: pagesOf(page), files: new Map(), map: new Map(), headers: { "x-site": "1" } }, cities: { kbh: { days, shared: createShared(KBH, page, days) } } });
     const get = async (path: string) => { const res = await app(new Request(`http://localhost${path}`)); return { html: await res.text(), site: res.headers.get("x-site") }; };
     const shared = await get("/?d=2026-12-11&e=kulturkbh:1@2026-12-11T19:00");
     expect(shared.html).toContain('<meta property="og:title" content="Julekoncert">');
@@ -320,7 +324,7 @@ describe("a shared event's address", () => {
     const page = asset(await front(), "text/html; charset=utf-8", "no-cache");
     const days = (d: string) => (d === "2026-12-11" ? asset(JSON.stringify(day), "application/json", "no-cache") : null);
     const shared = createShared(KBH, page, days, () => Date.parse("2026-12-09T12:00:00Z"));
-    const app = createApp({ log: () => {}, site: { pages: { kbh: page, svendborg: page }, files: new Map(), map: new Map(), headers: {} }, cities: { kbh: { days, shared } } });
+    const app = createApp({ log: () => {}, site: { pages: pagesOf(page), files: new Map(), map: new Map(), headers: {} }, cities: { kbh: { days, shared } } });
     const get = async (path: string) => (await app(new Request(`http://localhost${path}`))).text();
     expect(await get("/?p=p1")).toContain('<meta property="og:title" content="Vor Frue Kirke">');
     expect(await get("/?p=gone")).toBe(await front());
