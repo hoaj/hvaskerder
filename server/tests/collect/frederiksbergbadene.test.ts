@@ -73,6 +73,19 @@ describe("frederiksbergbadene", () => {
     expect(requests).toBeLessThanOrEqual(5);
   });
 
+  test("a short call that fails ends the search: the site is not asked on", async () => {
+    let requests = 0;
+    const fake = (async () =>
+      ++requests > 2
+        ? new Response("down", { status: 503 })
+        : new Response(`<!DOCTYPE html><html><body><form id="multiform"><input name="dato" id="dato" value='01-12-2030'></form><section id="content"><h1 class='nostyle'>Tider fra 1. december og 30 dage frem.</h1><table><tbody class='infinite-container'></tbody></table></section></body></html>`, { headers: { "content-type": "text/html" } })) as unknown as typeof fetch;
+    const visit = { dates: ["2030-12-20", "2030-12-21", "2030-12-28", "2030-12-30", "2030-12-31"] };
+    const got = [];
+    for (const d of visit.dates) got.push(await fetchDay("frederiksbergbadene", d, { visit, deps: { fetch: fake, stateRoot, retryDelays: [] } }));
+    expect(got.map((r) => [r.complete, r.errors.length])).toEqual([[true, 0], [false, 0], [false, 0], [false, 0], [false, 0]]);
+    expect(requests).toBe(3);
+  });
+
   test("when not even the first date is whole, one more call and no search", async () => {
     let requests = 0;
     const fake = (async () => (requests++, new Response(`<!DOCTYPE html><html><body><form id="multiform"><input name="dato" id="dato" value='01-12-2030'></form><section id="content"><h1 class='nostyle'>Tider fra 1. december og 5 dage frem.</h1><table><tbody class='infinite-container'></tbody></table></section></body></html>`, { headers: { "content-type": "text/html" } }))) as unknown as typeof fetch;

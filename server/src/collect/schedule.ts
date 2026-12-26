@@ -48,7 +48,7 @@ export function due(states: FetchState[], now: number, sources: readonly Source[
         const failed = s.error !== null && s.error !== "incomplete";
         if (copenhagen(s.triedAt) >= (i < 2 || failed ? often : nightly)) return false;
         const tried = Date.parse(s.triedAt);
-        // a later date that was not complete is asked each night: the page calls it old long before 3 days (#506)
+        // a later date that was not complete is asked each night: the page calls it old after 30 hours without a whole answer (#506)
         const wait = failed || !s.changedAt || (i >= 2 && s.error !== null) ? 0 : Math.min(tried - Date.parse(s.changedAt), i < 2 ? WAIT_MAX.near : WAIT_MAX.far);
         return now + SLACK >= tried + wait;
       })

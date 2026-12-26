@@ -317,9 +317,10 @@ export async function fetchDay(source: Source, date: string, opts: FetchDayOptio
         argv[argv.indexOf("--to") + 1] = dates[mid]!;
         if (def.crawlDelayMs) await Bun.sleep(def.crawlDelayMs);
         result.calls++;
-        // a failure here is not the date's: it keeps the answer it has
         const r = await runSkill(source, forCity(app, argv, city.id), deps, timeoutMs);
-        if (r.ok && r.output?.complete !== false) {
+        // a failure here is not the date's, which keeps the answer it has; a site that fails is not asked on
+        if (!r.ok) break;
+        if (r.output?.complete !== false) {
           lo = mid;
           visit.whole = { to: dates[mid]!, output: r.output };
         } else hi = mid;
