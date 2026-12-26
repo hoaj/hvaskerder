@@ -27,7 +27,8 @@ export interface City {
   drawn: { areas: GeoJson; stations: GeoJson; lines: GeoJson };
   /**
    * What there are tiles for, `box`: west, south, east, north. Outside it the map is empty, so it has a margin around the
-   * areas that fills a 1400x900 screen centred anywhere in them from zoom 14. The rest is written by scripts/make-map.ts:
+   * areas that fills a 1400x900 screen, both when it shows them all and centred anywhere in them from zoom 14: Svendborg's
+   * is 2.4 times as wide as its areas and 1.6 times as high. The rest is written by scripts/make-map.ts:
    * the release that has the tiles and fonts, and the tiles' file in it.
    */
   map: { box: number[]; tag: string; sha256: string; tiles: string };
