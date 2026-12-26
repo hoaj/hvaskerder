@@ -61,17 +61,11 @@ for (const el of document.querySelectorAll<HTMLElement>("[data-t]")) el.textCont
 for (const el of document.querySelectorAll<HTMLElement>("[data-t-label]")) el.setAttribute("aria-label", said(el.dataset.tLabel!));
 // «Gratis» and «For børn» are links to their pages, for search engines; pressed, they filter here
 if (lang === "en") for (const a of document.querySelectorAll<HTMLAnchorElement>("a.flag")) a.search = "lang=en";
-/** The other language, by its code on a quiet round button over the map. The page is made anew in it, the map's names too. */
-const langButton = $("lang");
-langButton.textContent = t.other.short;
-langButton.lang = t.other.lang;
-langButton.title = t.other.name;
-langButton.setAttribute("aria-label", t.other.name);
+/** The page is made anew in the language, the map's names too. */
 const pickLanguage = (l: string) => {
   store(LANG_KEY, l);
   location.reload();
 };
-langButton.onclick = () => pickLanguage(t.other.lang);
 
 const BACK = '<path d="M15 5l-7 7 7 7"/>';
 const CLOSE = '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>';
@@ -385,15 +379,13 @@ async function loadWeek(retry = false): Promise<void> {
 
 // --- the pill over the map: the days and times chosen, and the areas; each opens its box under it
 
-const CALENDAR = '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>';
 const PIN = '<path d="M12 21c4.5-5 7-8.4 7-11.4A7 7 0 0 0 5 9.6c0 3 2.5 6.4 7 11.4z"/><circle cx="12" cy="9.6" r="2.5"/>';
 // not a pin: that was taken for where one is
 const HOUSES = '<g stroke-width="1.8"><path d="M2.5 20.5h19M4.5 20.5v-8.2L8.5 9l4 3.3v8.2M12.5 12V4h7v16.5"/><path d="M16 8h.01M16 12h.01M16 16h.01M8.5 15.5h.01"/></g>';
 const DOWN = '<path stroke-width="2.6" d="M6 9.5l6 6 6-6"/>';
 const whenButton = $("when-btn");
 const whereButton = $("where-btn");
-whenButton.prepend(icon(18, CALENDAR));
-whereButton.prepend(icon(20, HOUSES), icon(13, DOWN));
+whereButton.prepend(icon(23, HOUSES), icon(13, DOWN));
 const period = () => periodLabel(day(), until ?? day(), everyDay, now);
 const slot = () => slotLabel(times, isToday() && single());
 /** "Lør 19. dec., aften": the days and the times in a line. */
@@ -443,6 +435,7 @@ $("shade").addEventListener("click", () => openPop(popUnder));
 function renderPop(): void {
   popBox.hidden = !pop;
   popBox.classList.toggle("sheet", pop === "filters" || !!popUnder);
+  popBox.classList.toggle("others", pop === "others");
   $("open-filters").setAttribute("aria-expanded", String(pop === "filters"));
   $("others").setAttribute("aria-expanded", String(pop === "others"));
   $("shade").hidden = !pop;
@@ -531,7 +524,7 @@ function renderPop(): void {
       AREAS.length > 0 && show,
     ];
   } else if (pop === "others") {
-    // on a phone: what has a round button of its own beside a wider map
+    // the theme and the language, each one of two, and «Meld fejl»
     const either = (label: string, key: string, options: [name: string, on: boolean, pick: () => void, lang?: string][]) => h("div", { class: "either" }, h("span", {}, label),
       h("div", { role: "group", "aria-label": label }, ...options.map(([name, on, pick, l], i) => h("button", { type: "button", ...(l && { lang: l }), "data-key": `${key}-${i}`, "aria-pressed": String(on), click: () => { if (!on) pick(); } }, name))));
     body = [
@@ -602,31 +595,16 @@ function pickArea(id: string): void {
   render();
   map?.areas(areas);
 }
-// the map's three round buttons draw their icons at one size, so none looks smaller than the rest
+// the map's round buttons draw their icons at one size, so none looks smaller than the rest
 const TOOL_ICON = 20;
-$("zoom-out").prepend(icon(TOOL_ICON, '<path d="M14 3h7v7M10 21H3v-7M21 3l-7 7M3 21l7-7"/>'));
 // a speech bubble with «!»: something wrong, or an event the page does not have; the form says what was looked at
 const REPORT = '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/>';
 const reportHref = () => anyReportUrl(location.hostname, everyDay ? "alle dage" : until ? `${day()} til ${until}` : day(), [when(), whatLabel(filters), whereLabel(areas)]);
-const reportAny = $<HTMLAnchorElement>("report-any");
-reportAny.prepend(icon(TOOL_ICON, REPORT));
-reportAny.title = t.reportAny;
-reportAny.addEventListener("click", () => (reportAny.href = reportHref()));
-// light or dark: the moon, or in the dark the sun, for the other. The page is as the system is until one chooses
-const MOON = '<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/>';
-const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>';
-const themeButton = $("theme");
-function nameTheme(): void {
-  themeButton.replaceChildren(icon(TOOL_ICON, isDark() ? SUN : MOON));
-  themeButton.title = isDark() ? t.toLight : t.toDark;
-  themeButton.setAttribute("aria-label", themeButton.title);
-}
-nameTheme();
+// light or dark: the page is as the system is until one chooses
 function setTheme(dark: boolean): void {
   const root = document.documentElement;
   root.dataset.theme = dark ? "dark" : "light";
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = getComputedStyle(root).getPropertyValue("--bg");
-  nameTheme();
   map?.theme();
   if (pop === "others") renderPop();
 }
@@ -636,19 +614,12 @@ function pickTheme(dark: boolean): void {
   // the same as the system's: no choice of their own, and the page follows it again
   store(THEME_KEY, dark === systemDark.matches ? "" : dark ? "dark" : "light");
 }
-themeButton.onclick = () => pickTheme(!isDark());
 systemDark.addEventListener("change", () => !stored(THEME_KEY) && setTheme(systemDark.matches));
-// on a phone, for the three before it
+// «⋯»: the theme, the language and «Meld fejl»
 const othersButton = $("others");
 othersButton.prepend(icon(TOOL_ICON, '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/>'));
 othersButton.title = t.others;
 othersButton.onclick = () => openPop(pop === "others" ? null : "others");
-$("zoom-out").onclick = () => {
-  // out to the areas, or the city: not back to the pins it opened on
-  framed = true;
-  openedOn = null;
-  map?.areas(areas);
-};
 // a crosshair: where the visitor is; faint while it is looked for, and off once they have said no
 const locate = $<HTMLButtonElement>("locate");
 locate.prepend(icon(TOOL_ICON, '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'));
@@ -1299,13 +1270,13 @@ grip.onclick = () => {
   else settle(sheet === "down" ? "bar" : sheet === "bar" ? "open" : sheet === "open" ? "high" : "bar", false);
 };
 
-/** Clear of the map's buttons, at its top and on a phone also at its foot on the right, and of the credit, with room for a pin and its ring. */
-const padding = () => (PHONE.matches ? { top: 92, right: 76, left: 28, bottom: 64 } : { top: 100, right: 48, left: 48, bottom: 56 });
+/** Clear of the map's buttons, at its top and at its foot on the right, and of the credit, with room for a pin and its ring. */
+const padding = () => (PHONE.matches ? { top: 92, right: 76, left: 28, bottom: 64 } : { top: 100, right: 80, left: 48, bottom: 56 });
 const foldCredit = () => ($<HTMLDetailsElement>("credit").open = !PHONE.matches);
 const layout = () => {
   foldCredit();
-  // the sheet of filters, and «⋯», are a phone's
-  if (!PHONE.matches && (pop === "filters" || pop === "others" || popUnder)) openPop(null);
+  // the sheet of filters is a phone's
+  if (!PHONE.matches && (pop === "filters" || popUnder)) openPop(null);
   setSheet(sheet);
   render();
 };
@@ -1379,7 +1350,7 @@ async function goLive(): Promise<void> {
     // no WebGL: the picture stays, without what only the live map can do; and what a library that could not start left goes
     $("map").replaceChildren();
     $("map").className = "";
-    $("map-tools").hidden = true;
+    locate.hidden = true;
     // nor can it be zoomed out: the whole city, or the areas, again
     picture.map.areas([]);
   }
