@@ -90,11 +90,15 @@ export interface FetchDayOptions {
  * skills call an answer that takes in today incomplete, and that would hold for every date of it. A source asked with one call for a date (`--from D --to D`, every
  * venue built by add-site) is asked once, from the visit's first date to its last, and each date keeps its own events of
  * that answer, instead of the same list once a date. When that answer fails, or fills its `--limit` (so it may
- * lack the last dates), the visit fetches each date on its own (`perDate`).
+ * lack the last dates), the visit fetches each date on its own (`perDate`). When it calls itself incomplete, as a list
+ * that ends before the last date does, the visit looks for the last date up to which it is whole (#506): a few shorter
+ * calls, so the dates the list covers are not left incomplete with the rest.
  */
 export interface Visit {
   dates: string[];
   answer?: { from: string; to: string; output: any };
+  /** The whole answer for `answer.from` to `to`, when the one for all the dates was not. */
+  whole?: { to: string; output: any };
   perDate?: boolean;
 }
 export type SourceErrorKind = "drift" | "network" | "input" | "session" | "bug" | "timeout";
@@ -214,9 +218,10 @@ export async function fetchDay(source: Source, date: string, opts: FetchDayOptio
   let range: { from: string; to: string } | undefined;
   if (once && visit) {
     if (visit.answer && visit.answer.from <= D && D <= visit.answer.to) {
-      once.into(visit.answer.output);
-      if (visit.answer.output?.complete === false) result.complete = false;
-      unreadable(visit.answer.output);
+      const output = visit.whole && D <= visit.whole.to ? visit.whole.output : visit.answer.output;
+      once.into(output);
+      if (output?.complete === false) result.complete = false;
+      unreadable(output);
       result.items = own();
       return result;
     }
@@ -300,6 +305,28 @@ export async function fetchDay(source: Source, date: string, opts: FetchDayOptio
       visit.perDate = true;
       const alone = await fetchDay(source, date, { ...opts, visit: undefined, deps: { ...deps, retryDelays: undefined } });
       return { ...alone, calls: alone.calls + result.calls };
+    }
+    if (!result.complete) {
+      // the shortest range first: when not even that is whole, no longer one is. Then halve between a whole and a not whole one.
+      const dates = visit.dates.filter((d) => d >= D && d < range.to).sort();
+      let lo = -1;
+      let hi = dates.length;
+      while (hi - lo > 1) {
+        const mid = lo < 0 ? 0 : Math.floor((lo + hi) / 2);
+        const argv = [...calls[0]!.argv];
+        argv[argv.indexOf("--to") + 1] = dates[mid]!;
+        if (def.crawlDelayMs) await Bun.sleep(def.crawlDelayMs);
+        result.calls++;
+        const r = await runSkill(source, forCity(app, argv, city.id), deps, timeoutMs);
+        // a failure here is not the date's, which keeps the answer it has; a site that fails is not asked on
+        if (!r.ok) break;
+        if (r.output?.complete !== false) {
+          lo = mid;
+          visit.whole = { to: dates[mid]!, output: r.output };
+        } else hi = mid;
+        if (lo < 0) break;
+      }
+      if (visit.whole) return { ...(await fetchDay(source, date, opts)), calls: result.calls, rawCount: result.rawCount };
     }
     result.items = own();
     return result;

@@ -82,6 +82,10 @@ describe("a date that has not changed is asked less often (#299)", () => {
   test("what changed at its last fetch is asked at each of its hours, as before", () => {
     expect(dates(unchanged("2026-12-01T10:01", "2026-12-01T10:01"), "2026-12-01T13:00")).toEqual(["2026-12-01", "2026-12-02"]);
   });
+  test("a later date whose answer was not complete is asked the next night, before the page calls it old (#506)", () => {
+    const states = unchanged("2026-11-20T03:00", "2026-12-01T03:04").map((s) => ({ ...s, error: "incomplete" }));
+    expect(dates(states, "2026-12-02T03:00")).toContain("2026-12-05");
+  });
   test("a failure does not wait", () => {
     const states = unchanged("2026-11-20T03:00", "2026-12-01T10:01");
     states[8] = state("2026-12-09", "2026-12-01T10:01", "network", "2026-11-20T03:00");
