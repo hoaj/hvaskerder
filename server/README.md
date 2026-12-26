@@ -144,12 +144,7 @@ One server, one page and one CLI serve every city, so a change to the design or 
 - **Each city has its own store, collector and archive**, Copenhagen's in `DATA_DIR` and another's in `DATA_DIR/<city>`. They share what is scarce: 8 sources at once, and the geocoder's pause (`Share` in `collector.ts`). A log line and an issue say which city they are from. The weekly check of the analysis reads Copenhagen's archive alone.
 - **A city that is not divided** has its municipality as its one area: the page then has no choice of areas.
 
-A new city:
-
-1. Its entry in `skills/cities.ts`. The typecheck then names each CLI that must say what its website calls it, and `cities/index.ts`, which lacks it.
-2. `server/cities/<city>/`: `index.ts` and `sources.ts` as Svendborg's, first with the CLIs that take `--city`; `bun server/scripts/make-boundary.ts <city>` for the areas; `map.json` with a `box`, then `bun server/scripts/make-map.ts <city> <build>` and `make-pictures.ts <city>` ([the map data](#the-map-data)); `make-icons.ts` for the picture of a shared link.
-3. The city's own venues and calendars, each by the skill [add-site](../.claude/skills/add-site/SKILL.md).
-4. `<city>.hvaskerder.dk` as a custom domain of the Railway service, and its records at Cloudflare. Railway's plan allows two domains for a service, so a third city needs a wildcard domain or a larger plan.
+A new city comes by the skill [add-city](../.claude/skills/add-city/SKILL.md), from its domain to the search engines.
 
 ## toEvents
 
