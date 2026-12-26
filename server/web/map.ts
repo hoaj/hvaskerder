@@ -79,10 +79,10 @@ export const over = (dark: boolean): LayerSpecification[] => [
 export function wire(lib: typeof maplibregl, map: maplibregl.Map, container: HTMLElement, o: Options, style: (dark: boolean) => StyleSpecification) {
   map.touchZoomRotate.disableRotation();
   map.on("styleimagemissing", ({ id }) => /^(S|M|SM)(-dark)?$/.test(id) && map.addImage(id, badge(id), { pixelRatio: 2 }));
-  // where the visitor is: asked for only when the round button over the map is pressed (the control's own is hidden); outside the tiles the map stays where it is
+  // where the visitor is: asked for only when the round button over the map is pressed (the control's own is hidden); outside the tiles (maxBounds) they are in another city, and the map stays where it is, without them
   const geolocate = new lib.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, fitBoundsOptions: { maxZoom: 15 }, showAccuracyCircle: false });
   map.addControl(geolocate, "top-right");
-  for (const type of ["geolocate", "outofmaxbounds", "error"]) geolocate.on(type, (e: { code?: number }) => o.onLocated(e.code === 1));
+  for (const type of ["geolocate", "outofmaxbounds", "error"]) geolocate.on(type, (e: { code?: number }) => o.onLocated(e.code === 1, type === "outofmaxbounds"));
   map.keyboard.disableRotation();
   map.on("click", o.onEmpty);
   /** The visitor has moved the map themselves. */

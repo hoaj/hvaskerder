@@ -625,9 +625,16 @@ const locate = $<HTMLButtonElement>("locate");
 locate.prepend(icon(TOOL_ICON, '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'));
 locate.title = t.findMe;
 locate.onclick = () => map?.locate() && locate.classList.add("busy");
-function located(denied: boolean): void {
+// outside the city a short note over the button says so, and goes by itself
+const away = $("away");
+let awayTimer = 0;
+function located(denied: boolean, outside: boolean): void {
   locate.classList.remove("busy");
   if (denied) (locate.disabled = true), (locate.title = t.notFound), locate.setAttribute("aria-label", t.notFound);
+  clearTimeout(awayTimer);
+  if (!outside) return away.replaceChildren();
+  away.replaceChildren(icon(22, '<path d="M5.2 6.6A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21s2.3-2 4.3-4.7"/><path d="M8.3 3.5A7 7 0 0 1 19 9.5c0 1.4-.4 2.8-1 4.1"/><path d="M3 3l18 18"/>'), h("span", {}, h("b", {}, t.notHere(words)), " ", t.onlyHere));
+  awayTimer = window.setTimeout(() => away.replaceChildren(), 4000);
 }
 
 // --- the overview under the map: how many, the flags and the kinds, each with how many it has; the list, and the search
