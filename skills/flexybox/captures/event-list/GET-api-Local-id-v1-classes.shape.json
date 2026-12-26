@@ -1,0 +1,241 @@
+{
+  "operation": "GET /api/Local/:id/v1/classes",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "flexybox-proxy.azurewebsites.net",
+  "method": "GET",
+  "path": "/api/Local/:id/v1/classes",
+  "request": {
+    "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "locale": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "sentry-trace": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "StartTime": {
+          "type": "string"
+        },
+        "EndTime": {
+          "type": "string"
+        },
+        "ClassIds": {
+          "type": "string"
+        },
+        "PeriodIds": {
+          "type": "string"
+        },
+        "InstructorIds": {
+          "type": "string"
+        },
+        "LocationIds": {
+          "type": "string"
+        },
+        "Take": {
+          "type": "string"
+        },
+        "Skip": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-origin": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "server": null,
+        "strict-transport-security": null,
+        "transfer-encoding": null,
+        "vary": null,
+        "x-flexybox-traceid": null,
+        "x-powered-by": null
+      },
+      "setCookies": [
+        "ARRAffinity",
+        "ARRAffinitySameSite"
+      ],
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "Classes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "Id": {
+                    "type": "string"
+                  },
+                  "ClassTypeId": {
+                    "type": "string"
+                  },
+                  "ClassTypeName": {
+                    "type": "string"
+                  },
+                  "ClassTypeDescription": {
+                    "type": "null"
+                  },
+                  "ClassTypeIcon": {
+                    "type": "null"
+                  },
+                  "ClassTypeUpdatedAt": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "StartTime": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "EndTime": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "StartTimeOffset": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "EndTimeOffset": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "MemberCount": {
+                    "type": "number"
+                  },
+                  "MemberMax": {
+                    "type": "number"
+                  },
+                  "WaitingListMax": {
+                    "type": "number"
+                  },
+                  "InstructorId": {
+                    "type": "string"
+                  },
+                  "InstructorName": {
+                    "type": "string"
+                  },
+                  "InstructorAvatarUrl": {
+                    "type": "union",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "InstructorBio": {
+                    "type": "union",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "InstructorUpdatedAt": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "LocationId": {
+                    "type": "string"
+                  },
+                  "LocationName": {
+                    "type": "string"
+                  },
+                  "LocationUpdatedAt": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "Address": {
+                    "type": "string"
+                  },
+                  "ClassBookings": {
+                    "type": "array"
+                  },
+                  "EarliestAttendanceTime": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "LatestAttendanceTime": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "AutoWaitingListPromotionTime": {
+                    "type": "null"
+                  },
+                  "IsCanceled": {
+                    "type": "boolean"
+                  },
+                  "OnlineLink": {
+                    "type": "null"
+                  },
+                  "ImageUrl": {
+                    "type": "string"
+                  },
+                  "IsBlocked": {
+                    "type": "boolean"
+                  },
+                  "AllowBookingMultiple": {
+                    "type": "boolean"
+                  },
+                  "DepartmentIx": {
+                    "type": "number"
+                  },
+                  "DepartmentId": {
+                    "type": "string"
+                  },
+                  "Tags": {
+                    "type": "array"
+                  },
+                  "HideParticipantCount": {
+                    "type": "boolean"
+                  },
+                  "ProductId": {
+                    "type": "string"
+                  },
+                  "ProductPrice": {
+                    "type": "number"
+                  },
+                  "BookingPrice": {
+                    "type": "null"
+                  },
+                  "BookingTerms": {
+                    "type": "null"
+                  },
+                  "UpdatedAt": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "StoreUrl": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 2,
+  "aborted": 0
+}
