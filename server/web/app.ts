@@ -387,10 +387,13 @@ async function loadWeek(retry = false): Promise<void> {
 
 const CALENDAR = '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>';
 const PIN = '<path d="M12 21c4.5-5 7-8.4 7-11.4A7 7 0 0 0 5 9.6c0 3 2.5 6.4 7 11.4z"/><circle cx="12" cy="9.6" r="2.5"/>';
+// not a pin: that was taken for where one is
+const HOUSES = '<g stroke-width="1.8"><path d="M2.5 20.5h19M4.5 20.5v-8.2L8.5 9l4 3.3v8.2M12.5 12V4h7v16.5"/><path d="M16 8h.01M16 12h.01M16 16h.01M8.5 15.5h.01"/></g>';
+const DOWN = '<path stroke-width="2.6" d="M6 9.5l6 6 6-6"/>';
 const whenButton = $("when-btn");
 const whereButton = $("where-btn");
 whenButton.prepend(icon(18, CALENDAR));
-whereButton.prepend(icon(18, PIN));
+whereButton.prepend(icon(20, HOUSES), icon(13, DOWN));
 const period = () => periodLabel(day(), until ?? day(), everyDay, now);
 const slot = () => slotLabel(times, isToday() && single());
 /** "Lør 19. dec., aften": the days and the times in a line. */
