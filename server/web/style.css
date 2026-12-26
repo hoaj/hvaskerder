@@ -113,7 +113,7 @@ a.flag { text-decoration: none; }
 .pill-when span { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
 .pill-when b { max-width: 100%; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pill-when small { max-width: 100%; font-size: 12px; font-weight: 600; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pill .pill-where { flex: none; position: relative; padding: 0 16px 0 13px; border-left: 1px solid var(--line); border-radius: 0 999px 999px 0; }
+.pill .pill-where { flex: none; position: relative; gap: 4px; padding: 0 16px 0 13px; border-left: 1px solid var(--line); border-radius: 0 999px 999px 0; }
 .pill-where.on { color: var(--brand); }
 .pill-where i { position: absolute; top: 3px; right: 5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--coral); color: #16142b; font: 700 11px/18px Inter, sans-serif; text-align: center; }
 
@@ -362,7 +362,7 @@ a.tool { color: var(--ink); text-decoration: none; }
   .tools { gap: 4px; }
   .tool { height: 32px; }
   .tool.icon, .lang { width: 32px; }
-  .pill-when svg { display: none; }
+  .pill-when svg, .pill-where svg + svg { display: none; }
   .pill .pill-where { padding: 0 10px; }
 }
 /* the same width as PHONE in app.ts */
@@ -424,8 +424,8 @@ a.tool { color: var(--ink); text-decoration: none; }
   #side:not([data-view="list"]) .field .chip small { margin-left: auto; }
   .pill { height: 44px; }
   .pill button { padding: 0 8px 0 16px; }
-  .pill .pill-where { width: 44px; padding: 0; justify-content: center; }
-  .pill-where svg { width: 21px; height: 21px; }
+  .pill .pill-where { padding: 0 11px 0 9px; }
+  .pill-where svg:first-child { width: 23px; height: 23px; }
   .pill-when { max-width: none; }
   .pill-when b { font-size: 15px; }
   .pill-when small { font-size: 12.5px; }

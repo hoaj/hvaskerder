@@ -387,10 +387,13 @@ async function loadWeek(retry = false): Promise<void> {
 
 const CALENDAR = '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>';
 const PIN = '<path d="M12 21c4.5-5 7-8.4 7-11.4A7 7 0 0 0 5 9.6c0 3 2.5 6.4 7 11.4z"/><circle cx="12" cy="9.6" r="2.5"/>';
+// not a pin: that was taken for where one is
+const HOUSES = '<g stroke-width="1.8"><path d="M2.5 20.5h19M4.5 20.5v-8.2L8.5 9l4 3.3v8.2M12.5 12V4h7v16.5"/><path d="M16 8h.01M16 12h.01M16 16h.01M8.5 15.5h.01"/></g>';
+const DOWN = '<path stroke-width="2.6" d="M6 9.5l6 6 6-6"/>';
 const whenButton = $("when-btn");
 const whereButton = $("where-btn");
 whenButton.prepend(icon(18, CALENDAR));
-whereButton.prepend(icon(18, PIN));
+whereButton.prepend(icon(20, HOUSES), icon(13, DOWN));
 const period = () => periodLabel(day(), until ?? day(), everyDay, now);
 const slot = () => slotLabel(times, isToday() && single());
 /** "Lør 19. dec., aften": the days and the times in a line. */
@@ -641,8 +644,8 @@ othersButton.prepend(icon(TOOL_ICON, '<path d="M5 12h.01M12 12h.01M19 12h.01" st
 othersButton.title = t.others;
 othersButton.onclick = () => openPop(pop === "others" ? null : "others");
 $("zoom-out").onclick = () => {
-  // out to the areas, or the city: not back to the pins it opened on, nor to those a filter leaves
-  framed = zoomedOut = true;
+  // out to the areas, or the city: not back to the pins it opened on
+  framed = true;
   openedOn = null;
   map?.areas(areas);
 };
@@ -1181,15 +1184,13 @@ function frameOnce(pins: Pin[]): void {
 }
 /** The pins on the map, by their places; the map is framed on others when a filter changes them. */
 let pinsShown = "";
-/** The visitor has zoomed out with the map's button: what it shows is their own choice. */
-let zoomedOut = false;
-/** Once it has opened, the map follows the pins a filter, a day or a time leaves, until the visitor moves it themselves (map.ts); not while a card or a place is open. */
+/** Once it has opened, the map follows the pins a filter, a day or a time leaves, also when the visitor has moved it; not while a card or a place is open. */
 function refit(pins: Pin[]): void {
   const key = pins.map((p) => p.place.id).sort().join();
   if (key === pinsShown) return;
   pinsShown = key;
   const box = boxOf(pins);
-  if (framed && !zoomedOut && !isOpen() && box) map?.frame(box, true);
+  if (framed && !isOpen() && box) map?.frame(box, true);
 }
 /** Each pin in the colour of its first event's category, with a ring when one goes on now. */
 function renderPins(pinMap: Map<string, Event[]>): void {
@@ -1298,8 +1299,8 @@ grip.onclick = () => {
   else settle(sheet === "down" ? "bar" : sheet === "bar" ? "open" : sheet === "open" ? "high" : "bar", false);
 };
 
-/** Inside the map's buttons at its top. */
-const padding = () => (PHONE.matches ? { top: 72, right: 16, left: 16, bottom: 48 } : { top: 88, right: 32, left: 32, bottom: 40 });
+/** Clear of the map's buttons, at its top and on a phone also at its foot on the right, and of the credit, with room for a pin and its ring. */
+const padding = () => (PHONE.matches ? { top: 92, right: 76, left: 28, bottom: 64 } : { top: 100, right: 48, left: 48, bottom: 56 });
 const foldCredit = () => ($<HTMLDetailsElement>("credit").open = !PHONE.matches);
 const layout = () => {
   foldCredit();
