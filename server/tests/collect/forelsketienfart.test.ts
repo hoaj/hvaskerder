@@ -66,7 +66,8 @@ test("a shop that keeps answering 429 is waited for once a visit, not once a dat
   const deps = { fetch: fake, stateRoot, retryDelays: [1] };
   const visit: Visit = { dates: ["2030-12-17", "2030-12-18"] };
   await fetchDay("forelsketienfart", "2030-12-17", { deps, visit });
-  expect(requests).toBe(2 + 3); // the visit's one call with the long pause, then that date alone without it
-  await fetchDay("forelsketienfart", "2030-12-18", { deps, visit });
-  expect(requests).toBe(2 + 3 + 3);
+  expect(requests).toBe(2); // the visit's one call with the long pause, and no date alone after it (#507)
+  const second = await fetchDay("forelsketienfart", "2030-12-18", { deps, visit });
+  expect(second.ok).toBe(false);
+  expect(requests).toBe(2);
 }, 20_000);
