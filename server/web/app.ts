@@ -84,7 +84,7 @@ let times: Slot[] = [];
 /** On a phone, what the sheet under the map shows: the overview of the kinds, the list, or the search. Wider, the overview and the list are side by side, and the search is over them. */
 type View = "map" | "list" | "search";
 let view: View = "map";
-/** Where the search goes back to. */
+/** Where «Tilbage til listen» goes, when the search finds nothing. */
 let beforeSearch: View = "map";
 /** The last day of a period chosen in the calendar; null: one day. */
 let until: string | null = null;
@@ -722,9 +722,13 @@ function setView(v: View): void {
 $("to-list").onclick = () => setView(view === "map" ? "list" : "map");
 $("open-search").onclick = () => setView("search");
 $("open-filters").onclick = () => openPop("filters");
-$("search-cancel").onclick = () => setView(beforeSearch);
+/** Out of the search to the map, so on a phone the sheet is down again also when the search was opened from the list. */
+const leaveSearch = () => setView("map");
+$("search-cancel").onclick = leaveSearch;
+// as the finger is lifted, not at the click after it: with the keyboard up a phone may spend the first tap on closing that. A touch that has scrolled cannot be cancelled
+$("search-cancel").addEventListener("touchend", (e) => e.cancelable && (e.preventDefault(), leaveSearch()));
 // Escape in the search goes back, unless it closes a card
-search.addEventListener("keydown", (e) => e.key === "Escape" && !eventId && !placeId && setView(beforeSearch));
+search.addEventListener("keydown", (e) => e.key === "Escape" && !eventId && !placeId && leaveSearch());
 search.addEventListener("input", () => {
   query = search.value;
   clear();
