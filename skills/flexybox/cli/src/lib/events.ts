@@ -78,10 +78,11 @@ const NOT_PUBLIC = /(?<!\p{L})(?:priva(?:te|t)|medlem\p{L}*|members?)(?!\p{L})/i
 
 /** One class as a row; null for one the command leaves out on purpose (private, members only, another place), "unreadable" for one it cannot read. */
 export function toRow(studio: Studio, city: CityId, c: Class): Row | null | "unreadable" {
+  // Another city's house first: what it cannot read there says nothing about this one.
+  if (c.DepartmentId !== studio.department) return null;
   const title = plain(c.ClassTypeName);
   const start = dateTime(c.StartTime);
   if (!title || !start) return "unreadable";
-  if (c.DepartmentId !== studio.department) return null;
   if (c.IsBlocked || NOT_PUBLIC.test(title)) return null;
   // No single ticket: members book it with their membership.
   if (!(typeof c.ProductPrice === "number" && c.ProductPrice > 0)) return null;

@@ -124,6 +124,8 @@ describe("event list", () => {
     expect((await run([], { from: today })).out.complete).toBe(false);
     const unreadable = await run([cls(), cls({ id: "x", start: "soon" })], PERIOD);
     expect(unreadable.out).toMatchObject({ complete: false, unreadable: 1, total: 1 });
+    // a class of the studio's house in another city says nothing about this one, read or not
+    expect((await run([cls(), cls({ id: "y", start: "soon", department: "4af273d7-53b1-49a8-afff-b479097ebae6" })], PERIOD)).out).toMatchObject({ complete: true, unreadable: 0 });
     const cut = await run([cls({ id: "1" }), cls({ id: "2" })], { ...PERIOD, limit: 1 });
     expect(cut.out).toMatchObject({ complete: false, total: 2 });
     expect(cut.out.events).toHaveLength(1);
