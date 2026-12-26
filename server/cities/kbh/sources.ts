@@ -48,6 +48,7 @@ import nordhus from "../../src/collect/sources/nordhus";
 import yogo from "../../src/collect/sources/yogo";
 import inipi from "../../src/collect/sources/inipi";
 import pluginheatclub from "../../src/collect/sources/pluginheatclub";
+import flexybox from "../../src/collect/sources/flexybox";
 import instagram from "../../src/collect/sources/instagram";
 import frederiksbergbadene from "../../src/collect/sources/frederiksbergbadene";
 import dgibyen from "../../src/collect/sources/dgibyen";
@@ -132,6 +133,7 @@ const ALL = {
   yogo,
   inipi,
   pluginheatclub,
+  flexybox,
   frederiksbergbadene,
   dgibyen,
   kbhbadeklub,

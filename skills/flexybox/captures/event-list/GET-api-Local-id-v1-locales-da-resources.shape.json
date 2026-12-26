@@ -1,0 +1,137 @@
+{
+  "operation": "GET /api/Local/:id/v1/locales/da/resources",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "flexybox-proxy.azurewebsites.net",
+  "method": "GET",
+  "path": "/api/Local/:id/v1/locales/da/resources",
+  "request": {
+    "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "locale": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "sentry-trace": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-origin": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "server": null,
+        "strict-transport-security": null,
+        "transfer-encoding": null,
+        "vary": null,
+        "x-flexybox-traceid": null,
+        "x-powered-by": null
+      },
+      "setCookies": [
+        "ARRAffinity",
+        "ARRAffinitySameSite"
+      ],
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "Resources": {
+              "type": "object",
+              "fields": {
+                "FitnessPortalUILocalizationV1": {
+                  "type": "record",
+                  "values": {
+                    "type": "string"
+                  }
+                },
+                "DateTimeStrings": {
+                  "type": "object",
+                  "fields": {
+                    "Day": {
+                      "type": "string"
+                    },
+                    "Days": {
+                      "type": "string"
+                    },
+                    "DaysVeryShort": {
+                      "type": "string"
+                    },
+                    "FormatDateOnly": {
+                      "type": "string"
+                    },
+                    "Hour": {
+                      "type": "string"
+                    },
+                    "Hours": {
+                      "type": "string"
+                    },
+                    "HoursVeryShort": {
+                      "type": "string"
+                    },
+                    "Minute": {
+                      "type": "string"
+                    },
+                    "Minutes": {
+                      "type": "string"
+                    },
+                    "MinutesShort": {
+                      "type": "string"
+                    },
+                    "Month": {
+                      "type": "string"
+                    },
+                    "Months": {
+                      "type": "string"
+                    },
+                    "RelativeMonths": {
+                      "type": "string"
+                    },
+                    "RelativeMonthToDay": {
+                      "type": "string"
+                    },
+                    "RelativeMonthToWeekEnd": {
+                      "type": "string"
+                    },
+                    "Second": {
+                      "type": "string"
+                    },
+                    "Seconds": {
+                      "type": "string"
+                    },
+                    "SecondShort": {
+                      "type": "string"
+                    },
+                    "Week": {
+                      "type": "string"
+                    },
+                    "Weeks": {
+                      "type": "string"
+                    },
+                    "Year": {
+                      "type": "string"
+                    },
+                    "Years": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 2,
+  "aborted": 0
+}
