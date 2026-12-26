@@ -155,6 +155,33 @@ test("a lead without a place takes its place from the first row that has one: it
   expect(sources([m("kulturkbh", null), m("kultunaut", "Brønshøj Kirke"), m("brugbyen", "Sundby Kirke")])).toEqual([["kulturkbh", "kultunaut"], ["brugbyen"]]);
 });
 
+describe("titles that are not alike, but the same people", () => {
+  const a = { title: "Festlig aften med operasangere", venue: "Plantehuset", extra: { description: "Med franske Clara Plantin, sopran, og Asmus Hanke Plantesen, tenor." } };
+  const b = { title: "Plantet Kammermusik - Nytårskoncert", venue: "Plantehuset Store Teater", extra: { description: "Clara Plantin. Sopran. Asmus Hanke Plantesen. Tenor. Program: senere." } };
+
+  test("two names in both, at the same place and start, are one event", () => {
+    expect(pair(a, b)).toBe(1);
+    expect(pair(b, a)).toBe(1);
+    // the names of one row may stand in its title, and its text on its page
+    expect(pair(a, { ...b, title: "Clara Plantin & Asmus Hanke Plantesen", extra: {} })).toBe(1);
+    expect(pair(a, { ...b, extra: {}, page: { description: b.extra.description } })).toBe(1);
+  });
+
+  test("not at another start or place, nor with one name, nor of one source", () => {
+    expect(pair(a, { ...b, time: "19:15" })).toBe(2);
+    expect(pair(a, { ...b, venue: "Et andet hus" })).toBe(2);
+    expect(pair(a, { ...b, extra: { description: "Clara Plantin. Sopran." } })).toBe(2);
+    expect(pair(a, { ...b, source: "billetto" })).toBe(2);
+  });
+
+  test("the house's own name and a district's are nobody's", () => {
+    const text = "Kom til Plantede Hus på Islands Brygge.";
+    expect(pair({ title: "Yoga for alle", venue: "Plantede Hus", extra: { description: text } }, { title: "Skak i caféen", venue: "Plantede Hus, sal 2", extra: { description: text } })).toBe(2);
+    const more = `${text} Mød Clara Plantin.`;
+    expect(pair({ title: "Yoga for alle", venue: "Plantede Hus", extra: { description: more } }, { title: "Skak i caféen", venue: "Plantede Hus, sal 2", extra: { description: more } })).toBe(2);
+  });
+});
+
 describe("rows that could go either way", () => {
   const A = "Kreativt fællesskab (1-6 år)";
   const B = "Kreativt fællesskab (7-12 år)";
