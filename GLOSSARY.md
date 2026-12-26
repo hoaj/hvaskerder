@@ -5,7 +5,7 @@ The public map website of what happens in a city on a day, Copenhagen first, col
 ## Language
 
 **City**:
-One of the cities the website is for, by the word in its address: `kbh`, `svendborg`. Copenhagen is Københavns and Frederiksberg Kommune together. A CLI is asked for one with `--city`.
+One of the cities the website is for, by the word in its address: `kbh`, `svendborg`, `aarhus`. Copenhagen is Københavns and Frederiksberg Kommune together. A CLI is asked for one with `--city`.
 _Avoid_: Area (a part of a city), place, town, cph
 
 **CLI**:

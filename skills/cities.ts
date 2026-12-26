@@ -36,6 +36,15 @@ export const CITIES = {
     center: { lat: 55.0598, lng: 10.6073 }, // Torvet
     radiusKm: 20,
   },
+  aarhus: {
+    name: "Aarhus",
+    municipalities: ["Aarhus Kommune"],
+    towns: ["Aarhus", "Århus", "Brabrand", "Åbyhøj", "Risskov", "Egå", "Viby", "Viby J", "Højbjerg", "Tranbjerg", "Tranbjerg J", "Mårslet", "Beder", "Malling", "Solbjerg", "Hasselager", "Trige", "Tilst", "Harlev", "Harlev J", "Sabro", "Lystrup", "Hjortshøj", "Skødstrup"],
+    // Aarhus C, N and V with Brabrand, Åbyhøj, Risskov, Egå, Viby and Højbjerg, then Tranbjerg, Mårslet, Beder, Malling, Solbjerg, Hasselager, Trige, Tilst, Harlev, Sabro, Lystrup, Hjortshøj, Skødstrup
+    postcodes: [[8000, 8270], 8310, 8320, 8330, 8340, 8355, 8361, 8380, 8381, 8462, 8471, 8520, 8530, 8541],
+    center: { lat: 56.1567, lng: 10.2108 }, // Store Torv
+    radiusKm: 15,
+  },
 } as const satisfies Record<string, City>;
 
 export type CityId = keyof typeof CITIES;
