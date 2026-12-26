@@ -1,0 +1,83 @@
+{
+  "operation": "GET /api/Local/:id/v1/instructors",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "flexybox-proxy.azurewebsites.net",
+  "method": "GET",
+  "path": "/api/Local/:id/v1/instructors",
+  "request": {
+    "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "locale": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "sentry-trace": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-origin": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "server": null,
+        "strict-transport-security": null,
+        "transfer-encoding": null,
+        "vary": null,
+        "x-flexybox-traceid": null,
+        "x-powered-by": null
+      },
+      "setCookies": [
+        "ARRAffinity",
+        "ARRAffinitySameSite"
+      ],
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "Instructors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "Ix": {
+                    "type": "number"
+                  },
+                  "Id": {
+                    "type": "string"
+                  },
+                  "Name": {
+                    "type": "string"
+                  },
+                  "AvatarUrl": {
+                    "type": "union",
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

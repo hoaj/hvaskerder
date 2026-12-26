@@ -1,0 +1,175 @@
+{
+  "operation": "GET /api/Local/:id/v1/departments",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "flexybox-proxy.azurewebsites.net",
+  "method": "GET",
+  "path": "/api/Local/:id/v1/departments",
+  "request": {
+    "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "locale": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "sentry-trace": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-origin": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "server": null,
+        "strict-transport-security": null,
+        "transfer-encoding": null,
+        "vary": null,
+        "x-flexybox-traceid": null,
+        "x-powered-by": null
+      },
+      "setCookies": [
+        "ARRAffinity",
+        "ARRAffinitySameSite"
+      ],
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "Departments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "Id": {
+                    "type": "string"
+                  },
+                  "Name": {
+                    "type": "string"
+                  },
+                  "Address": {
+                    "type": "string"
+                  },
+                  "CompanyNo": {
+                    "type": "string",
+                    "format": "numeric"
+                  },
+                  "EmailAddress": {
+                    "type": "union",
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "EmailSenderName": {
+                    "type": "string"
+                  },
+                  "SmsSender": {
+                    "type": "string"
+                  },
+                  "PhoneNumber": {
+                    "type": "string"
+                  },
+                  "DepartmentUrl": {
+                    "type": "union",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "PaymentOptions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "fields": {
+                        "Name": {
+                          "type": "string"
+                        },
+                        "Icon": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "UpdatedAt": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "Ix": {
+                    "type": "number"
+                  },
+                  "BankInformation": {
+                    "type": "object",
+                    "fields": {
+                      "RegistrationNumber": {
+                        "type": "string",
+                        "format": "numeric"
+                      },
+                      "AccountNumber": {
+                        "type": "string"
+                      },
+                      "Name": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "IBAN": {
+                        "type": "null"
+                      },
+                      "SwiftCode": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "IsFlexybookSetupDepartment": {
+                    "type": "boolean"
+                  },
+                  "TenantId": {
+                    "type": "number"
+                  },
+                  "Identifier": {
+                    "type": "union",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "numeric"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 2,
+  "aborted": 0
+}
