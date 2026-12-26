@@ -104,21 +104,20 @@ a.flag { text-decoration: none; }
 
 /* the pill over the map: the days and times, and the areas */
 /* first over the map: the round buttons after it are at the far end, whichever of them are there */
-.pill { flex: 0 1 auto; min-width: 0; margin-right: auto; display: flex; height: 48px; border-radius: 999px; background: var(--raised); box-shadow: var(--rim), 0 2px 10px rgb(var(--shadow) / 0.16); }
-.pill button { display: flex; align-items: center; gap: 8px; padding: 0 14px; border: 0; background: none; color: var(--ink); }
+.pill { flex: 0 1 auto; min-width: 0; margin-right: auto; display: flex; height: 44px; border-radius: 999px; background: var(--raised); box-shadow: var(--rim), 0 2px 10px rgb(var(--shadow) / 0.16); }
+.pill button { display: flex; align-items: center; gap: 4px; padding: 0 8px 0 16px; border: 0; background: none; color: var(--ink); }
 .pill button:hover { background: var(--faint); }
 .pill button[aria-expanded="true"] { background: var(--tint); }
-.pill-when { min-width: 0; max-width: 230px; border-radius: 999px 0 0 999px; }
-.pill-when svg { flex: none; }
+.pill-when { min-width: 0; border-radius: 999px 0 0 999px; }
 .pill-when span { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
-.pill-when b { max-width: 100%; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pill-when small { max-width: 100%; font-size: 12px; font-weight: 600; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pill .pill-where { flex: none; position: relative; gap: 4px; padding: 0 16px 0 13px; border-left: 1px solid var(--line); border-radius: 0 999px 999px 0; }
+.pill-when b { max-width: 100%; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill-when small { max-width: 100%; font-size: 12.5px; font-weight: 600; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill .pill-where { flex: none; position: relative; padding: 0 11px 0 9px; border-left: 1px solid var(--line); border-radius: 0 999px 999px 0; }
 .pill-where.on { color: var(--brand); }
-.pill-where i { position: absolute; top: 3px; right: 5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--coral); color: #16142b; font: 700 11px/18px Inter, sans-serif; text-align: center; }
+.pill-where i { position: absolute; top: 1px; right: 1px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 99px; background: var(--coral); color: #16142b; font: 700 10px/15px Inter, sans-serif; text-align: center; }
 
 /* the box under the pill: the calendar and the times, the areas, or the kinds and their colours */
-#pop { position: absolute; z-index: 8; top: 76px; left: calc(440px + 16px); width: min(400px, calc(100% - 472px)); max-height: calc(100% - 92px); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 20px; border-radius: 20px; background: var(--raised); box-shadow: var(--rim), 0 20px 48px rgb(var(--shadow) / 0.24); }
+#pop { position: absolute; z-index: 8; top: 68px; left: calc(440px + 16px); width: min(400px, calc(100% - 472px)); max-height: calc(100% - 84px); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 20px; border-radius: 20px; background: var(--raised); box-shadow: var(--rim), 0 20px 48px rgb(var(--shadow) / 0.24); }
 #pop > * { flex-shrink: 0; }
 /* under a box the page is dark, and a press there only closes the box */
 #shade { position: absolute; z-index: 7; inset: 0; background: rgb(var(--shadow) / 0.45); }
@@ -162,7 +161,7 @@ a.flag { text-decoration: none; }
 .city:hover { background: var(--hover); }
 .city[aria-current] { background: var(--tint); color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
 .city svg { flex: none; }
-/* «⋯» on a phone: the theme and the language, each one of two, and «Meld fejl» */
+/* «⋯»: the theme and the language, each one of two, and «Meld fejl» */
 .either { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink); font-size: 15px; font-weight: 600; }
 .either div { display: flex; border-radius: 999px; background: var(--soft); }
 .either button { height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; font-weight: 600; }
@@ -254,17 +253,15 @@ li.sold .title { text-decoration: line-through; }
 #picture { position: absolute; inset: 0; z-index: 1; overflow: clip; background: var(--land); touch-action: none; }
 #picture > * { position: absolute; left: 0; top: 0; }
 #picture > img { transform-origin: 0 0; pointer-events: none; max-width: none; }
-.tools { position: absolute; z-index: 3; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 8px; pointer-events: none; }
+/* the pill and «⋯» at the top; down to over the credit, where «Vis hvor jeg er» is */
+.tools { position: absolute; z-index: 3; top: 16px; bottom: 40px; left: 16px; right: 16px; display: flex; align-items: flex-start; gap: 8px; pointer-events: none; }
 .tools > * { pointer-events: auto; }
-.tool { height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border: 0; border-radius: 999px; background-color: var(--raised); box-shadow: var(--rim), 0 2px 10px rgb(var(--shadow) / 0.16); font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.tool { height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border: 0; border-radius: 999px; background-color: var(--raised); box-shadow: var(--rim), 0 2px 10px rgb(var(--shadow) / 0.16); font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
 .tool:hover { background-color: var(--faint); }
-/* «Vis hvor jeg er», «Zoom ud», the theme and the language, round, at the far end */
-.tool.icon, .lang { flex: none; width: 40px; justify-content: center; padding: 0; }
-a.tool { color: var(--ink); text-decoration: none; }
-#map-tools { display: contents; }
-/* on a phone only: the list in the map's place, and back; and what has no round button of its own there */
-#to-list, #others { display: none; }
-.lang { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; }
+.tool.icon { flex: none; width: 44px; justify-content: center; padding: 0; }
+#locate { position: absolute; right: 0; bottom: 0; }
+/* on a phone only: the list in the map's place, and back */
+#to-list { display: none; }
 .tool.busy, .tool:disabled { color: var(--mute); }
 .tool:disabled { background-color: var(--raised); cursor: default; }
 /* the map's own button for where the visitor is: #locate presses it */
@@ -294,7 +291,7 @@ a.tool { color: var(--ink); text-decoration: none; }
 .maplibregl-popup-tip { display: none; }
 #stage .card { width: 400px; max-width: calc(100vw - 32px); max-height: var(--card); }
 #corner { position: absolute; left: 16px; top: 80px; max-width: calc(100% - 32px); z-index: 4; }
-#credit { position: absolute; right: 0; bottom: 0; max-width: calc(100% - 140px); padding: 3px 8px; background: color-mix(in srgb, var(--raised) 90%, transparent); font-size: 12px; z-index: 2; }
+#credit { position: absolute; right: 0; bottom: 0; max-width: 100%; padding: 3px 8px; background: color-mix(in srgb, var(--raised) 90%, transparent); font-size: 12px; z-index: 2; }
 #credit a { color: inherit; }
 #credit p { margin: 0; }
 #credit summary { display: none; }
@@ -357,42 +354,30 @@ a.tool { color: var(--ink); text-decoration: none; }
 .foot:empty { display: none; }
 .foot .all { flex: 1; }
 
-/* a small window or an upright tablet: the map is narrow beside the list, so smaller buttons leave the pill its words */
-@media (min-width: 761px) and (max-width: 960px) {
-  .tools { gap: 4px; }
-  .tool { height: 32px; }
-  .tool.icon, .lang { width: 32px; }
-  .pill-when svg, .pill-where svg + svg { display: none; }
-  .pill .pill-where { padding: 0 10px; }
-}
+/* beside the list: «⋯»'s box under its button, at the map's right */
+@media (min-width: 761px) { #pop.others { left: auto; right: 16px; width: min(340px, calc(100% - 472px)); } }
+/* a small window or an upright tablet: the map is narrow beside the list, and the credit up to three lines */
+@media (min-width: 761px) and (max-width: 1180px) { .tools { bottom: 76px; } }
 /* the same width as PHONE in app.ts */
 /* the script gives the sheet its chips and its height: until then it would be seen half made, and jump */
 @media (max-width: 760px) and (scripting: enabled) { main:has(#side:not([data-sheet])) { display: none; } }
 @media (max-width: 760px) {
   /* to just under the sheet's round corners: the map's edge (maxBounds) is then never behind the sheet */
   #stage { position: absolute; inset: 0 0 calc(var(--under) - 24px); }
-  /* the pill, the list and «⋯» at the top; down to over the credit, where the map's own two are */
-  .tools { top: max(12px, env(safe-area-inset-top)); bottom: calc(56px + var(--lower, 0px)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); align-items: flex-start; }
+  .tools { top: max(12px, env(safe-area-inset-top)); bottom: calc(56px + var(--lower, 0px)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); }
   #side { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; width: auto; height: var(--sheet); border-radius: 24px 24px 0 0; overflow: hidden; box-shadow: var(--rim), 0 -6px 24px rgb(var(--shadow) / 0.14); }
   #side.slides:not(.dragged) { transition: height 0.25s ease; }
   /* all the way down the grip alone is over the map */
   #side[data-sheet="down"]:not(.dragged) #overview { visibility: hidden; }
   #grip { flex: none; display: block; height: 24px; padding: 0; border: 0; background: none; touch-action: none; cursor: grab; }
   #grip::before { content: ""; display: block; width: 44px; height: 5px; margin: 0 auto; border-radius: 999px; background: var(--edge); }
-  #to-list, #others { display: inline-flex; }
-  #report-any, #theme, #lang { display: none; }
-  .tool { position: relative; height: 44px; }
-  .tool.icon { width: 44px; }
-  /* one shape, in the thumb's corner */
-  #map-tools { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; border-radius: 999px; background: var(--raised); box-shadow: var(--rim), 0 2px 10px rgb(var(--shadow) / 0.16); }
-  #map-tools .tool { background: none; box-shadow: none; }
-  #zoom-out::before { content: ""; position: absolute; top: 0; left: 10px; right: 10px; height: 1px; background: var(--line); }
-  /* over the list the map's own buttons would do nothing that is seen */
-  body[data-covered] #map-tools { display: none; }
+  #to-list { display: inline-flex; }
+  /* over the list the map's own button would do nothing that is seen */
+  body[data-covered] #locate { display: none; }
   /* what comes and goes is at the end of its row, or on its own, so nothing else moves; it fades */
-  #to-list, #map-tools { transform-origin: 50% 50%; transition: opacity 0.2s, scale 0.2s, display 0.2s allow-discrete; }
-  #to-list[hidden], body[data-covered] #map-tools { opacity: 0; scale: 0.6; }
-  @starting-style { #to-list, #map-tools { opacity: 0; scale: 0.6; } }
+  #to-list, #locate { transition: opacity 0.2s, scale 0.2s, display 0.2s allow-discrete; }
+  #to-list[hidden], body[data-covered] #locate { opacity: 0; scale: 0.6; }
+  @starting-style { #to-list, #locate { opacity: 0; scale: 0.6; } }
   /* under the map, the overview alone, with its grip: the list is a drag or a button away */
   /* 20 px at the sides, as close to the card's 24 as the chips allow without a row more */
   #overview { gap: 10px; padding: 0 20px max(16px, env(safe-area-inset-bottom)); border-bottom: 0; }
@@ -422,16 +407,6 @@ a.tool { color: var(--ink); text-decoration: none; }
   /* a long name breaks over two lines rather than being cut, with as much room above and below as one line has; its count at the right */
   #side:not([data-view="list"]) .field .chip { min-width: 0; height: auto; min-height: calc(var(--chip-h) + 2px); padding-block: calc((var(--chip-h) + 2px - 1.15em) / 2); padding-inline: 14px 12px; border-radius: 22px; white-space: normal; line-height: 1.15; text-align: left; }
   #side:not([data-view="list"]) .field .chip small { margin-left: auto; }
-  .pill { height: 44px; }
-  .pill button { padding: 0 8px 0 16px; }
-  .pill .pill-where { padding: 0 11px 0 9px; }
-  .pill-where svg:first-child { width: 23px; height: 23px; }
-  .pill-when { max-width: none; }
-  .pill-when b { font-size: 15px; }
-  .pill-when small { font-size: 12.5px; }
-  .pill-where i { top: 1px; right: 1px; min-width: 15px; height: 15px; padding: 0 3px; font-size: 10px; line-height: 15px; }
-  /* on a phone the pill's words have the room: its shape says what it is */
-  .pill-when svg { display: none; }
   #pop { top: calc(max(12px, env(safe-area-inset-top)) + 52px); left: 12px; right: 12px; width: auto; max-height: calc(100% - 52px - 24px - max(12px, env(safe-area-inset-top))); padding: 16px 16px 18px; }
   .cal .d { height: 38px; }
   /* the filters over the list, and the ages asked for from them: a sheet at the foot */
@@ -464,20 +439,19 @@ a.tool { color: var(--ink); text-decoration: none; }
   #panel .card:has(.bar.solo) .spot { padding-right: 128px; }
   #panel .body h2 { font-size: 28px; }
   #credit { bottom: 24px; max-width: min(100%, 320px); }
-  /* unfolded it is as high as the map's own buttons, so it is beside them */
+  /* unfolded it is as high as «Vis hvor jeg er», so it is beside it */
   #credit[open] { right: 68px; max-width: min(100% - 68px, 320px); }
   #credit summary { display: block; list-style: none; cursor: pointer; text-align: right; }
   #credit summary::-webkit-details-marker { display: none; }
   #credit[open] summary { display: none; }
 }
 @keyframes sheet-up { from { transform: translateY(100%); } }
-@media (prefers-reduced-motion: reduce) { #pop.sheet { animation: none !important; } #side { transition: none !important; } #searchbar *, #searchbar ~ #results { animation: none !important; } #to-list, #map-tools { transition: none !important; } }
-/* a low one, as on its side: the map's own two in a row at its left, beside the credit, clear of the buttons at the top */
+@media (prefers-reduced-motion: reduce) { #pop.sheet { animation: none !important; } #side { transition: none !important; } #searchbar *, #searchbar ~ #results { animation: none !important; } #to-list, #locate { transition: none !important; } }
+/* a low one, as on its side: «Vis hvor jeg er» at its left, beside the credit, clear of the buttons at the top */
 @media (max-width: 760px) and (max-height: 520px) {
   .tools { bottom: calc(32px + var(--lower, 0px)); }
-  #map-tools { right: auto; left: 0; flex-direction: row; }
-  #zoom-out::before { inset: 10px auto 10px 0; width: 1px; height: auto; }
-  #credit[open] { right: 0; max-width: calc(100% - 112px); }
+  #locate { right: auto; left: 0; }
+  #credit[open] { right: 0; max-width: calc(100% - 68px); }
 }
 /* a short phone: smaller chips, so that the map has room above the overview */
 @media (max-width: 760px) and (max-height: 700px) {
