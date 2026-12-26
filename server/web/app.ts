@@ -644,8 +644,8 @@ othersButton.prepend(icon(TOOL_ICON, '<path d="M5 12h.01M12 12h.01M19 12h.01" st
 othersButton.title = t.others;
 othersButton.onclick = () => openPop(pop === "others" ? null : "others");
 $("zoom-out").onclick = () => {
-  // out to the areas, or the city: not back to the pins it opened on, nor to those a filter leaves
-  framed = zoomedOut = true;
+  // out to the areas, or the city: not back to the pins it opened on
+  framed = true;
   openedOn = null;
   map?.areas(areas);
 };
@@ -1184,15 +1184,13 @@ function frameOnce(pins: Pin[]): void {
 }
 /** The pins on the map, by their places; the map is framed on others when a filter changes them. */
 let pinsShown = "";
-/** The visitor has zoomed out with the map's button: what it shows is their own choice. */
-let zoomedOut = false;
-/** Once it has opened, the map follows the pins a filter, a day or a time leaves, until the visitor moves it themselves (map.ts); not while a card or a place is open. */
+/** Once it has opened, the map follows the pins a filter, a day or a time leaves, also when the visitor has moved it; not while a card or a place is open. */
 function refit(pins: Pin[]): void {
   const key = pins.map((p) => p.place.id).sort().join();
   if (key === pinsShown) return;
   pinsShown = key;
   const box = boxOf(pins);
-  if (framed && !zoomedOut && !isOpen() && box) map?.frame(box, true);
+  if (framed && !isOpen() && box) map?.frame(box, true);
 }
 /** Each pin in the colour of its first event's category, with a ring when one goes on now. */
 function renderPins(pinMap: Map<string, Event[]>): void {
@@ -1301,8 +1299,8 @@ grip.onclick = () => {
   else settle(sheet === "down" ? "bar" : sheet === "bar" ? "open" : sheet === "open" ? "high" : "bar", false);
 };
 
-/** Inside the map's buttons at its top. */
-const padding = () => (PHONE.matches ? { top: 72, right: 16, left: 16, bottom: 48 } : { top: 88, right: 32, left: 32, bottom: 40 });
+/** Clear of the map's buttons, at its top and on a phone also at its foot on the right, and of the credit, with room for a pin and its ring. */
+const padding = () => (PHONE.matches ? { top: 92, right: 76, left: 28, bottom: 64 } : { top: 100, right: 48, left: 48, bottom: 56 });
 const foldCredit = () => ($<HTMLDetailsElement>("credit").open = !PHONE.matches);
 const layout = () => {
   foldCredit();
