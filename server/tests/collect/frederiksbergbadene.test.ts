@@ -94,3 +94,14 @@ describe("frederiksbergbadene", () => {
     expect(requests).toBe(2);
   });
 });
+
+test("a site that refuses the visit's one call with HTTP 429 is not then asked date by date (#507)", async () => {
+  let requests = 0;
+  const fake = (async () => (requests++, new Response("slow down", { status: 429 }))) as unknown as typeof fetch;
+  const visit = { dates: ["2030-12-20", "2030-12-21", "2030-12-28", "2030-12-30"] };
+  const got = [];
+  for (const d of visit.dates) got.push(await fetchDay("frederiksbergbadene", d, { visit, deps: { fetch: fake, stateRoot, retryDelays: [] } }));
+  expect(got.map((r) => [r.date, r.ok, r.errors.map((e) => e.kind)])).toEqual(visit.dates.map((d) => [d, false, ["network"]]));
+  expect(requests).toBe(1);
+  expect(got.reduce((n, r) => n + r.calls, 0)).toBe(1);
+});

@@ -92,13 +92,16 @@ export interface FetchDayOptions {
  * that answer, instead of the same list once a date. When that answer fails, or fills its `--limit` (so it may
  * lack the last dates), the visit fetches each date on its own (`perDate`). When it calls itself incomplete, as a list
  * that ends before the last date does, the visit looks for the last date up to which it is whole (#506): a few shorter
- * calls, so the dates the list covers are not left incomplete with the rest.
+ * calls, so the dates the list covers are not left incomplete with the rest. A call refused with HTTP 429 is not asked
+ * date by date: the visit's dates fail together (#507).
  */
 export interface Visit {
   dates: string[];
   answer?: { from: string; to: string; output: any };
   /** The whole answer for `answer.from` to `to`, when the one for all the dates was not. */
   whole?: { to: string; output: any };
+  /** The errors of the one call the site refused as too many (HTTP 429): each date fails with them, and it is not asked again. */
+  refused?: SourceError[];
   perDate?: boolean;
 }
 export type SourceErrorKind = "drift" | "network" | "input" | "session" | "bug" | "timeout";
@@ -217,6 +220,7 @@ export async function fetchDay(source: Source, date: string, opts: FetchDayOptio
   const own = () => dedupe(collected.filter((i) => i.date === D));
   let range: { from: string; to: string } | undefined;
   if (once && visit) {
+    if (visit.refused) return { ...result, ok: false, errors: visit.refused };
     if (visit.answer && visit.answer.from <= D && D <= visit.answer.to) {
       const output = visit.whole && D <= visit.whole.to ? visit.whole.output : visit.answer.output;
       once.into(output);
@@ -297,6 +301,11 @@ export async function fetchDay(source: Source, date: string, opts: FetchDayOptio
   finish();
 
   if (range && visit) {
+    // a site that says it is asked too much is not then asked once a date (#507): the dates are tried again at the next hour
+    if (result.errors.some((e) => e.kind === "network" && e.message.includes("(HTTP 429)"))) {
+      visit.refused = result.errors;
+      return { ...result, ok: false };
+    }
     const at = calls[0]!.argv.indexOf("--limit");
     const full = at >= 0 && result.rawCount >= Number(calls[0]!.argv[at + 1]);
     if (result.errors.length || full) {
