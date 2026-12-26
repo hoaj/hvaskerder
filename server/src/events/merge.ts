@@ -86,11 +86,24 @@ function sameHouse(a: Placed, b: Placed): boolean {
 }
 /** Points of one address this far apart are of two houses: a garden as large as Tivoli is one. */
 export const HOUSE_METRES = 1000;
+const missing = (p: Placed): boolean => !p.venue && !p.point;
+const together = (a: Placed, b: Placed, limits: Limits): boolean =>
+  sameVenue(a.venue, b.venue) || sameHouse(a, b) || (!!a.point && !!b.point && metres(a.point, b.point) <= limits.pointMetres);
 function alike(a: Placed, b: Placed, limits: Limits): Likeness {
   const like = likeness(a.title, b.title, limits);
-  const missing = (p: Placed) => !p.venue && !p.point;
   if (missing(a) || missing(b)) return like === 3 ? 3 : 0;
-  return sameVenue(a.venue, b.venue) || sameHouse(a, b) || (!!a.point && !!b.point && metres(a.point, b.point) <= limits.pointMetres) ? like : 0;
+  return together(a, b, limits) ? like : 0;
+}
+
+/** Two words or more with a capital each: a person or a band, but also a house or a district (`sharedNames`). */
+const NAME = /(?<![\p{L}\p{N}])\p{Lu}\p{Ll}[\p{L}'’-]*(?: \p{Lu}\p{Ll}[\p{L}'’-]*)+/gu;
+const namesIn = memo((text: string) => [...new Set((text.match(NAME) ?? []).map(norm))]);
+const namesOf = (r: Row): string[] => namesIn(`${r.title}\n${r.extra.description ?? r.page?.description ?? ""}`);
+/** The names that both rows' titles or texts give, without the house's own and a town's or a district's. */
+function sharedNames(a: Row, b: Row): number {
+  const houses = [norm(a.venue), norm(b.venue)];
+  const other = namesOf(b);
+  return namesOf(a).filter((n) => other.includes(n) && !houses.some((h) => containsWords(h, n) || (h && containsWords(n, h))) && ![...COMMON].some((c) => containsWords(n, c))).length;
 }
 
 /** The lead's title at the group's place, which is the lead's unless it has none. */
@@ -107,6 +120,8 @@ const identical = (a: Showing, b: Showing): boolean =>
  * Source by source in lead order: each showing joins the matching group with the nearest start (of several, the one
  * with the likest title), or becomes a lead. A group takes one showing of a source, unless two are identical. Where one
  * has no start, the titles must be the same or one contain the other, and the day may hold no second start of it.
+ * Titles that are not alike, as in two languages, are of one event when both rows name the same two people at the same
+ * place and the very same start: nobody is at two things at once.
  */
 export function group(showings: Showing[], { limits = LIMITS, lead = SOURCES }: GroupOptions = {}): Group[] {
   const groups: Group[] = [];
@@ -126,10 +141,11 @@ export function group(showings: Showing[], { limits = LIMITS, lead = SOURCES }: 
     const pairs: { u: Showing[]; g: Group; gap: number; like: Likeness; extra: number }[] = [];
     for (const u of unique) {
       for (const g of groups) {
-        const like = alike(asPlaced(g), u[0]!.row, limits);
+        const [a, b] = [startOf(g), u[0]!.start];
+        const samePeople = () => a !== null && a === b && together(asPlaced(g), u[0]!.row, limits) && sharedNames(g[0]!.row, u[0]!.row) >= 2;
+        const like = alike(asPlaced(g), u[0]!.row, limits) || (samePeople() ? 1 : 0);
         if (!like) continue;
         const extra = Math.abs(titleKey(g[0]!.row.title).length - titleKey(u[0]!.row.title).length);
-        const [a, b] = [startOf(g), u[0]!.start];
         if (a && b) {
           const gap = Math.abs(minutes(a) - minutes(b));
           if (gap <= limits.startMinutes) pairs.push({ u, g, gap, like, extra });
