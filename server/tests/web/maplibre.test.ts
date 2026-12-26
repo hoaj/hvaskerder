@@ -75,3 +75,25 @@ test("on the dark map the S-tog and Metro lines stand apart from the roads they 
     }
   }
 });
+
+test("outside the city's map the location button says so: the map tells the page the visitor is away, not that they said no", async () => {
+  globalThis.matchMedia ??= (() => ({ matches: false })) as any;
+  (globalThis as any).location ??= { origin: "http://localhost" };
+  (globalThis as any).document.documentElement ??= { dataset: {} };
+  const { wire } = await import("../../web/map");
+  const on: Record<string, (e: { code?: number }) => void> = {};
+  class GeolocateControl { on(type: string, f: (e: { code?: number }) => void) { on[type] = f; } }
+  // a map that takes any call and does nothing, at zoom 12
+  const noop: any = new Proxy(() => noop, { get: (_, k) => (k === "getZoom" ? () => 12 : noop), apply: () => noop });
+  const calls: [boolean, boolean][] = [];
+  wire({ GeolocateControl } as any, noop, { dataset: {}, style: { setProperty() {} } } as any, { onLocated: (...a: [boolean, boolean]) => calls.push(a) } as any, () => ({}) as any);
+  on.outofmaxbounds!({}), on.geolocate!({}), on.error!({ code: 1 }), on.error!({ code: 3 });
+  expect(calls).toEqual([[false, true], [false, false], [true, false], [false, false]]);
+});
+
+test("the note outside the city names the city in both languages", async () => {
+  const { da, en } = await import("../../web/i18n");
+  const c = { short: "svendborg", name: "Svendborg", at: "i Svendborg", around: "" };
+  expect([da.notHere(c), da.onlyHere]).toEqual(["Du er ikke i Svendborg", "Din placering vises kun i den by, du er i."]);
+  expect(en.notHere({ ...c, at: "in Svendborg" })).toBe("You are not in Svendborg");
+});

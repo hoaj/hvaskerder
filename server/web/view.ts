@@ -24,8 +24,8 @@ export const isDark = () => document.documentElement.dataset.theme === "dark";
 
 export interface Padding { top: number; right: number; bottom: number; left: number }
 export interface Pin { place: Place; n: number; on: boolean; color: string; now: boolean }
-/** `onLocated`: the visitor's place was looked for; `denied`: they said no, and the map will not get it. `peek`: what a pin under the mouse shows of its place, before it is pressed; null, nothing. */
-export interface Options { padding: () => Padding; onPin: (id: string) => void; onEmpty: () => void; onLocated: (denied: boolean) => void; peek: (id: string) => HTMLElement | null }
+/** `onLocated`: the visitor's place was looked for; `denied`: they said no, and the map will not get it; `away`: they are outside the city's map, which then neither moves nor shows them. `peek`: what a pin under the mouse shows of its place, before it is pressed; null, nothing. */
+export interface Options { padding: () => Padding; onPin: (id: string) => void; onEmpty: () => void; onLocated: (denied: boolean, away: boolean) => void; peek: (id: string) => HTMLElement | null }
 
 /** What the map is made with, beside its style. */
 export const common = () => ({
