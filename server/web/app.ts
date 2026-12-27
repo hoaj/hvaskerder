@@ -879,7 +879,14 @@ function rowOf(e: Event): HTMLElement {
         third && h("span", { class: "meta" }, third),
         marks.length > 0 && h("span", { class: "tags" }, ...marks.map((x) => h("span", { class: `tag ${x.kind}` }, x.text))))));
 }
-const part = (title: string | null, events: Event[], cls = "", count = "") => h("section", { class: `part ${cls}` }, title && h("h3", {}, title, count && h("small", {}, count)), h("ul", {}, ...events.map(rowOf)));
+const part = (title: string | null, events: Event[], cls = "", beside: string | HTMLElement = "") =>
+  h("section", { class: `part ${cls}` }, title && h("h3", {}, title, typeof beside === "string" ? beside && h("small", {}, beside) : beside), h("ul", {}, ...events.map(rowOf)));
+/** Beside «Kommende», where the list opens: how many go on already, above it. Pressed, the list is at the first of them. */
+const goingAbove = (going: Event[], title: string) =>
+  h("button", { type: "button", class: "link", click: () => {
+    scroller.scrollTo({ top: 0, behavior: STILL.matches ? "auto" : "smooth" });
+    rowEl(going[0]!.id)?.focus({ preventScroll: true });
+  } }, icon(16, '<path d="M12 19V5M6 11l6-6 6 6"/>'), `${going.length} ${title[0]!.toLowerCase()}${title.slice(1)}`);
 /** The list was just opened, or its day or time chosen anew (the page's first too), and is to begin at what begins once it is there. */
 let atStart = true;
 /** The list begins again at what begins in the time chosen; what goes on already is above it. */
@@ -906,10 +913,11 @@ function renderList(): void {
   } else {
     const { going, later, untimed } = sections(events, from());
     const live = fromNow();
+    const goingTitle = live ? t.goingNow : t.goingAt(hm(spans()[0]![0]));
     // what goes on already at the time's start is above where the list opens: at what begins in it
     parts = [
-      going.length > 0 && part(live ? t.goingNow : t.goingAt(hm(spans()[0]![0])), going, live ? "going live" : "going"),
-      later.length > 0 && part(going.length ? t.comingUp : null, later, "later"),
+      going.length > 0 && part(goingTitle, going, live ? "going live" : "going"),
+      later.length > 0 && (going.length ? part(t.comingUp, later, "later", goingAbove(going, goingTitle)) : part(null, later, "later")),
       untimed.length > 0 && part(t.untimed, untimed),
     ];
   }

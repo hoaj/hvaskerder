@@ -221,6 +221,7 @@ a.flag { text-decoration: none; }
 .say div { display: flex; flex-wrap: wrap; gap: 8px; }
 .part h3 { display: flex; align-items: center; gap: 10px; padding: 20px 28px 8px; font-size: 14px; font-weight: 700; color: var(--mute); }
 .part h3 small { margin-left: auto; font-size: 13px; font-weight: 600; }
+.part h3 .link { display: flex; align-items: center; gap: 4px; margin: -4px 0 -4px auto; padding: 4px 0; }
 .part.live h3::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #16a34a; box-shadow: 0 0 0 4px var(--free-bg); }
 .part li button { width: 100%; display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start; padding: 16px 28px; border: 0; background: none; text-align: left; color: inherit; }
 .part li button:hover { background: var(--faint); }
