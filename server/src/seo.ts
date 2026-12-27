@@ -43,6 +43,7 @@ export const CATEGORIES: CategoryPage[] = [
   cat("stand-up", "scene/comedy", ["Stand-up og comedy", "stand-up"], ["Stand-up and comedy", "comedy shows"]),
   cat("opera-og-ballet", "scene/opera", ["Opera, ballet og musicals", "opera, ballet og musicals"], ["Opera, ballet and musicals", "operas, ballets or musicals"]),
   cat("foredrag", "scene/foredrag", ["Foredrag og oplæsninger", "foredrag"], ["Talks and readings", "talks"]),
+  cat("film", "film", ["Film i biografen og filmklubber", "filmvisninger"], ["Films and film clubs", "film screenings"]),
   cat("udstillinger", "kunst/udstilling", ["Udstillinger", "udstillinger"], ["Exhibitions", "exhibitions"]),
   cat("byvandringer", "kunst/byvandring", ["Byvandringer", "byvandringer"], ["City walks", "city walks"]),
   cat("markeder", "marked", ["Markeder", "markeder"], ["Markets", "markets"]),
