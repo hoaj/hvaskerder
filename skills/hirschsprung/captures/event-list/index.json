@@ -1,0 +1,39 @@
+{
+  "task": "event-list",
+  "startPath": "/det-sker",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /det-sker",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "www.hirschsprung.dk",
+      "path": "/det-sker",
+      "file": "GET-det-sker.shape.json",
+      "pages": [
+        "/det-sker"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /det-sker/:id",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "www.hirschsprung.dk",
+      "path": "/det-sker/:id",
+      "file": "GET-det-sker-id.shape.json",
+      "pages": [
+        "/det-sker/:id"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}

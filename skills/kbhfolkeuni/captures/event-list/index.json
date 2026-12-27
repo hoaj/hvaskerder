@@ -1,0 +1,55 @@
+{
+  "task": "event-list",
+  "startPath": "/program",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /program",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "www.fukbh.dk",
+      "path": "/program",
+      "file": "GET-program.shape.json",
+      "pages": [
+        "/program"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /program/:id/:id",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "www.fukbh.dk",
+      "path": "/program/:id/:id",
+      "file": "GET-program-id-id.shape.json",
+      "pages": [
+        "/program/:id/:id"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /program/historie/historie/:id",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "www.fukbh.dk",
+      "path": "/program/historie/historie/:id",
+      "file": "GET-program-historie-historie-id.shape.json",
+      "pages": [
+        "/program/historie/historie/:id"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}
