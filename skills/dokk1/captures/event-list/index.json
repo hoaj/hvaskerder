@@ -1,0 +1,55 @@
+{
+  "task": "event-list",
+  "startPath": "/alle-arrangementer",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /alle-arrangementer",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "dokk1.dk",
+      "path": "/alle-arrangementer",
+      "file": "GET-alle-arrangementer.shape.json",
+      "pages": [
+        "/alle-arrangementer"
+      ],
+      "seen": 2,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /dokk_opening_hours/opening_hours",
+      "kind": "rest",
+      "effect": "read",
+      "html": true,
+      "method": "GET",
+      "host": "dokk1.dk",
+      "path": "/dokk_opening_hours/opening_hours",
+      "file": "GET-dokk_opening_hours-opening_hours.shape.json",
+      "pages": [
+        "/alle-arrangementer",
+        "/det-sker/:id"
+      ],
+      "seen": 3,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /det-sker/:id",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "dokk1.dk",
+      "path": "/det-sker/:id",
+      "file": "GET-det-sker-id.shape.json",
+      "pages": [
+        "/det-sker/:id"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}
