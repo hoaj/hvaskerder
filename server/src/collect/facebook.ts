@@ -12,7 +12,8 @@
  *   first the next time (oldest attempt first), so one page that never reads holds none of the others back. A page that
  *   Facebook answers it does not show (`input`: hidden from visitors who are not signed in, or gone) is no wall: the
  *   visit goes on, until three in a row, and from its second time the page is asked every READ_EVERY only;
- * - a page that fails twice in a row gets an issue, a walled one, which is routine, only once its events have left the map;
+ * - a page that fails twice in a row gets an issue. A walled one, which is routine, or one of three hidden in a row, which
+ *   says something of Facebook and not of the page, gets it only once its events have left the map;
  * - a day is made of every page's last good events, KEEP_FOR at most, so a page Facebook walled this time keeps
  *   its events on the map instead of taking them off until the next reading that works;
  * - after a wall, on a page or an event's page, the server's own address rests for RETRY_AFTER (`walledUntil`, kept
@@ -21,7 +22,7 @@
  *   bills by the gigabyte, and alone it is not enough: on 11-12 December 2026 it was let through about 5 pages in 10
  *   hours, 12 a day for 14 pages;
  * - a city's single events (`facebook-events.json`) are on their days from the server's start, as if a page had listed
- *   them, also while no page is due or Facebook rests;
+ *   them, also while no page is due or Facebook rests (but not before any page has read);
  * - each event's own page (its text, end, price and ticket link) is read once, after the pages, at most one every
  *   EVENT_PAGE_EVERY, and never through the proxy.
  */
@@ -55,7 +56,7 @@ export interface Attempt {
   ok: boolean;
   /** A failed one's kind (input, drift, network, ...). */
   kind?: string;
-  /** How many times it has failed since it last read, walls (network) not counted. */
+  /** How many times it has failed by itself since it last read: not a wall, nor one of three hidden pages in a row. */
   failed?: number;
 }
 export interface PagesState {

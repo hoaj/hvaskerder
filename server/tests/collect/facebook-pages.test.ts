@@ -188,27 +188,50 @@ describe("the collector's Facebook", () => {
     expect(closed).toContain("facebook a");
     expect(store.rows("2026-12-03").map((r) => r.id).sort()).toEqual(["facebook:b-2026-12-03", "facebook:c-2026-12-03"]);
   });
-  test("three hidden pages in a row end the visit, and are the source's failure the second time", async () => {
-    const c = collector(() => false, { ...hiding(() => ["a", "b", "c"]), facebookPages: ["a", "b", "c", "d"] });
+  test("three hidden pages in a row end the visit, and are Facebook's failure, not theirs", async () => {
+    let gone: string[] = [];
+    const c = collector(() => false, { ...hiding(() => gone), facebookPages: ["a", "b", "c", "d"] });
     await c.round();
-    expect(asked).toEqual(["a", "b", "c"]);
+    gone = ["a", "b", "c", "d"];
+    time += READ_EVERY;
+    await c.round();
+    expect(asked.slice(4)).toEqual(["a", "b", "c"]);
     time += RETRY_AFTER - 1;
     await c.round();
-    expect(asked).toHaveLength(3);
+    expect(asked).toHaveLength(7);
+    // the page left is first
     time += 1;
     await c.round();
-    // the page left is first, and what it gives says that Facebook answers
-    expect(asked.slice(3)).toEqual(["d", "a", "b", "c"]);
-    expect(filed).toEqual(["facebook a", "facebook b", "facebook c"]);
+    expect(asked.slice(7)).toEqual(["d", "a", "b"]);
+    for (let i = 0; i < 6; i++) (time += RETRY_AFTER), await c.round();
+    expect([...new Set(filed)]).toEqual(["facebook"]);
   });
-  test("Drift on a page ends the visit, and is filed the second time, the page's and the source's", async () => {
+  test("Drift on a page ends the visit, and is filed the second time, the page's and not the source's", async () => {
     const drift: SourceError = { kind: "drift", code: 3, message: "drift", fingerprint: "hvaskerder:facebook:GET /:page:zod:section:invalid_type", command: "event list" };
-    const c = collector(() => false, { ...hiding(() => ["a"], drift), facebookPages: ["a"] });
+    const c = collector(() => false, { ...hiding(() => ["b"], drift) });
     await c.round();
-    time += RETRY_AFTER;
+    expect(asked).toEqual(["a", "b"]);
+    for (let i = 0; i < 2; i++) (time += RETRY_AFTER), await c.round();
+    expect(asked.slice(2)).toEqual(["c", "b", "b"]);
+    expect(new Set(filed)).toEqual(new Set(["facebook b"]));
+  });
+  test("a page walled until its events left the map, then hidden, has its issue closed when it reads", async () => {
+    let error: SourceError | undefined;
+    const closed: string[] = [];
+    const c = collector(() => false, {
+      facebookPages: ["a"], filer: { file: async (r) => (filed.push(`${r.source} ${r.kind}`), "created"), keep: async () => true, resolve: async (x) => (closed.push(x), 1) },
+      runSkill: async (_s, argv) => argv[1] === "show" ? eventPage(argv[argv.indexOf("--url") + 1]!) : error ? { ok: false, error } : { ok: true, output: { events: [ev("a", "2026-12-10")], unreadable: 0, total: 1, wholeBefore: null } },
+    });
     await c.round();
-    expect(asked).toEqual(["a", "a"]);
-    expect(filed.sort()).toEqual(["facebook", "facebook a"]);
+    closed.length = 0;
+    error = wall;
+    while (time < START + KEEP_FOR + 3 * RETRY_AFTER) (time += RETRY_AFTER), await c.round();
+    expect(filed).toContain("facebook a network");
+    error = hidden;
+    (time += RETRY_AFTER), await c.round();
+    error = undefined;
+    (time += RETRY_AFTER), await c.round();
+    expect(closed).toContain("facebook a");
   });
   test("the city's single events are on their day from the start, though no page is due or Facebook rests", async () => {
     await collector((p) => p === "c").round();

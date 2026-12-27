@@ -124,7 +124,8 @@ export function createCollector(o: CollectorOptions) {
   const failing = new Map<string, number>();
   /** Subjects that may have an open issue from before this start, closed when they first work. */
   const maybeOpen = new Set<string>([...sources.flatMap((s) => [s, `${s} pages`, ...(EXTRA_SKILL[s] ?? [])]), "places", "prune", "analyse"]);
-  function turnFailed(subject: string, source: string | null, errors: { kind: string; fingerprint?: string }[], n = (failing.get(subject) ?? 0) + 1) {
+  function turnFailed(subject: string, source: string | null, errors: { kind: string; fingerprint?: string }[], atLeast = 0) {
+    const n = Math.max((failing.get(subject) ?? 0) + 1, atLeast);
     failing.set(subject, n);
     if (n < 2) return;
     for (const e of new Map(errors.map((e) => [e.kind === "drift" && e.fingerprint ? e.fingerprint : e.kind, e])).values()) {
@@ -282,8 +283,7 @@ export function createCollector(o: CollectorOptions) {
         facebook.state.walledUntil = now() + RETRY_AFTER;
         r = await readPage(page);
       }
-      const times = facebook.state.attempts[page]?.failed ?? 0;
-      facebook.state.attempts[page] = r.ok ? { at: now(), ok: true } : { at: now(), ok: false, kind: r.error.kind, failed: r.error.kind === "network" ? times : times + 1 };
+      facebook.state.attempts[page] = r.ok ? { at: now(), ok: true } : { at: now(), ok: false, kind: r.error.kind, failed: facebook.state.attempts[page]?.failed };
       if (r.ok) facebook.state.readings[page] = { at: now(), from, to, output: r.output };
       hiddenInARow = !r.ok && r.error.kind === "input" ? hiddenInARow + 1 : 0;
       stop = !r.ok && (r.error.kind !== "input" || hiddenInARow === PAGE_FAILURES);
@@ -303,16 +303,19 @@ export function createCollector(o: CollectorOptions) {
     saveFacebook(failed[0]?.error);
     store.countLoad("facebook", copenhagen(now()).slice(0, 10), c.requests);
     log("source_done", { source: "facebook", read, failed: failed.length, left: todo.length - read - failed.length, requests: c.requests, proxied, proxyKb, cut });
-    // a walled reading is routine (the others' events stay): the source is failing only once no page has read for
-    // FRESH_FOR, or when a visit that read none was stopped by something else (Drift, a bug, hidden pages in a row)
+    // a walled reading is routine (the others' events stay): the source is failing only once no page has read for FRESH_FOR
     const newest = Math.max(0, ...facebookPages.map((p) => facebook.state.readings[p]?.at ?? 0));
     if (read) turnWorked("facebook");
-    else if (now() - newest > FRESH_FOR || (stop && failed.at(-1)!.error.kind !== "network")) turnFailed("facebook", "facebook", failed.map((f) => f.error));
-    // a page's own failure counts whatever the others do, and across a restart; a wall only once its events have left the map
+    else if (now() - newest > FRESH_FOR) turnFailed("facebook", "facebook", failed.map((f) => f.error));
+    // a page's own failure counts whatever the others do, and across a restart. A wall, and hidden pages in a row, are
+    // Facebook's and not the page's: they count only once its events have left the map
     for (const { page, error } of failed) {
-      if (error.kind !== "network") turnFailed(`facebook ${page}`, "facebook", [error], facebook.state.attempts[page]!.failed);
-      else if (pagesGone([page], facebook.state, now()).length) turnFailed(`facebook ${page}`, "facebook", [error]);
+      const a = facebook.state.attempts[page]!;
+      const own = error.kind !== "network" && hiddenInARow < PAGE_FAILURES;
+      if (own) a.failed = (a.failed ?? 0) + 1;
+      if (own || pagesGone([page], facebook.state, now()).length) turnFailed(`facebook ${page}`, "facebook", [error], a.failed);
     }
+    facebook.save();
     return read;
   }
 
