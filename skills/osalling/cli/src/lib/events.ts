@@ -103,6 +103,8 @@ export function daysOf(words: string[]): Day[] | null {
  * festivals and rites, and Recovery Dharma, a fellowship for people recovering from an addiction.
  */
 const NOT_FOR_ALL = /generalforsamling|medlemsmøde|bestyrelse|recovery|(?<!\p{L})(?:losar|vesak|puja|tsok|bøn|bønner|ritual\p{L}*|ceremoni|privat|lukket|udlejet)(?!\p{L})/iu;
+/** "AFLYST: kl. 19 - 21: …": a word before the hours is the entry's own. */
+const BEGINS = /^(?:aflyst\P{L}*)?(?=kl(?!\p{L}))/iu;
 const EVENT = /^kl\.? ?(\d{1,2})(?:[.:](\d\d))?(?: ?[-–] ?(?:ca\.? ?)?(\d{1,2})(?:[.:](\d\d))?)? ?: ?(.+)$/i;
 
 /** A day's rows. A line that begins with no hour carries on the one before it, or is a holiday's name. `unreadable`: hours that cannot be read. */
@@ -110,12 +112,12 @@ export function rowsOf(day: Day): { rows: Row[]; unreadable: number } {
   const entries: string[] = [];
   let unreadable = 0;
   for (const l of day.lines) {
-    if (/^kl\b/i.test(l)) entries.push(l);
+    if (BEGINS.test(l)) entries.push(l);
     else if (entries.length > 0) entries.push(`${entries.pop()} ${l}`);
   }
   const at = (h: string, m = "00") => `${h.padStart(2, "0")}:${m}`;
   const rows = entries.flatMap((l): Row[] => {
-    const m = EVENT.exec(l);
+    const m = EVENT.exec(l.replace(BEGINS, ""));
     if (!m) unreadable++;
     if (!m || NOT_FOR_ALL.test(m[5]!)) return [];
     const title = m[5]!.trim();

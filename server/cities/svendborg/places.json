@@ -16,5 +16,6 @@
   { "key": "n:fyns amts avis", "name": "Fyns Amts Avis", "lat": 55.058272, "lng": 10.608573 },
   { "key": "a:nordre havnevej 4", "name": "Giant Steps", "lat": 55.062431, "lng": 10.617064 },
   { "key": "a:nyvej 60a", "name": "AUTO", "lat": 55.072976, "lng": 10.420976 },
-  { "key": "a:assensvej 47a", "name": "Kirkeby Menighedshus", "lat": 55.113779, "lng": 10.528831 }
+  { "key": "a:assensvej 47a", "name": "Kirkeby Menighedshus", "lat": 55.113779, "lng": 10.528831 },
+  { "key": "n:ollerup menighedshus svendborgvej", "name": "Ollerup Menighedshus", "lat": 55.072619, "lng": 10.486424 }
 ]

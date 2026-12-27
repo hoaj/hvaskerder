@@ -31,8 +31,8 @@ Source: **Fællesskabets Hus** (https://faellesskabetshus.dk/). Name it when you
 - `date`, `time` and `endTime` are Copenhagen time. The calendar holds when the house is booked: where the text gives the event's own hours («kl. 18-21»), those are the row's, and `endTime` is null where the text gives only a start.
 - An event the house wrote with no title takes its name from its one line of text.
 - **Prices:** `priceDKK` is one evening's price, from the text or the calendar's own field; a card for ten times is only in `description`. `free` is true only where the page says so; null is an unknown price, not a free one.
-- **Cancelled events** are left out unless you pass `--include-cancelled`; then `cancelled` is true on them.
-- Left out: church services, private hire, the house's own meetings, and courses of several meetings that one cannot drop in to.
+- **Cancelled events** are left out unless you pass `--include-cancelled`; then `cancelled` is true on them. The title or the first words of the text say so, as they do of `soldOut`.
+- Left out: church services, private hire, what the house books for itself (meetings, getting ready, cleaning, tours for one party), and courses of several meetings that one cannot drop in to.
 - `complete: false` means something may be missing: `unreadable` counts events whose start could not be read or that run over several days, the `--limit` or the paging cut the list, or the period takes in today or earlier.
 
 ## When it fails

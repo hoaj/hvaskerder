@@ -15,7 +15,9 @@ export const timing = { pauseMs: 900, maxMs: 200_000 };
 export type Card = { path: string | null; category: string | null; title: string | null; info: string[]; text: string | null };
 export type Page = { title: string; lead: string[]; signUp: string | null; signUpUrl: string | null; details: string[]; article: string[] };
 export type Parts = { municipality: string; branch: string; activity: string };
-export type When = { date: string; time: string; endTime: string | null; rule: "once" | "weekly" | "again" };
+type Start = { date: string; time: string; endTime: string | null };
+/** `week`: the first of each of the week's hours, when it is held on several weekdays or twice on one. */
+export type When = Start & { rule: "once" | "weekly" | "again"; week?: Start[] };
 /** An activity of the page: what each of its dates shares, and when it is held. */
 export type Activity = { when: When; row: Omit<Row, "id" | "date" | "time" | "endTime"> & { page: string } };
 
@@ -45,6 +47,7 @@ export function isRealDate(s: string): boolean {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 }
 const later = (date: string, days: number): string => new Date(Date.parse(`${date}T12:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+const weekday = (date: string): number => new Date(`${date}T12:00:00Z`).getUTCDay();
 const line = (s: string | null | undefined): string => (s ?? "").replace(/\s+/g, " ").trim();
 /** "14.01.2027" as 2027-01-14; null when there is no such day. */
 const isoOf = (s: string | undefined): string | null => {
@@ -95,7 +98,10 @@ const HOURS = `kl\\. ?${CLOCK}(?: ?[-–] ?${CLOCK})?`;
 const DAY = "(\\d\\d\\.\\d\\d\\.\\d{4})";
 const ONCE = new RegExp(`^${DAY} ${HOURS}$`);
 const SPAN = new RegExp(`^Startdato: ${DAY} kl\\. ?${CLOCK} Slutdato: ${DAY} kl\\. ?${CLOCK}$`);
-const RECURS = new RegExp(`^(\\p{L}+(?: \\p{L}+)*) (?:Ugedag: .*)?Næste forekomst: \\p{L}+ d\\. ${DAY} ${HOURS}$`, "u");
+/** "Ugedage:" has a line for each time of the week it is held, and may name the one time twice. */
+const RECURS = new RegExp(`^(\\p{L}+(?: \\p{L}+)*) (?:Ugedage?: .*)?Næste forekomst: \\p{L}+ d\\. ${DAY} ${HOURS}$`, "u");
+const WEEKDAYS = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"];
+const WEEKLY = new RegExp(`(${WEEKDAYS.join("|")}) ${HOURS}`, "gi");
 
 /** When it is held; "course" for what lasts several days, null when the text is another than the ones known. */
 export function whenOf(lines: string[]): When | "course" | null {
@@ -113,11 +119,16 @@ export function whenOf(lines: string[]): When | "course" | null {
     return date ? { date, ...hours(span[2], span[3], span[5], span[6]), rule: "once" } : null;
   }
   // a season that is over, or not begun, has no next date
-  if (/^\p{L}+(?: \p{L}+)* Ugedag: .* Næste forekomst:$/u.test(text)) return "course";
+  if (/^\p{L}+(?: \p{L}+)* Ugedage?: .* Næste forekomst:$/u.test(text)) return "course";
   const recurs = RECURS.exec(text);
   const date = isoOf(recurs?.[2]);
+  if (!recurs || !date) return null;
+  const next = { date, ...hours(...recurs.slice(3)) };
   // every other week, or every month: only the next date is certain
-  return recurs && date ? { date, ...hours(...recurs.slice(3)), rule: /^Alle uger$/i.test(recurs[1]!) ? "weekly" : "again" } : null;
+  if (!/^Alle uger$/i.test(recurs[1]!)) return { ...next, rule: "again" };
+  const named = new Map([...text.matchAll(WEEKLY)].map((m) => [m[0].toLowerCase(), m]));
+  const week = [...named.values()].map(([, day, ...at]) => ({ date: later(date, (WEEKDAYS.indexOf(day!.toLowerCase()) - weekday(date) + 7) % 7), ...hours(...at) }));
+  return { ...next, rule: "weekly", ...(week.length > 1 && { week }) };
 }
 
 const NOT_MEMBER = /ikke[- ]?medlem/i;
@@ -218,8 +229,8 @@ export function read(card: Card, page: Page, city: CityId): Activity | "out" | n
       ...place,
       area: city,
       ...price,
-      // nobody can sign up any more, or every seat is taken
-      soldOut: /overskredet|udsolgt|fuldt? ?(?:booket|tegnet)|venteliste/i.test(signUp) || null,
+      // nobody can sign up any more, or every seat is taken; to what recurs one just turns up
+      soldOut: (when.rule === "once" && /overskredet|udsolgt|fuldt? ?(?:booket|tegnet)|venteliste/i.test(signUp)) || null,
       cancelled: /(?<!\p{L})aflyst(?!\p{L})/iu.test(`${page.title} ${signUp}`),
       url: `https://www.aeldresagen.dk${card.path}`,
       ticketUrl: /^https:\/\//.test(url) ? url : null,
@@ -231,9 +242,11 @@ export function read(card: Card, page: Page, city: CityId): Activity | "out" | n
 /** The activity's rows in the period: its one date, or the next one and every week after it. */
 export function rowsOf({ when, row: { page, ...row } }: Activity, from: string, to: string): Row[] {
   const out: Row[] = [];
-  for (let date = when.date; date <= to; date = later(date, 7)) {
-    if (date >= from) out.push({ id: when.rule === "once" ? page : `${page}:${date}`, ...row, date, time: when.time, endTime: when.endTime });
-    if (when.rule !== "weekly") break;
+  for (const { date: first, time, endTime } of when.week ?? [when]) {
+    for (let date = first; date <= to; date = later(date, 7)) {
+      if (date >= from) out.push({ id: when.rule === "once" ? page : `${page}:${date}:${time}`, ...row, date, time, endTime });
+      if (when.rule !== "weekly") break;
+    }
   }
   return out;
 }

@@ -120,8 +120,28 @@ describe("event list", () => {
     const walk = page({ title: "Traveture i Planted Skov", lead: "Vi går en tur. Tilmelding ikke nødvendig, man møder bare op.", prices: [], when: every("Alle uger", "Torsdag", "Torsdag d. 02.01.2031"), place: "P-pladsen ved Stationsgade." });
     const { out } = await run([{ id: "751478077-walk", category: "Motion", title: "Traveture i Planted Skov", when: "02.01.2031" }], WEEKS, { "751478077-walk": walk });
     expect(out.events.map((e: any) => [e.id, e.time, e.venue, e.address, e.priceDKK, e.free])).toEqual(
-      ["2031-01-16", "2031-01-23", "2031-01-30"].map((d) => [`751478077:${d}`, "10:00", "P-pladsen ved Stationsgade", null, null, null]),
+      ["2031-01-16", "2031-01-23", "2031-01-30"].map((d) => [`751478077:${d}:10:00`, "10:00", "P-pladsen ved Stationsgade", null, null, null]),
     );
+  });
+
+  test("the site names a weekday twice, or several: a row for each hour of each, once", async () => {
+    // as every weekly page read on 27 December 2026, after a day of "Ugedag:" with the one line
+    const days = (...slots: string[]) => `Alle uger<br />Ugedage:<br />${slots.join("<br />")}<br />N&#230;ste forekomst:<br />Torsdag d. 16.01.2031<br />kl. 10:00 - 11:15`;
+    const walk = (when: string) => page({ title: "Traveture", lead: "Ingen tilmelding.", prices: [], when });
+    const { out } = await run([{ id: "1-a", category: "Motion", title: "Traveture" }, { id: "2-a", category: "Motion", title: "Traveture" }], { from: "2031-01-10", to: "2031-01-23" }, {
+      "1-a": walk(days("Torsdag kl. 10:00 - 11:15", "Torsdag kl. 10:00 - 11:15")),
+      "2-a": walk(days("Mandag kl. 13:00 - 14:00", "Torsdag kl. 10:00 - 11:15", "Torsdag kl. 13:00")),
+    });
+    expect(out).toMatchObject({ complete: true, unreadable: 0 });
+    expect(out.events.map((e: any) => [e.id, e.date, e.time, e.endTime])).toEqual([
+      ["1:2031-01-16:10:00", "2031-01-16", "10:00", "11:15"],
+      ["2:2031-01-16:10:00", "2031-01-16", "10:00", "11:15"],
+      ["2:2031-01-16:13:00", "2031-01-16", "13:00", null],
+      ["2:2031-01-20:13:00", "2031-01-20", "13:00", "14:00"],
+      ["1:2031-01-23:10:00", "2031-01-23", "10:00", "11:15"],
+      ["2:2031-01-23:10:00", "2031-01-23", "10:00", "11:15"],
+      ["2:2031-01-23:13:00", "2031-01-23", "13:00", null],
+    ]);
   });
 
   test("a season's team or package is no event, and every other week gives only the date the page names", async () => {
@@ -132,7 +152,7 @@ describe("event list", () => {
       "3-other": page({ when: every("Hver anden uge", "Fredag", next), prices: [], text: "Ingen tilmelding." }),
       "4-over": page({ when: "Hver anden uge<br />Ugedag:<br />Tirsdag kl. 13:00 - 15:30<br />Næste forekomst:<br />" }),
     });
-    expect(out.events.map((e: any) => e.id)).toEqual(["3:2031-01-17"]);
+    expect(out.events.map((e: any) => e.id)).toEqual(["3:2031-01-17:10:00"]);
     expect(out).toMatchObject({ complete: true, unreadable: 0 });
   });
 
@@ -154,7 +174,9 @@ describe("event list", () => {
     const pages = { "1-a": page({ box: "<b>Tilmeldingsfristen er overskredet</b>" }), "2-a": page({ title: "AFLYST: Planted talk" }) };
     const cards = [{ id: "1-a" }, { id: "2-a" }];
     expect((await run(cards, WEEKS, pages)).out.events).toMatchObject([{ id: "1", soldOut: true, ticketUrl: null }]);
-    expect((await run(cards, { ...WEEKS, includeCancelled: true }, pages)).out.events.map((e: any) => e.cancelled)).toEqual([false, true]);
+    // where one just turns up, a deadline that is over closes nothing
+    const walk = page({ box: "<b>Tilmeldingsfristen er overskredet</b>", when: every("Alle uger", "Torsdag", "Torsdag d. 16.01.2031"), prices: [], lead: "Ingen tilmelding." });
+    expect((await run([{ id: "3-a", category: "Motion", title: "Traveture", when: "16.01.2031" }], { from: "2031-01-16", to: "2031-01-16" }, { "3-a": walk })).out.events).toMatchObject([{ soldOut: null }]);
   });
 
   test("complete is false when something may be missing", async () => {

@@ -107,6 +107,30 @@ describe("event list", () => {
     expect(out).toMatchObject({ complete: true, unreadable: 0 });
   });
 
+  test("what the house books for itself is left out: getting ready, cleaning, its committees, tours for a party, rehearsals", async () => {
+    const own = ["Reservere til forberedelse", "Forberedelse og oprydning", "Forberedelse til koncert", "Rengøring", "Møde biografudvalget", "Biografudvalgsmøde", "Biografmøde", "Flygelet bliver stemt", "Rundvisning i FH", "Fremvisning", "Planted kor øve aften", "Lørdagsdåb"];
+    const open = ["Biograf", "Koncert med flygel", "Et udvalg af sange", "Musikforedrag"];
+    const out = await list([...own, ...open].map((title, i) => event({ id: i + 1, title, description: "" })));
+    expect(out.events.map((e: any) => e.title)).toEqual(open);
+  });
+
+  test("cancelled or full, when the text begins by saying so", async () => {
+    const out = await list(
+      [
+        event({ id: 1, title: "Folkekøkken", description: "<p>Desværre aflyst da for få tilmeldte. Planted er igen vært.</p>" }),
+        event({ id: 2, title: "Ceremoni", description: "<p>ALLE PLADSER ER FYLDT OP</p>" }),
+        event({ id: 3, title: "Dans", description: "<p>Du skal være fyldt 18 år. Tilmeldingen betales ikke tilbage, hvis dansen er aflyst.</p>" }),
+      ],
+      { ...PERIOD, includeCancelled: true },
+    );
+    expect(out.events.map((e: any) => [e.title, e.cancelled, e.soldOut])).toEqual([["Folkekøkken", true, null], ["Ceremoni", false, true], ["Dans", false, null]]);
+  });
+
+  test("the hour in the title goes before the booking's", async () => {
+    const out = await list([event({ title: "Fællessang kl 19.30", description: "", start_date: "2031-01-14 18:00:00", end_date: "2031-01-14 22:00:00" })]);
+    expect(out.events).toMatchObject([{ time: "19:30", endTime: null }]);
+  });
+
   test("an entry with no title is named by its one line of text, at the hour the text says", async () => {
     const out = await list([event({ title: "", description: "<p>Romankoncert med Planted, kl. 19.30</p>", start_date: "2031-01-14 17:00:00", end_date: "2031-01-14 22:30:00" })]);
     expect(out.events).toMatchObject([{ title: "Romankoncert med Planted", time: "19:30", endTime: null }]);

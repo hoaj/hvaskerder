@@ -76,6 +76,10 @@ export function statusOf(raw: string): { title: string; soldOut: true | null; ca
   return { title, soldOut: word === "udsolgt" || null, cancelled: word === "aflyst" || word === "udskudt" };
 }
 
+/** What the text says before anything else: "Desværre aflyst da for få tilmeldte", "ALLE PLADSER ER FYLDT OP". */
+const OFF = /^(?:desværre )?aflyst(?!\p{L})/iu;
+const FULL = /^alle pladser er (?:fyldt|optaget|udsolgt)/i;
+
 /** The entry's name. One with no title is named by its text, when that is one short line: "Romankoncert m. … kl. 19.30". */
 export function nameOf(e: Entry): string | null {
   const title = plain(e.title);
@@ -84,8 +88,11 @@ export function nameOf(e: Entry): string | null {
   return /\p{L}/u.test(text) && text.length <= 100 ? text : null;
 }
 
-/** What the calendar holds that is no event for anyone: services held for the parish, private hire, and the house's own meetings. */
-const NOT_AN_EVENT = /gudstjeneste|(?<!\p{L})(?:andagt|dåb|bryllup|vielse|bisættelse|begravelse|konfirmation|konfirmand\p{L}*|lukket|privat\p{L}*|udlejet|reserveret|optaget|generalforsamling|bestyrelsesmøde|menighedsrådsmøde)(?!\p{L})/iu;
+/**
+ * What the calendar holds that is no event for anyone: services held for the parish, private hire, the house's own meetings
+ * and committees, its getting ready, cleaning and tuning, a choir's rehearsal, and the tours it gives to one party.
+ */
+const NOT_AN_EVENT = /gudstjeneste|(?<!\p{L})(?:forberedelse|rengøring|\p{L}+udvalg\p{L}*|biografmøde|bliver stemt|øve ?aften|rundvisning|fremvisning|andagt|\p{L}*dåb|bryllup|vielse|bisættelse|begravelse|konfirmation|konfirmand\p{L}*|lukket|privat\p{L}*|udlejet|reserver\p{L}*|optaget|generalforsamling|bestyrelsesmøde|menighedsrådsmøde)(?!\p{L})/iu;
 /** A course or a card for several times, unless the text says that one may come for one: "eller drop in for 50 kr. pr. klasse". */
 const COURSE = /(?<!\p{L})(?:klippekort|kursus|kurset|forløb|sæsonkort|holdstart|\d+ gange)(?!\p{L})/iu;
 const DROP_IN = /drop[- ]?in|enkelt(?:gang|billet|time)|pr\. gang/i;
@@ -113,7 +120,8 @@ const ASIDE = /(?:dør(?:e|ene)?(?: er)? åb\p{L}*(?: fra)?|spisning|slutter(?: 
 
 /**
  * The hours of the event. The calendar has when the house is booked, and the text sometimes says when the event itself is:
- * "Ceremonien er fra kl. 18-21" of a booking from 15:00 to 22:30. Where it gives only a start, the end is not known.
+ * "Ceremonien er fra kl. 18-21" of a booking from 15:00 to 22:30, or the title: "Fællessang kl 19.30". Where it gives only
+ * a start, the end is not known.
  */
 export function hoursOf(start: string, end: string | null, text: Text): { time: string; endTime: string | null } {
   const said = [...(text ?? "").matchAll(/(?<!\p{L})kl\.? ?(\d{1,2})(?:[.:](\d\d))?(?: ?[-–] ?(\d{1,2})(?:[.:](\d\d))?)?(?!\d)/giu)]
@@ -144,13 +152,16 @@ export function toRow(e: Entry): Row | "out" | null {
   if (!name || NOT_AN_EVENT.test(name) || (COURSE.test(`${name} ${text ?? ""}`) && !DROP_IN.test(text ?? ""))) return "out";
   // a night may end the next morning; anything longer is days whose hours the calendar does not say
   if (end && end.date > start.date && !(end.date === addDays(start.date, 1) && end.time <= start.time)) return null;
+  const status = statusOf(name);
   const until = !end || e.end_date === e.start_date ? null : end.time;
   return {
     // each showing is an entry of its own in the calendar
     id: String(e.id),
-    ...statusOf(name),
+    title: status.title,
+    soldOut: status.soldOut || FULL.test(text ?? "") || null,
+    cancelled: status.cancelled || OFF.test(text ?? ""),
     date: start.date,
-    ...(e.all_day ? { time: null, endTime: null } : end && end.date > start.date ? { time: start.time, endTime: until } : hoursOf(start.time, until, text)),
+    ...(e.all_day ? { time: null, endTime: null } : end && end.date > start.date ? { time: start.time, endTime: until } : hoursOf(start.time, until, `${plain(e.title) ?? ""} ${text ?? ""}`)),
     ...placeOf(e),
     area: "aarhus",
     organizer: (e.organizer ?? []).map((o) => plain(o.organizer)).filter(Boolean).join(", ") || null,
