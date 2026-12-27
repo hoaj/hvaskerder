@@ -16,7 +16,7 @@ description: "Use when the user asks for a saunagus (a guided sauna session) in 
 <!-- commands:start -->
 | Command | Flags | Does |
 |---|---|---|
-| `flexybox event list` | `[--from <from>]` first date a session is on, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date a session is on, YYYY-MM-DD (default: the same as --from)<br>`[--query <query>]` words that must all be in the title or the text (any case, accents ignored)<br>`[--include-cancelled]` also sessions the studio has cancelled<br>`[--city <kbh>]` the city, by its word in <city>.hvaskerder.dk (default kbh: Københavns and Frederiksberg Kommune)<br>`[--limit <n>]` most sessions to return (default 40) | Saunagus with a single ticket in Copenhagen on a day or period, soonest first, from the Flexybox booking of Sauna House (Nordhavn): each session with start, end, the ticket price and whether it is sold out; not private events or what only members can book |
+| `flexybox event list` | `[--from <from>]` first date a session is on, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date a session is on, YYYY-MM-DD (default: the same as --from)<br>`[--query <query>]` words that must all be in the title or the text (any case, accents ignored)<br>`[--include-cancelled]` also sessions the studio has cancelled<br>`[--city <kbh\|aarhus>]` the city, by its word in <city>.hvaskerder.dk (default kbh: Københavns and Frederiksberg Kommune)<br>`[--limit <n>]` most sessions to return (default 40) | Saunagus with a single ticket in Copenhagen on a day or period, soonest first, from the Flexybox booking of Sauna House (Nordhavn), or in Aarhus with --city (its house at Aarhus Ø, which opens in early 2027): each session with start, end, the ticket price and whether it is sold out; not private events or what only members can book |
 <!-- commands:end -->
 
 Built-ins: `help` (commands, flags, exit codes as JSON; `<command> --help` prints one command's flags), `check [--op <name>] [--writes]`, `doctor`, `version`, and `login` when the site needs one. Global flags: `--account <id>`, `--confirm`.
@@ -26,6 +26,7 @@ Run the command the user's question needs. There is no setup step; recover only 
 | Studio (`venue`) | Where | Sessions |
 |---|---|---|
 | Sauna House | Dunkerquegade 31, 2150 Nordhavn | Relax, Hot, Ekstra hot, Energy and Herbal ritual saunagus of an hour, now and then a theme or New Year's gus, a ritual or Sauna Stretch & Flow |
+| Sauna House Aarhus Ø (`--city aarhus`) | Helga Pedersens Gade 37, 8000 Aarhus C | opens in early 2027; no sessions before that |
 
 - **Each session is a row**: several gus a day are several rows. Give the user one line with the starts.
 - **Only what anyone can buy a ticket for:** a session is a row only when the studio sells a single ticket for it. What only members book (the Dóttir yoga classes, "gratis for medlemmer"), private events (`Privat event`, a sauna hired for a group) and its house in Aarhus are left out.

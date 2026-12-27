@@ -114,6 +114,12 @@ describe("event list", () => {
     expect((await run(classes, PERIOD)).out.events.map((e: any) => e.id)).toEqual(["saunahouse-7"]);
   });
 
+  test("--city aarhus gives the studio's house there", async () => {
+    const { out } = await run([cls({ id: "1" }), cls({ id: "2", department: "4af273d7-53b1-49a8-afff-b479097ebae6" })], { ...PERIOD, city: "aarhus" });
+    expect(out.events).toHaveLength(1);
+    expect(out.events[0]).toMatchObject({ id: "saunahouse-2", venue: "Sauna House Aarhus Ø", address: "Helga Pedersens Gade 37, 8000 Aarhus C", area: "aarhus" });
+  });
+
   test("the booking page when the class has no shop link; the type's text as description", async () => {
     const { out } = await run([cls({ store: null, description: " Tre runder\n med is. " })], PERIOD);
     expect(out.events[0]).toMatchObject({ ticketUrl: "https://profile.flexybox.com/saunahouse/classes-new", description: "Tre runder med is." });

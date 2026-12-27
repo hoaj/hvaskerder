@@ -9,6 +9,8 @@
  */
 import aof from "../../src/collect/sources/aof";
 import basketligaen from "../../src/collect/sources/basketligaen";
+import facebook from "../../src/collect/sources/facebook";
+import flexybox from "../../src/collect/sources/flexybox";
 import forelsketienfart from "../../src/collect/sources/forelsketienfart";
 import kultunaut from "../../src/collect/sources/kultunaut";
 import loppemarkeder from "../../src/collect/sources/loppemarkeder";
@@ -20,10 +22,12 @@ import yogo from "../../src/collect/sources/yogo";
 const ALL = {
   // venues and organisers
   yogo,
+  flexybox,
   quizforliv,
   forelsketienfart,
   tophaandbold,
   basketligaen,
+  facebook,
   // calendars
   kultunaut,
   loppemarkeder,

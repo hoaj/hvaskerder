@@ -9,13 +9,18 @@ import type { CityId } from "../../../../cities";
 export type Studio = { tenant: string; department: string; venue: string; address: string; url: string };
 export const STUDIOS: Partial<Record<CityId, readonly Studio[]>> = {
   kbh: [
-    // Not its house in Aarhus (another department), nor the Dóttir yoga classes for its members.
+    // Not the Dóttir yoga classes for its members.
     { tenant: "saunahouse", department: "82c2fb25-fdc7-4479-990a-415212eb0fc4", venue: "Sauna House", address: "Dunkerquegade 31, 2150 Nordhavn", url: "https://saunahouse.dk/saunagus" },
+  ],
+  aarhus: [
+    // Opens in early 2027 (its front page, 2026-12-27): no classes before that.
+    { tenant: "saunahouse", department: "4af273d7-53b1-49a8-afff-b479097ebae6", venue: "Sauna House Aarhus Ø", address: "Helga Pedersens Gade 37, 8000 Aarhus C", url: "https://saunahouse.dk/saunagus-aarhus-oe" },
   ],
 };
 /** The studios as the answer's source names them. */
 const NAMES: Partial<Record<CityId, string>> = {
   kbh: "Sauna House",
+  aarhus: "Sauna House",
 };
 export const bookingUrl = (s: Studio) => `https://profile.flexybox.com/${s.tenant}/classes-new`;
 
