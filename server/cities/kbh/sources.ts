@@ -85,6 +85,8 @@ import migogkbh from "../../src/collect/sources/migogkbh";
 import brugbyen from "../../src/collect/sources/brugbyen";
 import loppemarkeder from "../../src/collect/sources/loppemarkeder";
 import aof from "../../src/collect/sources/aof";
+import gloria from "../../src/collect/sources/gloria";
+import grandteatret from "../../src/collect/sources/grandteatret";
 import mato from "../../src/collect/sources/mato";
 import polomaps from "../../src/collect/sources/polomaps";
 import bookspot from "../../src/collect/sources/bookspot";
@@ -163,6 +165,8 @@ const ALL = {
   basketligaen,
   volleyligaen,
   kbhallen,
+  gloria,
+  grandteatret,
   // the ticket sellers, and Facebook
   facebook,
   billetto,
