@@ -5,7 +5,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "kultunaut",
   repo: "hoaj/hvaskerder",
-  version: "0.74.5",
+  version: "0.75.0",
   generatedWith: "0.35.6",
   origin: "https://www.kultunaut.dk",
   graphqlPath: "/graphql",
