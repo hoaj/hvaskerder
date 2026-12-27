@@ -91,6 +91,10 @@ import polomaps from "../../src/collect/sources/polomaps";
 import bookspot from "../../src/collect/sources/bookspot";
 import kjaersommerfeldt from "../../src/collect/sources/kjaersommerfeldt";
 import folkeuni from "../../src/collect/sources/folkeuni";
+import davidssamling from "../../src/collect/sources/davidssamling";
+import hirschsprung from "../../src/collect/sources/hirschsprung";
+import kbhfolkeuni from "../../src/collect/sources/kbhfolkeuni";
+import kongeligesamling from "../../src/collect/sources/kongeligesamling";
 import aeldresagen from "../../src/collect/sources/aeldresagen";
 
 const ALL = {
@@ -160,6 +164,10 @@ const ALL = {
   nordatlantens,
   vartov,
   folkeuni,
+  kbhfolkeuni,
+  kongeligesamling,
+  davidssamling,
+  hirschsprung,
   aeldresagen,
   empirebio,
   tophaandbold,

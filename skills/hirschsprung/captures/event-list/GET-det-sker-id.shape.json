@@ -1,0 +1,528 @@
+{
+  "operation": "GET /det-sker/:id",
+  "kind": "rest",
+  "effect": "read",
+  "navigation": true,
+  "resourceType": "document",
+  "host": "www.hirschsprung.dk",
+  "method": "GET",
+  "path": "/det-sker/:id",
+  "request": {
+    "headers": {
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "upgrade-insecure-requests": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/html",
+      "headers": {
+        "cache-control": null,
+        "content-encoding": null,
+        "content-type": "text/html",
+        "date": null,
+        "etag": null,
+        "link": null,
+        "referrer-policy": null,
+        "server": null,
+        "strict-transport-security": null,
+        "vary": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "x-permitted-cross-domain-policies": null,
+        "x-request-id": null,
+        "x-runtime": null,
+        "x-xss-protection": null
+      },
+      "body": {
+        "kind": "html",
+        "outline": [
+          {
+            "tag": "header",
+            "classes": [
+              "base__grid",
+              "base__grid-header"
+            ],
+            "children": [
+              {
+                "tag": "a",
+                "id": ":id",
+                "classes": [
+                  "global-nav"
+                ],
+                "attrs": [
+                  "href"
+                ],
+                "text": true
+              },
+              {
+                "tag": "a",
+                "classes": [
+                  "header__logo"
+                ],
+                "attrs": [
+                  "aria-label",
+                  "href"
+                ],
+                "children": [
+                  {
+                    "tag": "svg",
+                    "attrs": [
+                      "viewbox",
+                      "xmlns"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "button",
+                "id": "burger",
+                "classes": [
+                  "burger-menu-button",
+                  "global-nav-button"
+                ],
+                "attrs": [
+                  "aria-label",
+                  "data-tooltip",
+                  "type"
+                ],
+                "children": [
+                  {
+                    "tag": "span",
+                    "classes": [
+                      "burger-box"
+                    ],
+                    "children": [
+                      {
+                        "tag": "span",
+                        "classes": [
+                          "burger-inner"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "id": "header__menu",
+                "classes": [
+                  "header__menu"
+                ],
+                "children": [
+                  {
+                    "tag": "nav",
+                    "id": "primary-navigation",
+                    "classes": [
+                      "primary-navigation"
+                    ],
+                    "attrs": [
+                      "aria-label"
+                    ],
+                    "children": [
+                      {
+                        "tag": "ul",
+                        "classes": [
+                          "header__menu-main"
+                        ],
+                        "children": [
+                          {
+                            "tag": "li",
+                            "children": [
+                              {
+                                "tag": "a",
+                                "classes": [
+                                  "global-nav",
+                                  "menu__link"
+                                ],
+                                "attrs": [
+                                  "href"
+                                ],
+                                "text": true
+                              },
+                              {
+                                "tag": "ul",
+                                "classes": [
+                                  "header__menu-sub"
+                                ],
+                                "children": [
+                                  {
+                                    "tag": "li",
+                                    "many": true,
+                                    "children": [
+                                      {
+                                        "tag": "a",
+                                        "attrs": [
+                                          "href"
+                                        ],
+                                        "text": true
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ],
+                            "many": true
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "cta__links"
+                    ],
+                    "children": [
+                      {
+                        "tag": "ul",
+                        "children": [
+                          {
+                            "tag": "li",
+                            "children": [
+                              {
+                                "tag": "a",
+                                "attrs": [
+                                  "data-icon",
+                                  "href"
+                                ],
+                                "text": true
+                              }
+                            ],
+                            "many": true
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "header__menu-langhours"
+                    ],
+                    "children": [
+                      {
+                        "tag": "ul",
+                        "children": [
+                          {
+                            "tag": "li",
+                            "children": [
+                              {
+                                "tag": "a",
+                                "attrs": [
+                                  "aria-label",
+                                  "href"
+                                ],
+                                "text": true
+                              }
+                            ],
+                            "many": true
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "classes": [
+                          "opening__hours"
+                        ],
+                        "children": [
+                          {
+                            "tag": "a",
+                            "attrs": [
+                              "href"
+                            ],
+                            "text": true,
+                            "children": [
+                              {
+                                "tag": "span",
+                                "classes": [
+                                  "nowrap"
+                                ],
+                                "text": true
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "main",
+            "id": "main-content",
+            "children": [
+              {
+                "tag": "article",
+                "classes": [
+                  "base__grid"
+                ],
+                "children": [
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "align-na",
+                      "article__section",
+                      "article__section-na"
+                    ],
+                    "children": [
+                      {
+                        "tag": "h1",
+                        "text": true
+                      },
+                      {
+                        "tag": "figure",
+                        "children": [
+                          {
+                            "tag": "img",
+                            "attrs": [
+                              "alt",
+                              "loading",
+                              "sizes",
+                              "src",
+                              "srcset"
+                            ]
+                          },
+                          {
+                            "tag": "figcaption",
+                            "children": [
+                              {
+                                "tag": "div",
+                                "text": true,
+                                "children": [
+                                  {
+                                    "tag": "em",
+                                    "text": true
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "text": true,
+                        "many": true,
+                        "children": [
+                          {
+                            "tag": "em",
+                            "text": true
+                          },
+                          {
+                            "tag": "br",
+                            "many": true
+                          },
+                          {
+                            "tag": "strong",
+                            "text": true
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "h2",
+                        "text": true
+                      }
+                    ],
+                    "many": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "footer",
+            "children": [
+              {
+                "tag": "div",
+                "classes": [
+                  "base__grid",
+                  "footer__inner"
+                ],
+                "children": [
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "breakable",
+                      "footer__inner-section"
+                    ],
+                    "children": [
+                      {
+                        "tag": "h4",
+                        "text": true,
+                        "many": true
+                      },
+                      {
+                        "tag": "div",
+                        "classes": [
+                          "foldable"
+                        ],
+                        "many": true,
+                        "children": [
+                          {
+                            "tag": "div",
+                            "text": true,
+                            "children": [
+                              {
+                                "tag": "br",
+                                "many": true
+                              },
+                              {
+                                "tag": "a",
+                                "attrs": [
+                                  "href"
+                                ],
+                                "text": true
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "ul",
+                            "children": [
+                              {
+                                "tag": "li",
+                                "text": true,
+                                "many": true,
+                                "children": [
+                                  {
+                                    "tag": "a",
+                                    "attrs": [
+                                      "href"
+                                    ],
+                                    "text": true
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "many": true
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "classes": [
+                  "some"
+                ],
+                "children": [
+                  {
+                    "tag": "ul",
+                    "children": [
+                      {
+                        "tag": "li",
+                        "children": [
+                          {
+                            "tag": "a",
+                            "classes": [
+                              "facebook"
+                            ],
+                            "attrs": [
+                              "href",
+                              "target",
+                              "title"
+                            ],
+                            "children": [
+                              {
+                                "tag": "svg",
+                                "attrs": [
+                                  "height",
+                                  "viewbox",
+                                  "width",
+                                  "xmlns"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "a",
+                            "classes": [
+                              "instagram"
+                            ],
+                            "attrs": [
+                              "href",
+                              "target",
+                              "title"
+                            ],
+                            "children": [
+                              {
+                                "tag": "svg",
+                                "attrs": [
+                                  "height",
+                                  "viewbox",
+                                  "width",
+                                  "xmlns"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "a",
+                            "classes": [
+                              "tripadvisor"
+                            ],
+                            "attrs": [
+                              "href",
+                              "target",
+                              "title"
+                            ],
+                            "children": [
+                              {
+                                "tag": "svg",
+                                "attrs": [
+                                  "height",
+                                  "viewbox",
+                                  "width",
+                                  "xmlns"
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "many": true
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "a",
+                    "classes": [
+                      "parkmuseerne"
+                    ],
+                    "attrs": [
+                      "href",
+                      "target",
+                      "title"
+                    ],
+                    "children": [
+                      {
+                        "tag": "svg",
+                        "attrs": [
+                          "height",
+                          "viewbox",
+                          "width",
+                          "xmlns"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0,
+  "html": true
+}
