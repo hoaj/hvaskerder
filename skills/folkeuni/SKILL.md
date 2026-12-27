@@ -62,7 +62,7 @@ On Drift the site has changed away from what the CLI understands. Stop the task 
 ## When NOT to use
 
 - Signing up or paying: never. Give the user the row's `url` (or `ticketUrl`), where they do it themselves.
-- Folkeuniversitetet in Svendborg: use `svendborgfolkeuni event list`. The one at Københavns Universitet (fukbh.dk) and those of other towns have sites of their own, which this CLI does not read; `kulturkbh event list` has a few of Copenhagen's.
+- Folkeuniversitetet in Svendborg: use `svendborgfolkeuni event list`. Københavns Folkeuniversitet (fukbh.dk): use `kbhfolkeuni event list`. Those of other towns have sites of their own, which this CLI does not read.
 - A course of several meetings: the user finds it on https://fuau.dk.
 - Workshops and tours of an evening school: use `aof event list`.
 - Anything the Commands table does not list: offer a feature request instead of improvising, except what the lines at the end of this list name, which the user always does on the site.
