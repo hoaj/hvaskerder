@@ -48,6 +48,11 @@ export type Operation<V extends z.ZodType = z.ZodType, R extends z.ZodType = z.Z
    * Without `from` the request asks for HTML (`accept: text/html`).
    */
   html?: HtmlContract;
+  /**
+   * A public read on another host than site.origin, which the skill reads too: the request goes to this origin with these
+   * headers. The session's headers and site.headers are the site's own, so neither goes with it.
+   */
+  host?: { origin: string; headers: Record<string, string> };
   /** Validated before any call; a failure is `input` and nothing is sent. */
   variables: V;
   /** Only the fields the CLI reads; a parse failure is Drift. */

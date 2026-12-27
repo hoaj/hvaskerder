@@ -128,7 +128,6 @@ Not added, to look at again:
 Not added, to look at again:
 
 - Readable, with one or two events ahead: Bas Under Buen (basunderbuen), Swap Language's meetup at Generator on the first Monday of the month (swaplanguage), All-Dayer KBH on the first Sunday (AllDayerdancelisten), Offsides Sociale Haver's yoga on Tuesdays (Offsidessocialehaver, one date at a time), Beta Boulders.
-- Own calendar, not yet a source: Park Bio (parkbio.dk: single showings beside the daily films, such as its classics).
 - H15 (h15.dk) has The Events Calendar's API, with no event in it; what is on there is on the organisers' pages.
 - One event: Son of a Pixel at Valby Kulturhus (27/12), Selene Muñoz at Østerbrohuset (29/12), Devilution's quiz at Luke's Bar (6/1), Ecstatic Dance at Dansekapellet (8/1), Salseros' rueda at Ryparken (9/1).
 - Jernbanecaféen (jernbanecafeenkbh): its Sundays from 3 January and the banko on 31 January are on Facebook, not in its own calendar, which the map reads; the rest is in both.
