@@ -6,14 +6,14 @@ export const timing = { pauseMs: 1000 };
 
 export type Entry = { url: string; tag: string | null; title: string; when: string | null };
 export type Page = { lines: string[]; ticket: string | null; place: { venue: string; address: string } };
-export type When = { date: string; time: string; endTime: string | null };
+export type When = { date: string; time: string | null; endTime: string | null };
 
 export type Row = {
   id: string;
   title: string;
   type: string | null;
   date: string;
-  time: string;
+  time: string | null;
   endTime: string | null;
   venue: string;
   address: string;
@@ -39,11 +39,11 @@ export const slugOf = (url: string): string | null => /^\/det-sker\/([^/?#]+)$/.
 const MONTHS = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
 const clock = (s: string) => s.replace(".", ":").padStart(5, "0");
 
-/** "3. januar 2027, 14.00 - 14.45", now and then with no end. */
+/** "3. januar 2027, 14.00 - 14.45", now and then with no end; a day with no hour has none. */
 export function whenOf(words: string | null): When | null {
-  const m = /^(\d{1,2})\. (\p{L}+) (\d{4}), (\d{1,2}\.\d\d)(?: - (\d{1,2}\.\d\d))?$/u.exec(words ?? "");
+  const m = /^(\d{1,2})\. (\p{L}+) (\d{4})(?:, (\d{1,2}\.\d\d)(?: - (\d{1,2}\.\d\d))?)?$/u.exec(words ?? "");
   const date = m && `${m[3]}-${String(MONTHS.indexOf(m[2]!.toLowerCase()) + 1).padStart(2, "0")}-${m[1]!.padStart(2, "0")}`;
-  return date && isRealDate(date) ? { date, time: clock(m[4]!), endTime: m[5] ? clock(m[5]) : null } : null;
+  return date && isRealDate(date) ? { date, time: m[4] ? clock(m[4]) : null, endTime: m[5] ? clock(m[5]) : null } : null;
 }
 
 export const isCancelled = (e: Entry): boolean => /(?<!\p{L})aflyst(?!\p{L})/iu.test(e.title);
@@ -68,9 +68,10 @@ export const isForMembers = (p: Page): boolean => p.lines.some((l) => /kun for (
 export function priceOf(lines: string[]): Pick<Row, "priceDKK" | "free" | "priceText"> {
   for (const l of lines) {
     const said = /(?<!\p{L})(?:Pris: |(?=Entré til museet, herudover:))(.+)$/u.exec(l)?.[1]?.trim();
-    const kroner = /^(?:Alm\. billet )?(\d+) kr(?!\p{L}|\.? \+)/iu.exec(said ?? "");
-    if (said) return { priceDKK: kroner && Number(kroner[1]), free: null, priceText: said };
-    if (/(?:arrangementet|omvisningen|foredraget|workshoppen) er gratis(?:[.!]|$)/i.test(l)) return { priceDKK: 0, free: true, priceText: "Gratis" };
+    const kroner = /\+|ud ?over/i.test(said ?? "") ? null : /^(?:Alm\. billet )?(\d+) kr(?!\p{L})/iu.exec(said ?? "");
+    const free = /^gratis\.?$/i.test(said ?? "");
+    if (said && !free) return { priceDKK: kroner && Number(kroner[1]), free: null, priceText: said };
+    if (free || /(?:arrangementet|omvisningen|foredraget|workshoppen) er gratis(?:[.!]|$)/i.test(l)) return { priceDKK: 0, free: true, priceText: "Gratis" };
   }
   return { priceDKK: null, free: null, priceText: null };
 }
@@ -79,7 +80,7 @@ export function toRow(e: Entry, when: When, p: Page): Row {
   const slug = slugOf(e.url)!;
   return {
     // one page has every date of a tour
-    id: `${slug}-${when.date}-${when.time.replace(":", "")}`,
+    id: [slug, when.date, when.time?.replace(":", "")].filter(Boolean).join("-"),
     title: e.title,
     type: e.tag,
     ...when,

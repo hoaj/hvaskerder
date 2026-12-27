@@ -35,7 +35,8 @@ const PERIOD = { from: "2030-01-01", to: "2030-01-31" };
 test("whenOf", () => {
   expect(whenOf("3. januar 2030, 14.00 - 14.45")).toEqual({ date: "2030-01-03", time: "14:00", endTime: "14:45" });
   expect(whenOf("6. december 2029, 9.30")).toEqual({ date: "2029-12-06", time: "09:30", endTime: null });
-  for (const words of ["3. - 5. januar 2030", "31. februar 2030, 14.00", "3. januar, 14.00", "3. jan 2030, 14.00", "", null]) expect(whenOf(words)).toBeNull();
+  expect(whenOf("28. januar 2030")).toEqual({ date: "2030-01-28", time: null, endTime: null });
+  for (const words of ["3. - 5. januar 2030", "3. januar 2030 - 5. februar 2030", "31. februar 2030, 14.00", "3. januar, 14.00", "3. jan 2030, 14.00", "", null]) expect(whenOf(words)).toBeNull();
 });
 
 test("priceOf: kroner only when that is all one pays, free only when the page says the event is", () => {
@@ -43,6 +44,8 @@ test("priceOf: kroner only when that is all one pays, free only when the page sa
   expect(priceOf(["Entré til museet, herudover: Alm. billet 75 kr., Stud. billet 50 kr."])).toEqual({ priceDKK: null, free: null, priceText: "Entré til museet, herudover: Alm. billet 75 kr., Stud. billet 50 kr." });
   expect(priceOf(["Pris: Normal entrébillet til museet. Gratis for årskortholdere."])).toEqual({ priceDKK: null, free: null, priceText: "Normal entrébillet til museet. Gratis for årskortholdere." });
   expect(priceOf(["Ingen tilmelding. Arrangementet er gratis. I tilfælde af regn aflyses."])).toEqual({ priceDKK: 0, free: true, priceText: "Gratis" });
+  expect(priceOf(["Pris: Gratis."])).toEqual({ priceDKK: 0, free: true, priceText: "Gratis" });
+  for (const words of ["75 kr. + entré", "75 kr. ud over entréen", "Gratis med entrébillet"]) expect(priceOf([`Pris: ${words}`])).toEqual({ priceDKK: null, free: null, priceText: words });
   for (const l of ["Omvisningen er gratis med almindelig entré til museet.", "Børn har gratis adgang.", "Materialer er inkluderet i prisen."]) expect(priceOf([l])).toEqual({ priceDKK: null, free: null, priceText: null });
 });
 
@@ -57,6 +60,7 @@ test("each date is a row, with the page of a tour asked for once, saying what it
   for (const c of calls) expect(c.headers["user-agent"]).toStartWith("hvaskerder ");
   expect(out).toMatchObject({ total: 2, complete: true, unreadable: 0 });
   expect(out.events.map((e: any) => e.id)).toEqual(["tour-2030-01-03-1400", "tour-2030-01-10-1400"]);
+  expect((await run([{ slug: "tour", when: "31. januar 2030" }], { tour: page(TOUR) }, PERIOD)).out).toMatchObject({ complete: true, unreadable: 0, events: [{ id: "tour-2030-01-31", date: "2030-01-31", time: null, endTime: null }] });
   expect(out.events[0]).toEqual({
     id: "tour-2030-01-03-1400", title: "Planted tour", type: "Omvisning", date: "2030-01-03", time: "14:00", endTime: "14:45", venue: "Den Hirschsprungske Samling", address: "Stockholmsgade 20, 2100 København Ø", area: "kbh",
     priceDKK: null, free: null, priceText: "Normal entrébillet til museet. Gratis for årskortholdere.", soldOut: null, cancelled: false, url: "https://www.hirschsprung.dk/det-sker/tour", ticketUrl: null,

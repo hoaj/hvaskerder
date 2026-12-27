@@ -28,7 +28,7 @@ Run the command the user's question needs. There is no setup step; recover only 
 Source: **Den Kongelige Samling** (https://denkongeligesamling.dk). Name it when you present a row, and always give the row's `url`. One run is one request for the calendar and one for the page of each event in the period, a second apart.
 
 - **What there is:** what the three castles in Copenhagen hold at a set time: Christiansborg Slot, Amalienborgmuseet and Rosenborg Slot. `type` is the museum's own series: «Kammeret» and «Morgenkammeret» are talks, «Spisekammeret» wine tastings, «Kgl Værksted» drawing and craft, «Musikkammeret» concerts, «Kgl Sans» slow looking and the like, «Kgl Børn» for children.
-- **Days:** the calendar has only the first and last day of a series; the days come from the words of the event's page («6. og 7. januar kl. 10.00, 12.00 …», «Lørdage og søndage i januar»), a row per start. A span is never shown as an event on each of its days.
+- **Days:** the calendar has only the first and last day of a series; the days come from the words of the event's page («6. og 7. januar kl. 10.00, 12.00 …», «Lørdage og søndage i januar»), a row per start. Words it cannot read, such as days with hours of their own, make the event `unreadable`. A span is never shown as an event on each of its days.
 - **Series on «udvalgte dage»** (selected days): the page does not say which, so only the first is a row, on the calendar's own first day. Tell the user that there are more dates, on `url`.
 - `undated` names the events of the period whose days are only in the ticket office: name them if they fit, and send the user to `url` for the days.
 - `date`, `time` and `endTime` are Copenhagen time. `time` is null when the page states no hour, and `endTime` when it states no end: never guess one. When the doors open is not a start.
@@ -36,7 +36,7 @@ Source: **Den Kongelige Samling** (https://denkongeligesamling.dk). Name it when
 - **Prices:** `priceDKK` is what everyone pays, `priceText` the page's words, with the price for members of its club, for students and for those under 25. It is null when the entrance to the castle comes on top («30 kr. + entré», «Alm. entrébillet»): say so. `free` is true only when the page says so of everyone; null is unknown, not free.
 - `soldOut` is true when the calendar says so, for the event as a whole. `ticketUrl` is the museum's ticket office.
 - **Cancelled events** are left out unless you pass `--include-cancelled`.
-- **Left out:** exhibitions, the tours a castle holds every day («Daglig rundvisning»), what is only for the members of the club, and Koldinghus, Fredensborg Slot and Eremitageslottet, which are in other towns.
+- **Left out:** exhibitions, the tours a castle holds every day of the year («Daglig rundvisning»), what is only for the members of the club, and Koldinghus, Fredensborg Slot and Eremitageslottet, which are in other towns.
 - `complete: false` means something may be missing: `unreadable` counts the events whose days the CLI could not read, the `--limit` cut the list, the calendar is empty, or the period takes in today or earlier (the calendar drops what is over).
 
 ## When it fails

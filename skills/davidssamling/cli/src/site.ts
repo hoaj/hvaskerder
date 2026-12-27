@@ -15,7 +15,8 @@ export default defineSite({
   needsChrome: false,
   // Whether the plugin repo's daily drift check (.github/workflows/drift-check.yml) runs this skill's read-only `check`.
   dailyCheck: true,
-  // One server-rendered page with the whole calendar in it. No cookie or token needed; robots.txt allows everything.
+  // One server-rendered page with the whole calendar in it, and the museum's times in its booking system, on another host
+  // (listTimes). No cookie or token needed; robots.txt allows everything.
   bootstrap: async () => ({ headers: {} }),
   // Says what it is.
   headers: { "user-agent": "hvaskerder (+https://github.com/hoaj/hvaskerder)" },

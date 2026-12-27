@@ -1,6 +1,6 @@
 ---
 name: davidssamling
-description: "Use when the user asks for a free guided tour of a museum in Copenhagen, what Davids Samling (The David Collection, by Kongens Have) holds on a day, a weekend or in a period, or a talk on Islamic art and culture: its free tours on Wednesday evenings and Saturdays and Sundays, some in English or Turkish, and the talks, films and concerts of Davids Bazar. Reads the museum's own calendar on davidmus.dk: title, day, start, text and where to reserve. No exhibitions and no opening hours. Read only."
+description: "Use when the user asks for a free guided tour of a museum in Copenhagen, what Davids Samling (The David Collection, by Kongens Have) holds on a day, a weekend or in a period, or a talk on Islamic art and culture: its free tours on Wednesday evenings and Saturdays and Sundays, some in English or Turkish, and the talks, films and concerts of Davids Bazar. Reads the museum's own calendar on davidmus.dk: title, day, start, end, text, whether it is full and where to reserve. No exhibitions and no opening hours. Read only."
 ---
 <!-- version: 0.75.0 -->
 
@@ -25,15 +25,15 @@ Run the command the user's question needs. There is no setup step; recover only 
 
 ## Reading the rows
 
-Source: **Davids Samling** (https://www.davidmus.dk/kalender). Name it when you present a row, and always give the row's `url`. One run is one request: the page carries the whole calendar, about half a year.
+Source: **Davids Samling** (https://www.davidmus.dk/kalender). Name it when you present a row, and always give the row's `url`. One run is one request for the calendar, whose page carries about half a year, and one for the museum's times in its booking system, Understory.
 
 - **What there is:** free guided tours of the collection (`type` «Gratis Omvisninger»), in the spring and autumn terms on Wednesdays at 18:00 and on Saturdays and Sundays at 13:00 and 14:00, and the talks, films and concerts of «Davids Bazar». A tour given twice a day is two rows.
 - **Language:** a tour is in Danish unless its title or `description` says otherwise («Omvisning på tyrkisk»); an English title is a tour in English.
-- `date` and `time` are Copenhagen time. `endTime` is always null: the calendar states no end. The museum's page on tours says 45 to 60 minutes.
+- `date` and `time` are Copenhagen time. `endTime` is the booking system's; it is null for what is not open for booking yet.
 - `venue` and `address` are the museum's own.
-- **Prices:** `free` is true (with `priceDKK` 0) for the tours. For Davids Bazar all three are null: the calendar states no price, and a ticket is often sold. Say that, never "free".
-- `ticketUrl` is where a place on a free tour is reserved (at most 15 go on one); null for Davids Bazar, whose ticket link is on `url`. Whether a tour is full is not in the calendar.
-- **Cancelled events** are left out unless you pass `--include-cancelled`; `soldOut` and `cancelled` are only what the title says.
+- **Prices:** `free` is true (with `priceDKK` 0) for the tours. For Davids Bazar `priceText` is the booking system's lowest price («Fra 50 kr.»), null when it has none yet, and `priceDKK` and `free` are null: never call it free.
+- `ticketUrl` is where a place on a free tour is reserved (at most 15 go on one); null for Davids Bazar, whose ticket link is on `url`. `soldOut` is true when the booking system has no place left; null can also mean that it did not answer.
+- **Cancelled events** are left out unless you pass `--include-cancelled`; `cancelled` is only what the title says.
 - **Left out:** exhibitions and private tours.
 - `complete: false` means something may be missing: `unreadable` counts dates that could not be read, the `--limit` cut the list, the calendar is empty, or the period takes in today or earlier (the calendar drops what is over).
 

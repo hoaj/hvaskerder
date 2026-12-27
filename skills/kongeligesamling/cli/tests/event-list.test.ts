@@ -72,6 +72,19 @@ describe("startsOf", () => {
     expect(days("Udvalgte lørdage januar-marts | 18.00 - 20.00 | Døre: 17.30")).toEqual(["2030-01-05 18:00 20:00"]);
     expect(days("Udvalgte torsdage januar-marts | 18.00 - 20.00")).toBeNull();
   });
+  test("weekdays before the numbers: the number of a day is never an hour", () => {
+    const two = ["2030-01-19 11:00", "2030-01-20 11:00"];
+    for (const words of ["Lørdag 19. og søndag 20. januar kl. 11", "Lørdag den 19. og søndag den 20. januar kl. 11.00", "Lørdag d. 19. januar og søndag d. 20. januar | Kl. 11"]) expect(days(words)).toEqual(two);
+  });
+  test("hours that are not all days', and days that are left out, are not read", () => {
+    for (const words of ["19. januar kl. 11 og 20. januar kl. 13", "19. januar kl. 11.00-12.00 | 20. januar kl. 13.00-14.00", "Hver lørdag kl. 11 og søndag kl. 13", "Alle dage kl. 11.00 og lørdag kl. 13.00", "Lørdage kl. 11 (ikke 19. januar)", "Lørdage i januar undtagen 19. januar kl. 11"]) expect(days(words)).toBeNull();
+  });
+  test("selected days that the page names after all; an hour with fra and til, and one that ends at midnight", () => {
+    expect(days("Udvalgte dage: 5. januar, 13. februar og 6. marts kl. 17")).toEqual(["2030-01-05 17:00", "2030-02-13 17:00", "2030-03-06 17:00"]);
+    const once = { first: "2030-01-28", last: "2030-01-28" };
+    expect(days("Mandag den 28. januar fra kl. 17.00 til 18.30", once)).toEqual(["2030-01-28 17:00 18:30"]);
+    expect(days("28. januar kl. 20.00-24.00", once)).toEqual(["2030-01-28 20:00 00:00"]);
+  });
   test("a span never stands for its days", () => {
     expect(days("")).toBe("undated");
     expect(days("Se alle datoer i billetsalget")).toBe("undated");
@@ -135,6 +148,12 @@ describe("event list", () => {
     expect(out).toMatchObject({ complete: true, unreadable: 0 });
   });
 
+  test("what is held every day for months is the ordinary visit, whatever it is called; in a holiday week it is an event", async () => {
+    const { out } = await run([{ slug: "visit", first: "2029-01-14", last: "2045-03-31", type: "Rundvisning" }, { slug: "week", first: "2030-01-30", last: "2030-02-05" }], { visit: page({ Dato: "Alle dage kl. 13.00" }), week: page({ Dato: "Alle dage kl. 11.00" }) }, PERIOD);
+    expect(out.events.map((e: any) => e.id)).toEqual(["week-2030-01-30-1100", "week-2030-01-31-1100"]);
+    expect(out).toMatchObject({ complete: true, unreadable: 0 });
+  });
+
   test("a series whose days only the ticket office has is named, not shown", async () => {
     const { out } = await run([{ slug: "x", name: "Planted series", first: "2029-12-16", last: "2030-01-30" }], { x: page({ Dato: "Se alle datoer i billetsalget" }) }, PERIOD);
     expect(out).toMatchObject({ events: [], complete: true, unreadable: 0, undated: [{ title: "Planted series", from: "2029-12-16", to: "2030-01-30", url: "https://denkongeligesamling.dk/christiansborg-slot/kalender/x/" }] });
@@ -146,6 +165,10 @@ describe("event list", () => {
     const rows = async (a: object) => (await run(events, pages, { ...PERIOD, ...a })).out;
     expect((await rows({})).events.map((e: any) => [e.id, e.soldOut, e.cancelled])).toEqual([["soon-2030-01-05-1700", null, false], ["late-2030-01-20-1700", true, false]]);
     expect((await rows({ includeCancelled: true })).events.map((e: any) => e.cancelled)).toEqual([false, true, false]);
+    // cancelled on its page only
+    const off = async (a: object) => (await run([{ slug: "x", first: "2030-01-10" }], { x: page({ Dato: "10. januar kl. 17 – AFLYST" }) }, { ...PERIOD, ...a })).out;
+    expect((await off({})).events).toEqual([]);
+    expect((await off({ includeCancelled: true })).events).toMatchObject([{ cancelled: true }]);
     expect((await rows({ query: "vaerksted" })).events).toHaveLength(0);
     expect((await rows({ query: "VÆRKSTED" })).events).toHaveLength(1);
     expect(await rows({ limit: 1 })).toMatchObject({ total: 2, complete: false, events: [{ id: "soon-2030-01-05-1700" }] });

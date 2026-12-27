@@ -13,7 +13,7 @@ const row = z.object({
   title: z.string().min(1),
   type: z.string().nullable(),
   date: z.string().min(1),
-  time: z.string().min(1),
+  time: z.string().nullable(),
   endTime: z.string().nullable(),
   venue: z.string().min(1),
   address: z.string().min(1),
@@ -53,7 +53,7 @@ export default defineCommand({
       if (!when || !slug) unreadable++;
       else if (when.date >= from && when.date <= to && (args.includeCancelled || !isCancelled(entry)) && matches(entry, args.query)) found.push({ entry, slug, when });
     }
-    found.sort((a, b) => `${a.when.date} ${a.when.time}`.localeCompare(`${b.when.date} ${b.when.time}`));
+    found.sort((a, b) => `${a.when.date} ${a.when.time ?? ""}`.localeCompare(`${b.when.date} ${b.when.time ?? ""}`));
 
     // One page per event, which all its dates share: only there are the price and the text.
     const events: Row[] = [];

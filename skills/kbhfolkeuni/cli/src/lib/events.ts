@@ -66,6 +66,9 @@ export const matches = (c: Card, query: string | undefined): boolean => {
 };
 export const isCancelled = (c: Card): boolean => /(?<!\p{L})aflyst(?!\p{L})/iu.test(`${c.title} ${c.label ?? ""}`);
 
+/** The towns around the city, which a walk's meeting place may name: "Den gule bro ved Jægersborg Station". */
+const AROUND = /(?<!\p{L})(?:gentofte|hellerup|jægers?borg|charlottenlund|ordrup|klampenborg|lyngby|virum|holte|gladsaxe|søborg|bagsværd|herlev|ballerup|rødovre|hvidovre|brøndby|glostrup|albertslund|tårnby|kastrup|dragør|roskilde|hillerød|helsingør|frederikssund|nivå)(?!\p{L})/iu;
+
 /**
  * "Domkirkens Hus, Fiolstræde 4, 1171 København K Lokale: Festsalen, 1. sal": the house, its street and the room. A city
  * walk names no town, only where it starts: its row then has that as `venue`, and no address. "elsewhere" when it is
@@ -74,6 +77,7 @@ export const isCancelled = (c: Card): boolean => /(?<!\p{L})aflyst(?!\p{L})/iu.t
 export function placeOf(words: string | null): Place | "elsewhere" | null {
   const [, where, room] = /^(.*?)(?:\s*(?:Lokale|Mødested):\s*(.*))?$/.exec(words ?? "")!;
   if (/^(?:online|zoom|teams)(?!\p{L})/iu.test(where!)) return "elsewhere";
+  if (/^byvandring/i.test(where!) && AROUND.test(room ?? "")) return "elsewhere";
   if (/^byvandring/i.test(where!)) return room ? { venue: line(room), address: null, room: null } : null;
   const m = /^(.*\D),?\s+(\d{4})\s+(\p{L}[\p{L}. ]*?)\.?$/u.exec(where!);
   // Danmarks Tekniske Universitet is in Lyngby and Ballerup, also when it is a building with no postcode

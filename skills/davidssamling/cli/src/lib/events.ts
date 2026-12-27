@@ -2,8 +2,12 @@
 import { extractHtml } from "../runtime/html";
 
 export const ORIGIN = "https://www.davidmus.dk";
+/** The museum's company in Understory, its booking system. */
+export const COMPANY = "c4149a85003a4785884a2b8afa665b60";
 
 export type Entry = { id: number; name: string; formattedDateTime: string; description?: string | null; collection: string; url: string; requestFreeTourUrl?: string | null };
+/** A time in the booking system. */
+export type Time = { id: string; date: string; time: string; endTime: string | null; seatsLeft: number; price: number | null };
 export type Contact = { companyName: string; streetName: string; streetNumber: string; zipPostalCode: string; city: string };
 
 export type Row = {
@@ -12,7 +16,7 @@ export type Row = {
   type: string;
   date: string;
   time: string;
-  endTime: null;
+  endTime: string | null;
   venue: string;
   address: string;
   area: "kbh";
@@ -66,6 +70,18 @@ export function toRow(e: Entry, c: Contact): Row | null {
     ticketUrl: line(e.requestFreeTourUrl),
     description: textOf(e.description) || null,
   };
+}
+
+/**
+ * The row with what the booking system says of it: when it ends, whether it is full, and what a talk costs. Its time
+ * there is the one of the tour its link names; a talk has no link in the calendar, so its time is the only one that starts then.
+ */
+export function booked(r: Row, times: Time[]): Row {
+  const own = /\/experience\/([\w-]+)/.exec(r.ticketUrl ?? "")?.[1];
+  const found = times.filter((t) => t.date === r.date && t.time === r.time && (!own || t.id === own));
+  if (found.length !== 1) return r;
+  const { endTime, seatsLeft, price } = found[0]!;
+  return { ...r, endTime, soldOut: r.soldOut || seatsLeft <= 0 || null, priceText: r.priceText ?? (price ? `Fra ${price} kr.` : null) };
 }
 
 export const matches = (r: Row, query: string | undefined): boolean => {

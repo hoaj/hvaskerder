@@ -44,21 +44,23 @@ describe("davidssamling", () => {
     expect([bazar("Planted filmvisning og koncert").categories, bazar("Planted koncert").categories]).toEqual([["Film"], ["Koncert"]]);
   });
 
-  test("fetchDay runs the real command on the calendar's data", async () => {
+  test("fetchDay runs the real command on the calendar's data and the booking system's times", async () => {
     // Nuxt's flat list: each value in an object or a list is the place of the value itself
     const data = [
       ["ShallowReactive", 1], { data: 2, state: 17 }, ["ShallowReactive", 3], { "page:/kalender:da-dk": 4, $planted: 5 }, "Kalender", { "2031-01-08T00:00:00": 6 }, { calendarEvents: 7 }, [8],
-      { id: 9, name: 10, formattedDateTime: 11, description: 12, collection: 13, url: 14 }, 7, "Planted tour", "2031-01-08T18:00:00", "<p>Text</p>", "Gratis Omvisninger", "/gratis-omvisninger/planted", null, null,
+      { id: 9, name: 10, formattedDateTime: 11, description: 12, collection: 13, url: 14, requestFreeTourUrl: 15 }, 7, "Planted tour", "2031-01-08T18:00:00", "<p>Text</p>", "Gratis Omvisninger", "/gratis-omvisninger/planted", "https://davidmus.example/experience/aa", null,
       { companyName: 18, streetName: 19, streetNumber: 20, zipPostalCode: 21, city: 22 }, "Davids Samling", "Kronprinsessegade", "30-32", "1306", "København K",
     ];
     const asked: string[] = [];
     const fake = (async (input: RequestInfo | URL) => {
-      asked.push(String(input instanceof Request ? input.url : input));
+      const url = new URL(String(input instanceof Request ? input.url : input));
+      asked.push(url.host + url.pathname);
+      if (url.pathname !== "/kalender") return Response.json({ items: [{ date: DATE, times: [{ id: "aa", name: "Planted tour", time: "18:00", endTime: "19:00", availableSeats: { total: 0 }, displayPrice: 0 }] }] });
       return html(`<script id="__NUXT_DATA__" type="application/json">${JSON.stringify(data)}</script>`);
     }) as unknown as typeof fetch;
     const r = await fetchDay("davidssamling", DATE, { city: KBH, deps: { fetch: fake, stateRoot, retryDelays: [] } });
     expect(r).toMatchObject({ errors: [], complete: true });
-    expect(asked).toEqual(["https://www.davidmus.dk/kalender"]);
-    expect(r.items).toMatchObject([{ id: "davidssamling:7-2031-01-08-1800", time: "18:00", free: true, address: "Kronprinsessegade 30-32, 1306 København K" }]);
+    expect(asked).toEqual(["www.davidmus.dk/kalender", "bfui7akuui.execute-api.eu-west-1.amazonaws.com/companies/c4149a85003a4785884a2b8afa665b60/upcoming"]);
+    expect(r.items).toMatchObject([{ id: "davidssamling:7-2031-01-08-1800", time: "18:00", endTime: "19:00", free: true, address: "Kronprinsessegade 30-32, 1306 København K", extra: { onSale: false } }]);
   });
 });

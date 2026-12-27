@@ -79,7 +79,7 @@ export default defineCommand({
         read++;
         if (got === null) unreadable++;
         else if (got === "undated") undated.push({ title: entry.name.trim(), from: span.first, to: span.last, url: `${ORIGIN}${entry.url}` });
-        else if (got !== "out") rows.push(...got.filter((r) => r.date >= from && r.date <= to));
+        else if (got !== "out") rows.push(...got.filter((r) => r.date >= from && r.date <= to && (args.includeCancelled || !r.cancelled)));
       } catch (e) {
         // One odd page is an unreadable event; Drift is when none can be read.
         if (!(e instanceof Failure) || e.kind !== "drift") throw e;

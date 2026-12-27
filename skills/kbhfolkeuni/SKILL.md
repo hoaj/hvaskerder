@@ -28,7 +28,7 @@ Run the command the user's question needs. There is no setup step; recover only 
 Source: **Københavns Folkeuniversitet** (https://www.fukbh.dk/program). Name it when you present a row, and always give the row's `url`. One run reads every page of the programme for the months of the period (30 talks and courses a page, up to 16 pages for the whole year) and one page for each talk it returns, a second apart: ask for a period in one run, not for one day at a time.
 
 - **What there is:** the talks that are held once, an evening (mostly 16:15 to 20:00) or a theme day (temadag, mostly a Saturday), and in spring a few city walks (byvandring). Anyone can come to one of them; one signs up and pays beforehand on `url`.
-- **Left out:** courses of several meetings, the weeks (temauge, højskoleuge), and what is held in other towns (Lyngby, Hillerød, Frederikssund) or online.
+- **Left out:** courses of several meetings, the weeks (temauge, højskoleuge), and what is held in other towns (Lyngby, Hillerød, Frederikssund; a walk that starts in Jægersborg) or online.
 - `date`, `time` and `endTime` are Copenhagen time.
 - `venue` and `address` are the house; the room is the last line of `description` («Lokale: …»). `subject` is the part of the programme it is in.
 - A **city walk** has the place where it starts as `venue`, and `address` and `area` null: the programme names no town there, so read `venue` before you call it a walk in Copenhagen.

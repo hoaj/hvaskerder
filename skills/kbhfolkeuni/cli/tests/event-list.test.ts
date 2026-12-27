@@ -58,6 +58,8 @@ describe("placeOf", () => {
   test("a city walk has where it starts and no address; anything else with no postcode cannot be told", () => {
     expect(placeOf("Byvandring, Lokale: Rådhuspladsen, Foran Rådhuset")).toEqual({ venue: "Rådhuspladsen, Foran Rådhuset", address: null, room: null });
     expect(placeOf("Byvandring, Mødested: Lygten 39-41, mejeriet")).toMatchObject({ venue: "Lygten 39-41, mejeriet", address: null });
+    expect(placeOf("Byvandring, Mødested: Den gule bro ved Jægerborg Station")).toBe("elsewhere");
+    expect(placeOf("Byvandring, Mødested: Jægersborggade 1")).toMatchObject({ venue: "Jægersborggade 1" });
     for (const place of ["Byvandring", "Oplyses senere", "Planted Hus, 1171 København K", null]) expect(placeOf(place)).toBeNull();
   });
 });

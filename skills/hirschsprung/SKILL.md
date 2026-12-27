@@ -28,7 +28,7 @@ Run the command the user's question needs. There is no setup step; recover only 
 Source: **Den Hirschsprungske Samling** (https://www.hirschsprung.dk/det-sker). Name it when you present a row, and always give the row's `url`. One run is one request for the list and one for the page of each event in the period, a second apart.
 
 - **What there is:** a guided tour of 45 minutes most Sundays at 14:00, now and then on another day, and a few times a season a talk, a workshop or a Hirschsprung LATE evening. `type` is the museum's word (Omvisning, Foredrag, Workshop, Arrangement), null when it gives none. The museum adds a month or two at a time, so an empty period further ahead only means that it is not announced yet.
-- `date`, `time` and `endTime` are Copenhagen time; `endTime` is null when the list has none. The page of a tour is shared by all its dates.
+- `date`, `time` and `endTime` are Copenhagen time; `endTime` is null when the list has none, and `time` when it has only the day. The page of a tour is shared by all its dates.
 - `venue` and `address` are the museum's own, from the foot of the page.
 - **Prices:** `priceText` is the page's words. A tour comes with the entrance ticket («Normal entrébillet til museet»), which the page does not price: then `priceDKK` and `free` are null, so never call it free. `priceDKK` is the price of an ordinary ticket when that is all one pays; «Entré til museet, herudover: …» is on top of the entrance and stays words. `free` is true only when the page says that the event is free.
 - **Places on a tour** are few and handed out at the museum half an hour before (`description` says so). `ticketUrl` is the museum's ticket office for what is sold ahead.

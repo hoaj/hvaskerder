@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { defineCommand, inputFailure } from "../runtime/command";
+import { Failure } from "../runtime/envelope";
 import listEvents from "../operations/listEvents";
-import { isRealDate, matches, toRow } from "../lib/events";
+import listTimes from "../operations/listTimes";
+import { booked, COMPANY, isRealDate, matches, toRow, type Time } from "../lib/events";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "use YYYY-MM-DD").refine(isRealDate, "no such date");
 const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
@@ -12,7 +14,7 @@ const row = z.object({
   type: z.string().min(1),
   date: z.string().min(1),
   time: z.string().min(1),
-  endTime: z.null(),
+  endTime: z.string().nullable(),
   venue: z.string().min(1),
   address: z.string().min(1),
   area: z.string().min(1),
@@ -37,9 +39,9 @@ export default defineCommand({
     includeCancelled: z.boolean().default(false).describe("also events the site marks as cancelled"),
     limit: z.coerce.number().int().min(1).max(300).default(40).describe("most events to return (default 40)"),
   }),
-  uses: [listEvents],
+  uses: [listEvents, listTimes],
   output: z.object({ source: z.string().min(1), events: z.array(row), total: z.number(), complete: z.boolean(), unreadable: z.number() }),
-  run: async (args, { call }) => {
+  run: async (args, { call, note }) => {
     const now = today();
     const from = args.from ?? now;
     const to = args.to ?? from;
@@ -51,9 +53,17 @@ export default defineCommand({
       .filter((r) => r !== null)
       .filter((r) => r.date >= from && r.date <= to && (args.includeCancelled || !r.cancelled) && matches(r, args.query))
       .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+    let times: Time[] = [];
+    try {
+      if (found.length > 0) times = await call(listTimes, { id: COMPANY, from, to });
+    } catch (e) {
+      // The calendar stands without it: the rows then lack their end, and whether they are full is unknown. `check` reads it too.
+      if (!(e instanceof Failure)) throw e;
+      note(`the booking system: ${e.message}`);
+    }
     return {
       source: "Davids Samling (davidmus.dk)",
-      events: found.slice(0, args.limit),
+      events: found.slice(0, args.limit).map((r) => booked(r, times)),
       total: found.length,
       // The calendar drops what is over, so today's may be gone; an empty one is no programme.
       complete: from > now && unreadable === 0 && events.length > 0 && found.length <= args.limit,
