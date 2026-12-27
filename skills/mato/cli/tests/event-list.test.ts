@@ -105,6 +105,7 @@ describe("event list", () => {
         soldOut: null,
         cancelled: false,
         url: "https://www.instagram.com/p/PlAnTeD123/",
+        account: "plantedsauna",
         ticketUrl: null,
         categories: ["Wellness"],
         description: "A planted sauna evening.",
@@ -127,6 +128,8 @@ describe("event list", () => {
       ["c", "https://www.instagram.com/p/PlAnTeD123/", "https://tickets.example/planted"],
       ["d", "https://www.instagram.com/p/PlAnTeD123/", null],
     ]);
+    // the venue's account, else the one that posted
+    expect(out.events.map((e: any) => e.account)).toEqual(["plantedsauna", "plantedvenue", "plantedsauna", "plantedsauna"]);
     // one with no Instagram link at all is no row: it would have to link to ma.to
     expect(out).toMatchObject({ unreadable: 1, complete: false });
     for (const e of out.events) expect(`${e.url} ${e.ticketUrl}`).not.toContain("ma.to");

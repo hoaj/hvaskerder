@@ -23,6 +23,7 @@ const row = z.object({
   soldOut: z.literal(true).nullable(),
   cancelled: z.boolean(),
   url: z.string().min(1),
+  account: z.string().nullable(),
   ticketUrl: z.string().nullable(),
   categories: z.array(z.string()),
   description: z.string().nullable(),
