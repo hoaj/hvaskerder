@@ -2,7 +2,7 @@ import { z } from "zod";
 import { defineCommand, inputFailure } from "../runtime/command";
 import getFrontPage from "../operations/getFrontPage";
 import listCalendar from "../operations/listCalendar";
-import { isExcepted, isOpenFriday, isRealDate, momentOf, toRow, type Row } from "../lib/events";
+import { isClosed, isExcepted, isOff, isOpenFriday, isRealDate, toRow, type Row } from "../lib/events";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "use YYYY-MM-DD").refine(isRealDate, "no such date");
 const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
@@ -46,16 +46,15 @@ export default defineCommand({
 
     const entries = await call(listCalendar, { from, to });
     const fridays = entries.filter(isOpenFriday);
-    const closed = new Set(entries.filter((e) => e.isClosingDay).map((e) => momentOf(e.start)?.date));
     // The front page says who may come and which days are off, so without it there is nothing to say of a Friday.
     const rows: Row[] = [];
     let unreadable = 0;
     if (fridays.length > 0) {
-      const { open } = await call(getFrontPage, {});
+      const { open, off } = await call(getFrontPage, {});
       for (const entry of fridays) {
         const r = toRow(entry, open);
         if (!r) unreadable++;
-        else if (r.date >= from && r.date <= to && !closed.has(r.date) && !isExcepted(open, r.date)) rows.push(r);
+        else if (r.date >= from && r.date <= to && !isClosed(entries, r.date) && !isExcepted(open, r.date) && !isOff(off, r.date)) rows.push(r);
       }
     }
     rows.sort((a, b) => a.date.localeCompare(b.date));

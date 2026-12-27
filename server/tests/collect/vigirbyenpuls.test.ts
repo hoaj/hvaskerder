@@ -1,4 +1,4 @@
-/** The events of Aarhus Kommune's swimming halls and ice rink, from their pages on vigirbyenpuls.dk. Values are planted. */
+/** The events of Aarhus Kommune's swimming halls and ice rinks, from their pages on vigirbyenpuls.dk. Values are planted. */
 import { describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -33,6 +33,7 @@ describe("vigirbyenpuls", () => {
       row({ id: "2", title: "Yoga og velvære", description: "Yoga med gus." }),
       row({ id: "3", title: "Isdisco", venue: "Skøjtebanen i Thorkild Simonsens Park", address: null, description: "Musik på isen." }),
       row({ id: "4", title: "Pool Party for 4.-6. klasse", venue: "Lyseng Svømmebad", description: "En fest." }),
+      row({ id: "6", title: "Fredags-isdisco: familiedisco", venue: "Aarhus Skøjtehal", description: "Musik på isen." }),
       row({ id: "5", date: "2031-01-14" }),
     ];
     expect(itemsOf("vigirbyenpuls", { events: rows }, DATE)).toEqual([
@@ -43,6 +44,7 @@ describe("vigirbyenpuls", () => {
       expect.objectContaining({ id: "vigirbyenpuls:2", categories: ["Yoga", "Saunagus"], indoor: true }),
       expect.objectContaining({ id: "vigirbyenpuls:3", categories: ["Skøjteløb"], indoor: false }),
       expect.objectContaining({ id: "vigirbyenpuls:4", categories: [], audience: ["børn"], indoor: true }),
+      expect.objectContaining({ id: "vigirbyenpuls:6", categories: ["Skøjteløb"], audience: ["børn"], indoor: true }),
     ]);
   });
 
@@ -54,15 +56,18 @@ describe("vigirbyenpuls", () => {
       "/svoemmehaller/gellerupbadet/events/x": ["Gellerupbadet", "7. januar 2031 kl. 18"],
       "/skoejtebaner/rink/events-paa-skoejtebanen/x": ["Skøjtebanen i Thorkild Simonsens Park", "7. januar 2031 kl. 18"],
     };
+    const ICE = "/skoejtehal-og-skoejtebane/aarhus-skoejtehal/aabningstider";
     const fake = (async (input: RequestInfo | URL) => {
       const { pathname } = new URL(String(input instanceof Request ? input.url : input));
-      if (pathname === "/sitemapxml") return new Response(`<urlset>${Object.keys(pages).map((p) => `<url><loc>https://vigirbyenpuls.dk${p}</loc></url>`).join("")}</urlset>`, { headers: { "content-type": "text/xml" } });
+      if (pathname === "/sitemapxml") return new Response(`<urlset>${[...Object.keys(pages), ICE].map((p) => `<url><loc>https://vigirbyenpuls.dk${p}</loc></url>`).join("")}</urlset>`, { headers: { "content-type": "text/xml" } });
+      const lines = (...ls: string[]) => new Response(`<!doctype html><html><body><div id="page-content">${ls.map((l) => `<p>${l}</p>`).join("")}</div></body></html>`, { headers: { "content-type": "text/html" } });
+      if (pathname === ICE) return lines("Tirsdags-isdisco", "kl. 18-20", "7. januar 2031");
       const [hall, when] = pages[pathname]!;
       const crumbs = ["Vigirbyenpuls", "Steder", hall, "Events"].map((c) => `<span class="breadcrumb-item">${c}</span>`).join("");
       return new Response(`<!doctype html><html><body><div class="breadcrumb">${crumbs}</div><h1>Planted</h1><div id="page-content"><p>${when}</p></div></body></html>`, { headers: { "content-type": "text/html" } });
     }) as unknown as typeof fetch;
     const r = await fetchDay("vigirbyenpuls", DATE, { city: AARHUS, deps: { fetch: fake, stateRoot, retryDelays: [] } });
     expect(r).toMatchObject({ errors: [], calls: 1, complete: true });
-    expect(placed(AARHUS, r.items as any, new Map()).map((i) => [i.venue, i.time, areaOf(AARHUS, i.point!) !== null]).sort()).toEqual(Object.values(pages).map(([hall]) => [hall, "18:00", true]).sort());
+    expect(placed(AARHUS, r.items as any, new Map()).map((i) => [i.venue, i.time, areaOf(AARHUS, i.point!) !== null]).sort()).toEqual([...Object.values(pages).map(([hall]) => hall), "Aarhus Skøjtehal"].map((hall) => [hall, "18:00", true]).sort());
   });
 });

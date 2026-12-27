@@ -5,6 +5,7 @@ import { driftFingerprint } from "../runtime/fingerprint";
 import getEvent from "../operations/getEvent";
 import getHours from "../operations/getHours";
 import listPages from "../operations/listPages";
+import { discoPages, discoPrice, discosOf } from "../lib/disco";
 import { changedOf, eventPages, hoursOf, rowsOf, timing, type Address, type Page, type Row } from "../lib/events";
 import site from "../site";
 import { isRealDate, plain, specialDays, whenOf } from "../lib/when";
@@ -35,7 +36,7 @@ const row = z.object({
 export default defineCommand({
   name: "event list",
   summary:
-    "The events of Aarhus Kommune's swimming halls and its outdoor ice rink on a day or period, soonest first: the weekly saunagus of Badeanstalten Spanien and Aarhus Svømmestadion, Spanien's yoga and themed evenings (Nytårskur, Valentinsgus), Isdisco and the other events of the rink by Musikhuset, the pool party for children at Lyseng; with start, end, price and age",
+    "The events of Aarhus Kommune's swimming halls and its ice rinks on a day or period, soonest first: the weekly saunagus of Badeanstalten Spanien and Aarhus Svømmestadion, Spanien's yoga and themed evenings (Nytårskur, Valentinsgus), the discos on the ice of Aarhus Skøjtehal, Isdisco and the other events of the rink by Musikhuset, the pool party for children at Lyseng; with start, end, price and age",
   args: z.object({
     from: isoDate.optional().describe("first date, YYYY-MM-DD (default: today)"),
     to: isoDate.optional().describe("last date, YYYY-MM-DD (default: the same as --from)"),
@@ -93,6 +94,17 @@ export default defineCommand({
       // Opening hours that could not be read say nothing of a weekly event: it is left out, and `unreadable` has counted it.
       if (closed !== null) rows.push(...own.rows.filter((r) => args.includeCancelled || !r.cancelled));
     }
+    // The ice hall has no page of events: its discos stand on its page of opening hours.
+    const ice = discoPages(paths);
+    if (!ice.hours) unreadable++;
+    const hall = ice.hours && (await reading(() => call(getHours, ice.hours!)));
+    if (hall) {
+      const own = discosOf(ice.hours!, hall.lines.map(plain), changedOf(hall.labels) ?? now, from, to);
+      if (own.unread) unreadable++;
+      const prices = own.rows.length > 0 && ice.prices && (await reading(() => call(getHours, ice.prices!)));
+      rows.push(...own.rows.map((r) => ({ ...r, ...(prices && discoPrice(prices.lines.map(plain))) })));
+    }
+
     // Pages none of which says when it is on are written in a way this CLI no longer reads.
     if (undated.length === pages.length) {
       throw new Failure("drift", `${getEvent.name}: none of the ${pages.length} pages of events says when it is on.`, {

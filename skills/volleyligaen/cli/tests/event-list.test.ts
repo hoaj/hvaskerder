@@ -121,6 +121,7 @@ describe("event list", () => {
     for (const own of [404, "<!doctype html><html><body><h1>ASV Elite</h1></body></html>"]) expect((await failure(run({ herrer: one }, PERIOD, { [slugOf({})]: own }))).kind).toBe("drift");
     expect((await failure(run({ herrer: "<!doctype html><html><body><p>Kampe</p></body></html>" }, PERIOD))).kind).toBe("drift");
     expect((await failure(run({ herrer: programme("Herrer", [{ home: "ASV Volley" }], ["Amager Volley", "ASV Volley"]) }, PERIOD))).kind).toBe("drift");
+    expect((await failure(run({ herrer: one.replace('class="match"', 'class="kamp"') }, PERIOD))).kind).toBe("drift");
     // between two seasons the programme is empty, and names whatever clubs it likes
     expect((await run({ herrer: programme("Herrer", [], []) }, PERIOD)).out).toMatchObject({ events: [], complete: true });
   });

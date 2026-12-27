@@ -1,5 +1,5 @@
-// A hall's page of opening hours, server-rendered and read with a plain GET, no Capture: the days it is closed or closes
-// early, so that a weekly event is not put on one of them.
+// A page of a hall's own, server-rendered and read with a plain GET, no Capture. Its opening hours: the days it is closed or
+// closes early, so that a weekly event is not put on one of them, and the ice hall's discos. And the ice hall's prices.
 import { z } from "zod";
 import { defineOperation } from "../runtime/operation";
 import { eventPages, hoursOf, type Hours } from "../lib/events";

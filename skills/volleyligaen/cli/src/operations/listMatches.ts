@@ -12,6 +12,7 @@ export default defineOperation({
     fields: {
       headings: { css: "table.kampprogram td[colspan]", all: true } /* Volleyligaen Herrer 2026/2027 */,
       clubs: { css: 'select option[value*="club_id"]', all: true },
+      days: { css: "table.kampprogram td.date", all: true },
       matches: {
         each: "tr.match",
         in: "table.kampprogram",
@@ -24,11 +25,14 @@ export default defineOperation({
     .object({
       headings: z.array(z.string()),
       clubs: z.array(z.string()),
+      days: z.array(z.string()),
       matches: z.array(z.object({ when: z.string().min(1) /* 09-01 14:30 */, teams: z.array(z.string().min(1)).length(2), open: z.string().min(1) /* window.location.href='…/kampe/…/' */ })),
     })
     .superRefine((page, ctx) => {
-      if (page.matches.length === 0) return; // between two seasons
       const issue = (path: string, message: string) => ctx.addIssue({ code: "custom", path: [path], message });
+      // Rows drawn another way: Drift, not a league that plays no matches.
+      if (page.days.length !== page.matches.length) return issue("matches", "the programme has days that are of no match");
+      if (page.matches.length === 0) return; // between two seasons
       if (page.matches.some((m) => !pageOf(m))) issue("matches", "a match has no link to its page");
       // A club with a new name, or one no longer in the league: Drift, not a club that plays no matches at home.
       const league = LEAGUES.find((l) => page.headings.some((h) => h.toLowerCase().includes(l)));

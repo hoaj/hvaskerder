@@ -1,7 +1,7 @@
 // Pure helpers: which of the site's pages are of events, and a page as the command's rows.
-import { hasOtherDate, isHeld, nameOf, plain, plusDays, weekdayOf, whenOf, type Span } from "./when";
+import { hasOtherDate, isCalledOff, isHeld, nameOf, plain, plusDays, weekdayOf, whenOf, type Showing } from "./when";
 
-const ORIGIN = "https://vigirbyenpuls.dk";
+export const ORIGIN = "https://vigirbyenpuls.dk";
 /** The pause before each page. Tests change it. */
 export const timing = { pauseMs: 1000 };
 
@@ -96,28 +96,30 @@ function titleOf(title: string, date: string, label: string | null): string {
   return label && /^for /i.test(label) && / for /i.test(name) ? `${name.split(/ for /i)[0]} ${label[0]!.toLowerCase()}${label.slice(1)}` : name;
 }
 
-const says = (word: RegExp, texts: (string | null)[]): boolean => texts.some((t) => !!t && word.test(t));
-
 /**
- * A page as rows from `from` to `to`, whether it says when it is on at all (`dated`), and whether it does so in a way that
- * is not read here (`unread`). `special` is the days its hall keeps other hours.
+ * A page as rows from `from` to `to`, whether it says when it is on at all (`dated`), and whether it does so, or says when
+ * it is not, in a way that is not read here (`unread`). `special` is the days its hall keeps other hours.
  */
 export function rowsOf(a: Address, page: Page, special: Map<string, string | null>, today: string, from: string, to: string): { rows: Row[]; dated: boolean; unread: boolean } {
   const lead = page.lead === null ? null : plain(page.lead);
   const lines = page.lines.map(plain).filter(Boolean);
   const text = lead ? [lead, ...lines] : lines;
-  const { showings, weekly } = whenOf(text, changedOf(page.labels) ?? today);
-  const on: { date: string; span: Span | null; label: string | null }[] = showings.filter((s) => s.date >= from && s.date <= to);
+  const { showings, weekly, season, off, unread } = whenOf(text, changedOf(page.labels) ?? today);
+  const held: Showing[] = [];
   if (weekly.length) {
     for (let date = from; date <= to; date = plusDays(date, 1)) {
       for (const rule of weekly) {
-        if (rule.weekday !== weekdayOf(date)) continue;
-        for (const span of rule.spans.length ? rule.spans : [null]) if (isHeld(date, span, special)) on.push({ date, span, label: null });
+        if (rule.weekday !== weekdayOf(date) || (season.from && date < season.from) || (season.to && date > season.to)) continue;
+        for (const span of rule.spans.length ? rule.spans : [null]) if (isHeld(date, span, special)) held.push({ date, span, label: null });
       }
     }
   }
+  // "Næste gang er tirsdag den 5. januar" is one of the weekly rule's own
+  const own = (s: Showing) => held.some((h) => h.date === s.date && (s.span === null || h.span?.start === s.span.start));
+  const on = [...showings.filter((s) => s.date >= from && s.date <= to && !own(s)), ...held];
   const title = plain(page.title);
   const about = lines.filter((l) => !/^køb billet/i.test(l));
+  const calledOff = isCalledOff([title, ...text], weekly.length > 0);
   const rows = on.map(({ date, span, label }) => ({
     id: `${a.place}-${a.page}-${date}${span ? `-${span.start.replace(":", "")}` : ""}`,
     title: titleOf(title, date, label),
@@ -130,13 +132,13 @@ export function rowsOf(a: Address, page: Page, special: Map<string, string | nul
     ...priceOf(text),
     ageFrom: ageOf(text),
     // said of the page, so of its one showing
-    soldOut: (showings.length === 1 && says(/(?<!\p{L})udsolgt(?!\p{L})/iu, [title, ...text]) ? true : null) as true | null,
-    cancelled: says(/(?<!\p{L})(?:aflyst|udskudt)(?!\p{L})/iu, [title, lead]),
+    soldOut: (showings.length === 1 && [title, ...text].some((t) => /(?<!\p{L})udsolgt(?!\p{L})/iu.test(t)) ? true : null) as true | null,
+    cancelled: calledOff || off.includes(date),
     url: `${ORIGIN}/${a.kind}/${a.place}/${a.section}/${a.page}`,
     // the halls paste links out of Facebook
     ticketUrl: page.tickets?.replace(/&fbclid=[^&]*/, "") ?? null,
     description: [label, lead, ...about].filter(Boolean).join("\n") || null,
   }));
   const dated = showings.length > 0 || weekly.length > 0;
-  return { rows, dated, unread: !dated && hasOtherDate(text) };
+  return { rows, dated, unread: unread || (!dated && hasOtherDate(text)) };
 }

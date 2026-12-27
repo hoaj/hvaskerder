@@ -1,8 +1,9 @@
 /**
- * An event at one of Aarhus Kommune's swimming halls or at its outdoor ice rink by Musikhuset, from each hall's own page of
- * events on vigirbyenpuls.dk: saunagus, a gus evening with a theme, yoga in the hall, a disco on the ice, a pool party. A
- * weekly one is a rule on its page ("Hver tirsdag kl. 18"), which the CLI turns into dates, without the days the hall is
- * shut or closes early.
+ * An event at one of Aarhus Kommune's swimming halls or ice rinks (Aarhus Skøjtehal, and the outdoor one by Musikhuset),
+ * from each hall's own page of events on vigirbyenpuls.dk: saunagus, a gus evening with a theme, yoga in the hall, a disco
+ * on the ice, a pool party. A weekly one is a rule on its page ("Hver tirsdag kl. 18"), which the CLI turns into dates,
+ * without the days the page excepts and those the hall is shut or closes early. Aarhus Skøjtehal's discos stand on its page
+ * of opening hours.
  * Collected: what has its day on its page; not what has it only in the ticket shop (the shop's robots.txt keeps us out),
  * the halls' courses and teams, their opening hours, or a birthday to hold there.
  */
@@ -14,7 +15,7 @@ const CATEGORIES: [RegExp, string][] = [
   [/skøjt|isdisco/i, "Skøjteløb"],
   [/fastelavn/i, "Fastelavn"],
 ];
-const KIDS = /(?<!\p{L})(?:børn|klasse|pool party)(?!\p{L})|fastelavn/iu;
+const KIDS = /(?<!\p{L})(?:børn|klasse|pool party|familiedisco)(?!\p{L})|fastelavn/iu;
 
 const source: SourceDef = {
   name: "Vigirbyenpuls",

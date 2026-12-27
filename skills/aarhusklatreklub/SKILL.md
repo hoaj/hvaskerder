@@ -28,7 +28,7 @@ Run the command the user's question needs. There is no setup step; recover only 
 Source: **Aarhus Klatreklub** (https://www.aarhusklatreklub.dk). Name it when you present a row, and give the row's `url`. One run is one call to the club's calendar and one load of its front page.
 
 - Only the entries called **ÅBEN FREDAG** are here: anyone may come, and volunteers help beginners. The rest of the calendar (teams, courses, yoga, the introduction evening, school visits) is for members and is left out.
-- **Days off:** the front page says that July and the Christmas holiday are exceptions, though the calendar may still have the Fridays there, so they are left out. Other exceptions are announced on the front page: tell the user to look before going.
+- **Days off:** the front page says that July and the Christmas holiday are exceptions, though the calendar may still have the Fridays there, so they are left out, as is a day the page says is off ("ingen åben fredag den 26. marts") and a closing day of the calendar. Exceptions are announced on the front page: tell the user to look before going.
 - **Price and children:** `priceDKK` and `priceText` are the front page's, shoes and harness included. `description` is its whole text, in Danish: children and young people under 18 must come with an adult, who may bring up to three, and climbing on the high walls alone takes a certificate.
 - `cancelled` is always false: a Friday that is off is not in the calendar, so `--include-cancelled` changes nothing.
 - `complete: false` means something may be missing: `unreadable` counts entries whose start could not be read, the `--limit` cut the list, or the period begins before today.

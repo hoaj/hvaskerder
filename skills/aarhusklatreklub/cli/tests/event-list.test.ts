@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { Client } from "../src/runtime/call";
 import { Failure } from "../src/runtime/envelope";
 import eventList from "../src/commands/event-list";
-import { isExcepted, momentOf } from "../src/lib/events";
+import { daysOff, isExcepted, isOff, momentOf } from "../src/lib/events";
 import site from "../src/site";
 import { fakeFetch, makeDeps, tempHome } from "./helpers";
 
@@ -75,8 +75,19 @@ describe("event list", () => {
     const dates = async (lines?: string[], more: unknown[] = []) => (await run([...days, ...more], { from: "2031-06-01", to: "2032-01-31" }, front(lines))).out.events.map((e: any) => e.date);
     expect(await dates()).toEqual(["2031-06-27", "2031-08-01", "2031-12-19", "2032-01-09"]);
     expect(await dates(undefined, [on("2031-08-01", { title: "LUKKET", isClosingDay: true, allDay: true })])).toEqual(["2031-06-27", "2031-12-19", "2032-01-09"]);
+    // closed for some days, the last one to midnight
+    expect(await dates(undefined, [on("2031-08-01", { title: "LUKKET", start: "2031-07-28T00:00", end: "2031-08-02T00:00", isClosingDay: true, allDay: true })])).toEqual(["2031-06-27", "2031-12-19", "2032-01-09"]);
     // a page that excepts nothing leaves it to the calendar
     expect(await dates(["Kig forbi hver fredag."])).toHaveLength(7);
+  });
+
+  test("off on the days the front page announces, in the part about the open Friday or another", async () => {
+    const days = ["2031-01-10", "2031-01-17", "2031-01-24", "2031-01-31"].map((d, i) => entry({ start: `${d}T16:00`, end: `${d}T19:00`, calendarEventTimeID: i }));
+    const dates = async (page: string) => (await run(days, { from: "2031-01-06", to: "2031-01-31" }, page)).out.events.map((e: any) => e.date.slice(5));
+    expect(await dates(front())).toEqual(["01-10", "01-17", "01-24", "01-31"]);
+    expect(await dates(front([...LINES, "OBS: Der er ingen åben fredag den 17. januar."]))).toEqual(["01-10", "01-24", "01-31"]);
+    expect(await dates(front().replace("24 timer i døgnet", "Åben fredag er aflyst 10/1 og 24/1. Vi ses den 31. januar!"))).toEqual(["01-17", "01-31"]);
+    expect(await dates(front([...LINES, "Vi holder lukket fra 13. til 24. januar."]))).toEqual(["01-10", "01-31"]);
   });
 
   test("no price the page does not state", async () => {
@@ -102,6 +113,8 @@ describe("event list", () => {
 });
 
 test("helpers", () => {
+  const off = daysOff([["ÅBEN FREDAG", "Undtagelser: 5. og 12. februar samt 20. december - 4. januar.", "Kom den 19. februar."], ["Holdene er aflyst den 26. februar."]]);
+  expect(["2031-02-05", "2031-02-12", "2031-12-27", "2032-01-02", "2031-02-19", "2031-02-26", "2031-12-19"].map((d) => isOff(off, d))).toEqual([true, true, true, true, false, false, false]);
   expect([momentOf("2027-01-08T16:00"), momentOf("2027-02-31T16:00"), momentOf("08.01.2027")]).toEqual([{ date: "2027-01-08", time: "16:00" }, null, null]);
   expect(["2031-07-04", "2031-12-26", "2031-06-27"].map((d) => isExcepted(["Fredag 16-19 (undtaget juli og julen)"], d))).toEqual([true, true, false]);
 });

@@ -1,6 +1,6 @@
 ---
 name: vigirbyenpuls
-description: "Use when the user asks what is on at Aarhus Kommune's swimming halls or its outdoor ice rink, on a day, a week or in a period: saunagus at Badeanstalten Spanien (Tuesdays and Thursdays) and Aarhus Svømmestadion, Spanien's yoga og velvære, Nytårskur or Valentinsgus, Isdisco, fastelavn or another event at Skøjtebanen by Musikhuset, or a pool party for children at Lyseng Svømmebad. Reads the halls' pages on vigirbyenpuls.dk: each event with date, start, end, price, age, place and ticket link. Read only."
+description: "Use when the user asks what is on at Aarhus Kommune's swimming halls or its ice rinks, on a day, a week or in a period: saunagus at Badeanstalten Spanien (Tuesdays and Thursdays) and Aarhus Svømmestadion, Spanien's yoga og velvære, Nytårskur or Valentinsgus, a disco on the ice in Aarhus Skøjtehal, Isdisco, fastelavn or another event at Skøjtebanen by Musikhuset, or a pool party for children at Lyseng Svømmebad. Reads the halls' pages on vigirbyenpuls.dk: each event with date, start, end, price, age, place and ticket link. Read only."
 ---
 <!-- version: 0.75.0 -->
 
@@ -16,7 +16,7 @@ description: "Use when the user asks what is on at Aarhus Kommune's swimming hal
 <!-- commands:start -->
 | Command | Flags | Does |
 |---|---|---|
-| `vigirbyenpuls event list` | `[--from <from>]` first date, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date, YYYY-MM-DD (default: the same as --from)<br>`[--include-cancelled]` also what its page says is cancelled or postponed<br>`[--limit <n>]` most events to return (default 40) | The events of Aarhus Kommune's swimming halls and its outdoor ice rink on a day or period, soonest first: the weekly saunagus of Badeanstalten Spanien and Aarhus Svømmestadion, Spanien's yoga and themed evenings (Nytårskur, Valentinsgus), Isdisco and the other events of the rink by Musikhuset, the pool party for children at Lyseng; with start, end, price and age |
+| `vigirbyenpuls event list` | `[--from <from>]` first date, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date, YYYY-MM-DD (default: the same as --from)<br>`[--include-cancelled]` also what its page says is cancelled or postponed<br>`[--limit <n>]` most events to return (default 40) | The events of Aarhus Kommune's swimming halls and its ice rinks on a day or period, soonest first: the weekly saunagus of Badeanstalten Spanien and Aarhus Svømmestadion, Spanien's yoga and themed evenings (Nytårskur, Valentinsgus), the discos on the ice of Aarhus Skøjtehal, Isdisco and the other events of the rink by Musikhuset, the pool party for children at Lyseng; with start, end, price and age |
 <!-- commands:end -->
 
 Built-ins: `help` (commands, flags, exit codes as JSON; `<command> --help` prints one command's flags), `check [--op <name>] [--writes]`, `doctor`, `version`, and `login` when the site needs one. Global flags: `--account <id>`, `--confirm`.
@@ -25,15 +25,16 @@ Run the command the user's question needs. There is no setup step; recover only 
 
 ## Reading the rows
 
-Source: **Vigirbyenpuls** (https://vigirbyenpuls.dk), the site of Aarhus Kommune's sports and leisure halls. Name it when you present a row, and give the row's `url`, the event's page, and its `ticketUrl` when there is one. One run reads the sitemap, each event's page (about 18) and the opening hours of the halls with weekly events, a second apart, so it takes about 25 seconds: ask for a whole period at once.
+Source: **Vigirbyenpuls** (https://vigirbyenpuls.dk), the site of Aarhus Kommune's sports and leisure halls. Name it when you present a row, and give the row's `url`, the event's page, and its `ticketUrl` when there is one. One run reads the sitemap, each event's page (about 18) and the opening hours of the ice hall and of the halls with weekly events, a second apart, so it takes about 25 seconds: ask for a whole period at once.
 
-- **Weekly events:** the saunagus of Spanien and Svømmestadion is a rule in the page's text ("Hver tirsdag kl. 18.00-19.30"), read anew in each run; the CLI gives a row for each such day in the period. It leaves out 24, 25, 26 and 31 December and 1 January, the days the hall's opening hours say it is closed, and those it closes before the gus ends. A gus can still be sold out or called off without its page saying so: point to the `ticketUrl`.
-- **Prices:** `priceDKK` is what the page states, a person. "15 kr. pr. gang + almindelig entré" comes on top of the hall's own entrance, so `priceDKK` is null and `priceText` says it: say both. The rink's pages state no price: null is unknown, not free.
-- `ageFrom` is only set where the page gives an age (15 for Spanien's weekly gus and yoga).
+- **Weekly events:** the saunagus of Spanien and Svømmestadion is a rule in the page's text ("Hver tirsdag kl. 18.00-19.30"), read anew in each run; the CLI gives a row for each such day in the period. It leaves out 24, 25, 26 and 31 December and 1 January, the days its own page excepts ("dog ikke den 5. januar", "ingen gus i uge 7"), the days the hall's opening hours say it is closed, and those it closes before the gus ends. A gus can still be sold out or called off without its page saying so: point to the `ticketUrl`.
+- **Discos on the ice** in Aarhus Skøjtehal (Gøteborg Allé 15), about two evenings a month from October to April, are read from the hall's opening hours, their price from its price list. A Friday has two: `Fredags-isdisco: familiedisco`, then one from 12 years. Everyone pays the entrance, also those who only watch; skates cost extra. The Isdisco of the outdoor rink by Musikhuset is another event.
+- **Prices:** `priceDKK` is what the page states, a person. "15 kr. pr. gang + almindelig entré" comes on top of the hall's own entrance, so `priceDKK` is null and `priceText` says it: say both. The outdoor rink's pages state no price: null is unknown, not free.
+- `ageFrom` is only set where the page gives an age (15 for Spanien's weekly gus and yoga, 12 for the late disco).
 - `time` is when the doors open for Spanien's yoga (they close 20 minutes later) and the start for the rest; null when the page has the day and not which hour.
 - `undated` names the pages of events that give no day: their days are only in the ticket shop, computicket.dk, whose robots.txt keeps this CLI out. Tell the user that they exist, and to look there.
 - **Cancelled** events are left out unless you pass `--include-cancelled`; `soldOut` is true only when the page says "udsolgt".
-- `complete: false` means something may be missing: `unreadable` counts pages that could not be read or that write their day in a new way, the `--limit` cut the list, or the period begins before today.
+- `complete: false` means something may be missing: `unreadable` counts pages that could not be read, that write their day in a new way or that except days in words that are no dates, the `--limit` cut the list, or the period begins before today.
 
 ## When it fails
 
