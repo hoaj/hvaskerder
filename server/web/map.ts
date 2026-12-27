@@ -1,10 +1,10 @@
 /** What is on the live map (maplibre.ts): the areas, the stations, the pins and the card at a pin. */
 import type maplibregl from "maplibre-gl";
-import type { FilterSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
+import type { LayerSpecification, StyleSpecification } from "maplibre-gl";
 import { city } from "./city";
 import { t } from "./i18n";
 import type { Place } from "./model";
-import { dress, frameOf, isDark, NEAREST, oneSpot, pinButton, type Box, type Options, type Pin } from "./view";
+import { dress, isDark, NEAREST, oneSpot, pinButton, type Box, type Options, type Pin } from "./view";
 
 const CARD = 520;
 /** Between the pin and the card. */
@@ -55,18 +55,17 @@ export const tracks = (dark: boolean) => ["S", "M"].map((mode): LayerSpecificati
 }));
 /** The one font on the map, which its own glyphs have. */
 export const FONT = ["Noto Sans Medium"];
-/** Over the base map's labels: the areas, the border of where events are collected from, the areas' names zoomed out, the chosen one, and the S-train and Metro stations, with their names when zoomed in. */
+/** Over the base map's labels: the areas, the border of where events are collected from, the areas' names zoomed out, and the S-train and Metro stations, with their names when zoomed in. */
 export const over = (dark: boolean): LayerSpecification[] => [
   // a city of one area has nothing between areas to show: its outline would only trace its coasts
   { id: "areas", type: "line", source: "areas", ...(!city.areas.length && { layout: { visibility: "none" } }), paint: { "line-color": dark ? "#f1eefb" : "#16142b", "line-opacity": dark ? 0.3 : 0.22, "line-width": 1 } },
-  // over land only, as the coasts are the map's own; in the brand's coral, as the chosen area is
+  // over land only, as the coasts are the map's own; in the brand's coral
   { id: "border", type: "line", source: "border", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ff5a4e", "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2, 14, 3] } },
   {
     id: "names", type: "symbol", source: "names", maxzoom: 12.5,
     layout: { "text-field": ["get", "name"], "text-font": FONT, "text-size": 12, "text-transform": "uppercase", "text-letter-spacing": 0.1, "text-max-width": 8 },
     paint: { "text-color": dark ? "#b4b1c8" : "#6b7080", "text-halo-color": dark ? "#1f1d2e" : "#ffffff", "text-halo-width": 1.5 },
   },
-  { id: "area", type: "line", source: "areas", filter: ["==", ["get", "id"], ""], paint: { "line-color": "#ff5a4e", "line-width": 2.5 } },
   {
     id: "stations", type: "symbol", source: "stations", minzoom: 11,
     layout: {
@@ -97,11 +96,6 @@ export function wire(lib: typeof maplibregl, map: maplibregl.Map, container: HTM
   // a zoom with the wheel starts its move without the wheel's event
   map.on("wheel", byHand);
   const fitOn = (box: Box, duration: number) => map.fitBounds(box, { padding: o.padding(box), maxZoom: NEAREST, duration });
-  let outlined: string[] = [];
-  let ready = false;
-  const chosen = (): FilterSpecification => ["in", ["get", "id"], ["literal", outlined]];
-  const outline = () => ready && map.setFilter("area", chosen());
-  map.once("load", () => ((ready = true), outline()));
 
   const markers = new Map<string, maplibregl.Marker>();
   let popup: maplibregl.Popup | null = null;
@@ -125,12 +119,11 @@ export function wire(lib: typeof maplibregl, map: maplibregl.Map, container: HTM
   /** What the map is drawn in now. */
   let dark = isDark();
   return {
-    /** In the page's theme, with the same areas outlined. */
+    /** In the page's theme. */
     theme(): void {
       if (dark === isDark()) return;
       dark = isDark();
-      const next = style(dark);
-      map.setStyle({ ...next, layers: next.layers.map((l) => (l.id === "area" ? { ...l, filter: chosen() } as LayerSpecification : l)) });
+      map.setStyle(style(dark));
     },
     pins(pins: Pin[]): void {
       const ids = new Set(pins.map((p) => p.place.id));
@@ -192,12 +185,6 @@ export function wire(lib: typeof maplibregl, map: maplibregl.Map, container: HTM
       moved = false;
       alone = oneSpot(box) ? box : null;
       fitOn(box, why === "open" ? 0 : ms(400));
-    },
-    areas(ids: string[]): void {
-      outlined = ids;
-      alone = null;
-      outline();
-      map.fitBounds(frameOf(ids), { padding: o.padding(), duration: ms(400) });
     },
   };
 }

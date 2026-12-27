@@ -111,8 +111,6 @@ export function pins(events: Event[], places: Map<string, Place>): Map<string, E
 
 /** An id in the page's address, written as the browser keeps it. */
 export const inAddressBar = (id: string): string => encodeURIComponent(id).replace(/%3A/g, ":").replace(/%40/g, "@").replace(/'/g, "%27");
-/** The areas of a shared address, ?a=<id>,<id>, in their own order; one there is not is left out. */
-export const areasFrom = (param: string | null): string[] => AREAS.map((a) => a.id).filter((id) => param?.split(",").includes(id));
 /** The events in the areas chosen; none chosen is the whole city. */
 export const inArea = (events: Event[], places: Map<string, Place>, areas: string[]): Event[] => (areas.length ? events.filter((e) => areas.includes((e.placeId && places.get(e.placeId)?.area) || "")) : events);
 
@@ -158,33 +156,31 @@ export function fitsAges(a: { minAge: number | null; maxAge: number | null } | n
   const hi = oldest(a);
   return (a.minAge ?? 0) <= ages[0] && (hi === null || hi >= ages[1]);
 }
-/** What is chosen under «Hvornår?», «Hvor?» and the filters, as a shared address has it. */
+/** What is chosen under «Hvornår?» and the filters, as a shared address has it. */
 export interface Choice {
   /** The day, or a period's first; null: today, whichever day that is. */
   chosen: string | null;
   until: string | null;
   everyDay: boolean;
   times: Slot[];
-  areas: string[];
   filters: Filters;
 }
-/** The address of what is chosen: ?d=<day>, <first>,<last> or all; t=<times>; k=<categories and kinds>; f=<flags>; age=<youngest>-<oldest>; a=<areas>. Only what is chosen is in it; with nothing it is empty. */
-export function choiceLink({ chosen, until, everyDay, times, areas, filters: f }: Choice, today: string): string {
+/** The address of what is chosen: ?d=<day>, <first>,<last> or all; t=<times>; k=<categories and kinds>; f=<flags>; age=<youngest>-<oldest>. Only what is chosen is in it; with nothing it is empty. */
+export function choiceLink({ chosen, until, everyDay, times, filters: f }: Choice, today: string): string {
   const parts = {
     d: everyDay ? "all" : until ? `${chosen ?? today},${until}` : (chosen ?? ""),
     t: times.join(","),
     k: [...f.kinds, ...f.subs].join(","),
     f: FLAG_KEYS.filter((x) => f[x]).join(","),
     age: f.ages?.join("-") ?? "",
-    a: areas.join(","),
   };
   const query = Object.entries(parts).filter(([, v]) => v).map(([k, v]) => `${k}=${v}`).join("&");
   return query && `?${query}`;
 }
 const FLAG_KEYS = ["free", "kids", "adults"] as const;
-/** What a shared address chose; null when it has none of it. What there is not is left out, and a day gone by is today. */
+/** What a shared address chose; null when it has none of it. What there is not is left out (the areas an older address chose too), and a day gone by is today. */
 export function choiceFrom(params: URLSearchParams, today: string): Choice | null {
-  if (!["d", "t", "k", "f", "age", "a"].some((k) => params.has(k))) return null;
+  if (!["d", "t", "k", "f", "age"].some((k) => params.has(k))) return null;
   const list = (k: string) => params.get(k)?.split(",") ?? [];
   const [first = "", last = first] = list("d");
   const from = first < today ? today : first;
@@ -205,7 +201,6 @@ export function choiceFrom(params: URLSearchParams, today: string): Choice | nul
   return {
     chosen, until, everyDay,
     times: alone ? [alone] : PARTS.filter((p) => t.includes(p)),
-    areas: areasFrom(params.get("a")),
     filters: { ...NO_FILTERS, kinds, subs, free: f.includes("free"), kids, adults: !kids && f.includes("adults"), ages },
   };
 }
@@ -273,7 +268,11 @@ export function periodLabel(from: string, to: string, all: boolean, now: Time): 
   return `${capital(weekday!.slice(0, 3))} ${date.join(" ")}`;
 }
 const RANGE: Record<string, Intl.DateTimeFormat> = {};
-/** Under the days on the pill, the times chosen: none is «Resten af dagen» today (`fromNow`) and «Hele dagen» otherwise; one by its name; parts of the day together, "Dag og aften". */
+/** A time chosen other than the one none stands for, today «Resten af dagen». */
+export const timed = (times: Slot[]): boolean => times.some((s) => s !== "now");
+/** The pill's one line: the days, and the time only when one is chosen: «I dag», «I dag · aften», «18.–20. dec. · dag og aften». */
+export const pillLabel = (period: string, times: Slot[], slot: string): string => (timed(times) ? `${period} · ${slot.toLocaleLowerCase(t.locale)}` : period);
+/** The times chosen: none is «Resten af dagen» today (`fromNow`) and «Hele dagen» otherwise; one by its name; parts of the day together, "Dag og aften". */
 export function slotLabel(times: Slot[], fromNow: boolean): string {
   if (!times.length) return t.slots[fromNow ? "now" : "all"][0]!;
   if (times.length === 1) return t.slots[times[0]!][0]!;
@@ -288,8 +287,6 @@ export function pressDay(pending: string | null, d: string): { from: string; to:
 export const weeks = (first: string): (string | null)[] => [...Array<null>((new Date(`${first}T12:00:00Z`).getUTCDay() + 6) % 7).fill(null), ...days(first)];
 /** The days of the week from Monday, short: "M", "T"... over the calendar. */
 export const weekdays = (): string[] => [...Array(7).keys()].map((i) => capital(new Intl.DateTimeFormat(t.locale, { weekday: "narrow", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 11, 7 + i, 12)))));
-/** The answer to «Hvor skal det være?»: the first area chosen and how many more, or the whole city. */
-export const whereLabel = (areas: string[]): string => (areas.length ? areaName(areas[0]!) + (areas.length > 1 ? ` +${areas.length - 1}` : "") : t.allCity);
 /** «For børn», or with ages «Børn 1–4 år». */
 export const kidsName = (f: Filters): string => (f.ages ? t.kidsAges(agesLabel(f.ages)) : t.kidsFilter);
 /** The answer to «Hvad?»: the first category and how many more, then «for børn» or «for voksne», and «gratis»; nothing chosen is everything. */

@@ -91,8 +91,6 @@ export function createPicture(container: HTMLElement, o: Options, live: () => vo
       const zoom = Math.log2(at.size / 512), whole = Math.log2(opening(width, container.clientHeight, o.padding(), common().maxBounds).size / 512);
       if (zoom > shown.zoom + 1 && zoom > whole + 0.5) live();
     },
-    // the whole city is something a picture can show
-    areas: (ids) => (ids.length ? live() : frame(city.frame)),
     resize: place,
     theme: paint,
     locate: () => (live(), true),

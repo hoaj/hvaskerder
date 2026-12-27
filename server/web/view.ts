@@ -5,8 +5,6 @@ import { lang, t } from "./i18n";
 import type { Place } from "./model";
 
 export type Box = [number, number, number, number];
-/** The box around the areas chosen; none chosen is the whole city. */
-export const frameOf = (ids: string[]): Box => (!ids.length ? city.frame : city.areas.filter((a) => ids.includes(a.id)).reduce<Box>((a, { frame: f }) => [Math.min(a[0], f[0]), Math.min(a[1], f[1]), Math.max(a[2], f[2]), Math.max(a[3], f[3])], [180, 90, -180, -90]));
 export const BOX = city.box;
 /** The box around the pins; null with none. */
 export const boxOf = (pins: Pin[]): Box | null => (!pins.length ? null : pins.reduce<Box>((a, { place }) => [Math.min(a[0], place.point!.lng), Math.min(a[1], place.point!.lat), Math.max(a[2], place.point!.lng), Math.max(a[3], place.point!.lat)], [180, 90, -180, -90]));
