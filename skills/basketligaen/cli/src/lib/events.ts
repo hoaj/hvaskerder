@@ -2,8 +2,9 @@
 import type { CityId } from "../../../../cities";
 
 type Hall = { is: RegExp; venue: string; address: string };
-/** A club of the city: the site's code for it, its own ticket shop (as the site's page "Billetter" links it), and its halls in town by the site's names for them. */
-export type Club = { code: string; ticketUrl: string; halls: readonly Hall[] };
+/** A club of the city: the site's code for it, its own ticket shop (as the site's page "Billetter" links it; null for one without), and its halls in town by the site's names for them. */
+export type Club = { code: string; ticketUrl: string | null; halls: readonly Hall[] };
+const BEARS: readonly Hall[] = [{ is: /^sparekassen danmark basketball center/i, venue: "Sparekassen Danmark Basketball Center", address: "Vejlby Centervej 51, 8240 Risskov" }];
 export const CLUBS: Record<CityId, readonly Club[]> = {
   kbh: [
     {
@@ -22,6 +23,10 @@ export const CLUBS: Record<CityId, readonly Club[]> = {
       halls: [{ is: /^(?:rise sparekasse arena|arena svendborg)/i, venue: "Arena Svendborg", address: "Ryttervej 70, 5700 Svendborg" }],
     },
   ],
+  aarhus: [
+    { code: "BAK" /* Bakken Bears */, ticketUrl: "https://billet.bakkenbears.com/events", halls: BEARS },
+    { code: "BAC" /* Bears Academy: each match has a page of its own at Billetto, for free */, ticketUrl: null, halls: BEARS },
+  ],
 };
 
 type Team = { code?: string | null; names?: { long?: string | null } | null } | null | undefined;
@@ -37,12 +42,12 @@ export type Row = {
   address: string;
   area: CityId;
   priceDKK: null;
-  free: false;
+  free: false | null;
   priceText: null;
   soldOut: null;
   cancelled: false;
   url: string;
-  ticketUrl: string;
+  ticketUrl: string | null;
   description: string;
 };
 
@@ -79,9 +84,9 @@ export function toRow(g: Game, start: { date: string; time: string } | null, { c
     venue: hall.venue,
     address: hall.address,
     area: city,
-    // the site gives no price; both clubs sell a ticket per match
+    // the site gives no price; a club with a shop sells a ticket per match
     priceDKK: null,
-    free: false,
+    free: ticketUrl ? false : null,
     priceText: null,
     soldOut: null,
     // the site has no word for a called-off match: one postponed gets a new day, or none until it is known

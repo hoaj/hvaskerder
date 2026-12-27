@@ -149,6 +149,9 @@ describe("rows", () => {
     expect([at("Frederiksgade 2, 5700 Svendborg"), at("Mozarts Plads 1A, 2450 København SV")]).toEqual(["svendborg", "kbh"]);
     expect([at(null), at("Løngangstræde 21 C"), at("Algade 1, 4000 Roskilde")]).toEqual([null, null, null]);
     expect(at("1000 Fryd, Kattesundet 10, 9000 Aalborg")).toBeNull();
+    // what Facebook makes of a place in a town of its own, and a building's number after the town
+    expect(at("Europaplads 16, st., tv., 8000, Aarhus, Midtjylland")).toBe("aarhus");
+    expect(at("Jens Chr. Skous Vej 2, 8000 Aarhus C, Danmark bygning 1482 lokale 105")).toBe("aarhus");
   });
   test("a place that is a page is the venue; no place leaves the address out", () => {
     expect(toRow(ev({ event_place: { __typename: "Page", contextual_name: "Enghave Plads" } }), "ANKER2450", "ANKER")).toMatchObject({ venue: "Enghave Plads", address: null });

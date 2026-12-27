@@ -103,6 +103,8 @@ describe("parsing", () => {
   test("Copenhagen: the city in either language, a postcode with it, Frederiksberg and the districts; not the suburbs", () => {
     for (const p of ["Copenhagen", "København", "2150 København", "1653 København", "Frederiksberg", "Vesterbro/Kongens Enghave", "Nørrebro", "Amager Vest", "Amager", "Islands Brygge", "Ørestaden", "Refshaleøen", "Nordvest", "Sundby", "Kbh", "2200 N", "2500 Valby"]) expect(isIn("kbh", p)).toBe(true);
     for (const p of ["Lyngby", "Gentofte Municipality", "Hadsund", "Oslo", "Kastrup", "Amagerbrogade", "2801 Alaskan Wy", "3300 Rickenbacker Cswy", "2800 Kongens Lyngby", null]) expect(isIn("kbh", p)).toBe(false);
+    for (const p of ["Aarhus", "Århus C", "8000 Aarhus", "Aarhus Municipality", "Åbyhøj", "Viby J", "8240"]) expect(isIn("aarhus", p)).toBe(true);
+    for (const p of ["Copenhagen", "Aalborg", "Randers", "8660 Skanderborg", "Odder", "8600", "4130 Viby Sjælland"]) expect(isIn("aarhus", p)).toBe(false);
   });
   test("a card's place is the line after its day that is no distance or pace; null when there is none", () => {
     expect(placeOf(["Sat 19 Dec · 10:00", "Copenhagen", "5 km · 30 min · 6 min/km"])).toBe("Copenhagen");

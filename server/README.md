@@ -1,6 +1,6 @@
 # hvaskerder server
 
-The public map website of what happens in a city, one address for each: [kbh.hvaskerder.dk](https://kbh.hvaskerder.dk), [svendborg.hvaskerder.dk](https://svendborg.hvaskerder.dk) ([the map](https://github.com/hoaj/hvaskerder/issues/65)). It collects the sources into a store, and serves the page, the days' events and the map from it. Where things go is decided on [Where does the code live](https://github.com/hoaj/hvaskerder/issues/71).
+The public map website of what happens in a city, one address for each: [kbh.hvaskerder.dk](https://kbh.hvaskerder.dk), [svendborg.hvaskerder.dk](https://svendborg.hvaskerder.dk), [aarhus.hvaskerder.dk](https://aarhus.hvaskerder.dk) ([the map](https://github.com/hoaj/hvaskerder/issues/65)). It collects the sources into a store, and serves the page, the days' events and the map from it. Where things go is decided on [Where does the code live](https://github.com/hoaj/hvaskerder/issues/71).
 
 The server that was here before, and the planner, are at the tag [`mcp-server-last`](https://github.com/hoaj/hvaskerder/tree/mcp-server-last).
 
@@ -135,7 +135,7 @@ const r = await fetchDay("kultunaut", "2026-11-28", { deps: { stateRoot: "/data"
 
 ## Cities
 
-One server, one page and one CLI serve every city, so a change to the design or to how the page works is every city's at once. A city has one short name, the word in its address: `kbh`, `svendborg`. The server picks the city by the address it is asked at (`cityAt`); an address of no city, such as Railway's own, is Copenhagen's.
+One server, one page and one CLI serve every city, so a change to the design or to how the page works is every city's at once. A city has one short name, the word in its address: `kbh`, `svendborg`, `aarhus`. The server picks the city by the address it is asked at (`cityAt`); an address of no city, such as Railway's own, is Copenhagen's.
 
 - **[`skills/cities.ts`](../skills/cities.ts)** says what a city is: its name, municipalities, towns, postcodes and centre. The CLIs and the server take it from there.
 - **`--city <city>`** is the flag of a CLI whose website covers more than one city (one that lacks it still gets it, when a second city needs it), Copenhagen when nobody names one. What the website itself calls the city (KultuNaut's `Svendborg-storkommune`), or has for it (its own page, its accounts), is a table in that skill. A CLI of one city's own website, such as VEGA's, has no such flag. `fetchDay` adds the flag to the commands that have it.

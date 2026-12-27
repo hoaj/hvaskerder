@@ -59,9 +59,9 @@ export function pagePath(s: string): string | null {
   return /^[\w.-]+$/.test(p) && p.toLowerCase() !== "profile.php" ? p : null;
 }
 
-/** By the postcode, the four digits before a town's name: "Frederiksgade 2, 5700 Svendborg". */
+/** By the postcode, the four digits before a town's name: "Frederiksgade 2, 5700 Svendborg", "8000, Aarhus"; not a building's ("bygning 1482 lokale 105"). */
 function areaOf(address: string | null): CityId | null {
-  const postcode = address?.match(/\b\d{4}(?= \p{L})/gu)?.at(-1);
+  const postcode = address?.match(/\b\d{4}(?=,? \p{Lu})/gu)?.at(-1);
   return (Object.keys(CITIES) as CityId[]).find((city) => inCity(city, postcode)) ?? null;
 }
 

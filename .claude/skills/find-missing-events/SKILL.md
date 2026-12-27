@@ -1,17 +1,17 @@
 ---
 name: find-missing-events
-description: Use when looking for events a city's map (https://kbh.hvaskerder.dk, https://svendborg.hvaskerder.dk) lacks, to find the sources it is missing, or when the maintainer asks for a Facebook check ("fb tjek") of a city. Compares what Facebook's Discover events shows the maintainer in that city with the map's next 14 days, groups what is missing by host, and decides per host between a new website source (add-site), a Facebook page to follow, or nothing. Run it every month or two, and after a season changes.
+description: Use when looking for events a city's map (https://kbh.hvaskerder.dk, https://aarhus.hvaskerder.dk, https://svendborg.hvaskerder.dk) lacks, to find the sources it is missing, or when the maintainer asks for a Facebook check ("fb tjek") of a city. Compares what Facebook's Discover events shows the maintainer in that city with the map's next 14 days, groups what is missing by host, and decides per host between a new website source (add-site), a Facebook page to follow, or nothing. Run it every month or two, and after a season changes.
 ---
 
 # Find missing events
 
-The map can only be checked against what it shows: the next 14 days (`server/src/collect/schedule.ts`). An event further out may simply not have been collected yet, so only the city's own municipalities (in Copenhagen Københavns and Frederiksberg Kommune, in Svendborg Svendborg Kommune) and those 14 days count.
+The map can only be checked against what it shows: the next 14 days (`server/src/collect/schedule.ts`). An event further out may simply not have been collected yet, so only the city's own municipalities (in Copenhagen Københavns and Frederiksberg Kommune, in Aarhus and Svendborg the municipality of that name) and those 14 days count.
 
 ## 1. Read Facebook's events
 
 Facebook's [Discover events](https://www.facebook.com/events?source=46&action_history=null) shows what is on near the maintainer, signed in. Attach to the maintainer's own Chrome in the background with the `playwright-cli` skill (`PLAYWRIGHT_MCP_BACKGROUND=1 playwright-cli attach --extension=chrome --session=fbevents`).
 
-Discover follows where the maintainer is, so the address below names the city by its `location_id`: Copenhagen `109653395718995`, Svendborg `105692946132181`. Without it a holiday on Funen gives Odense's events. For another city, choose it under «My location» on the Discover page and read the id from the address.
+Discover follows where the maintainer is, so the address below names the city by its `location_id`: Copenhagen `109653395718995`, Aarhus `115061638506051`, Svendborg `105692946132181`. Without it a holiday on Funen gives Odense's events. For another city, choose it under «My location» on the Discover page and read the id from the address.
 
 Read one day at a time: a custom range of a single day loads that day's whole list, where «This week» and «Next week» stop long before the end. The tab stays hidden, and a hidden tab neither runs animation frames nor sees the list's end, so the list never loads more; the script below makes the page believe it is visible and fires the list's IntersectionObserver itself. `playwright-cli -s=fbevents --raw run-code --filename=<file>` with this, once per day, `<prev>` being the day before (Copenhagen midnight is 23:00 UTC):
 
@@ -111,3 +111,14 @@ Not added, to look at again:
 - BaggårdTeatret's page (baggaardteatret) is readable, but gives Slinger i valsen on 8–10 February, where the theatre's own site says 8–10 March, and the reading club of 6 January at the theatre, where it is at the library.
 - Modersmål (modersmaal): its events name the festival as the place.
 - One event or little more: a satire evening at Møllergade 44B (10/1), Tved Boldklub, Svendborg Rideklub.
+
+**27 December 2026, Aarhus.** The first run there, before the city was live. Discover gave about 95 events in the 14 days, and the suggestions of the 138 events opened some 60 hosts. Of about 180 pages read signed out, some 60 had an event ahead. Added, the 18 that give most of what KultuNaut lacks: Porter's (portersaarhus), Hjerterum (hjerterumaarhus), Folkehuset Ankersgade (folkehusetankersgade), TOM is JERRY collective, Aarhus Comedy Club, LGBT+HUSET, Folkestedet, Bar For Sjov, Glitch (61585835800275, which closes on 30 January 2027), Mig & Ølsnedkeren, Café Mellemfolk, PHONO, Folkehuset Møllestien (100057495436368), Markedshallen Nicolinehus, Reparations.Konsortiet, Banken FoodHall (61563373631570), Folkehuset Vejlby (100057281116802) and Artistic Square.
+
+Not more than that, since every page is read through a proxy that bills by the gigabyte: about 0.3 MB a reading, 45 readings a month.
+
+Not added, to look at again:
+
+- Readable, with one or two events ahead: Stedet Katrinebjerg (61580872290215, mostly its study café), turkis (turkisaarhus), Fairhuset (61555249958251), Resonans Bistro, Lystrup Brætspilscafé, the painting club Malekunsthyggeklubben, Bachata Aarhus (aarhus.bachata), Kristian F. Møller's reading clubs (KFMboghandleren), Sappho (Sapphoaarhus), Groove med Rikke (100034354365783), Aarhus Zoukforening, Sangkraft Aarhus.
+- On the map from KultuNaut already: HeadQuarters, Godsbanen, Institut for (X).
+- Online, or in other cities: BlaBla Language Exchange.
+- Hidden signed out: Radar.

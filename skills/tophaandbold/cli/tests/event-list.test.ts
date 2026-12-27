@@ -27,13 +27,14 @@ const detail = (over: Record<string, unknown> = {}) => ({
   id: 9001, round: 15, league: { id: 6, name: "Planted Kvindeligaen" }, bracket: { name: "Grundspil" }, arena: { id: 33, name: "Frederiksberg Opvisning" }, status: "pending", ...over,
 });
 
-type Site = { kbh?: M[]; ajax?: M[]; gog?: M[]; details?: Record<string, unknown>; kbhPage?: string };
+type Site = { kbh?: M[]; ajax?: M[]; gog?: M[]; clubs?: Record<string, { club: string; matches: M[] }>; details?: Record<string, unknown>; kbhPage?: string };
 const run = async (s: Site, args: Record<string, unknown>) => {
   const f = fakeFetch((c: { url: string }) => {
     const url = new URL(c.url);
     const id = /^\/match\/(\d+)\.json$/.exec(url.pathname)?.[1];
     if (id) return Response.json(s.details?.[id] ?? detail());
     const team = url.searchParams.get("team");
+    if (s.clubs) return new Response(page(s.clubs[team!]!.club, s.clubs[team!]!.matches), { headers: { "content-type": "text/html; charset=UTF-8" } });
     if (team === "3" || team === "51") return new Response(team === "3" ? page("GOG", s.gog ?? []) : page("GOG Dame Elite", []), { headers: { "content-type": "text/html; charset=UTF-8" } });
     const body = url.pathname === "/kampprogram/kvindeligaen" ? (s.kbhPage ?? page("København Håndbold", s.kbh ?? [])) : page("Ajax København", s.ajax ?? []);
     return new Response(body, { headers: { "content-type": "text/html; charset=UTF-8" } });
@@ -85,6 +86,26 @@ describe("event list", () => {
     expect(out.events).toMatchObject([{ title: "GOG – Planted HK", venue: "Arena Svendborg", address: "Ryttervej 70, 5700 Svendborg", area: "svendborg", description: "Håndbold for mænd: Planted Herreliga, Grundspil, runde 15" }]);
     expect(out.elsewhere).toEqual(["2030-01-14 GOG – Planted HK"]);
     expect(calls.map((c) => new URL(c.url)).flatMap((u) => u.searchParams.get("team") ?? [])).toEqual(["3", "51"]);
+  });
+
+  test("--city aarhus: SAH's matches in Aarhus, not those in Skanderborg, and the four clubs of the 1. divisions, each in its hall", async () => {
+    const clubs = {
+      "68": { club: "SAH", matches: [{ id: "1", start: "02-01-30 16:00" }, { id: "2", start: "03-01-30 16:00" }] },
+      "131": { club: "AGF, Aarhus", matches: [{ id: "3", start: "04-01-30 14:00" }] },
+      "56": { club: "Aarhus Håndbold Herrer", matches: [{ id: "4", start: "05-01-30 16:00" }] },
+      "53": { club: "AGF Håndbold", matches: [{ id: "5", start: "06-01-30 13:00" }] },
+      "23": { club: "Aarhus Håndbold Kvinder", matches: [] },
+    };
+    const halls = ["Djurslands Bank Arena", "FREJA Arena Skanderborg - bane 1", "Atletion Stadionhal Hal 1", "Skæringhallen A", "Vibyhallen"];
+    const details = Object.fromEntries(halls.map((name, i) => [String(i + 1), detail({ arena: { name } })]));
+    const { out } = await run({ clubs, details }, { ...PERIOD, city: "aarhus" });
+    expect(out.events.map((e: any) => [e.id, e.venue, e.address, e.free])).toEqual([
+      ["1", "Djurslands Bank Arena", "Stadion Allé 70, 8000 Aarhus C", false],
+      ["3", "Stadionhallen", "Stadion Allé 70, 8000 Aarhus C", null],
+      ["4", "Skæringhallen", "Skæring Skolevej 200, 8250 Egå", null],
+      ["5", "Vibyhallen", "Skanderborgvej 224, 8260 Viby J", null],
+    ]);
+    expect(out).toMatchObject({ complete: true, elsewhere: ["2030-01-03 SAH – Planted HK"] });
   });
 
   test("two matches on one day are two rows, soonest first across the clubs; --query searches title, league and hall", async () => {

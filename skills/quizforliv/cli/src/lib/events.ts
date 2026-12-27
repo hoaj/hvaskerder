@@ -46,11 +46,13 @@ const ADDRESSES: Partial<Record<CityId, [RegExp, string][]>> = {
     [/^børsen$/i, "Gerritsgade 31, 5700 Svendborg"],
     [/^guldsalen$/i, "Ramsherred 4, 5700 Svendborg"],
   ],
+  aarhus: [[/^to kolde$/i, "Åboulevarden 18, 8000 Aarhus C"]],
 };
 /** The towns that are the city, as the list writes them. */
 const TOWNS: Record<CityId, RegExp> = {
   kbh: /^(?:københavn|frederiksberg)(?!\p{L})/iu,
   svendborg: /^(?:svendborg|thurø|tåsinge|troense|vester skerninge|ollerup|stenstrup|skårup|vejstrup|oure|gudme|gudbjerg|hesselager|lundeborg)(?!\p{L})/iu,
+  aarhus: /^(?:aarhus|århus|brabrand|gellerup|åbyhøj|risskov|egå|viby(?! sj)|højbjerg|tranbjerg|mårslet|beder|malling|solbjerg(?! plads)|hasselager|trige|tilst|harlev|sabro|lystrup|hjortshøj|skødstrup)(?!\p{L})/iu,
 };
 
 const MONTHS = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];

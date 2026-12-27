@@ -24,10 +24,11 @@ test("each show names its production's eventNo, which Billetten's calendar uses 
 
 test("--city: the shows of its municipality, or with --include-outside of all of Denmark", async () => {
   const at = (eventNo: number, municipality: string) => ({ ...item, eventNo, venue: { name: "Planted Scene", municipality } });
-  const f = fakeFetch(() => Response.json({ pagination: { pageCount: 1 }, items: [item, at(100002, "Svendborg Kommune"), at(100003, "Odense Kommune")] }));
+  const f = fakeFetch(() => Response.json({ pagination: { pageCount: 1 }, items: [item, at(100002, "Svendborg Kommune"), at(100003, "Odense Kommune"), at(100004, "Aarhus Kommune")] }));
   const c = new Client(site, makeDeps(f.fetch, home.dir).deps, { confirm: false });
   const of = async (args: object) => ((await showList.run((showList.args as any).parse({ from: "2030-12-16", ...args }), { call: (op, vars) => c.call(op, vars), session: { ids: {} }, note: () => {} })) as any).shows.map((s: any) => [s.eventNo, s.area]);
   expect(await of({})).toEqual([[100001, "kbh"]]);
   expect(await of({ city: "svendborg" })).toEqual([[100002, "svendborg"]]);
-  expect(await of({ city: "svendborg", includeOutside: true })).toEqual([[100001, "outside"], [100002, "svendborg"], [100003, "outside"]]);
+  expect(await of({ city: "aarhus" })).toEqual([[100004, "aarhus"]]);
+  expect(await of({ city: "svendborg", includeOutside: true })).toEqual([[100001, "outside"], [100002, "svendborg"], [100003, "outside"], [100004, "outside"]]);
 });

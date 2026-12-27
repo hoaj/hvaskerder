@@ -48,6 +48,9 @@ describe("event search", () => {
     expect((await ask()).total).toBe(0);
     expect(asked.map((a) => [a.aroundLatLng, a.aroundRadius])).toEqual([["55.0598,10.6073", 20000], ["55.6761,12.5683", 10000]]);
     expect(search.args.safeParse({ city: "svenborg" }).success).toBe(false);
+    // Risskov is Aarhus, Hammel, Skanderborg and Randers are not
+    const near = [8000, 8240, 8450, 8660, 8900].map((postal_code, id) => hit({ id, name: `Planted ${id}`, postal_code }));
+    expect((await run(near, { city: "aarhus" })).events.map((e) => [e.postcode, e.area])).toEqual([["8000", "aarhus"], ["8240", "aarhus"]]);
   });
   test("the placeholder is no point, so the postcode decides the area", async () => {
     const placeholder = { _geoloc: { lat: 55.6761, lng: 12.5683 } };

@@ -38,7 +38,7 @@ export type Row = {
 };
 
 /** The search has one entry for all of a large town's postcodes, by its name. Any other is a postcode of its own ("2500  Valby"). */
-export const TOWNS: Record<CityId, readonly string[]> = { kbh: ["København", "Frederiksberg"], svendborg: [] };
+export const TOWNS: Record<CityId, readonly string[]> = { kbh: ["København", "Frederiksberg"], svendborg: [], aarhus: ["Aarhus"] };
 /** What the search's postcodes are called for the city. */
 export const zipcodesOf = (city: CityId, keys: readonly string[]): string[] => [...TOWNS[city], ...keys.filter((k) => inCity(city, /^\d{4}(?= )/.exec(k)?.[0]))];
 
@@ -73,7 +73,7 @@ export const isOnline = (...texts: (string | null | undefined)[]): boolean => te
 const streetOf = (c: Card): string => c.location?.replace(/,[^,]*$/, "").trim() ?? "";
 /** The department that sells it, by the start of the course's number, which ends its address. */
 const departmentOf = (c: Card): string | undefined => /-(\d{4})\d+$/.exec(c.url)?.[1];
-const COMMON = new Set(["københavn", "workshop", "rundvisning", "foredrag", "begyndere"]);
+const COMMON = new Set(["københavn", "aarhus", "workshop", "rundvisning", "foredrag", "begyndere"]);
 const words = (c: Card): string[] => (c.title.toLowerCase().match(/\p{L}{6,}/gu) ?? []).filter((w) => !COMMON.has(w));
 /** One tour or talk is often sold by several departments, each with seats of its own and a title of its own: the same day, hours and price, and a word in common. */
 const same = (a: Card, b: Card): boolean =>

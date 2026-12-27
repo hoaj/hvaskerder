@@ -1,6 +1,6 @@
 ---
 name: add-city
-description: Use when adding a city to hvaskerder, so it gets its own map at https://<city>.hvaskerder.dk. Goes from the domain and the count of events to the city's folder, its sources, the launch and the search engines. Not for one more source of a city the website has (add-site), nor for what such a city's map lacks (find-missing-events).
+description: Use when adding a city to hvaskerder, so it gets its own map at https://<city>.hvaskerder.dk. Goes from the count of events to the city's folder, its sources, the launch and the search engines. Not for one more source of a city the website has (add-site), nor for what such a city's map lacks (find-missing-events).
 ---
 
 # Add a city
@@ -9,14 +9,11 @@ The page, its design and the collector are every city's already ([Cities](../../
 
 Svendborg is the worked example, live in a day: [the city](https://github.com/hoaj/hvaskerder/pull/475), then its own sources ([#476](https://github.com/hoaj/hvaskerder/pull/476), [#484](https://github.com/hoaj/hvaskerder/pull/484), [#486](https://github.com/hoaj/hvaskerder/pull/486), [#489](https://github.com/hoaj/hvaskerder/pull/489)) and [the look for missing events](https://github.com/hoaj/hvaskerder/pull/497).
 
-## 1. A place for the domain
+## 1. The domain
 
-`railway domain list --service hvaskerder`, in a folder linked to the project (`railway link`), shows how many custom domains the service has. Railway's Hobby plan allows two, and `kbh` and `svendborg` take both. For a third the user chooses, before anything is built:
+There is nothing to do: Railway's service has the wildcard domain `*.hvaskerder.dk`, and Cloudflare a proxied `*` record to it, so every `<city>.hvaskerder.dk` answers at once, with Copenhagen's page until the city is in `cities/index.ts`. `kbh` alone has a domain of its own. (Railway's Hobby plan allows two for a service: these are both.)
 
-- **One wildcard domain**, `*.hvaskerder.dk`, for every city to come. It needs one of the two places, so a city's page is away while Railway verifies it, and its `_acme-challenge` record must not be proxied at Cloudflare. Not tried here yet: read [Railway's guide](https://docs.railway.com/networking/domains/working-with-domains) first.
-- **The Pro plan**, 20 domains for a service.
-
-Done when the city's domain has a place, or the user has chosen how it gets one.
+Done when `curl -s -o /dev/null -w '%{http_code}' https://<city>.hvaskerder.dk/healthz` says 200.
 
 ## 2. Enough events
 
@@ -73,11 +70,10 @@ Done when you can say of every CLI in `skills/` that it is in the city's `source
 
 A city goes live with these sources. Its own come after, each in its own pull request.
 
-1. **The domain**, which can go first: until the merge it answers with Copenhagen's page. `railway domain <city>.hvaskerder.dk --service hvaskerder` prints a CNAME and a TXT record. Create both with `cf dns records create -z hvaskerder.dk`, as Svendborg's are: the CNAME proxied, the TXT at `_railway-verify.<city>`. A computer that asked for the name too early remembers that it was missing: ask `dig @1.1.1.1 <city>.hvaskerder.dk`.
-2. **Where the cities are named by hand:** go through each line of `git grep -in svendborg -- '*.md' '*.yml' | grep -v '^skills/'` and of the guide, `skills/hvaskerder/SKILL.md`. The one that is missed without a sound is `URLS` in `.github/workflows/drift-check.yml`, the watch on the website.
-3. **The pull request**, reviewed, and merged once CI is green. A test that counts on the cities there are is corrected to hold for any number.
-4. **The visits:** the city's series on hoaj.io, by the "Visits page" section of [its README](https://github.com/hoaj/hoaj.io#readme).
-5. **The search engines**, in the user's Chrome. Google's Search Console and Bing's Webmaster Tools both have `hvaskerder.dk` as one site for every city: no new site and no DNS record. Submit `https://<city>.hvaskerder.dk/sitemap.xml` in both, and at Bing also the sitemap's addresses without `/begivenhed/` under «URL Submission». Bing signs the user out between times: they sign in themselves. In a hidden tab typed text is lost, so set the field's value from the page and dispatch `input`.
+1. **Where the cities are named by hand:** go through each line of `git grep -in svendborg -- '*.md' '*.yml' | grep -v '^skills/'` and of the guide, `skills/hvaskerder/SKILL.md`. The one that is missed without a sound is `URLS` in `.github/workflows/drift-check.yml`, the watch on the website.
+2. **The pull request**, reviewed, and merged once CI is green. A test that counts on the cities there are is corrected to hold for any number.
+3. **The visits:** the city's series on hoaj.io, by the "Visits page" section of [its README](https://github.com/hoaj/hoaj.io#readme).
+4. **The search engines**, in the user's Chrome. Google's Search Console and Bing's Webmaster Tools both have `hvaskerder.dk` as one site for every city: no new site and no DNS record. Submit `https://<city>.hvaskerder.dk/sitemap.xml` in both, and at Bing also the sitemap's addresses without `/begivenhed/` under «URL Submission». Bing signs the user out between times: they sign in themselves. In a hidden tab typed text is lost, so set the field's value from the page and dispatch `input`.
 
 Done when `https://<city>.hvaskerder.dk` shows the city's events, Copenhagen's 14 days are as many as before, and both search engines say «Success» for the sitemap.
 

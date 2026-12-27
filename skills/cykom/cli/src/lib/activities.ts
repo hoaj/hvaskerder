@@ -76,6 +76,7 @@ export const placeOf = (meta: readonly string[]): string | null => {
 const NAMES: Record<CityId, RegExp> = {
   kbh: /(?<!\p{L})(?:københavn|kobenhavn|kbh|copenhagen|frederiksberg|vesterbro|kongens enghave|nørrebro|nordvest|østerbro|amager|islands brygge|sundby|valby|vanløse|brønshøj|husum|bispebjerg|indre by|christianshavn|refshaleøen|nordhavn|sydhavn|ørestad(?:en)?)(?!\p{L})/iu,
   svendborg: /(?<!\p{L})(?:svendborg|thurø|tåsinge|troense|vester skerninge|ollerup|stenstrup|skårup|vejstrup|oure|gudme|gudbjerg|hesselager|lundeborg)(?!\p{L})/iu,
+  aarhus: /(?<!\p{L})(?:aarhus|århus|brabrand|gellerup|åbyhøj|risskov|egå|viby(?! sj)|højbjerg|tranbjerg|mårslet|beder|malling|solbjerg(?! plads)|hasselager|trige|tilst|harlev|sabro|lystrup|hjortshøj|skødstrup)(?!\p{L})/iu,
 };
 /** A postcode alone, or with a district's letters after it ("2200 N"): with a street or an unknown town it is no Danish one. */
 const POSTCODE = /^(\d{4})(?:\s+\p{L}{1,3}\.?)?$/iu;

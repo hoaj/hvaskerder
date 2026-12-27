@@ -153,6 +153,9 @@ describe("event list", () => {
     const { out } = await run(body, { ...PERIOD, city: "svendborg" });
     expect(out).toMatchObject({ total: 1, unreadable: 0, events: [{ title: "Planted Swing", area: "svendborg" }] });
     expect((await run(body, PERIOD)).out).toMatchObject({ unreadable: 1, events: [{ id: "1", area: "kbh" }] });
+    const aarhus = page([event({ id: 5, address: "Planted Vej 3, 8240 Risskov" }), event({ id: 6, address: "Planted Vej 4, 8900 Randers C" }), event({ id: 7, address: "Planted Vej 5", lat: 56.46, lng: 10.04 }), event({ id: 8, address: "Planted Vej 6", lat: 56.25, lng: 10.32 })]);
+    // the last is in the box, but without a postcode it is not said to be the city's
+    expect((await run(aarhus, { ...PERIOD, city: "aarhus" })).out).toMatchObject({ total: 1, unreadable: 1, events: [{ id: "5", area: "aarhus" }] });
   });
 
   test("--query searches the title, the genres, the organiser, the venue and the text", async () => {

@@ -30,7 +30,7 @@ const row = z.object({
 export default defineCommand({
   name: "event list",
   summary:
-    "Top handball in Copenhagen on a day or period, soonest first: the league home matches of København Håndbold (women, Kvindeligaen, Frederiksberg-Hallerne) and Ajax København (women, 1. division, Bavnehøj Arena); or in another city with --city (Svendborg: GOG, men, Herreligaen, Arena Svendborg, and GOG Dame Elite, women, 1. division, in Gudme); with opponent, start, hall, league and round, and the club's ticket shop when it has one",
+    "Top handball in Copenhagen on a day or period, soonest first: the league home matches of København Håndbold (women, Kvindeligaen, Frederiksberg-Hallerne) and Ajax København (women, 1. division, Bavnehøj Arena); or in another city with --city (Svendborg: GOG, men, Herreligaen, Arena Svendborg, and GOG Dame Elite, women, 1. division, in Gudme; Aarhus: SAH, men, Herreligaen, Djurslands Bank Arena, and the men and women of AGF and Aarhus Håndbold, 1. division); with opponent, start, hall, league and round, and the club's ticket shop when it has one",
   args: z.object({
     from: isoDate.optional().describe("first date a match is on, YYYY-MM-DD (default: today)"),
     to: isoDate.optional().describe("last date a match is on, YYYY-MM-DD (default: the same as --from)"),

@@ -29,7 +29,7 @@ const row = z.object({
 export default defineCommand({
   name: "event list",
   summary:
-    "Saunagus with a single ticket in Copenhagen on a day or period, soonest first, from the Flexybox booking of Sauna House (Nordhavn): each session with start, end, the ticket price and whether it is sold out; not private events or what only members can book",
+    "Saunagus with a single ticket in Copenhagen on a day or period, soonest first, from the Flexybox booking of Sauna House (Nordhavn), or in Aarhus with --city (its house at Aarhus Ø, which opens in early 2027): each session with start, end, the ticket price and whether it is sold out; not private events or what only members can book",
   args: z.object({
     from: isoDate.optional().describe("first date a session is on, YYYY-MM-DD (default: today)"),
     to: isoDate.optional().describe("last date a session is on, YYYY-MM-DD (default: the same as --from)"),

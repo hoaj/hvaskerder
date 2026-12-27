@@ -16,7 +16,7 @@ const card = (over: G = {}) => ({
   id: "101", url: "/kreativ-fritid/syning/planted-syning-4827100001", title: "Planted syning", location: "Plantedvej 1, København N", weekday: "Lørdag", startDate: "12. januar, 2030", date: "1/12/2030 12:00:00 AM",
   fromTime: "10:00", toTime: "15:00", numberOfLessons: "1", lessonLength: "6", teacher: "Planted Teacher", price: 335, hasStarted: true, description: null, ...over,
 });
-const KEYS = ["København", "Frederiksberg", "2500  Valby", "2791  Dragør", "5700  Svendborg", "5881  Skårup Fyn", "8000  Aarhus C"];
+const KEYS = ["København", "Frederiksberg", "2500  Valby", "2791  Dragør", "5700  Svendborg", "5881  Skårup Fyn", "Aarhus", "8230  Åbyhøj", "8600  Silkeborg"];
 const FACETS = {
   zipcodes: { list: KEYS.map((key) => ({ key })) },
   categories: { list: [{ value: "Kreativ fritid", path: "", children: [{ value: "Syning", path: "/kreativ-fritid/syning" }, { value: "Maleri", path: "/kreativ-fritid/maleri" }] }] },
@@ -80,6 +80,8 @@ describe("event list", () => {
     expect(r.calls[1]!.searchParams.get("filters")).toBe("computed_zipcode:5700  Svendborg,5881  Skårup Fyn;");
     expect(r.out.events).toMatchObject([{ venue: "Planted kirke", address: "Plantedvej 1, 5700 Svendborg", area: "svendborg", description: null }]);
     expect((await run([card()], { city: "svendborg" })).out).toMatchObject({ events: [], total: 0, complete: true });
+    // a large town by its name, and its other postcodes
+    expect((await run([], { city: "aarhus" })).calls[1]!.searchParams.get("filters")).toBe("computed_zipcode:Aarhus,8230  Åbyhøj;");
   });
 
   test("reads pages until the first course after the period; a day's pages are not cut", async () => {
@@ -108,6 +110,8 @@ describe("event list", () => {
     // another price, or the same department's other workshop at that hour: two events
     expect(ids(await run([twice[0]!, { ...twice[1]!, price: 100 }]))).toHaveLength(2);
     expect(ids(await run([card({ title: "Planted keramik" }), card({ id: "102", title: "Planted keramik for øvede" })]))).toHaveLength(2);
+    // the town in both titles makes them no more alike
+    expect(ids(await run([card({ title: "Keramik - Aarhus" }), card({ id: "102", url: "/kreativ-fritid/maleri/maleri-aarhus-0727100003", title: "Maleri - Aarhus" })]))).toHaveLength(2);
   });
 
   test("free at 0 kr.; called off by its title; a course filed directly under a category has no page to read", async () => {
@@ -133,6 +137,8 @@ describe("event list", () => {
     const drift = async (p: Promise<unknown>) => expect(((await p.catch((e) => e)) as Failure).kind).toBe("drift");
     await drift(run([card({ startDate: "20. januar, 2030" }), card({ id: "102" })]));
     await drift(run([card()], {}, { keys: ["1050  København K", "5700  Svendborg"] }));
+    // Aarhus is not in the list when no course is there
+    expect((await run([card()], {}, { keys: KEYS.filter((k) => k !== "Aarhus") })).out).toMatchObject({ total: 1, complete: true });
   });
 });
 

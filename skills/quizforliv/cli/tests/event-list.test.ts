@@ -99,6 +99,8 @@ describe("event list", () => {
     const { out } = await run(body, { ...PERIOD, city: "svendborg" });
     expect(out.events.map((e: any) => [e.venue, e.address, e.area])).toEqual([["Børsen", "Gerritsgade 31, 5700 Svendborg", "svendborg"], ["Planted Bar", null, "svendborg"]]);
     expect((await run(body, PERIOD)).out.events.map((e: any) => [e.venue, e.area])).toEqual([["Pub & Sport", "kbh"]]);
+    const aarhus = await run(december({}, { place: "To Kolde &#8211; Aarhus", clock: "18.00" }, { place: "Planted Bar &#8211; Århus C" }, { place: "Planted Pub &#8211; Aalborg" }), { ...PERIOD, city: "aarhus" });
+    expect(aarhus.out.events.map((e: any) => [e.venue, e.address, e.area])).toEqual([["To Kolde", "Åboulevarden 18, 8000 Aarhus C", "aarhus"], ["Planted Bar", null, "aarhus"]]);
   });
 
   test("the year is the month heading's, soonest first, and only the period's", async () => {

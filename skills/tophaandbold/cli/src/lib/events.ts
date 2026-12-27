@@ -12,6 +12,14 @@ export const CLUBS: Partial<Record<CityId, readonly Club[]>> = {
     { league: "herreligaen", team: "3" /* GOG */, players: "mænd", ticketUrl: "https://gog.eventii.dk/" },
     { league: "1-division-kvinder", team: "51" /* GOG Dame Elite */, players: "kvinder", ticketUrl: null },
   ],
+  // Not Skanderborg Håndbold (women, Kvindeligaen): all its home matches are in Skanderborg.
+  aarhus: [
+    { league: "herreligaen", team: "68" /* SAH, half of whose home matches are in Skanderborg */, players: "mænd", ticketUrl: "https://billet.sa-h.dk/" },
+    { league: "1-division-herrer", team: "131" /* AGF */, players: "mænd", ticketUrl: null },
+    { league: "1-division-herrer", team: "56" /* Aarhus Håndbold Herrer */, players: "mænd", ticketUrl: null },
+    { league: "1-division-kvinder", team: "53" /* AGF Håndbold */, players: "kvinder", ticketUrl: null },
+    { league: "1-division-kvinder", team: "23" /* Aarhus Håndbold Kvinder */, players: "kvinder", ticketUrl: null },
+  ],
 };
 
 /** Their halls, by the site's name for them. A home match may be moved out of town (København Håndbold's to Greve): one in any other hall is left out. */
@@ -23,6 +31,13 @@ const HALLS: Partial<Record<CityId, readonly { is: RegExp; venue: string; addres
   svendborg: [
     { is: /^arena svendborg/i, venue: "Arena Svendborg", address: "Ryttervej 70, 5700 Svendborg" },
     { is: /^phønix tag arena/i, venue: "Phønix Tag Arena", address: "Stærkærvej 1, 5884 Gudme" },
+  ],
+  aarhus: [
+    { is: /^djurslands bank arena/i, venue: "Djurslands Bank Arena", address: "Stadion Allé 70, 8000 Aarhus C" },
+    { is: /^atletion stadionhal/i, venue: "Stadionhallen", address: "Stadion Allé 70, 8000 Aarhus C" },
+    { is: /^skæringhallen/i, venue: "Skæringhallen", address: "Skæring Skolevej 200, 8250 Egå" },
+    { is: /^vibyhallen/i, venue: "Vibyhallen", address: "Skanderborgvej 224, 8260 Viby J" },
+    { is: /^vejlby-risskov hallen/i, venue: "Vejlby-Risskov Hallen", address: "Vejlby Centervej 51, 8240 Risskov" },
   ],
 };
 

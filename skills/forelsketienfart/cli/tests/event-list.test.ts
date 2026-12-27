@@ -104,6 +104,9 @@ describe("event list", () => {
     const { out, calls } = await run(shop([product()]), { ...JANUARY, city: "kbh" });
     expect(new URL(calls[0]!.url).pathname).toBe("/collections/events-kobenhavn.oembed");
     expect(out.events.map((e: any) => e.area)).toEqual(["kbh"]);
+    const aarhus = await run(shop([product({ title: "12. januar 2031: Speeddating 30-40 år (Aarhus)" })]), { ...JANUARY, city: "aarhus" });
+    expect(new URL(aarhus.calls[0]!.url).pathname).toBe("/collections/speeddating-aarhus.oembed");
+    expect(aarhus.out.events).toMatchObject([{ title: "Speeddating 30-40 år (Aarhus)", date: "2031-01-12", time: "18:50", area: "aarhus" }]);
     expect((eventList.args as any).safeParse({ city: "svendborg" }).success).toBe(false);
   });
 

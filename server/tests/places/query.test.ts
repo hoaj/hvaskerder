@@ -12,7 +12,7 @@ describe("addressQuery: the street and the number, however the address is writte
     ["a:gammel kongevej 29", ["Gl. Kongevej 29, København V", "Det Ny Teater, Gammel Kongevej 29, 1610 København V"]],
     ["a:store kongensgade 75b", ["St. Kongensgade 75B, København K", "St Kongensgade 75 B, 5., København K", "Store Kongensgade 75B"]],
     ["a:nørregade 39", ["Nørregade 39 2., København K", "Nørregade 39, København K"]],
-    ["a:charlotte ammundsens plads 3", ["Charlotte Ammundsens Pl. 3, 1359 København", "Charlotte Ammundsens Plads 3, 1359 København K"]],
+    ["a:charlotte ammundsens plads 3", ["Charlotte Ammundsens Pl. 3, 1359 København", "Charlotte Ammundsens Pl 3, 1359 København", "Charlotte Ammundsens Plads 3, 1359 København K"]],
     ["a:frode jakobsens plads 4", ["Frode Jakobsens Plads 4 / Jernbane Allé 38, Vanløse"]],
     ["a:dag hammarskjölds allé 30", ["Dag Hammarskjölds Alle 30, København Ø", "Dag Hammarskjölds Allé 30, København Ø"]],
     ["a:vermundsgade 40a", ["Vermundsgade 40A + B, 1. sal, 2100", "Vermundsgade 40A+B, 2100"]],

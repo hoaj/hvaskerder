@@ -23,7 +23,7 @@ const SHORT: [RegExp, string][] = [
   [/(?<!\p{L})[Ss](?:k|c)t\.?(?=\s)/gu, "Sankt"],
   [/(?<!\p{L})St\.?(?=\s(?:Kongensgade|Kannikestræde|Strandstræde|Regnegade|Søndervoldstræde))/gu, "Store"],
   [/(?<!\p{L})St\.(?=\s\p{Lu})/gu, "Sankt"],
-  [/(?<!\p{L})[Pp]l\.(?=\s*\d|\s*$|,)/gu, "Plads"],
+  [/(?<!\p{L})[Pp]l\.?(?=\s*\d|\s*$|,)/gu, "Plads"],
   [/(?<=\p{L}\s)Alle(?=\s+\d|\s*$|,)/gu, "Allé"],
   [/(?<!\p{L})[Kk]bh\.?(?!\p{L})/gu, "København"],
   [/(?<!\p{L})Ole Rømersvej(?!\p{L})/gu, "Ole Rømers Vej"],

@@ -5,8 +5,9 @@ import type { CityId } from "../../../../cities";
  * The studios this CLI reads in each city: saunas that book their gus through YOGO and sell a single ticket for it.
  * `client` is the studio's id at YOGO (its app at https://<app>.yogo.dk); each place is in the city. A studio
  * with saunas at several addresses is listed once per address, next to each other; `skips` leaves out what is in another room.
+ * `ticket` is the name of its single ticket when that reads as one of the special ones (SPECIAL).
  */
-export type Studio = { client: string; app: string; venue: string; address: string; url: string; skips?: (room: string) => boolean };
+export type Studio = { client: string; app: string; venue: string; address: string; url: string; skips?: (room: string, title: string) => boolean; ticket?: RegExp };
 export const STUDIOS: Partial<Record<CityId, readonly Studio[]>> = {
   kbh: [
     {
@@ -32,11 +33,18 @@ export const STUDIOS: Partial<Record<CityId, readonly Studio[]>> = {
   svendborg: [
     { client: "1264", app: "oesauna", venue: "Ø Sauna", address: "Østre Havnevej 16, 5700 Svendborg", url: "https://oesauna.dk" },
   ],
+  aarhus: [
+    // Its sauna at Godsbanen, not those in Odense, Silkeborg and Randers. "1 klip - Aarhus" is one session for anyone.
+    { client: "852", app: "valbona", venue: "La Sauna", address: "Kjeld Tolstrups Gade 108, 8000 Aarhus C", url: "https://lasauna.dk/lokationer/aarhus", skips: (room) => !/^godsbanen/i.test(room), ticket: /^1 klip - aarhus\s*$/i },
+    // The sauna in its garden in Højbjerg. Not its yoga, reformer and fitness classes, there and in its other studios.
+    { client: "54", app: "yostudios", venue: "YO Studios Højbjerg", address: "Oddervej 157, 8270 Højbjerg", url: "https://www.yostudios.dk/en/hoejbjerg", skips: (room, title) => !/solterrasse/i.test(room) || !/gus/i.test(title) },
+  ],
 };
 /** The studios as the answer's source names them. */
 const NAMES: Partial<Record<CityId, string>> = {
   kbh: "Butchers Heat, Sidste Mole, Hitaya Sauna, Innercise, Sauna Yard, Sauna Club Sydhavn and Analog Sauna",
   svendborg: "Ø Sauna",
+  aarhus: "La Sauna and YO Studios Højbjerg",
 };
 export const bookingUrl = (s: Studio) => `https://${s.app}.yogo.dk/frontend/index.html#/schedule`;
 
@@ -103,10 +111,11 @@ const SPECIAL = /(?<!\p{L})(?:klip|medlem|member|gavekort|gift ?card|offer|tilbu
  * (a summer ticket is not, in December). A class type no such ticket covers is booked with a membership or a punch card
  * only, and is no row.
  */
-export function ticketPrices(passes: readonly PassType[], date: string): Map<number, number[]> {
+export function ticketPrices(passes: readonly PassType[], date: string, ticket?: RegExp): Map<number, number[]> {
   const prices = new Map<number, number[]>();
   for (const p of passes) {
-    if (p.archived || p.pass_type !== "fixed_count" || p.number_of_classes !== 1 || !(typeof p.price === "number" && p.price > 0) || SPECIAL.test(p.name ?? "")) continue;
+    if (p.archived || p.pass_type !== "fixed_count" || p.number_of_classes !== 1 || !(typeof p.price === "number" && p.price > 0)) continue;
+    if (SPECIAL.test(p.name ?? "") && !ticket?.test(p.name ?? "")) continue;
     if (p.latest_valid_until_date && p.latest_valid_until_date < date) continue;
     for (const t of p.class_types ?? []) prices.set(t.id, [...(prices.get(t.id) ?? []), p.price]);
   }
@@ -120,8 +129,8 @@ export function toRow(studio: Studio, city: CityId, c: Class, passes: readonly P
   if (!title || !isRealDate(c.date) || !time) return "unreadable";
   if (c.archived || c.studio_attendance_enabled === false) return null;
   if (c.seats <= 0 || PRIVATE.test(`${title} ${c.subtitle ?? ""}`)) return null;
-  if (studio.skips?.(c.room?.name ?? "")) return null;
-  const prices = [...new Set(ticketPrices(passes, c.date).get(c.class_type_id) ?? [])].sort((a, b) => a - b);
+  if (studio.skips?.(c.room?.name ?? "", title)) return null;
+  const prices = [...new Set(ticketPrices(passes, c.date, studio.ticket).get(c.class_type_id) ?? [])].sort((a, b) => a - b);
   if (!c.free && prices.length === 0) return null;
   const free = c.free === true;
   const priceDKK = free ? 0 : prices[0]!;

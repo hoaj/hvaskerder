@@ -83,6 +83,14 @@ describe("Copenhagen", () => {
     expect(await of("svendborg")).toEqual([["2-2030-12-07", "5771", "svendborg"], ["4-2030-12-07", null, "svendborg"]]);
     expect(await of()).toEqual([["1-2030-12-07", "2100", "kbh"]]);
   });
+  test("Aarhus: by postcode, the site's region Aarhus or a name, not a street called after it", () => {
+    const inAarhus = (venue: string, address: string, title: string, categories: string[], zip: string | null = null) => isIn("aarhus", venue, address, title, categories, marketPostcode(venue, address, zip, null));
+    expect(inAarhus("Loppehuset", "Søren Nymarksvej 6L", "Loppemarked", ["Midtjylland"], "8270")).toBe(true);
+    expect(inAarhus("Hallen", "Storringvej 47", "Loppemarked ved Aarhus", ["Aarhus"], "8464")).toBe(false);
+    expect(inAarhus("Hallen", "Hallen", "Loppemarked", ["Aarhus", "Midtjylland"])).toBe(true);
+    expect(inAarhus("Godsbanen", "Godsbanen", "Loppemarked på Godsbanen i Århus", ["Midtjylland"])).toBe(true);
+    expect(inAarhus("Arena Randers", "Århusvej 12", "Loppemarked i Randers", ["Midtjylland"])).toBe(false);
+  });
   test("a market whose description puts it outside Copenhagen is no row", () => {
     expect(toRows(entry({ venue: { venue: "Kometen", address: "Kometen" }, description: "<p>Kometen, Hvidovrevej 280, 2650 Hvidovre</p>" }))).toEqual([]);
   });
