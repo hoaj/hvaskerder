@@ -1,4 +1,4 @@
-// Pure helpers that turn a saunagus in DGI Byen's Halbooking list into the command's row.
+// Pure helpers that turn a saunagus in DGI Byen's Halbooking list into the command's row, and pick the period's rows.
 
 export const VENUE = "DGI Byen";
 export const ADDRESS = "Tietgensgade 65, 1704 København V";
@@ -34,6 +34,13 @@ export type Row = {
   url: string;
   ticketUrl: string | null;
   description: string | null;
+  // only an event of DGI Byen's own calendar (lib/calendar.ts) has these
+  /** The calendar's word for the kind of event: Event, Camp, Foredrag. */
+  category?: string;
+  /** The calendar's words for who it is for: Alle, Voksne, For større børn og unge. */
+  audience?: string[];
+  priceMaxDKK?: number;
+  ageFrom?: number | null;
 };
 
 export function isRealDate(s: string): boolean {
@@ -129,12 +136,20 @@ export function moreQuery(href: Text): Record<(typeof MORE_KEYS)[number], string
 
 export type Selection = { today: string; from: string; to: string; query?: string; includeCancelled: boolean; limit: number };
 
-/** The period's rows from the pages read, and whether they are all of it (`stopped`: a next page was left unread). */
-export function selectEvents(holds: readonly Hold[], sel: Selection & { stopped: boolean }) {
+/**
+ * The period's rows from the pages read and the calendar's (`null` for an event of it that could not be read), and whether
+ * they are all of it (`stopped`: a next page was left unread).
+ */
+export function selectEvents(holds: readonly Hold[], calendar: readonly (Row | null)[], sel: Selection & { stopped: boolean }) {
   const words = fold(sel.query ?? "").split(/\s+/).filter(Boolean);
   const seen = new Set<string>();
   const rows: Row[] = [];
   let unreadable = 0;
+  const add = (row: Row) => {
+    if (row.date < sel.from || row.date > sel.to) return;
+    if (row.cancelled && !sel.includeCancelled) return;
+    if (words.every((w) => fold(`${row.title} ${row.description ?? ""}`).includes(w))) rows.push(row);
+  };
   for (const hold of holds) {
     // what is no saunagus is not this category's, and what needs a membership is not for hvaskerder
     if (!isSaunagus(hold) || (hold.lines ?? []).some((l) => MEMBERS_ONLY.test(l))) continue;
@@ -148,16 +163,18 @@ export function selectEvents(holds: readonly Hold[], sel: Selection & { stopped:
     // the next page starts again on the day the last one ended
     if (seen.has(row.id)) continue;
     seen.add(row.id);
-    if (row.date < sel.from || row.date > sel.to) continue;
-    if (row.cancelled && !sel.includeCancelled) continue;
-    if (!words.every((w) => fold(`${row.title} ${row.description ?? ""}`).includes(w))) continue;
-    rows.push(row);
+    add(row);
+  }
+  for (const row of calendar) {
+    if (!row) unreadable++;
+    // one booked as a hold of the list is there already, whatever the calendar calls it
+    else if (!seen.has(/[?&]hold=(\d+)/.exec(row.ticketUrl ?? "")?.[1] ?? "")) add(row);
   }
   rows.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`) || a.id.localeCompare(b.id));
   return {
-    source: "DGI Byen, Saunahuset i Vandkulturhuset (dgi-byen.halbooking.dk)",
+    source: "DGI Byen (dgi-byen.halbooking.dk, www.dgibyen.dk)",
     total: rows.length,
-    // The list starts with what has not ended yet, so today's earlier holds are gone from it.
+    // The list starts with what has not ended yet, so today's earlier holds are gone from it. The calendar is one page.
     complete: sel.from > sel.today && !sel.stopped && unreadable === 0 && rows.length <= sel.limit,
     unreadable,
     events: rows.slice(0, sel.limit),
