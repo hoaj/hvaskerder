@@ -212,7 +212,7 @@ export function choiceFrom(params: URLSearchParams, today: string): Choice | nul
 /** In the order of the chips. The page has its words, not the server's module. */
 export const KINDS = (): Category[] => Object.keys(t.categories) as Category[];
 /** Each category's colour, light and dark (style.css). */
-export const COLORS = Object.fromEntries((["koncert", "klub", "scene", "kunst", "marked", "mad", "workshop", "wellness", "sport", "spil", "leg", "andet"] satisfies Category[]).map((c) => [c, `var(--${c})`])) as Record<Category, string>;
+export const COLORS = Object.fromEntries((["koncert", "klub", "scene", "film", "kunst", "marked", "mad", "workshop", "wellness", "sport", "spil", "leg", "andet"] satisfies Category[]).map((c) => [c, `var(--${c})`])) as Record<Category, string>;
 /** A category's kinds, in the order of their chips. */
 export const SUBS = (c: Category): string[] => Object.keys(t.subcategories[c] ?? {});
 /** "scene/comedy": a kind in the filters. */

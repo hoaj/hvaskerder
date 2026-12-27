@@ -772,7 +772,7 @@ function kindNodes(waiting: boolean): HTMLElement[] {
   return KINDS().map((c) => {
     const { whole, some } = kindChosen(filters, c);
     const k = some ? t.someOf(some, SUBS(c).length) : only({ kinds: [c] });
-    return h("button", { type: "button", class: "chip", "data-kind": c, "data-key": `kind-${c}`, "aria-pressed": whole ? "true" : some ? "mixed" : "false", "aria-label": `${t.categories[c]}${k && `, ${k}`}`, style: `--c:${COLORS[c]}`, click: () => openField(c) }, dot(COLORS[c]), t.kindShort[c], h("small", {}, k));
+    return h("button", { type: "button", class: "chip", "data-kind": c, "data-key": `kind-${c}`, "aria-pressed": whole ? "true" : some ? "mixed" : "false", "aria-label": `${t.categories[c]}${k && `, ${k}`}`, style: `--c:${COLORS[c]}`, click: () => (SUBS(c).length ? openField(c) : setFilters(toggleWhole(filters, c))) }, dot(COLORS[c]), t.kindShort[c], h("small", {}, k));
   });
 }
 /** The overview: how many there are and of what, and each flag and kind with how many it would show. */
