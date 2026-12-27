@@ -1,6 +1,7 @@
 // The site this CLI skill wraps. Public, no sign-in.
 // DGI Byen's own site (www.dgibyen.dk) describes the saunagus and links "Book her" to its booking system on
-// Halbooking, whose server-rendered list holds every dated saunagus: so the origin is Halbooking.
+// Halbooking, whose server-rendered list holds every dated saunagus: so the origin is Halbooking. The house's other
+// events are in the calendar on its own site, which operations/listCalendar.ts reads there (its `host`).
 import { defineSite, type Auth } from "./runtime/site";
 
 const WRITES = "Booking a saunagus, joining a waiting list, signing in or creating an account is the user's own, on the site";
@@ -33,6 +34,7 @@ export default defineSite({
     { method: "DELETE", path: "/*", why: WRITES },
     { path: "/newlook/proc_side.asp*", why: "Halbooking's robots.txt disallows it" },
     { path: "/newlook/proc_kvittering.asp*", why: "Halbooking's robots.txt disallows it, and it is a booking's receipt" },
+    { path: "/cdn-cgi/*", why: "www.dgibyen.dk's robots.txt disallows it" },
   ],
   accounts: async () => [],
 });

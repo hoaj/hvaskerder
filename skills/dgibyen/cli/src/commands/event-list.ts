@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { defineCommand, inputFailure } from "../runtime/command";
+import listCalendar from "../operations/listCalendar";
 import listHolds from "../operations/listHolds";
+import { rowsOf } from "../lib/calendar";
 import { SAUNAGUS, dateOf, isRealDate, moreQuery, selectEvents, type Hold } from "../lib/events";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "use YYYY-MM-DD").refine(isRealDate, "no such date");
@@ -28,20 +30,25 @@ const row = z.object({
   url: z.string().min(1),
   ticketUrl: z.string().nullable(),
   description: z.string().nullable(),
+  // an event of the calendar
+  category: z.string().min(1).optional(),
+  audience: z.array(z.string()).optional(),
+  priceMaxDKK: z.number().optional(),
+  ageFrom: z.number().nullable().optional(),
 });
 
 export default defineCommand({
   name: "event list",
   summary:
-    "Saunagus at DGI Byen's Saunahuset in Vandkulturhuset (Tietgensgade 65, Copenhagen V) on a day or period, soonest first: the regular 40, 60 and 80 minute classes and the themed saunagus events, each with start, end, gusmester, drop-in price and whether it is full; booking is on the site",
+    "What is on at DGI Byen (Tietgensgade 65, Copenhagen V) on a day or period, soonest first: every saunagus in Vandkulturhuset's Saunahuset (the regular 40, 60 and 80 minute classes and the themed ones, with gusmester), and the events of the house's own calendar (Swim by Night, VandDisco, talks, a yoga day, children's camps), each with start, end, price and whether it is full; booking is on the site",
   args: z.object({
-    from: isoDate.optional().describe("first date a saunagus is on, YYYY-MM-DD (default: today)"),
-    to: isoDate.optional().describe("last date a saunagus is on, YYYY-MM-DD (default: the same as --from)"),
-    query: z.string().optional().describe("words that must all be in the title, the place or the gusmester's name (any case, accents ignored)"),
-    includeCancelled: z.boolean().default(false).describe("also holds the list marks as cancelled"),
+    from: isoDate.optional().describe("first date, YYYY-MM-DD (default: today)"),
+    to: isoDate.optional().describe("last date, YYYY-MM-DD (default: the same as --from)"),
+    query: z.string().optional().describe("words that must all be in the title or the text, for a saunagus the place and the gusmester's name (any case, accents ignored)"),
+    includeCancelled: z.boolean().default(false).describe("also what is marked as cancelled"),
     limit: z.coerce.number().int().min(1).max(300).default(40).describe("most events to return (default 40)"),
   }),
-  uses: [listHolds],
+  uses: [listHolds, listCalendar],
   output: z.object({ events: z.array(row), complete: z.boolean(), unreadable: z.number() }),
   run: async (args, { call }) => {
     const now = today();
@@ -66,6 +73,8 @@ export default defineCommand({
       }
       page = await call(listHolds, { kategori: SAUNAGUS, ...next });
     }
-    return selectEvents(holds, { today: now, from, to, query: args.query, includeCancelled: args.includeCancelled, limit: args.limit, stopped });
+    // Either host failing ends the run: without the other's events, the answer would look like a period with fewer of them.
+    const { events } = await call(listCalendar, {});
+    return selectEvents(holds, rowsOf(events, from, to), { today: now, from, to, query: args.query, includeCancelled: args.includeCancelled, limit: args.limit, stopped });
   },
 });

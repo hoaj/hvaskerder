@@ -2,7 +2,10 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { Client } from "../src/runtime/call";
 import { Failure } from "../src/runtime/envelope";
 import eventList from "../src/commands/event-list";
+import { ageIn, dayOf, priceIn, readCalendar, spanOf } from "../src/lib/calendar";
 import { dateOf, hoursOf, moreQuery, priceOf } from "../src/lib/events";
+import listCalendar from "../src/operations/listCalendar";
+import listHolds from "../src/operations/listHolds";
 import site from "../src/site";
 import { fakeFetch, makeDeps, tempHome } from "./helpers";
 
@@ -12,6 +15,7 @@ afterEach(() => home.cleanup());
 
 const UA = "hvaskerder (+https://github.com/hoaj/hvaskerder)";
 const LIST = "https://dgi-byen.halbooking.dk/newlook/proc_liste.asp";
+const CALENDAR = "https://www.dgibyen.dk/da/dgi-byens-kalender";
 const MORE = "proc_liste.asp?liste=liste1&amp;dato=02-01-2031&amp;forrigetype=230&amp;seson=0&amp;scroll=0";
 
 type H = { id?: number | string; title?: string; date?: string; hours?: string; place?: string; who?: string | null; status?: string; price?: string | null };
@@ -41,14 +45,38 @@ const page = (holds: string[], more: string | null = null) =>
 <table class='table liste'><tbody class='infinite-container waypoint'><tr class='infinite-item row-divider'><td colspan='5'><span class='white strong'>Søndag 22. december 2030</span></td></tr>
 ${holds.join("\n")}</tbody></table>${more ? `<a class='infinite-more-link hidden-print' href='${more}'></a>` : ""}</body></html>`;
 
+type E = { id?: string; slug?: string; tag?: string; group?: string; prices?: Record<string, unknown>[]; link?: { url?: string; title?: string }[]; text?: string } & Record<string, unknown>;
+// One event as the calendar's data holds it.
+const event = ({ id = "e1", slug = "planted-aften", tag = "Event", group = "Voksne", prices = [{ label: "pr. deltager", price: "110" }], link = [{ url: "https://dgi-byen.halbooking.dk/proc_formular.asp?formular=1" }], text = "<p>Planted &amp; tekst.</p>", ...over }: E = {}) => ({
+  contentType: "eventDetailsPage",
+  route: { path: `/da/dgi-byens-kalender/${slug}`, queryString: null },
+  id,
+  properties: {
+    title: "Planted Aften ", dateText: "20. december", sortingDate: "2030-12-20T00:00:00", displayDate: "2030-12-20T00:00:00", timeSpan: "18:40-20:30",
+    subjectTag: [{ contentType: "subjectTag", name: tag }], targetGroup: [{ contentType: "targetGroupTag", name: group }],
+    prices: { items: prices.map((p) => ({ content: { contentType: "priceItem", properties: { prefix: null, text: null, minPrice: null, maxPrice: null, description: null, ...p } }, settings: null })) },
+    link, locationName: "DGI Byen, Vandkulturhuset", locationStreet: "Tietgensgade 65", locationPostalCode: "1704", locationCity: "København V",
+    description: "Planted kort tekst.", text: { markup: text, blocks: [] }, ...over,
+  },
+});
+/** The calendar's page: Next.js scripts whose joined text holds the events by month, cut in the middle of a word; `chunks` are its long texts. */
+const calendar = (events: unknown[], chunks = "") => {
+  const months: Record<string, unknown[]> = {};
+  for (const e of events as { properties: { sortingDate: string } }[]) (months[`${e.properties.sortingDate.slice(0, 7)}-01T00:00:00.000Z`] ??= []).push(e);
+  const flight = `1:"$Sreact.fragment"\n${chunks}3e:[["$","div",null,{"children":["$L40"]}],["$","$L42",null,{"title":"DGI Byens kalender","events":${JSON.stringify(months)},"locale":"da-DK"}],"$undefined"]\n40:["$","div",null,{}]\n`;
+  const at = flight.indexOf("Planted") + 3;
+  const push = (part: string) => `<script>self.__next_f.push(${JSON.stringify([1, part]).replace(/</g, "\\u003c")})</script>`;
+  return `<!DOCTYPE html><html><head><script>self.__next_f=self.__next_f||[]</script></head><body><ul></ul>${push(flight.slice(0, at))}${push(flight.slice(at))}</body></html>`;
+};
+
 const html = (body: string) => new Response(body, { headers: { "content-type": "text/html; charset=utf-8" } });
-/** The site: the pages in the order they are asked for. */
-const run = async (pages: string[] | string, args: Record<string, unknown>) => {
-  const list = Array.isArray(pages) ? pages : [pages];
-  const f = fakeFetch(() => html(list[f.calls.length - 1]!));
+/** The two hosts: the booking list's pages in the order they are asked for (`calls`), and the calendar's one page (`own`). */
+const run = async (pages: string[] | string, args: Record<string, unknown>, events: string | Response = calendar([])) => {
+  const list = [pages].flat();
+  const f = fakeFetch((r) => (r.url === CALENDAR ? (typeof events === "string" ? html(events) : events.clone()) : html(list.shift()!)));
   const c = new Client(site, makeDeps(f.fetch, home.dir).deps, { confirm: false });
   const out = (await eventList.run((eventList.args as any).parse(args), { call: (op, vars) => c.call(op, vars), session: { ids: {} }, note: () => {} })) as any;
-  return { out, calls: f.calls };
+  return { out, calls: f.calls.filter((c) => c.url !== CALENDAR), own: f.calls.filter((c) => c.url === CALENDAR) };
 };
 const failure = async (p: Promise<unknown>) => {
   try {
@@ -179,7 +207,165 @@ describe("event list", () => {
   });
 });
 
+describe("the calendar's events", () => {
+  const rows = async (events: unknown[], args: Record<string, unknown> = PERIOD) => (await run(page([]), args, calendar(events))).out;
+
+  test("reads an event into a row from the calendar's one page, with the honest user-agent and no cookie", async () => {
+    const { out, own } = await run(page([hold()]), PERIOD, calendar([event()]));
+    expect(own.map((c) => [c.method, c.url])).toEqual([["GET", CALENDAR]]);
+    expect(own[0]!.headers["user-agent"]).toBe(UA);
+    expect(own[0]!.headers.cookie).toBeUndefined();
+    expect(out).toMatchObject({ total: 2, complete: true, unreadable: 0 });
+    expect(out.events[0]).toEqual({
+      id: "e1",
+      title: "Planted Aften",
+      category: "Event",
+      audience: ["Voksne"],
+      date: "2030-12-20",
+      time: "18:40",
+      endTime: "20:30",
+      venue: "DGI Byen, Vandkulturhuset",
+      address: "Tietgensgade 65, 1704 København V",
+      area: "kbh",
+      priceDKK: 110,
+      free: false,
+      priceText: "110 kr.",
+      ageFrom: null,
+      soldOut: null,
+      cancelled: false,
+      url: "https://www.dgibyen.dk/da/dgi-byens-kalender/planted-aften",
+      ticketUrl: "https://dgi-byen.halbooking.dk/proc_formular.asp?formular=1",
+      description: "Planted kort tekst. Planted & tekst.",
+    });
+    // a saunagus has none of the calendar's own fields
+    expect(out.events[1]).toMatchObject({ id: "70001" });
+    expect(Object.keys(out.events[1])).not.toContain("category");
+  });
+
+  test("the booking list's session never goes to the calendar's host", async () => {
+    const f = fakeFetch((r) => html(r.url === CALENDAR ? calendar([]) : page([])));
+    const c = new Client(site, makeDeps(f.fetch, home.dir).deps, { session: { headers: { cookie: "planted=1" }, ids: {}, savedAt: new Date().toISOString() } });
+    await c.call(listHolds, { kategori: "508" });
+    await c.call(listCalendar, {});
+    expect(f.calls.map((r) => [new URL(r.url).host, r.headers.cookie ?? "none"])).toEqual([["dgi-byen.halbooking.dk", "planted=1"], ["www.dgibyen.dk", "none"]]);
+  });
+
+  test("only the period's; one of several days is on its first, with its days in the text; no place given is the house", async () => {
+    const camp = event({ id: "camp", tag: "Camp", group: "For større børn og unge", dateText: "19. - 21. december", sortingDate: "2030-12-19T00:00:00", displayDate: "2030-12-21T00:00:00", timeSpan: "09:00-16:00", locationName: "", locationStreet: null, locationPostalCode: null, locationCity: null, text: "<p>For børn i alderen 7-13 år</p>" });
+    const { events } = await rows([event(), camp, event({ id: "e3", dateText: "2. januar", sortingDate: "2031-01-02T00:00:00" })]);
+    expect(events.map((e: any) => [e.id, e.date])).toEqual([["camp", "2030-12-19"], ["e1", "2030-12-20"]]);
+    expect(events[0]).toMatchObject({ category: "Camp", time: "09:00", endTime: "16:00", ageFrom: 7, venue: "DGI Byen", address: "Tietgensgade 65, 1704 København V", description: "19. - 21. december. Planted kort tekst. For børn i alderen 7-13 år" });
+    expect((await rows([camp], { from: "2030-12-20", to: "2030-12-31" })).events).toEqual([]);
+  });
+
+  test("a long text is a chunk of its own, read by its bytes", async () => {
+    const long = "<p>Særlig aften på gulvet.</p>";
+    const { out } = await run(page([]), PERIOD, calendar([event({ text: "$4a" })], `4a:T${Buffer.byteLength(long).toString(16)},${long}4b:["$","p",null,{}]\n`));
+    expect(out.events).toMatchObject([{ description: "Planted kort tekst. Særlig aften på gulvet." }]);
+  });
+
+  test("left out: a saunagus, which the booking list has, a course, what is only for members or a trade", async () => {
+    const out = await rows([
+      event({ id: "1", title: "Nytårs saunagus - Planted", link: [{ url: "https://dgi-byen.halbooking.dk?hold=70009" }] }),
+      event({ id: "2", title: "Julegus" }),
+      event({ id: "3", tag: "Forløb" }),
+      event({ id: "4", text: "<p>Aftenen er kun for medlemmer.</p>" }),
+      event({ id: "5", title: "Planted Konference 2030" }),
+      event({ id: "6", text: "<p>En branchemesse for alle i faget.</p>" }),
+      // these stay: "august" is no gus, members only pay less, the house has a conference centre
+      event({ id: "7", title: "Planted fest i august", prices: [{ label: "Pris", price: "100", memberLabel: "DGI Byen medlemspris", memberPrice: "50" }] }),
+      event({ id: "8", text: "<p>Vi mødes i vores konferencehus. Medlemmer af klubben får rabat.</p>" }),
+    ]);
+    expect(out.events.map((e: any) => e.id).sort()).toEqual(["7", "8"]);
+    expect(out).toMatchObject({ complete: true, unreadable: 0 });
+  });
+
+  test("an event booked as a hold of the list is the list's, whatever the calendar calls it", async () => {
+    const same = event({ title: "Varme i mørket", link: [{ url: "https://dgi-byen.halbooking.dk?hold=70001" }] });
+    const { out } = await run(page([hold({ id: 70001 })]), PERIOD, calendar([same]));
+    expect(out.events.map((e: any) => e.id)).toEqual(["70001"]);
+    expect((await rows([same])).events).toHaveLength(1);
+  });
+
+  test("sold out and cancelled, in the title or under the price; a cancelled one only with --include-cancelled", async () => {
+    const events = [
+      event({ id: "1", title: "Planted Aften - UDSOLGT" }),
+      event({ id: "2", title: "(UDSOLGT) Planted om noget" }),
+      event({ id: "3", title: "UDSOLGT! Planted dag - for alle" }),
+      event({ id: "4", prices: [{ label: "", price: null, description: "UDSOLGT" }] }),
+      event({ id: "5", title: "AFLYST: Planted Aften" }),
+    ];
+    const out = await rows(events, { ...PERIOD, includeCancelled: true });
+    expect(out.events.map((e: any) => [e.id, e.title, e.soldOut, e.cancelled])).toEqual([
+      ["1", "Planted Aften", true, false],
+      ["2", "Planted om noget", true, false],
+      ["3", "Planted dag - for alle", true, false],
+      ["4", "Planted Aften", true, false],
+      ["5", "Planted Aften", null, true],
+    ]);
+    expect((await rows(events)).events).toHaveLength(4);
+  });
+
+  test("an event with no readable day makes the answer incomplete; an empty calendar is one; a page of another shape is Drift", async () => {
+    expect(await rows([event(), event({ id: "2", dateText: "Snart" })])).toMatchObject({ total: 1, unreadable: 1, complete: false });
+    // one whose data puts it outside the period says nothing about it
+    expect(await rows([event(), event({ id: "2", dateText: "Snart", sortingDate: "2031-05-01T00:00:00" })])).toMatchObject({ total: 1, unreadable: 0, complete: true });
+    expect(await rows([])).toMatchObject({ events: [], complete: true });
+    expect((await failure(rows([event({ dateText: "Snart" })]))).kind).toBe("drift");
+    expect((await failure(run(page([hold()]), PERIOD, "<html><body><p>Planted</p></body></html>"))).kind).toBe("drift");
+  });
+
+  test("a calendar that cannot be read fails the command, so its events do not look gone", async () => {
+    const e = await failure(run(page([hold()]), PERIOD, new Response("", { status: 404 })));
+    expect([e.kind, e.message]).toEqual(["drift", expect.stringContaining("GET /da/dgi-byens-kalender")]);
+    const down = await failure(run(page([hold()]), PERIOD, new Response("", { status: 503 })));
+    expect([down.kind, down.message]).toEqual(["network", "https://www.dgibyen.dk isn't responding (HTTP 503)."]);
+  });
+});
+
 describe("helpers", () => {
+  test("the calendar's days: the first one shown, in the year nearest to its data's own date", () => {
+    expect([
+      dayOf("22. januar", "2027-01-22T00:00:00"),
+      dayOf("15. - 17. februar", "2027-02-15T00:00:00"),
+      dayOf("28.februar - 1.marts", "2026-02-28T00:00:00"),
+      dayOf("7. maj til 11. juni", "2026-05-08T00:00:00"),
+      dayOf("11. oktober - Idrætshuset i DGI Byen", "2026-10-11T00:00:00"),
+      dayOf("1. januar", "2026-12-31T00:00:00"),
+      dayOf("Snart", "2026-12-31T00:00:00"),
+      dayOf("3. Oktober", null),
+    ]).toEqual([
+      { date: "2027-01-22", several: false },
+      { date: "2027-02-15", several: true },
+      { date: "2026-02-28", several: true },
+      { date: "2026-05-07", several: true },
+      { date: "2026-10-11", several: false },
+      { date: "2027-01-01", several: false },
+      null,
+      null,
+    ]);
+  });
+
+  test("the calendar's hours, as the site has written them", () => {
+    expect(["18:40-20:30", "19:00 - 21:00", "kl. 9-15", "11.00 - 13.00 ", "10 - 14 alle dage", "12-16, 10-15", "kl. 19.30", "Se program på linket", "3 timer"].map((s) => Object.values(spanOf(s)))).toEqual([
+      ["18:40", "20:30"], ["19:00", "21:00"], ["09:00", "15:00"], ["11:00", "13:00"], ["10:00", "14:00"], ["12:00", "16:00"], ["19:30", null], [null, null], [null, null],
+    ]);
+  });
+
+  test("the calendar's prices and ages", () => {
+    expect(priceIn([{ label: "Early bird", prefix: "Fra", minPrice: "325", maxPrice: "649" }])).toEqual({ priceDKK: 325, priceMaxDKK: 649, free: false, priceText: "325-649 kr." });
+    expect(priceIn([{ label: "Billetter", prefix: "Fra", price: "70" }])).toEqual({ priceDKK: 70, free: false, priceText: "Fra 70 kr." });
+    expect(priceIn([{ price: "Gratis" }])).toEqual({ priceDKK: 0, free: true, priceText: "Gratis" });
+    // the members' own price is not everybody's
+    expect(priceIn([{ label: "(ikke medlemmer)", price: "35 kr. for første person" }, { label: "Medlemmer af Planted", price: "Gratis" }])).toEqual({ priceDKK: null, free: null, priceText: "35 kr. for første person" });
+    expect(priceIn([])).toEqual({ priceDKK: null, free: null, priceText: null });
+    expect([ageIn(["For større børn og unge"], "for unge mellem 9-14 år"), ageIn(["Voksne"], "Aftenen er kun for personer over 20 år."), ageIn(["Alle"], "mellem 20-30 år siden")]).toEqual([9, 20, null]);
+  });
+
+  test("a page with no calendar in it is said to be changed", () => {
+    expect(readCalendar(["var a = 1"])).toStartWith("the calendar's events changed");
+  });
+
   test("dates, hours and the next-page link", () => {
     expect([dateOf("Man 28. dec 2026"), dateOf("Lør 2. jan 2027"), dateOf("Søn 30. feb 2030"), dateOf("28-12-2026"), dateOf(null)]).toEqual(["2026-12-28", "2027-01-02", null, null, null]);
     expect(hoursOf("14:45 - 15:45")).toEqual({ time: "14:45", endTime: "15:45" });
