@@ -489,7 +489,7 @@ function renderPop(): void {
       h("div", { class: "quick", role: "group", "aria-label": t.quick }, ...quick.map(([name, on, pick], i) => h("button", { type: "button", class: "flag", "data-key": `quick-${i}`, "aria-pressed": String(on), click: pick }, name))),
       h("div", { class: "days" },
         h("div", { class: "cal", role: "group", "aria-label": t.day }, ...weekdays().map((w) => h("span", { class: "wd", "aria-hidden": "true" }, w)), ...cells),
-        h("p", { class: `hint${pending ? " next" : ""}` }, pending ? t.pendingHint(dayLabel(pending, all.indexOf(pending), now)) : counts ? t.countHint : t.periodHint)),
+        h("p", { class: `hint${pending ? " next" : ""}` }, pending ? t.pendingHint(dayLabel(pending, all.indexOf(pending), now)) : t.periodHint)),
       h("div", { class: "times", role: "group", "aria-labelledby": "times-title" }, h("h3", { id: "times-title" }, t.timeRange),
         h("div", { class: "wholes" }, ...tiles().filter((s) => !PARTS.includes(s)).map(slotButton)),
         h("div", { class: "parts" }, ...PARTS.map(slotButton))),
