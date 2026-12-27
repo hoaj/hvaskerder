@@ -10,6 +10,7 @@
     "hvaskerder"
   ],
   "skills": [
+    "./skills/aarhusbarer",
     "./skills/absalon",
     "./skills/alberts",
     "./skills/amagerrecords",
