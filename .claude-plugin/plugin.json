@@ -11,11 +11,14 @@
     "hvaskerder"
   ],
   "skills": [
+    "./skills/aarhusklatreklub",
     "./skills/absalon",
+    "./skills/aeldresagen",
     "./skills/alberts",
     "./skills/amagerrecords",
     "./skills/aof",
     "./skills/aros",
+    "./skills/barer",
     "./skills/bartof",
     "./skills/basketligaen",
     "./skills/bellacenter",
@@ -40,6 +43,7 @@
     "./skills/dyremark",
     "./skills/empirebio",
     "./skills/facebook",
+    "./skills/faellesskabetshus",
     "./skills/femoeren",
     "./skills/ffi",
     "./skills/flexybox",
@@ -80,6 +84,7 @@
     "./skills/nationalmuseet",
     "./skills/nordatlantens",
     "./skills/nordhus",
+    "./skills/osalling",
     "./skills/paradisbio",
     "./skills/parken",
     "./skills/parkrun",
@@ -117,7 +122,9 @@
     "./skills/ungdomshuset",
     "./skills/vartov",
     "./skills/vega",
+    "./skills/vigirbyenpuls",
     "./skills/visitorservice",
+    "./skills/volleyligaen",
     "./skills/yogo"
   ]
 }

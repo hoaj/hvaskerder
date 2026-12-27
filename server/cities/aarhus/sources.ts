@@ -7,9 +7,11 @@
  * shows), Luma and Salsa Vida (their terms), parkrun (refuses our own user agent). CYKOM, SwingShoes, MATO and the tango
  * calendar have nothing here.
  */
+import aarhusklatreklub from "../../src/collect/sources/aarhusklatreklub";
 import alberts from "../../src/collect/sources/alberts";
 import aof from "../../src/collect/sources/aof";
 import aros from "../../src/collect/sources/aros";
+import barer from "../../src/collect/sources/barer";
 import basketligaen from "../../src/collect/sources/basketligaen";
 import bookspot from "../../src/collect/sources/bookspot";
 import danseparaplyen from "../../src/collect/sources/danseparaplyen";
@@ -28,7 +30,12 @@ import robertas from "../../src/collect/sources/robertas";
 import smagfoerst from "../../src/collect/sources/smagfoerst";
 import tanken from "../../src/collect/sources/tanken";
 import tophaandbold from "../../src/collect/sources/tophaandbold";
+import vigirbyenpuls from "../../src/collect/sources/vigirbyenpuls";
+import volleyligaen from "../../src/collect/sources/volleyligaen";
 import yogo from "../../src/collect/sources/yogo";
+import faellesskabetshus from "../../src/collect/sources/faellesskabetshus";
+import osalling from "../../src/collect/sources/osalling";
+import aeldresagen from "../../src/collect/sources/aeldresagen";
 
 const ALL = {
   // venues and organisers
@@ -38,6 +45,7 @@ const ALL = {
   robertas,
   alberts,
   tanken,
+  barer,
   yogo,
   bookspot,
   flexybox,
@@ -45,9 +53,15 @@ const ALL = {
   forelsketienfart,
   tophaandbold,
   basketligaen,
+  volleyligaen,
+  vigirbyenpuls,
+  aarhusklatreklub,
   kjaersommerfeldt,
   smagfoerst,
   folkeuni,
+  faellesskabetshus,
+  osalling,
+  aeldresagen,
   facebook,
   // calendars
   danseparaplyen,

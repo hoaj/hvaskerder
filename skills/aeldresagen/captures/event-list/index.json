@@ -1,0 +1,39 @@
+{
+  "task": "event-list",
+  "startPath": "/lokalafdelinger/egebjerg/aktiviteter-og-kurser",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /lokalafdelinger/egebjerg/aktiviteter-og-kurser",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "www.aeldresagen.dk",
+      "path": "/lokalafdelinger/egebjerg/aktiviteter-og-kurser",
+      "file": "GET-lokalafdelinger-egebjerg-aktiviteter-og-kurser.shape.json",
+      "pages": [
+        "/lokalafdelinger/egebjerg/aktiviteter-og-kurser"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /aktiviteter-og-kurser/kommune/aarhus/aarhus/:id",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "www.aeldresagen.dk",
+      "path": "/aktiviteter-og-kurser/kommune/aarhus/aarhus/:id",
+      "file": "GET-aktiviteter-og-kurser-kommune-aarhus-aarhus-id.shape.json",
+      "pages": [
+        "/aktiviteter-og-kurser/kommune/aarhus/aarhus/:id"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}

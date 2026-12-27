@@ -61,6 +61,7 @@ import cafeen from "../../src/collect/sources/cafeen";
 import quizforliv from "../../src/collect/sources/quizforliv";
 import kappabar from "../../src/collect/sources/kappabar";
 import theglobe from "../../src/collect/sources/theglobe";
+import barer from "../../src/collect/sources/barer";
 import tanken from "../../src/collect/sources/tanken";
 import dac from "../../src/collect/sources/dac";
 import designmuseum from "../../src/collect/sources/designmuseum";
@@ -69,6 +70,7 @@ import vartov from "../../src/collect/sources/vartov";
 import empirebio from "../../src/collect/sources/empirebio";
 import tophaandbold from "../../src/collect/sources/tophaandbold";
 import basketligaen from "../../src/collect/sources/basketligaen";
+import volleyligaen from "../../src/collect/sources/volleyligaen";
 import kbhallen from "../../src/collect/sources/kbhallen";
 import facebook from "../../src/collect/sources/facebook";
 import billetto from "../../src/collect/sources/billetto";
@@ -86,6 +88,7 @@ import loppemarkeder from "../../src/collect/sources/loppemarkeder";
 import aof from "../../src/collect/sources/aof";
 import gloria from "../../src/collect/sources/gloria";
 import grandteatret from "../../src/collect/sources/grandteatret";
+import paradisbio from "../../src/collect/sources/paradisbio";
 import mato from "../../src/collect/sources/mato";
 import polomaps from "../../src/collect/sources/polomaps";
 import bookspot from "../../src/collect/sources/bookspot";
@@ -95,6 +98,7 @@ import davidssamling from "../../src/collect/sources/davidssamling";
 import hirschsprung from "../../src/collect/sources/hirschsprung";
 import kbhfolkeuni from "../../src/collect/sources/kbhfolkeuni";
 import kongeligesamling from "../../src/collect/sources/kongeligesamling";
+import aeldresagen from "../../src/collect/sources/aeldresagen";
 
 const ALL = {
   // venues and organisers
@@ -158,6 +162,7 @@ const ALL = {
   kappabar,
   theglobe,
   tanken,
+  barer,
   dac,
   designmuseum,
   nordatlantens,
@@ -167,12 +172,15 @@ const ALL = {
   kongeligesamling,
   davidssamling,
   hirschsprung,
+  aeldresagen,
   empirebio,
   tophaandbold,
   basketligaen,
+  volleyligaen,
   kbhallen,
   gloria,
   grandteatret,
+  paradisbio,
   // the ticket sellers, and Facebook
   facebook,
   billetto,

@@ -2,6 +2,7 @@ import type { City } from "../city";
 import areasSimple from "./areas-simple.geojson" with { type: "json" };
 import border from "./border.geojson" with { type: "json" };
 import areas from "./areas.geojson" with { type: "json" };
+import facebookEvents from "./facebook-events.json";
 import facebookPages from "./facebook-pages.json";
 import map from "./map.json";
 import places from "./places.json";
@@ -16,6 +17,7 @@ const KBH: City = {
   id: "kbh",
   sources,
   facebookPages,
+  facebookEvents,
   words: {
     da: { short: "kbh", name: "København", at: "i København", around: "i København og på Frederiksberg", credit: "Bydele: Københavns Kommune (CC BY) · Kommunegrænse: Klimadatastyrelsen, DAGI (CC BY 4.0)" },
     en: { short: "kbh", name: "Copenhagen", at: "in Copenhagen", around: "in Copenhagen and Frederiksberg", credit: "Districts: City of Copenhagen (CC BY) · Municipal border: Klimadatastyrelsen, DAGI (CC BY 4.0)" },

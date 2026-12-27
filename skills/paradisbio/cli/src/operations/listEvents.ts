@@ -46,7 +46,7 @@ export default defineOperation({
   variables: z.object({}),
   response: z.object({ films: z.array(film) }).superRefine((page, ctx) => {
     // Films none of which can be read are a changed layout.
-    if (page.films.length > 0 && !page.films.some((f) => toRows(f) !== null)) {
+    if (page.films.length > 0 && !page.films.some((f) => toRows(f, "aarhus") !== null)) {
       ctx.addIssue({ code: "custom", path: ["films"], message: "no film on the events page has a title, a date and a start" });
     }
   }),
