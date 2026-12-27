@@ -385,7 +385,7 @@ test("a report of a bug or a missing event is GitHub's form for a new issue, wit
   const url = new URL(anyReportUrl(HOST, DAY, ["I dag, aften", "Koncert", "Østerbro +1"]));
   expect(url.origin + url.pathname).toBe("https://github.com/hoaj/hvaskerder/issues/new");
   expect([url.searchParams.get("title"), url.searchParams.get("labels")]).toEqual(["Fejl eller manglende begivenhed: ", "event-report"]);
-  expect(url.searchParams.get("body")).toBe([FROM, "", "**Hvad er galt, eller hvad mangler?**", "", "**Begivenheden, hvis det gælder en (navn, dag, sted, link):**", "", "---", "Set på siden: 2026-12-05 · I dag, aften · Koncert · Østerbro +1"].join("\n"));
+  expect(url.searchParams.get("body")).toBe(["**Hvad er galt, eller hvad mangler?**", "", "**Begivenheden, hvis det gælder en (navn, dag, sted, link):**", "", "---", "Set på siden: København (kbh.hvaskerder.dk) · 2026-12-05 · I dag, aften · Koncert · Østerbro +1"].join("\n"));
 });
 
 test("a report is GitHub's form for a new issue, filled in, with its label", () => {
