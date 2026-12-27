@@ -210,6 +210,15 @@ describe("event list", () => {
     }
   });
 
+  test("a bar whose site refuses the request or sends it elsewhere has not dropped its nights: not whole, so the website keeps them", async () => {
+    for (const answer of [403, 401, 418, () => new Response(null, { status: 302, headers: { location: "https://elsewhere.test/" } })]) {
+      const { out } = await run(WEEK, { willis: answer });
+      expect(of(out, "Willi's")).toEqual([]);
+      expect(out).toMatchObject({ complete: false, unreadable: 3, notRead: [{ venue: "Willi's", why: "the site refused the request or sent it elsewhere" }] });
+    }
+    expect((await run(WEEK, { willis: 410 })).out).toMatchObject({ complete: true, notRead: [{ venue: "Willi's", why: "the page has changed" }] });
+  });
+
   test("a page that states none of its nights is a changed one; when no page can be read, the command fails", async () => {
     const { out } = await run(WEEK, { boulevarden: page("Velkommen") });
     expect(out).toMatchObject({ complete: true, unreadable: 5, notRead: [{ venue: "Boulevarden", why: "the page has changed" }] });
@@ -317,7 +326,15 @@ test("the days a page says it is closed, in the ways bars write them", () => {
   expect(read("Lukket:", "24/12")).toBe("2026-12-24");
   expect(read("Quizzen er på juleferie 23/12 - 3/1")).toBe("2026-12-23/2027-01-03");
   expect(read("Lukket fra 22. december til 4. januar, åbner igen 5. januar")).toBe("2026-12-22/2027-01-04");
+  // weekdays before the days, and "between": the days inside the period too, not its two ends alone
+  expect(read("Vi holder lukket fra mandag d. 21. december til og med søndag d. 3. januar")).toBe("2026-12-21/2027-01-03");
+  expect(read("Lukket torsdag d. 24/12 - lørdag d. 2/1")).toBe("2026-12-24/2027-01-02");
+  expect(read("Lukket mellem d. 23. december og d. 4. januar")).toBe("2026-12-23/2027-01-04");
+  expect(read("Lukket torsdag d. 24., fredag d. 25. og lørdag d. 26. december")).toBe("2026-12-24 2026-12-25 2026-12-26");
+  expect(read("OBS: Ingen pub-quiz mandag d. 4. januar")).toBe("2027-01-04");
   // an ordinary week, a private party, a holiday that is left out anyway
-  for (const usual of [["Søndag: LUKKET"], ["Søndag:", "Lukket"], ["Lukket selskab? Skriv til os"], ["Juleaften: lukket"], ["Køkkenet lukker 21"]]) expect(read(...usual)).toBe("");
-  for (const odd of ["Vi holder lukket i uge 29", "Lukket fra d. 22. december", "Lukket t.o.m. 10. januar", "Julelukket fra 22. december og åbner igen 5. januar", "Vi er lukket, men åbner 5. januar", "Quizzen holder sommerferie", "Lukket 30. februar"]) expect([odd, read(odd)]).toEqual([odd, "unclear"]);
+  for (const usual of [["Søndag: LUKKET"], ["Søndag:", "Lukket"], ["Lukket selskab? Skriv til os"], ["Juleaften: lukket"], ["Juleaften: åbent til kl. 14, juledag lukket"], ["Køkkenet lukker 21"], ["Det er ikke udelukket, at du vinder"]]) expect(read(...usual)).toBe("");
+  for (const odd of ["Vi holder lukket i uge 29", "Lukket fra d. 22. december", "Lukket t.o.m. 10. januar", "Julelukket fra 22. december og åbner igen 5. januar", "Vi er lukket, men åbner 5. januar", "Quizzen holder sommerferie", "Lukket 30. februar", "Lukket indtil mandag d. 11. januar", "Vi holder lukket fra juleaften til nytårsdag", "Quizzen er aflyst på mandag"]) expect([odd, read(odd)]).toEqual([odd, "unclear"]);
+  // the last line of the opening hours stands above the notice, and does not make it an ordinary week's
+  expect(read("Søndag: 15.00 – 23.00", "Vi holder lukket i uge 52")).toBe("unclear");
 });

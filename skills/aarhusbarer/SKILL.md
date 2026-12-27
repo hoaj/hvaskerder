@@ -34,7 +34,7 @@ Source: each bar's own website. Name the bar when you present a row, and give th
 - `ageFrom` is the bar's own limit for that weekday; null when it states none.
 - **Concerts** (`category` `Koncert`) are dated events at Café Smagløs, with the café's text; the page names no price for most. Cancelled ones are left out unless you pass `--include-cancelled`.
 - Studenterbaren's quiz is in Danish one week and in English the next; its page does not say which.
-- `complete: false` means something may be missing: a page did not answer, a concert could not be read, the `--limit` cut the list, or the period begins before today. `notRead` names each night that gave no row, and why: "the page no longer states it" means that the night is off, not that it is missing. `unreadable` counts them.
+- `complete: false` means something may be missing: a page did not answer or was refused, a concert could not be read, the `--limit` cut the list, or the period begins before today. `notRead` names each night that gave no row, and why: "the page no longer states it" means that the night is off, not that it is missing. `unreadable` counts them.
 
 ## When it fails
 

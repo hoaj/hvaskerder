@@ -59,6 +59,15 @@ async function within<T>(answer: Promise<T>, ms: number): Promise<T> {
   }
 }
 
+/**
+ * Whether a failed page tells that its nights are gone: it is there without them (a changed page), or it is not there
+ * (404, 410). A site that refuses the request (403) or sends it elsewhere says nothing of them.
+ */
+const dropped = (e: Failure) => {
+  const [failure, , code] = e.fingerprint?.split(":").slice(3) ?? [];
+  return e.kind === "drift" && failure !== "auth" && (failure !== "http" || code === "404" || code === "410");
+};
+
 export default defineCommand({
   name: "event list",
   summary:
@@ -120,8 +129,8 @@ export default defineCommand({
           const stated = page.nights as Record<string, Stated | null>;
           if (page.unclear) without(what, "the page says that it is closed, on days that could not be read");
           else {
-            const dropped = due.get(what)!.filter(([night]) => !stated[night]);
-            if (dropped.length) without(what, "the page no longer states it", dropped);
+            const off = due.get(what)!.filter(([night]) => !stated[night]);
+            if (off.length) without(what, "the page no longer states it", off);
             for (const [night, { days }] of due.get(what)!) if (stated[night]) nights.push({ key: what, night, days, stated: stated[night], closed: page.closed });
           }
         }
@@ -130,8 +139,8 @@ export default defineCommand({
         if (!(e instanceof Failure) || (e.kind !== "drift" && e.kind !== "network")) throw e;
         failures.push(e);
         note(e.message);
-        if (e.kind === "network") missing = true;
-        const why = e.kind === "network" ? "the page did not answer" : "the page has changed";
+        if (!dropped(e)) missing = true;
+        const why = dropped(e) ? "the page has changed" : e.kind === "network" ? "the page did not answer" : "the site refused the request or sent it elsewhere";
         if (what !== CONCERTS) return without(what, why);
         // a concert has a date of its own, so one that was there may still be on
         missing = true;

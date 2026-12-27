@@ -21,16 +21,24 @@ export type Span = { from: string; to: string };
 const MONTHS = ["jan(?:uar)?", "feb(?:ruar)?", "mar(?:ts)?", "apr(?:il)?", "maj", "juni?", "juli?", "aug(?:ust)?", "sept?(?:ember)?", "okt(?:ober)?", "nov(?:ember)?", "dec(?:ember)?"];
 /** "24. december 2026", "24 dec", "24/12", and the "24." of "24.-26. december", whose month comes with a later one. */
 const DAY = new RegExp(String.raw`(?<![\d.:/])(\d{1,2})\.?(?:\s*/\s*(\d{1,2})(?!\d)|\s*(${MONTHS.join("|")})(?!\p{L})\.?)?(?:[\s/-]*(\d{4})(?!\d))?(?![\d:])`, "giu");
-const TO = /^\s*(?:[-–—]|til(?:\s+og\s+med)?|t\.?\s?o\.?\s?m\.?)\s*(?:den\s+|d\.\s*)?$/iu;
-const AND = /^\s*(?:,|og|&|samt)\s*(?:den\s+|d\.\s*)?$/iu;
+/** What may stand right before a day: "mandag den ", "d. ". */
+const THE = String.raw`(?:(?:man|tirs|ons|tors|fre|lør|søn)dag\s+)?(?:den\s+|d\.\s*)?`;
+const TO = new RegExp(String.raw`^\s*(?:[-–—]|til(?:\s+og\s+med)?|t\.?\s?o\.?\s?m\.?)\s*${THE}$`, "iu");
+const AND = new RegExp(String.raw`^\s*(?:,|og|&|samt)\s*${THE}$`, "iu");
+/** "between the 23rd and the 4th" is a period, not two days. */
+const BETWEEN = new RegExp(String.raw`(?<!\p{L})mellem\s+${THE}$`, "iu");
 /** A day on its own after one of these is where something begins or ends, not the day it is closed. */
-const ONE_END = /(?<!\p{L})(?:fra|til|indtil|siden|før|efter|med|t\.?\s?o\.?\s?m\.?)\s+(?:den\s+|d\.\s*)?$/iu;
+const ONE_END = new RegExp(String.raw`(?<!\p{L})(?:fra|til|indtil|siden|før|efter|med|mellem|t\.?\s?o\.?\s?m\.?)\s+${THE}$`, "iu");
 
-const CLOSED = /(?<!\p{L})(?:\p{L}*lukket(?!\s+(?:selskab|fest|arrangement))|aflys(?:t|es)|udgår|(?:holder|på)\s+\p{L}*(?:ferie|pause)|(?:jule|vinter|påske|sommer)(?:ferie|pause))(?!\p{L})/iu;
+const CLOSED = /(?<!\p{L})(?:(?!udelukket)\p{L}*lukket(?!\s+(?:selskab|fest|arrangement))|aflys(?:t|es)|udgår|ingen\s+[\p{L}-]*(?:quiz|bingo|banko|karaoke|open\s?mic|stand-?up|turnering|løb)|(?:holder|på)\s+\p{L}*(?:ferie|pause)|(?:jule|vinter|påske|sommer)(?:ferie|pause))(?!\p{L})/iu;
 const OPEN_AGAIN = /(?<!\p{L})(?:åbner|åbent|åben|igen|tilbage)(?!\p{L})/iu;
 const WEEKDAY = /(?<!\p{L})(?:man|tirs|ons|tors|fre|lør|søn)(?:dag(?:e|en|ene)?(?!\p{L})|(?=\s*[.:–-]))/iu;
 /** Days that are left out anyway. */
 const HOLIDAY_NAME = /(?<!\p{L})(?:jule-?|nytårs)(?:aften(?:sdag)?|dag)(?!\p{L})/iu;
+/** "from Christmas Eve to New Year's Day": the days between two holidays too. Not "til kl. 14". */
+const PERIOD = /(?<!\p{L})(?:fra|til|indtil|mellem|siden|efter)(?!\p{L})(?!\s+kl)/iu;
+/** An ordinary week's "Lukket" on a line of its own, whose weekday is the line before. */
+const ALONE = /^\P{L}*lukket\P{L}*$/iu;
 
 /** The day without a year that is nearest `near`. */
 function dated(day: string, month: number, year: string | undefined, near: string): string | null {
@@ -62,7 +70,7 @@ function spansOf(whole: string, now: string): Span[] | null {
   for (let i = 0; i < found.length; i++) {
     const first = found[i]!;
     if (!first.month) continue;
-    const last = found[i + 1]?.month && TO.test(between(i)) ? found[++i]! : undefined;
+    const last = found[i + 1]?.month && (TO.test(between(i)) || (BETWEEN.test(text.slice(0, first.at)) && AND.test(between(i)))) ? found[++i]! : undefined;
     // "from the 22nd, open again on the 5th": the days between are meant, but the page does not say which is the last
     if (!last && (again || ONE_END.test(text.slice(0, first.at)))) return null;
     const from = dated(first.day, first.month, first.year, now);
@@ -89,7 +97,8 @@ export function closedOf(lines: readonly string[], now: string): { closed: Span[
     // "Lukket" may stand on a line of its own, after its day or before it
     const before = lines[i - 1] ?? "";
     let spans = named(line, before);
-    if (spans === undefined && (WEEKDAY.test(`${before}\n${line}`) || HOLIDAY_NAME.test(line))) continue;
+    const everyWeek = /lukket/iu.test(line) && WEEKDAY.test(ALONE.test(line) ? `${before}\n${line}` : line);
+    if (spans === undefined && (everyWeek || (HOLIDAY_NAME.test(line) && !PERIOD.test(line)))) continue;
     spans ??= named(lines[i + 1] ?? "");
     if (spans) closed.push(...spans);
     else unclear ??= line;
