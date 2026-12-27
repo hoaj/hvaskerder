@@ -116,6 +116,19 @@ describe("event list", () => {
     expect(calls.map((c) => new URL(c.url).searchParams.get("client"))).toEqual(["1264", "1264"]);
   });
 
+  test("--city aarhus: La Sauna at Godsbanen at the price of its «1 klip», not its other towns'; YO Studios' sauna, not its classes", async () => {
+    const klip = [pass({ name: "1 klip - Aarhus", price: 160 }), pass({ id: 71, name: "1 klip - Odense", price: 125 }), pass({ id: 72, name: "Introtilbud Randers - 1 klip", price: 100 })];
+    const lasauna = [cls({ id: 1, name: "Saunagus - Godsbanen, Aarhus C", room: "Godsbanen - Kjeld Tolstrupsgade 108" }), cls({ id: 2, room: "Banebyen - Rugårdsvej " }), cls({ id: 3, room: "Godsbanen - Kjeld Tolstrupsgade 108", name: "Privat arrangement 🌸", seats: 0 })];
+    const yo = [cls({ id: 4, name: "YO SAUNAGUS FLOW", room: "DITTES SOLTERRASSE" }), cls({ id: 5, name: "YO FUNCTIONAL TRAINING", room: "DITTES SOLTERRASSE" }), cls({ id: 6, name: "YO YIN YOGA", room: "STUDIO 1" })];
+    const dropIn = [pass({ name: "1 x CLASS DROP IN AARHUS/HØJBJERG", price: 149 }), pass({ id: 71, name: "1 x CLASS DROP IN AARHUS/HØJBJERG 30+", price: 199 })];
+    const { out } = await run({ "852": { classes: lasauna, passes: klip }, "54": { classes: yo, passes: dropIn } }, { ...PERIOD, city: "aarhus" });
+    expect(out).toMatchObject({ source: "YOGO (the booking of La Sauna and YO Studios Højbjerg)", total: 2, complete: true });
+    expect(out.events).toMatchObject([
+      { id: "valbona-1", venue: "La Sauna", address: "Kjeld Tolstrups Gade 108, 8000 Aarhus C", area: "aarhus", priceDKK: 160, priceText: "160 kr." },
+      { id: "yostudios-4", venue: "YO Studios Højbjerg", address: "Oddervej 157, 8270 Højbjerg", area: "aarhus", priceDKK: 149, priceText: "fra 149 kr." },
+    ]);
+  });
+
   test("two sessions on one day are two rows, soonest first across the studios, only the period's", async () => {
     const { out } = await run(
       { "1671": { classes: [cls({ id: 2, start: "19:30" }), cls({ id: 1 }), cls({ id: 3, date: "2031-01-02" })] }, "2294": { classes: [cls({ id: 4, start: "18:30", subtitle: "Mere plads." })] } },

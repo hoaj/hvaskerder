@@ -29,7 +29,7 @@ type Row = z.infer<typeof row>;
 export default defineCommand({
   name: "event list",
   summary:
-    "Upcoming singles events of Forelsket i en fart in Copenhagen, from its shop's Copenhagen events collection, on a day or period, soonest first: speed dating by age group (15–17 men and women, about 2.5 hours), mingle evenings (Pool, Matchbox) and parties, with when the doors open (speed dating), price per ticket, whether every ticket is sold out, text and the page that sells the ticket. The place is not given: it is on the event's page",
+    "Upcoming singles events of Forelsket i en fart in Copenhagen, from its shop's Copenhagen events collection, or in Aarhus with --city, on a day or period, soonest first: speed dating by age group (15–17 men and women, about 2.5 hours), mingle evenings (Pool, Matchbox) and parties, with when the doors open (speed dating), price per ticket, whether every ticket is sold out, text and the page that sells the ticket. The place is not given: it is on the event's page",
   args: z.object({
     from: isoDate.optional().describe("first date, YYYY-MM-DD (default: today)"),
     to: isoDate.optional().describe("last date, YYYY-MM-DD (default: the same as --from)"),

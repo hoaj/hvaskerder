@@ -1,6 +1,6 @@
 ---
 name: quizforliv
-description: "Use when the user asks for a pub quiz in Copenhagen, a football quiz (fodboldquiz, DM i Fodboldquiz), a sports or cycling quiz or a general knowledge quiz (almen viden) in a bar, or for a Quiz For Liv quiz at Pub & Sport (Vester Voldgade) or ØB-Ølbar (Østerbrogade), or for one in Svendborg (`--city svendborg`: Børsen, Guldsalen), on a day, a weekend or in a period. Reads the organiser's own list on quizforliv.dk: each quiz with start, end, bar, the price of a team ticket and the page that sells it. Read only."
+description: "Use when the user asks for a pub quiz in Copenhagen, a football quiz (fodboldquiz, DM i Fodboldquiz), a sports or cycling quiz or a general knowledge quiz (almen viden) in a bar, or for a Quiz For Liv quiz at Pub & Sport (Vester Voldgade) or ØB-Ølbar (Østerbrogade), or for one in Svendborg (`--city svendborg`: Børsen, Guldsalen) or Aarhus (`--city aarhus`: To Kolde), on a day, a weekend or in a period. Reads the organiser's own list on quizforliv.dk: each quiz with start, end, bar, the price of a team ticket and the page that sells it. Read only."
 ---
 <!-- version: 0.74.5 -->
 
@@ -25,14 +25,14 @@ Run the command the user's question needs. There is no setup step; recover only 
 
 ## Reading the rows
 
-Source: **Quiz For Liv** (https://quizforliv.dk), an organiser of quizzes in bars that also raises money for charity. Name it when you present a row, and give the row's `ticketUrl` when it has one, else its `url`. One run is one load of its list, which reaches about a month ahead; there are two or three quizzes a month in Copenhagen, and one or two in Svendborg.
+Source: **Quiz For Liv** (https://quizforliv.dk), an organiser of quizzes in bars that also raises money for charity. Name it when you present a row, and give the row's `ticketUrl` when it has one, else its `url`. One run is one load of its list, which reaches about a month ahead; there are two or three quizzes a month in Copenhagen, one or two in Svendborg, and one in Aarhus.
 
 - **Open to all:** a pub quiz needs no membership. The site's daily online quiz does (a monthly subscription); it is no event and is not in the rows.
 - **Prices are mostly per team:** `200 kr. pr. holdbillet` is one ticket for the whole team, so `priceDKK` is null and `free` false; give `priceText` as it stands, never as a price per person. `priceDKK` is set only when each person pays (`50 kr. pr. person`).
 - `description` is the most a team can be (`Maks. 4 pr. hold`). The list has no other text.
 - `category` is the list's own: `FODBOLD`, `SPORT`, `ALMEN VIDEN` or `ANDRE` (other: the title says what, such as a cycling quiz). `DM i Fodboldquiz` in a title is a series of football quizzes in several towns with a shared ranking.
-- `venue` is the bar. `address` is known for Pub & Sport and ØB-Ølbar in Copenhagen and for Børsen and Guldsalen in Svendborg, and null for a new bar: the list gives no addresses.
-- **Other towns** (Odense, Aarhus) are left out: only København and Frederiksberg are in the rows, or with `--city svendborg` only Svendborg and its towns.
+- `venue` is the bar. `address` is known for Pub & Sport and ØB-Ølbar in Copenhagen for Børsen and Guldsalen in Svendborg and for To Kolde in Aarhus, and null for a new bar: the list gives no addresses.
+- **Other towns** (Odense) are left out: only København and Frederiksberg are in the rows, or with `--city` only that city and its towns.
 - `url` is the quiz's ticket page, else its Facebook event, else the list. `ticketUrl` is null when a team signs up by e-mail.
 - `soldOut` is true, and `cancelled` too, only when the list says so. The number of tickets left stands on the ticket page alone, so null is unknown: say that the user should check there. Cancelled and postponed quizzes are left out unless you pass `--include-cancelled`.
 - `--query` searches the title, the category and the bar's name.

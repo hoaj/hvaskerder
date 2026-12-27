@@ -1,6 +1,6 @@
 ---
 name: forelsketienfart
-description: "Use when the user asks about speed dating or other events for singles in Copenhagen by Forelsket i en fart (forelsketienfart.dk), on a day or in a period: speed dating by age group, mingle evenings (Pool, Matchbox), parties. Reads the events its shop sells tickets for: date, when the doors open, price, sold out or not, text and the page that sells the ticket; not the place, which is on that page. Read only."
+description: "Use when the user asks about speed dating or other events for singles in Copenhagen or Aarhus (`--city aarhus`) by Forelsket i en fart (forelsketienfart.dk), on a day or in a period: speed dating by age group, mingle evenings (Pool, Matchbox), parties. Reads the events its shop sells tickets for: date, when the doors open, price, sold out or not, text and the page that sells the ticket; not the place, which is on that page. Read only."
 ---
 <!-- version: 0.74.5 -->
 
@@ -16,7 +16,7 @@ description: "Use when the user asks about speed dating or other events for sing
 <!-- commands:start -->
 | Command | Flags | Does |
 |---|---|---|
-| `forelsketienfart event list` | `[--from <from>]` first date, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date, YYYY-MM-DD (default: the same as --from)<br>`[--city <kbh>]` the city, by its word in <city>.hvaskerder.dk (default kbh: Københavns and Frederiksberg Kommune)<br>`[--include-cancelled]` also events marked as cancelled («aflyst»)<br>`[--limit <n>]` most events to return (default 40) | Upcoming singles events of Forelsket i en fart in Copenhagen, from its shop's Copenhagen events collection, on a day or period, soonest first: speed dating by age group (15–17 men and women, about 2.5 hours), mingle evenings (Pool, Matchbox) and parties, with when the doors open (speed dating), price per ticket, whether every ticket is sold out, text and the page that sells the ticket. The place is not given: it is on the event's page |
+| `forelsketienfart event list` | `[--from <from>]` first date, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date, YYYY-MM-DD (default: the same as --from)<br>`[--city <kbh\|aarhus>]` the city, by its word in <city>.hvaskerder.dk (default kbh: Københavns and Frederiksberg Kommune)<br>`[--include-cancelled]` also events marked as cancelled («aflyst»)<br>`[--limit <n>]` most events to return (default 40) | Upcoming singles events of Forelsket i en fart in Copenhagen, from its shop's Copenhagen events collection, or in Aarhus with --city, on a day or period, soonest first: speed dating by age group (15–17 men and women, about 2.5 hours), mingle evenings (Pool, Matchbox) and parties, with when the doors open (speed dating), price per ticket, whether every ticket is sold out, text and the page that sells the ticket. The place is not given: it is on the event's page |
 <!-- commands:end -->
 
 Built-ins: `help` (commands, flags, exit codes as JSON; `<command> --help` prints one command's flags), `check [--op <name>] [--writes]`, `doctor`, `version`, and `login` when the site needs one. Global flags: `--account <id>`, `--confirm`.
@@ -46,7 +46,7 @@ On Drift the site has changed away from what the CLI understands. Stop the task 
 ## When NOT to use
 
 - Buying a ticket or joining a waiting list: never. Give the user `ticketUrl`, the event's page, which also names the place.
-- Events in Aarhus, the only other city the shop has events in, and the English-language events: not covered. `--city` takes only Copenhagen, and reads the shop's collection of events there.
+- Other cities than Copenhagen and Aarhus, where the shop has no events, and Copenhagen's English-language events: not covered. `--city` reads the shop's collection of events in that city; Aarhus's holds speed dating only.
 - Anything the Commands table does not list: offer a feature request instead of improvising, except what the lines at the end of this list name, which the user always does on the site.
 - Bulk scraping or automated polling of the site.
 <!-- never:start -->

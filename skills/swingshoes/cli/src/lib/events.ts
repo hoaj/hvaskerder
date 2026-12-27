@@ -116,6 +116,7 @@ const postcodeOf = (address: Text) => Number(/(?<!\d)(\d{4})\s+(?=\p{L})/u.exec(
 const BOX: Record<CityId, { lat: [number, number]; lng: [number, number] }> = {
   kbh: { lat: [55.61, 55.735], lng: [12.45, 12.66] },
   svendborg: { lat: [54.93, 55.23], lng: [10.35, 10.87] },
+  aarhus: { lat: [55.99, 56.335], lng: [9.94, 10.395] },
 };
 const farOut = (city: CityId, p: { lat: number; lng: number }) => p.lat < BOX[city].lat[0] || p.lat > BOX[city].lat[1] || p.lng < BOX[city].lng[0] || p.lng > BOX[city].lng[1];
 

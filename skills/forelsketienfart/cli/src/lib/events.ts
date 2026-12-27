@@ -4,8 +4,8 @@
 import type { CityId } from "../../../../cities";
 
 export const ORIGIN = "https://forelsketienfart.dk";
-/** The shop's collection of each city's events. It has Aarhus too (speeddating-aarhus), no other city. */
-export const COLLECTIONS: Partial<Record<CityId, string>> = { kbh: "events-kobenhavn" };
+/** The shop's collection of each city's events. It has no other city (2026-12-27). */
+export const COLLECTIONS: Partial<Record<CityId, string>> = { kbh: "events-kobenhavn", aarhus: "speeddating-aarhus" };
 
 export type Offer = { title: string; price: number; in_stock: boolean };
 export type Product = { product_id: string; title: string; description: string | null; offers: Offer[] };

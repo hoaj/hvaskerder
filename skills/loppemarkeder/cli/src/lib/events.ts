@@ -82,9 +82,11 @@ export const postcodeInText = (s: string | null): string | null => s?.match(/\d+
 export const NAMES: Record<CityId, RegExp> = {
   kbh: /k[øo]benhavn|\bkbh\b|copenhagen|frederiksberg|vanløse|valby|brønshøj|husum|nørrebro|østerbro|vesterbro|amager|sydhavn|nordvest|bispebjerg|christianshavn|islands brygge|ørestad|nordhavn|indre by|kongens enghave/i,
   svendborg: /svendborg|thurø|tåsinge|troense|vester skerninge|ollerup|stenstrup|kirkeby|skårup|vejstrup|oure|gudme|gudbjerg|hesselager|lundeborg/i,
+  // whole words: "Aarhusvej" is a street in other towns
+  aarhus: /(?<!\p{L})(?:aarhus|århus|brabrand|gellerup|åbyhøj|risskov|egå|viby(?! sj)|højbjerg|tranbjerg|mårslet|beder|malling|solbjerg(?! plads)|hasselager|trige|tilst|harlev|sabro|lystrup|hjortshøj|skødstrup)(?!\p{L})/iu,
 };
 /** The site's own region that is the city and its suburbs, when it has one. */
-const REGION: Partial<Record<CityId, string>> = { kbh: "Storkøbenhavn" };
+const REGION: Partial<Record<CityId, string>> = { kbh: "Storkøbenhavn", aarhus: "Aarhus" };
 
 /** The market's postcode: in its place's text, else the place's own field, else in an address in its description. */
 export const marketPostcode = (venue: string | null, address: string | null, zip: string | null, description: string | null): string | null =>

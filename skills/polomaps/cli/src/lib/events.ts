@@ -3,8 +3,8 @@
 import { z } from "zod";
 import type { CityId } from "../../../../cities";
 
-/** Each city's name in its events page's address. Polomaps has Aarhus and cities abroad too, not Svendborg. */
-export const PATHS: Partial<Record<CityId, string>> = { kbh: "copenhagen" };
+/** Each city's name in its events page's address. Polomaps has cities abroad too, not Svendborg. */
+export const PATHS: Partial<Record<CityId, string>> = { kbh: "copenhagen", aarhus: "aarhus" };
 
 /** The pause between two event pages, and how long after its start a run still asks for a new one (the website's collector gives a run 120 s). Tests change both. */
 export const timing = { pauseMs: 250, maxMs: 60_000 };

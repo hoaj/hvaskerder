@@ -78,6 +78,17 @@ describe("event list", () => {
     expect((await run({ regular1: games }, PERIOD)).out.events.map((e: any) => e.title)).toEqual(["BC Copenhagen – Svendborg Rabbits"]);
   });
 
+  test("a city with two clubs in one hall: both's home matches; one without a shop of its own has no ticket page, and may be free", async () => {
+    const [BAK, BAC] = [team("BAK", "Bakken Bears"), team("BAC", "Bears Academy")];
+    const venueInfo = hall("Sparekassen Danmark Basketball Center");
+    const games = [game({ uuid: "g2", startDateTime: "2030-01-13 19:30:00", homeTeamInfo: BAC, venueInfo }), game({ homeTeamInfo: BAK, venueInfo }), game({ uuid: "g3", awayTeamInfo: BAK })];
+    const address = "Vejlby Centervej 51, 8240 Risskov";
+    expect((await run({ regular1: games }, { ...PERIOD, city: "aarhus" })).out.events).toMatchObject([
+      { id: "g1", title: "Bakken Bears – Planted Basket", address, area: "aarhus", free: false, ticketUrl: "https://billet.bakkenbears.com/events" },
+      { id: "g2", title: "Bears Academy – Planted Basket", address, area: "aarhus", free: null, ticketUrl: null },
+    ]);
+  });
+
   test("the play-offs are read too, once the season has them, soonest first; --query searches title and hall", async () => {
     const parts = { regular1: [game({ startDateTime: "2030-01-20 17:00:00" })], finals1: [game({ uuid: "g9", ssgtUuid: "part2", venueInfo: hall("Valbyhallen") })] };
     const { out, calls } = await run(parts, PERIOD);

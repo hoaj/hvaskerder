@@ -18,19 +18,19 @@ const row = z.object({
   address: z.string().min(1),
   area: z.string().min(1),
   priceDKK: z.number().nullable(),
-  free: z.boolean(),
+  free: z.boolean().nullable(),
   priceText: z.string().nullable(),
   soldOut: z.literal(true).nullable(),
   cancelled: z.boolean(),
   url: z.string().min(1),
-  ticketUrl: z.string().min(1),
+  ticketUrl: z.string().min(1).nullable(),
   description: z.string().min(1),
 });
 
 export default defineCommand({
   name: "event list",
   summary:
-    "Top men's basketball in Copenhagen on a day or period, soonest first: BC Copenhagen's home matches in Basketligaen (Nørrebrohallen, Valbyhallen), play-offs included; or in another city with --city (Svendborg: Svendborg Rabbits, Arena Svendborg); with opponent, start, hall and the club's ticket shop",
+    "Top men's basketball in Copenhagen on a day or period, soonest first: BC Copenhagen's home matches in Basketligaen (Nørrebrohallen, Valbyhallen), play-offs included; or in another city with --city (Svendborg: Svendborg Rabbits, Arena Svendborg; Aarhus: Bakken Bears and Bears Academy, Sparekassen Danmark Basketball Center); with opponent, start, hall and the club's ticket shop",
   args: z.object({
     from: isoDate.optional().describe("first date a match is on, YYYY-MM-DD (default: today)"),
     to: isoDate.optional().describe("last date a match is on, YYYY-MM-DD (default: the same as --from)"),

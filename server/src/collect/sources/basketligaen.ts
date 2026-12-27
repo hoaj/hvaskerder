@@ -1,6 +1,6 @@
 /**
- * A home match of BC Copenhagen or Svendborg Rabbits in Basketligaen, the top men's league, from the league's own programme: the CLI has already left out the ones moved out of town. The price is not given; the club's ticket shop is the link.
- * Collected: home matches of BC Copenhagen and Svendborg Rabbits, play-offs included.
+ * A home match of BC Copenhagen, Svendborg Rabbits, Bakken Bears or Bears Academy (Aarhus) in Basketligaen, the top men's league, from the league's own programme: the CLI has already left out the ones moved out of town. The price is not given; the club's ticket shop, where it has one, is the link.
+ * Collected: home matches of BC Copenhagen, Svendborg Rabbits, Bakken Bears and Bears Academy, play-offs included.
  */
 import type { SourceDef } from "./source";
 

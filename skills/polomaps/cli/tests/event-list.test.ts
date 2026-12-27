@@ -30,7 +30,7 @@ const own = (geo: unknown = { "@type": "GeoCoordinates", latitude: 55.7, longitu
   html(`<script type="application/ld+json">${JSON.stringify([{ "@type": "Event", location: { "@type": "Place", geo } }, { "@type": "BreadcrumbList" }])}</script>`);
 
 const run = async (events: unknown[], args: E = { from: "2030-12-22" }, later: unknown[] = [], page: () => Response = own) => {
-  const f = fakeFetch((r) => (new URL(r.url).pathname === "/events/copenhagen" ? list(events, later) : page()));
+  const f = fakeFetch((r) => (/^\/events\/(?:copenhagen|aarhus)$/.test(new URL(r.url).pathname) ? list(events, later) : page()));
   const c = new Client(site, makeDeps(f.fetch, home.dir).deps, { confirm: false });
   const out = (await eventList.run((eventList.args as any).parse(args), { call: (op, vars) => c.call(op, vars), session: { ids: {} }, note: () => {} })) as any;
   return { out, paths: f.calls.map((c) => new URL(c.url).pathname) };
@@ -92,6 +92,9 @@ describe("event list", () => {
     const { out, paths } = await run([event()], { from: "2030-12-22", city: "kbh" });
     expect(paths[0]).toBe("/events/copenhagen");
     expect(out).toEqual((await run([event()])).out);
+    const aarhus = await run([event()], { from: "2030-12-22", city: "aarhus" });
+    expect(aarhus.paths[0]).toBe("/events/aarhus");
+    expect(aarhus.out.events).toMatchObject([{ area: "aarhus" }]);
     expect((eventList.args as any).safeParse({ city: "svendborg" }).success).toBe(false);
     expect(rowsOf(event({ endDate: null }) as any, null, "svendborg")).toMatchObject([{ area: "svendborg" }]);
   });

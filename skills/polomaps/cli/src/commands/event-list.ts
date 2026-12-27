@@ -33,7 +33,7 @@ const row = z.object({
 export default defineCommand({
   name: "event list",
   summary:
-    "What Polomaps lists in Copenhagen on a day or period, soonest first: events it picks from the Instagram feeds of the venues, restaurants, bars and cinemas in its city guide, each with date, start when known, venue and a link to its Instagram post; no prices, and no event over more than 3 days",
+    "What Polomaps lists in Copenhagen, or in Aarhus with --city, on a day or period, soonest first: events it picks from the Instagram feeds of the venues, restaurants, bars and cinemas in its city guide, each with date, start when known, venue and a link to its Instagram post; no prices, and no event over more than 3 days",
   args: z.object({
     from: isoDate.optional().describe("first date an event is on, YYYY-MM-DD (default: today)"),
     to: isoDate.optional().describe("last date an event is on, YYYY-MM-DD (default: the same as --from)"),

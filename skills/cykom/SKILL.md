@@ -46,7 +46,7 @@ On Drift the site has changed away from what the CLI understands. Stop the task 
 ## When NOT to use
 
 - Signing up for an activity: that is in CYKOM's app. Give the user `url`.
-- Activities outside the city (for Copenhagen Lyngby, Gentofte and the rest of the world): left out. `--city svendborg` is answered from the same list, which had none there on 2026-12-26.
+- Activities outside the city (for Copenhagen Lyngby, Gentofte and the rest of the world): left out. Another `--city` is answered from the same list, which had none in Svendborg on 2026-12-26 and none in Aarhus on 2026-12-27.
 - Communities, missions and members: not read.
 - Anything the Commands table does not list: offer a feature request instead of improvising, except what the lines at the end of this list name, which the user always does on the site.
 - Bulk scraping or automated polling of the site.

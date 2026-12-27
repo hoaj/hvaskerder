@@ -1,6 +1,6 @@
 ---
 name: yogo
-description: "Use when the user asks for a saunagus (a guided sauna session) in Copenhagen with a single ticket, or what is on at Butchers Heat (Margretheholm Havn, Amager), Sidste Mole (Sydhavn), Hitaya Sauna (Sluseholmen), Innercise (Sydhavn, Vanløse), Sauna Yard (Otto Busses Vej), Sauna Club Sydhavn or Analog Sauna (Nordhavn), or in Svendborg (`--city svendborg`) at Ø Sauna, on a day, a weekend or in a period. Reads the public schedule of YOGO, the booking system the studios sell their sessions through: each session with start, end, the ticket price and whether it is sold out. Read only."
+description: "Use when the user asks for a saunagus (a guided sauna session) in Copenhagen with a single ticket, or what is on at Butchers Heat (Margretheholm Havn, Amager), Sidste Mole (Sydhavn), Hitaya Sauna (Sluseholmen), Innercise (Sydhavn, Vanløse), Sauna Yard (Otto Busses Vej), Sauna Club Sydhavn or Analog Sauna (Nordhavn), or in Svendborg (`--city svendborg`) at Ø Sauna, or in Aarhus (`--city aarhus`) at La Sauna or YO Studios Højbjerg, on a day, a weekend or in a period. Reads the public schedule of YOGO, the booking system the studios sell their sessions through: each session with start, end, the ticket price and whether it is sold out. Read only."
 ---
 <!-- version: 0.74.5 -->
 
@@ -16,7 +16,7 @@ description: "Use when the user asks for a saunagus (a guided sauna session) in 
 <!-- commands:start -->
 | Command | Flags | Does |
 |---|---|---|
-| `yogo event list` | `[--from <from>]` first date a session is on, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date a session is on, YYYY-MM-DD (default: the same as --from)<br>`[--query <query>]` words that must all be in the title or the text (any case, accents ignored)<br>`[--include-cancelled]` also sessions the studio has cancelled<br>`[--city <kbh\|svendborg>]` the city, by its word in <city>.hvaskerder.dk (default kbh: Københavns and Frederiksberg Kommune)<br>`[--limit <n>]` most sessions to return (default 40) | Saunagus with a single ticket in Copenhagen on a day or period, soonest first, from the YOGO booking of Butchers Heat (Margretheholm Havn), Sidste Mole (Sydhavn), Hitaya Sauna (Sluseholmen), Innercise (Sydhavn and Vanløse), Sauna Yard (Otto Busses Vej), Sauna Club Sydhavn and Analog Sauna (Nordhavn), or in another city with --city (Svendborg: Ø Sauna at the harbour): each session with start, end, the ticket price and whether it is sold out; not private events or what only members can book |
+| `yogo event list` | `[--from <from>]` first date a session is on, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date a session is on, YYYY-MM-DD (default: the same as --from)<br>`[--query <query>]` words that must all be in the title or the text (any case, accents ignored)<br>`[--include-cancelled]` also sessions the studio has cancelled<br>`[--city <kbh\|svendborg\|aarhus>]` the city, by its word in <city>.hvaskerder.dk (default kbh: Københavns and Frederiksberg Kommune)<br>`[--limit <n>]` most sessions to return (default 40) | Saunagus with a single ticket in Copenhagen on a day or period, soonest first, from the YOGO booking of Butchers Heat (Margretheholm Havn), Sidste Mole (Sydhavn), Hitaya Sauna (Sluseholmen), Innercise (Sydhavn and Vanløse), Sauna Yard (Otto Busses Vej), Sauna Club Sydhavn and Analog Sauna (Nordhavn), or in another city with --city (Svendborg: Ø Sauna at the harbour; Aarhus: La Sauna at Godsbanen and YO Studios in Højbjerg): each session with start, end, the ticket price and whether it is sold out; not private events or what only members can book |
 <!-- commands:end -->
 
 Built-ins: `help` (commands, flags, exit codes as JSON; `<command> --help` prints one command's flags), `check [--op <name>] [--writes]`, `doctor`, `version`, and `login` when the site needs one. Global flags: `--account <id>`, `--confirm`.
@@ -25,7 +25,7 @@ Run the command the user's question needs. There is no setup step; recover only 
 
 ## Reading the rows
 
-Source: **YOGO**, the booking of seven sauna studios in Copenhagen and, with `--city svendborg`, of Ø Sauna in Svendborg; name the studio (`venue`) when you present a row, and give its `ticketUrl`, the studio's booking app, where the user books. One run asks YOGO for each studio's schedule in the period, and for its tickets when it has a session there: fourteen requests at most.
+Source: **YOGO**, the booking of seven sauna studios in Copenhagen and, with `--city`, of Ø Sauna in Svendborg and of La Sauna and YO Studios in Aarhus; name the studio (`venue`) when you present a row, and give its `ticketUrl`, the studio's booking app, where the user books. One run asks YOGO for each studio's schedule in the period, and for its tickets when it has a session there: fourteen requests at most.
 
 | Studio (`venue`) | Where | Sessions |
 |---|---|---|
@@ -37,6 +37,8 @@ Source: **YOGO**, the booking of seven sauna studios in Copenhagen and, with `--
 | Sauna Club Sydhavn | Christian Langes Plads 7, 2450 København SV | Saunagus of about 75 minutes, three or four rounds, named by the mood (Calm reset, Relax, Heat Of Love), now and then after a run |
 | Analog Sauna | Færgehavnsvej 35, 2150 Nordhavn | Saunagus & koldtvandskar, three rounds in about an hour with cold tubs between them |
 | Ø Sauna (`--city svendborg`) | Østre Havnevej 16, 5700 Svendborg | Saunagus of 75 minutes, three rounds with cold tubs between them |
+| La Sauna (`--city aarhus`) | Kjeld Tolstrups Gade 108, 8000 Aarhus C | Saunagus of 75 minutes at Godsbanen, three rounds with breaks to cool down, now and then a special gus; not its saunas in Odense, Silkeborg and Randers |
+| YO Studios Højbjerg (`--city aarhus`) | Oddervej 157, 8270 Højbjerg | Saunagus by intensity (Flow, Fire, Silent Fire) in the sauna in the garden; not its yoga, reformer and fitness classes |
 
 - **Each session is a row**: three gus an evening are three rows. Give the user one line with the starts.
 - **Only what anyone can buy a ticket for:** a session is a row only when the studio sells a single ticket for it (a pass for one session, at a price). What only a membership or a punch card books, private events and private teams (`PRIVATE EVENT`, `Privat hold`, or no seats for the public), livestreams, and a Butchers Heat session in a room that is not at Margretheholm (its SaunaTruck or sauna tent popping up elsewhere; the place is not in the schedule) are left out.

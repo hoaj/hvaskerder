@@ -33,8 +33,8 @@ export default defineOperation({
       totalCount: z.number(),
       facets: z.object({
         zipcodes: z.object({
-          // "5700  Svendborg", and the large towns by name; an unknown one is no error to the search, which then finds nothing
-          list: z.array(z.object({ key: z.string() })).refine((l) => Object.values(TOWNS).flat().every((t) => l.some((k) => k.key === t)), "a large town is no longer one entry"),
+          // "5700  Svendborg", and the large towns by name; an unknown one is no error to the search, which then finds nothing. Only those that have a course: Copenhagen always does, Aarhus has a handful
+          list: z.array(z.object({ key: z.string() })).refine((l) => TOWNS.kbh.every((t) => l.some((k) => k.key === t)), "a large town is no longer one entry"),
         }),
         categories: z.object({ list: z.array(category.extend({ children: z.array(category).nullish() })).min(1) }),
       }),
