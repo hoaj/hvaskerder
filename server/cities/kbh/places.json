@@ -197,5 +197,11 @@
   { "key": "a:gothersgade 55", "name": "Cinemateket", "lat": 55.683126, "lng": 12.578591 },
   { "key": "a:vesterbrogade 150", "name": "Teatret ved Sorte Hest", "lat": 55.670465, "lng": 12.53999 },
   { "key": "a:halmtorvet 9", "name": "Husets Teater", "lat": 55.67045, "lng": 12.561624 },
+  { "key": "a:ved vesterport 4", "name": "Imperial", "lat": 55.675283, "lng": 12.561247 },
+  { "key": "a:øster farimagsgade 5b", "name": "CSS, Øster Farimagsgade", "lat": 55.687476, "lng": 12.570802 },
+  { "key": "a:allegade 7", "name": "Riddersalen", "lat": 55.675706, "lng": 12.531683 },
+  { "key": "a:nørregade 39", "name": "Folketeatret", "lat": 55.681442, "lng": 12.571008 },
+  { "key": "a:østerfælled torv 37", "name": "Republique", "lat": 55.705575, "lng": 12.574834 },
+  { "key": "a:julius thomsens gade 1", "name": "Det Kongelige Danske Musikkonservatorium", "lat": 55.682136, "lng": 12.553414 },
   { "key": "n:sophienholm", "none": "Nybrovej 401, Kongens Lyngby: outside the two municipalities" }
 ]

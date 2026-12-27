@@ -44,8 +44,8 @@ describe("kbhfolkeuni", () => {
   });
 
   test("the houses it uses are on the map", () => {
-    const houses = ["Læderstræde 34, 1201 København K", "Fiolstræde 4, 1171 København K", "Fiolstræde 1, 1171 København K", "Gammeltoftsgade 15, 1355 København K", "Gothersgade 55, 1123 København K", "Halmtorvet 9, 1700 København V", "Solbjerg Plads 3, 2000 Frederiksberg"];
-    expect(houses.map((address) => areaOf(KBH, pointOf({ address })!))).toEqual(["1", "1", "1", "1", "1", "4", "frederiksberg"]);
+    const houses = ["Læderstræde 34, 1201 København K", "Fiolstræde 4, 1171 København K", "Fiolstræde 1, 1171 København K", "Gammeltoftsgade 15, 1355 København K", "Gothersgade 55, 1123 København K", "Halmtorvet 9, 1700 København V", "Solbjerg Plads 3, 2000 Frederiksberg", "Allegade 7-9, 2000 Frederiksberg"];
+    expect(houses.map((address) => areaOf(KBH, pointOf({ address })!))).toEqual(["1", "1", "1", "1", "1", "4", "frederiksberg", "frederiksberg"]);
   });
 
   test("fetchDay runs the real command on the programme and the talk's page", async () => {
