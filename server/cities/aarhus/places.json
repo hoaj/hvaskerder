@@ -21,5 +21,14 @@
   { "key": "n:skøjtebanen i thorkild simonsens park", "name": "Skøjtebanen i Thorkild Simonsens Park", "lat": 56.152494, "lng": 10.200452 },
   { "key": "a:karen blixens boulevard 27e", "name": "Aarhus Klatreklub", "lat": 56.159023, "lng": 10.134767 },
   { "key": "a:stadion allé 70", "name": "Aarhus Gl. Stadionhal", "lat": 56.132281, "lng": 10.193429 },
-  { "key": "a:graven 26", "name": "Tanken i Graven", "lat": 56.15885, "lng": 10.209938 }
+  { "key": "a:graven 26", "name": "Tanken i Graven", "lat": 56.15885, "lng": 10.209938 },
+  { "key": "a:åboulevarden 17", "name": "Den Gyldne Kro", "lat": 56.154612, "lng": 10.210708 },
+  { "key": "a:åboulevarden 30", "name": "Boulevarden", "lat": 56.155188, "lng": 10.210452 },
+  { "key": "a:klostergade 28", "name": "Café Guldhornene", "lat": 56.15893, "lng": 10.207074 },
+  { "key": "a:åboulevarden 39", "name": "Willi's", "lat": 56.156507, "lng": 10.207436 },
+  { "key": "a:åboulevarden 18", "name": "To Kolde", "lat": 56.154689, "lng": 10.211358 },
+  { "key": "a:klostertorvet 7", "name": "Café Smagløs", "lat": 56.158132, "lng": 10.206211 },
+  { "key": "a:rosensgade 21", "name": "PV", "lat": 56.157942, "lng": 10.208623 },
+  { "key": "a:fiskergade 4", "name": "Kælder Bar", "lat": 56.156233, "lng": 10.207064 },
+  { "key": "a:nordre ringgade 3", "name": "Studenterhus Aarhus", "lat": 56.171216, "lng": 10.200344 }
 ]

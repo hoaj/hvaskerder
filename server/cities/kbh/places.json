@@ -173,6 +173,8 @@
   { "key": "n:tivoli gardens", "name": "Tivoli", "lat": 55.673416, "lng": 12.569182 },
   { "key": "n:cafébiograf vester vov vov", "name": "Vester Vov Vov, Absalonsgade 5", "lat": 55.671984, "lng": 12.554053 },
   { "key": "n:cph downtown bar", "name": "Copenhagen Downtown Hostel, Vandkunsten 5", "lat": 55.675946, "lng": 12.574262 },
+  { "key": "a:vandkunsten 5", "name": "Copenhagen Downtown Hostel", "lat": 55.675946, "lng": 12.574262 },
+  { "key": "a:vesterbrogade 2a", "name": "Proud Mary Pub", "lat": 55.675785, "lng": 12.567103 },
   { "key": "n:h9 club", "name": "H9 Club, Halmtorvet 9A", "lat": 55.67045, "lng": 12.561624 },
   { "key": "n:fuego restaurant", "name": "Fuego, Holbergsgade", "lat": 55.678063, "lng": 12.589062 },
   { "key": "n:kinyōbi", "name": "Kinyobi, Antonigade", "lat": 55.680284, "lng": 12.581364 },

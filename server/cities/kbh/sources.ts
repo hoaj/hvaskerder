@@ -61,6 +61,7 @@ import cafeen from "../../src/collect/sources/cafeen";
 import quizforliv from "../../src/collect/sources/quizforliv";
 import kappabar from "../../src/collect/sources/kappabar";
 import theglobe from "../../src/collect/sources/theglobe";
+import barer from "../../src/collect/sources/barer";
 import tanken from "../../src/collect/sources/tanken";
 import dac from "../../src/collect/sources/dac";
 import designmuseum from "../../src/collect/sources/designmuseum";
@@ -159,6 +160,7 @@ const ALL = {
   kappabar,
   theglobe,
   tanken,
+  barer,
   dac,
   designmuseum,
   nordatlantens,
