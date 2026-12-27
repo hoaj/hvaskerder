@@ -24,11 +24,20 @@ function check(curl: string) {
   }
 }
 
-const FRESH = `echo "{\\"collectedAt\\":[{\\"at\\":\\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\\"}]}"`;
+// like curl, the day goes to the file -o names, else to stdout
+const FRESH = `out=/dev/stdout; while [ $# -gt 0 ]; do [ "$1" != -o ] || out="$2"; shift; done
+echo "{\\"collectedAt\\":[{\\"at\\":\\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\\"}]}" >"$out"`;
 
 // #548: the check ran while a deploy swapped, and curl's retry got the day
 test("a try that failed before one that worked is no problem", () => {
   const run = check(`echo "curl: (22) The requested URL returned error: 502" >&2\n${FRESH}`);
+  expect(run.code).toBe(0);
+  expect(run.gh).not.toContain("issue create");
+});
+
+// curl truncates an -o file before it retries, but cannot take back what it wrote to stdout
+test("a try cut off in the middle of the body before one that worked is no problem", () => {
+  const run = check(`case " $* " in *" -o "*) ;; *) printf '{"collec' ;; esac\necho "curl: (28) Operation timed out" >&2\n${FRESH}`);
   expect(run.code).toBe(0);
   expect(run.gh).not.toContain("issue create");
 });
