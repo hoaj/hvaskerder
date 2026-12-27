@@ -1,5 +1,6 @@
 import type { City } from "../city";
 import areasSimple from "./areas-simple.geojson" with { type: "json" };
+import border from "./border.geojson" with { type: "json" };
 import areas from "./areas.geojson" with { type: "json" };
 import facebookPages from "./facebook-pages.json";
 import map from "./map.json";
@@ -20,7 +21,7 @@ const SVENDBORG: City = {
   areas,
   areaOfPostcode: () => "svendborg",
   places,
-  drawn: { areas: areasSimple, stations: NOTHING, lines: NOTHING },
+  drawn: { areas: areasSimple, border, stations: NOTHING, lines: NOTHING },
   map,
   zooms: { phone: 9.5, desk: 10.1 },
   oldNames: [],

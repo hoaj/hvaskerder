@@ -40,7 +40,7 @@ In `server/cities/<city>/`, in this order, since each needs the one before:
 1. `index.ts` and `sources.ts` as Svendborg's, with `kultunaut` alone for now, `places.json` and `facebook-pages.json` empty (`[]`), and the city's line in `cities/index.ts` and in `src/collect/sources/index.ts` (else a source only this city has is no source). `words` and `zooms` are the city's own: 10.1 on a computer and 9.5 on a phone suit Svendborg's 0.28° from south to north, one less a city twice as high.
 2. `bun server/scripts/make-boundary.ts <city>`: its areas, the municipality as one. A city whose districts the page should filter by is made as Copenhagen's ([the map data](../../../server/README.md#the-map-data)).
 3. `map.json` with only its `box` (`City.map` in `cities/city.ts` says how wide), then `bun server/scripts/make-map.ts <city> <build>` (its first lines say where a build is found and what it needs), and upload the archive with the command it prints. The image is built from that release, so it must be there before the merge.
-4. `bun server/scripts/get-map.ts`, then `make-pictures.ts <city>` and `make-icons.ts`.
+4. `bun server/scripts/get-map.ts`, then `make-border.ts <city>`, `make-pictures.ts <city>` and `make-icons.ts`.
 
 The typecheck in `server/` is red until 3 has filled `map.json`.
 

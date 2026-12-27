@@ -6,13 +6,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { cities, type City } from "../cities";
-import { outline } from "../src/outline";
 import { cityPage, sendMap } from "../src/site";
 
 const city = (cities as Partial<Record<string, City>>)[process.argv[2] ?? ""];
 if (!city) throw new Error(`usage: bun server/scripts/make-pictures.ts <${Object.keys(cities).join("|")}>`);
 const drawn = { areas: "/areas.geojson", stations: "/stations.geojson", lines: "/lines.geojson", border: "/border.geojson" };
-const shapes = { ...city.drawn, border: outline(city.drawn.areas) };
 const { root } = cityPage(city, drawn, () => "").map;
 const pictures = join(import.meta.dir, "..", "cities", city.id, "pictures");
 
@@ -56,7 +54,7 @@ const server = Bun.serve({
     if (path === "/inter.woff2") return new Response(inter);
     if (path.startsWith(`${root}/`)) return sendMap(join(import.meta.dir, "..", "map", city.id, path.slice(root.length + 1)));
     const of = (Object.keys(drawn) as (keyof typeof drawn)[]).find((k) => drawn[k] === path);
-    if (of) return Response.json(shapes[of]);
+    if (of) return Response.json(city.drawn[of]);
     if (path.startsWith("/made/")) {
       const file = join(pictures, `${path.slice("/made/".length)}.webp`);
       console.log(file, await Bun.write(file, await req.arrayBuffer()));

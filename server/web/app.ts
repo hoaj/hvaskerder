@@ -967,7 +967,8 @@ function renderNone(): void {
 }
 list.addEventListener("click", (ev) => {
   const e = eventOf((ev.target as Element).closest<HTMLElement>("[data-event]")?.dataset.event ?? null);
-  if (e) press(e);
+  // the event already pressed: pressed again, it is let go, as with its card's ✕
+  if (e) e.id === eventId ? closeToOverview() : press(e);
 });
 const rowEl = (id: string) => list.querySelector<HTMLElement>(`[data-event="${CSS.escape(id)}"]`);
 
@@ -1032,15 +1033,21 @@ function close(): void {
   const el = back?.event ? rowEl(back.event) : back?.place ? pinElement(back.place) : null;
   el?.focus({ preventScroll: !PHONE.matches });
 }
+/** Closed with its ✕ (or Escape, or pressed again in the list): the map goes back to all the pins shown, as a filter's change frames them; not in a place's own days, whose pin it is. */
+function closeToOverview(): void {
+  close();
+  const box = venue ? null : boxOf(pinsNow);
+  if (box) map?.frame(box, true);
+}
 const pinElement = (id: string) => document.querySelector<HTMLElement>(`.pin[data-place="${CSS.escape(id)}"]`);
 // Escape closes the box over the map first, then a card, then a place's coming days (in the search it clears it, and no more)
-document.addEventListener("keydown", (e: KeyboardEvent) => e.key === "Escape" && (pop ? openPop(popUnder) : eventId || placeId ? close() : (e.target as Element).matches("input") || exitVenue()));
+document.addEventListener("keydown", (e: KeyboardEvent) => e.key === "Escape" && (pop ? openPop(popUnder) : eventId || placeId ? closeToOverview() : (e.target as Element).matches("input") || exitVenue()));
 
 const pinned = () => pins(listed(), placesNow());
 const cardOf = () => document.querySelector<HTMLElement>(".card");
 
 /** The way back, when there is one, and the close button, after the share button; with no way back the buttons are in the card's corner. */
-const bar = (back: Node | false | null, share: Node) => h("div", { class: back ? "bar" : "bar solo" }, back, share, h("button", { type: "button", class: "close", "aria-label": t.close, click: close }, icon(18, CLOSE)));
+const bar = (back: Node | false | null, share: Node) => h("div", { class: back ? "bar" : "bar solo" }, back, share, h("button", { type: "button", class: "close", "aria-label": t.close, click: closeToOverview }, icon(18, CLOSE)));
 /** The phone's own sharing, with the event's or the place's name and address; where there is none, the address is copied, and the button says so a moment. */
 function shareButton(title: string, link: string): HTMLElement {
   const url = location.origin + location.pathname + link;
@@ -1175,12 +1182,15 @@ function refit(pins: Pin[]): void {
   const box = boxOf(pins);
   if (framed && !isOpen() && box) map?.frame(box, true);
 }
+/** The pins on the map now. */
+let pinsNow: Pin[] = [];
 /** Each pin in the colour of its first event's category, with a ring when one goes on now. */
 function renderPins(pinMap: Map<string, Event[]>): void {
   const on = placeOf(eventOf(eventId))?.id ?? placeId;
   const going = (at: Event[]) => !multi() && !venue && isToday() && at.some((e) => stateOf(e, now) === "going");
   const places = placesNow();
   const shown = [...pinMap].map(([id, at]) => ({ place: places.get(id)!, n: at.length, on: !!venue || id === on, color: colorOf(at[0]), now: going(at) }));
+  pinsNow = shown;
   map?.pins(shown);
   refit(shown);
   frameOnce(shown);

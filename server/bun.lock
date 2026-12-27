@@ -12,7 +12,9 @@
         "pmtiles": "4.5.0",
       },
       "devDependencies": {
+        "@mapbox/vector-tile": "2.0.5",
         "@types/bun": "^1.4.2",
+        "pbf": "4.0.2",
         "typescript": "^5.9.0",
       },
     },
