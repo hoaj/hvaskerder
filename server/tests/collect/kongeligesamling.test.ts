@@ -28,11 +28,11 @@ describe("kongeligesamling", () => {
     for (const later of ["facebook", "kultunaut"] as const) expect(sources.indexOf("kongeligesamling")).toBeLessThan(sources.indexOf(later));
   });
 
-  test("a special tour with its price; only the asked day", () => {
+  test("a special tour with its price and without the castle's text; only the asked day", () => {
     expect(itemsOf("kongeligesamling", { events: [row(), row({ id: "2", date: "2031-01-09" })] }, DATE)).toEqual([
       expect.objectContaining({
         id: "kongeligesamling:tour-2031-01-08-1000", source: "kongeligesamling", kind: "event", title: "Planted tour", date: DATE, time: "10:00", endTime: null, venue: "Christiansborg Slot", address: "Prins Jørgens Gård 5, 1218 København K", area: "kbh",
-        priceText: "250 kr., KLUB: 200 kr.", priceMin: 250, priceMax: 250, free: null, categories: ["Omvisning"], audience: [], indoor: true, extra: { description: "A planted line.", onSale: null },
+        priceText: "250 kr., KLUB: 200 kr.", priceMin: 250, priceMax: 250, free: null, categories: ["Omvisning"], audience: [], indoor: true, extra: { onSale: null },
       }),
     ]);
   });
