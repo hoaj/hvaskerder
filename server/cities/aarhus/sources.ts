@@ -11,6 +11,7 @@ import aarhusklatreklub from "../../src/collect/sources/aarhusklatreklub";
 import alberts from "../../src/collect/sources/alberts";
 import aof from "../../src/collect/sources/aof";
 import aros from "../../src/collect/sources/aros";
+import barer from "../../src/collect/sources/barer";
 import basketligaen from "../../src/collect/sources/basketligaen";
 import bookspot from "../../src/collect/sources/bookspot";
 import danseparaplyen from "../../src/collect/sources/danseparaplyen";
@@ -41,6 +42,7 @@ const ALL = {
   robertas,
   alberts,
   tanken,
+  barer,
   yogo,
   bookspot,
   flexybox,
