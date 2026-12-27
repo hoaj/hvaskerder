@@ -124,8 +124,8 @@ export function createCollector(o: CollectorOptions) {
   const failing = new Map<string, number>();
   /** Subjects that may have an open issue from before this start, closed when they first work. */
   const maybeOpen = new Set<string>([...sources.flatMap((s) => [s, `${s} pages`, ...(EXTRA_SKILL[s] ?? [])]), "places", "prune", "analyse"]);
-  function turnFailed(subject: string, source: string | null, errors: { kind: string; fingerprint?: string }[]) {
-    const n = (failing.get(subject) ?? 0) + 1;
+  function turnFailed(subject: string, source: string | null, errors: { kind: string; fingerprint?: string }[], atLeast = 0) {
+    const n = Math.max((failing.get(subject) ?? 0) + 1, atLeast);
     failing.set(subject, n);
     if (n < 2) return;
     for (const e of new Map(errors.map((e) => [e.kind === "drift" && e.fingerprint ? e.fingerprint : e.kind, e])).values()) {
@@ -223,20 +223,40 @@ export function createCollector(o: CollectorOptions) {
   // an issue a page left open before a restart is closed by the page's first reading after it
   if (sources.includes("facebook")) for (const p of facebookPages) maybeOpen.add(`facebook ${p}`);
   /**
-   * Facebook's pages, each on its own and kept from its last good reading (see ./facebook): the pages due, until the
-   * first that fails, then every date of the website from what each page last gave. Once Facebook walls the server's own
-   * address, the pages are read through the proxy, when there is one.
+   * Every date of the website from what each of Facebook's pages last gave, and the city's single events. Once at the
+   * start too, when no page is read: the list of pages and the single events change with a deploy.
+   */
+  let facebookSaved = false;
+  function saveFacebook(error?: SourceError): void {
+    const at = iso();
+    const known = facebookPages.some((p) => facebook.state.readings[p]);
+    for (const d of daysOf(facebookPages, facebook.state.readings, days(copenhagen(now()).slice(0, 10), DAYS + 1), now(), city.facebookEvents)) {
+      // the rows are every page's last good events, all there is to show, so they replace the date's even when incomplete
+      if (d.covered) store.saveDay("facebook", d.date, d.items, at, d.complete, true);
+      else if (!known && error) store.failDay("facebook", d.date, error.kind, at);
+    }
+    changed ||= known;
+    // a page taken off the list is asked no more: its issue is closed
+    if (!facebookSaved) for (const p of Object.keys(facebook.state.attempts)) if (!facebookPages.includes(p)) (maybeOpen.add(`facebook ${p}`), turnWorked(`facebook ${p}`));
+    facebookSaved = true;
+  }
+  /**
+   * Facebook's pages, each on its own and kept from its last good reading (see ./facebook): the pages due, until one
+   * fails that is not merely hidden. Once Facebook walls the server's own address, the pages are read through the proxy,
+   * when there is one.
    */
   const walled = () => now() < (facebook.state.walledUntil ?? 0);
   const held = () => now() < (facebook.state.heldUntil ?? 0) || (walled() && !o.facebookProxy);
   /** Returns how many pages it read. */
   async function readFacebook(): Promise<number> {
     const todo = held() ? [] : pagesDue(facebookPages, facebook.state.attempts, now());
-    if (!todo.length) return 0;
+    if (!todo.length) {
+      if (!facebookSaved) saveFacebook();
+      return 0;
+    }
     const c = counted();
     const from = copenhagen(now()).slice(0, 10);
-    const dates = days(from, DAYS + 1);
-    const to = dates.at(-1)!;
+    const to = addDays(from, DAYS);
     let read = 0;
     let proxied = 0;
     let proxyKb = 0;
@@ -251,21 +271,24 @@ export function createCollector(o: CollectorOptions) {
       }
       return (o.runSkill ?? runSkill)("facebook", facebookArgs(page, from, to), deps, DAY_TIMEOUT_MS);
     };
-    let failedPage: string | undefined;
-    const errors: SourceError[] = [];
+    const failed: { page: string; error: SourceError }[] = [];
+    let hiddenInARow = 0;
+    let stop = false;
     for (const page of todo) {
-      if (abort.signal.aborted) break;
-      if (read) await sleep(o.facebookPauseMs ?? 5_000);
+      if (stop || abort.signal.aborted) break;
+      if (read || failed.length) await sleep(o.facebookPauseMs ?? 5_000);
       const own = !walled();
       let r = await readPage(page);
       if (own && !r.ok && r.error.kind === "network" && o.facebookProxy) {
         facebook.state.walledUntil = now() + RETRY_AFTER;
         r = await readPage(page);
       }
-      facebook.state.attempts[page] = r.ok ? { at: now(), ok: true } : { at: now(), ok: false, kind: r.error.kind };
+      facebook.state.attempts[page] = r.ok ? { at: now(), ok: true } : { at: now(), ok: false, kind: r.error.kind, failed: facebook.state.attempts[page]?.failed };
       if (r.ok) facebook.state.readings[page] = { at: now(), from, to, output: r.output };
+      hiddenInARow = !r.ok && r.error.kind === "input" ? hiddenInARow + 1 : 0;
+      stop = !r.ok && (r.error.kind !== "input" || hiddenInARow === PAGE_FAILURES);
       // the next readings would only make Facebook's wall likelier: the pages left are first after RETRY_AFTER, and no event page before then
-      else facebook.state.heldUntil = facebook.state.walledUntil = now() + RETRY_AFTER;
+      if (stop) facebook.state.heldUntil = facebook.state.walledUntil = now() + RETRY_AFTER;
       // after each page: a deploy that stops the visit midway must not have it read again what it has read
       facebook.save();
       if (r.ok) {
@@ -274,27 +297,25 @@ export function createCollector(o: CollectorOptions) {
         turnWorked(`facebook ${page}`);
         continue;
       }
-      errors.push(r.error);
-      failedPage = page;
+      failed.push({ page, error: r.error });
       log("page_failed", { source: "facebook", id: page, kind: r.error.kind, message: r.error.message.slice(0, 200) });
-      break;
     }
-    const at = iso();
-    const known = facebookPages.some((p) => facebook.state.readings[p]);
-    for (const d of daysOf(facebookPages, facebook.state.readings, dates, now(), city.facebookEvents)) {
-      // the rows are every page's last good events, all there is to show, so they replace the date's even when incomplete
-      if (d.covered) store.saveDay("facebook", d.date, d.items, at, d.complete, true);
-      else if (!known) store.failDay("facebook", d.date, errors[0]?.kind ?? "bug", at);
-    }
-    changed ||= known;
+    saveFacebook(failed[0]?.error);
     store.countLoad("facebook", copenhagen(now()).slice(0, 10), c.requests);
-    log("source_done", { source: "facebook", read, failed: errors.length, left: todo.length - read - errors.length, requests: c.requests, proxied, proxyKb, cut });
+    log("source_done", { source: "facebook", read, failed: failed.length, left: todo.length - read - failed.length, requests: c.requests, proxied, proxyKb, cut });
     // a walled reading is routine (the others' events stay): the source is failing only once no page has read for FRESH_FOR
     const newest = Math.max(0, ...facebookPages.map((p) => facebook.state.readings[p]?.at ?? 0));
     if (read) turnWorked("facebook");
-    else if (now() - newest > FRESH_FOR) turnFailed("facebook", "facebook", errors);
-    // and a page is failing once its events have left the map, whatever the others do
-    for (const g of pagesGone(facebookPages, facebook.state, now())) if (g.page === failedPage) turnFailed(`facebook ${g.page}`, "facebook", [{ kind: g.kind }]);
+    else if (now() - newest > FRESH_FOR) turnFailed("facebook", "facebook", failed.map((f) => f.error));
+    // a page's own failure counts whatever the others do, and across a restart. A wall, and hidden pages in a row, are
+    // Facebook's and not the page's: they count only once its events have left the map
+    for (const { page, error } of failed) {
+      const a = facebook.state.attempts[page]!;
+      const own = error.kind !== "network" && hiddenInARow < PAGE_FAILURES;
+      if (own) a.failed = (a.failed ?? 0) + 1;
+      if (own || pagesGone([page], facebook.state, now()).length) turnFailed(`facebook ${page}`, "facebook", [error], a.failed);
+    }
+    facebook.save();
     return read;
   }
 

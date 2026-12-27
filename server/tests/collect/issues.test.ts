@@ -212,3 +212,10 @@ test("keep says when GitHub could not be asked", async () => {
   const filer = githubFiler({ token: "tok", fetch: (async () => new Response("no", { status: 502 })) as any });
   expect(await filer.keep("t", "pins", "one")).toBe(false);
 });
+
+test("a Facebook page that is hidden says what to do about it, any other input failure does not", () => {
+  const at = "2026-12-01T11:00:00Z";
+  expect(issueBody({ source: "kbh facebook planted.page", kind: "input", at })).toContain("facebook-pages.json");
+  expect(issueBody({ source: "kbh facebook planted.page", kind: "timeout", at })).not.toContain("facebook-pages.json");
+  expect(issueBody({ source: "kbh kultunaut", kind: "input", at })).not.toContain("facebook-pages.json");
+});
