@@ -1,10 +1,11 @@
 import { expect, test } from "bun:test";
 import "./page";
 import { opening } from "../../web/picture";
-import { BOX, boxOf, frameOf, framing, mercator, NEAREST, type Box, type Pin } from "../../web/view";
+import { city } from "../../web/city";
+import { BOX, boxOf, framing, mercator, NEAREST, type Box, type Pin } from "../../web/view";
 
 const wide: Box = [BOX[0] - 0.2, BOX[1] - 0.08, BOX[2] + 0.2, BOX[3] + 0.08];
-const CITY = frameOf([]);
+const CITY = city.frame;
 const at = (v: ReturnType<typeof opening>, lng: number, lat: number) => ({ x: mercator(lng, lat).x * v.size - v.x, y: mercator(lng, lat).y * v.size - v.y });
 
 test("a phone's picture opens with the whole city inside the padding, touching it one way", () => {

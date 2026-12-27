@@ -4,7 +4,7 @@ import { city } from "./city";
 import { da, en, lang, pickLang, setLang, t } from "./i18n";
 import type { CityMap } from "./map";
 import { createPicture } from "./picture";
-import { ageName, cardBack, AREAS, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inArea, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, stateOf, tags, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, weekdays, weeks, whatLabel, where, whereLabel, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
+import { ageName, cardBack, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pillLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, stateOf, tags, timed, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, weekdays, weeks, whatLabel, where, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
 import { boxOf, framing, isDark, oneSpot, type Box, type Pin } from "./view";
 import { registerTools } from "./webmcp";
 
@@ -72,6 +72,8 @@ const CLOSE = '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>';
 const SHARE = '<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7h14v-7"/>';
 const DONE = '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 const CHECK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
+// to another city's page
+const ARROW = '<path d="M5 12h14M13 6l6 6-6 6"/>';
 const OUT = '<path d="M8 16L17 7"/><path d="M9.5 7H17v7.5"/>';
 
 let now: Time = timeNow();
@@ -91,15 +93,13 @@ let until: string | null = null;
 /** The calendar's first press, while a second may make a period of it. */
 let pending: string | null = null;
 /** The box open under the pill over the map, or the categories' box when nothing is found. */
-type Pop = "when" | "where" | "what" | "kids" | "filters" | "others";
+type Pop = "when" | "what" | "kids" | "filters" | "others";
 let pop: Pop | null = null;
 /** The ages asked for from the sheet of filters: closed, they give it back. */
 let popUnder: "filters" | null = null;
 /** In the age box, more children than one: the youngest's slider and the oldest's, also while they are the same age. */
 let siblings = false;
 let query = "";
-/** The areas chosen under «Hvor skal det være?»; none is the whole city. */
-let areas: string[] = [];
 let filters: Filters = NO_FILTERS;
 let data: Day | null = null;
 /** The day's places by id. */
@@ -115,15 +115,14 @@ let opener: { event?: string; place?: string } | null = null;
 /** On a phone, the sheet's height before a card was opened. */
 let cardFrom: Sheet | null = null;
 /** The answers, kept in this page's history entry when an event's own page is opened in its place: back from it, they are as they were. A day that has passed is today. */
-type Kept = { view: View; chosen: string | null; until: string | null; everyDay: boolean; times: Slot[]; filters: Filters; query: string; areas: string[] };
-const keep = () => history.replaceState({ view, chosen, until, everyDay, times, filters, query, areas } satisfies Kept, "");
+type Kept = { view: View; chosen: string | null; until: string | null; everyDay: boolean; times: Slot[]; filters: Filters; query: string };
+const keep = () => history.replaceState({ view, chosen, until, everyDay, times, filters, query } satisfies Kept, "");
 const kept = history.state as Kept | null;
 if (kept?.view) {
   ({ view, everyDay, query } = kept);
   // a state kept before the ages has none, and one kept before the kinds may name a category or a kind there is no more
   filters = { ...NO_FILTERS, ...kept.filters, kinds: (kept.filters?.kinds ?? []).filter((c) => KINDS().includes(c)), subs: (kept.filters?.subs ?? []).filter((k) => KINDS().some((c) => SUBS(c).some((s) => subKey(c, s) === k))) };
   times = kept.times ?? [];
-  areas = kept.areas ?? [];
   chosen = kept.chosen && kept.chosen > todayOf(now) ? kept.chosen : null;
   until = kept.until && kept.until > (chosen ?? todayOf(now)) ? kept.until : null;
 }
@@ -155,18 +154,18 @@ let linkedPlace: string | null = null;
   } else if (params.has("p")) linkedPlace = params.get("p");
   else if (!e) {
     const choice = choiceFrom(params, today());
-    if (choice) ({ chosen, until, everyDay, times, areas, filters } = choice);
+    if (choice) ({ chosen, until, everyDay, times, filters } = choice);
   }
 }
 /** The address of an event: its day and its id. */
 const linkOf = (e: Event) => `?d=${dayOf(e)}&e=${inAddressBar(e.id)}`;
 /** The address of a place's coming days. */
 const placeLink = (p: Place) => `?p=${inAddressBar(p.id)}`;
-/** The address names the event shown, else the place whose coming days are open, else what is chosen: the days, the times, the filters and the areas, so that it can be shared; with nothing chosen, it is the page's own. */
+/** The address names the event shown, else the place whose coming days are open, else what is chosen: the days, the times and the filters, so that it can be shared; with nothing chosen, it is the page's own. */
 function syncUrl(): void {
   if (linked || linkedPlace) return;
   const e = eventOf(eventId);
-  const want = e ? linkOf(e) : venue ? placeLink(venue.place) : choiceLink({ chosen, until, everyDay, times, areas, filters }, today());
+  const want = e ? linkOf(e) : venue ? placeLink(venue.place) : choiceLink({ chosen, until, everyDay, times, filters }, today());
   if (location.search !== want) history.replaceState(history.state, "", want || location.pathname);
 }
 /** The shared event, once its day is here: its card, with what was chosen widened if that hid it. A gone one is let go. */
@@ -181,7 +180,6 @@ function openLinked(): void {
   if (!listed().some((x) => x.id === id)) {
     times = ["all"];
     filters = NO_FILTERS;
-    areas = [];
     render();
   }
   press(e);
@@ -219,7 +217,6 @@ const clockOf = (e: Event) => (dayOf(e) === today() ? now : null);
 const eventOf = (id: string | null) => (id === null ? null : (data?.events.find((e) => e.id === id) ?? week?.events.find((e) => e.id === id) ?? venue?.events.find((e) => e.id === id) ?? null));
 const placeOf = (e: Event | null): Place | undefined => (e?.placeId ? (placesNow().get(e.placeId) ?? byId.get(e.placeId)) : undefined);
 const venuePlaces = () => new Map(venue ? [[venue.place.id, venue.place]] : []);
-const inAreaNow = (a = areas) => (data ? inArea(data.events, byId, a) : []);
 
 // --- «Hvornår?»: a day, or every day, and a time
 
@@ -232,27 +229,27 @@ const from = () => timeAt(day(), spans()[0]![0]);
 /** Whether an event is in the times chosen on its day `d`: the spans, worked out once for a pass over many. */
 // «Resten af dagen» also has what began without an end not long ago
 const inSpans = (s = spans()) => (e: Event, d: string) => s.some(([a, b]) => inWindow(e, timeAt(d, a), timeAt(d, b), fromNow() && a === startNow()));
-function inTime(a = areas): Event[] {
+function inTime(): Event[] {
   const at = inSpans();
-  return inAreaNow(a).filter((e) => at(e, day()));
+  return (data?.events ?? []).filter((e) => at(e, day()));
 }
-/** The days chosen of the 14 in the area, each in the time chosen on its own day. */
-function inWeek(a = areas): Event[] {
+/** The days chosen of the 14, each in the time chosen on its own day. */
+function inWeek(): Event[] {
   if (!week) return [];
   const w = week;
   const inPeriod = (d: string) => everyDay || (d >= day() && d <= (until ?? day()));
   const at = inSpans();
-  return inArea(w.events, w.places, a).filter((e) => {
+  return w.events.filter((e) => {
     const d = w.dayOf.get(e.id)!;
     return inPeriod(d) && at(e, d);
   });
 }
-/** The day's, or the days', in an area and the time chosen, with the filters. */
-const answered = (a = areas) => (single() ? filtered(inTime(a), byId, filters) : filtered(inWeek(a), placesNow(), filters));
-/** What the list shows: all of a place's coming days, whatever is chosen; what the search finds in the 14 days; the day's, or the 14 days', in the area and the time chosen, with the filters. */
+/** The day's, or the days', in the time chosen, with the filters. */
+const answered = () => (single() ? filtered(inTime(), byId, filters) : filtered(inWeek(), placesNow(), filters));
+/** What the list shows: all of a place's coming days, whatever is chosen; what the search finds in the 14 days; the day's, or the 14 days', in the time chosen, with the filters. */
 function listed(): Event[] {
   if (venue) return filtered(venue.events, venuePlaces(), NO_FILTERS);
-  if (view === "search") return query.trim() && week ? filtered(inArea(week.events, week.places, areas), week.places, { ...NO_FILTERS, q: query }) : [];
+  if (view === "search") return query.trim() && week ? filtered(week.events, week.places, { ...NO_FILTERS, q: query }) : [];
   return answered();
 }
 /** «Resten af dagen» and «Hele dagen» today, «Hele dagen» on other days; then the parts of the day. */
@@ -377,33 +374,26 @@ async function loadWeek(retry = false): Promise<void> {
   render();
 }
 
-// --- the pill over the map: the days and times chosen, and the areas; each opens its box under it
+// --- the pill over the map: the days and the time chosen, in a line; it opens its box under it
 
 const PIN = '<path d="M12 21c4.5-5 7-8.4 7-11.4A7 7 0 0 0 5 9.6c0 3 2.5 6.4 7 11.4z"/><circle cx="12" cy="9.6" r="2.5"/>';
-// not a pin: that was taken for where one is
-const HOUSES = '<g stroke-width="1.8"><path d="M2.5 20.5h19M4.5 20.5v-8.2L8.5 9l4 3.3v8.2M12.5 12V4h7v16.5"/><path d="M16 8h.01M16 12h.01M16 16h.01M8.5 15.5h.01"/></g>';
+const CALENDAR = '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>';
 const DOWN = '<path stroke-width="2.6" d="M6 9.5l6 6 6-6"/>';
 const whenButton = $("when-btn");
-const whereButton = $("where-btn");
-whereButton.prepend(icon(23, HOUSES), icon(13, DOWN));
+whenButton.querySelector(".mark")!.prepend(icon(20, CALENDAR));
+whenButton.append(icon(13, DOWN));
 const period = () => periodLabel(day(), until ?? day(), everyDay, now);
 const slot = () => slotLabel(times, isToday() && single());
 /** "Lør 19. dec., aften": the days and the times in a line. */
 const when = () => `${period()}, ${slot().toLocaleLowerCase(t.locale)}`;
 function renderPill(): void {
-  whenButton.querySelector("b")!.textContent = period();
-  whenButton.querySelector("small")!.textContent = slot();
+  whenButton.querySelector("b")!.textContent = pillLabel(period(), times, slot());
+  // the dot: other days or another time than today from now
+  whenButton.querySelector("i")!.hidden = !(chosen || until || everyDay || timed(times));
   whenButton.setAttribute("aria-label", t.whenPill(when()));
   whenButton.setAttribute("aria-expanded", String(pop === "when"));
-  const badge = whereButton.querySelector("i")!;
-  badge.hidden = !areas.length;
-  badge.textContent = String(areas.length);
-  whereButton.classList.toggle("on", areas.length > 0);
-  whereButton.setAttribute("aria-label", t.wherePill(AREAS.length ? `${words.name}, ${whereLabel(areas)}` : words.name));
-  whereButton.setAttribute("aria-expanded", String(pop === "where"));
 }
 whenButton.onclick = () => openPop(pop === "when" ? null : "when");
-whereButton.onclick = () => openPop(pop === "where" ? null : "where");
 /** What opened the box: focus goes back there. */
 let popFrom: HTMLElement | null = null;
 /** When a box was last closed: the press that closed it must not also close a card on the map. */
@@ -429,7 +419,7 @@ function openPop(p: Pop | null): void {
   else if (was && (!document.activeElement || document.activeElement === document.body)) popFrom?.focus({ preventScroll: true });
 }
 const popBox = $("pop");
-/** The box: the calendar and the times, the areas, or the kinds with what each colour is. Each with how many there are, and a button that closes it. */
+/** The box: the calendar and the times, «⋯», or the kinds with what each colour is. Each with how many there are, and a button that closes it. */
 // a press anywhere else closes the box: the shade covers all but the box. On the click, not before it: a touch's click would land on what the shade uncovered
 $("shade").addEventListener("click", () => openPop(popUnder));
 function renderPop(): void {
@@ -507,29 +497,19 @@ function renderPop(): void {
       go,
       filters.kids && h("button", { type: "button", class: "skip", "data-key": "kids-off", click: () => { setFilters(toggled(filters, "kids")); openPop(popUnder); } }, t.kidsOff),
     ];
-  } else if (pop === "where") {
-    // the cities, each a page of its own, which opens at what is chosen here and in this theme (src/theme.ts); then this one's areas, each with how many there are in it
-    const choice = choiceLink({ chosen, until, everyDay, times, areas: [], filters }, today());
-    const chose = `${choice || "?"}${choice ? "&" : ""}theme=${isDark() ? "dark" : "light"}`;
-    body = [
-      head(t.whereTitle),
-      h("h3", {}, t.city),
-      h("div", { class: "cities", role: "group", "aria-label": t.city }, ...city.cities.map(({ id, name, url }) => id === city.id
-        ? h("button", { type: "button", class: "city", "data-key": `city-${id}`, "aria-current": "true", click: () => openPop(null) }, name[lang], icon(16, CHECK))
-        : h("a", { class: "city", "data-key": `city-${id}`, href: url + chose }, name[lang]))),
-      AREAS.length > 0 && h("h3", {}, t.area),
-      AREAS.length > 0 && h("div", { class: "areas", role: "group", "aria-label": t.area }, ...[{ id: "all", name: t.allCity }, ...AREAS].map(({ id, name }) => {
-        const k = waiting ? null : answered(id === "all" ? [] : [id]).length;
-        return h("button", { type: "button", class: `kind${k === 0 ? " zero" : ""}`, "data-key": `area-${id}`, "aria-pressed": String(id === "all" ? !areas.length : areas.includes(id)), click: () => pickArea(id) }, name, k !== null && h("small", {}, String(k)));
-      })),
-      AREAS.length > 0 && show,
-    ];
   } else if (pop === "others") {
-    // the theme and the language, each one of two, and «Meld fejl»
+    // the cities, each a page of its own, which opens at what is chosen here and in this theme (src/theme.ts); then the theme and the language, each one of two, and «Meld fejl»
+    const choice = choiceLink({ chosen, until, everyDay, times, filters }, today());
+    const chose = `${choice || "?"}${choice ? "&" : ""}theme=${isDark() ? "dark" : "light"}`;
     const either = (label: string, key: string, options: [name: string, on: boolean, pick: () => void, lang?: string][]) => h("div", { class: "either" }, h("span", {}, label),
       h("div", { role: "group", "aria-label": label }, ...options.map(([name, on, pick, l], i) => h("button", { type: "button", ...(l && { lang: l }), "data-key": `${key}-${i}`, "aria-pressed": String(on), click: () => { if (!on) pick(); } }, name))));
     body = [
       head(t.others),
+      h("h3", {}, t.city),
+      h("div", { class: "cities", role: "group", "aria-label": t.city }, ...city.cities.map(({ id, name, url }) => id === city.id
+        ? h("button", { type: "button", class: "city", "data-key": `city-${id}`, "aria-current": "true", click: () => openPop(null) }, name[lang], icon(16, CHECK))
+        : h("a", { class: "city", "data-key": `city-${id}`, href: url + chose }, name[lang], icon(18, ARROW)))),
+      h("p", { class: "hint" }, t.otherCity),
       either(t.theme, "theme", [[t.light, !isDark(), () => pickTheme(false)], [t.dark, isDark(), () => pickTheme(true)]]),
       either(t.language, "lang", [en.other, da.other].map((o) => [o.name, o.lang === lang, () => pickLanguage(o.lang), o.lang])),
       h("a", { class: "report-any", "data-key": "report", href: reportHref(), target: "_blank", rel: "noopener" }, icon(TOOL_ICON, REPORT), t.reportAny),
@@ -586,21 +566,13 @@ function choose(d: string | null): Promise<void> {
   return load();
 }
 
-// --- the map's buttons: the area chosen, all of it again, where the visitor is, the theme and the language
+// --- the map's buttons: where the visitor is, the theme and the language
 
-/** «Hele byen», or an area added or taken away under «Hvor skal det være?»; the map shows them. */
-function pickArea(id: string): void {
-  areas = id === "all" ? [] : AREAS.map((a) => a.id).filter((a) => (a === id) !== areas.includes(a));
-  framed = true;
-  clear();
-  render();
-  map?.areas(areas);
-}
 // the map's round buttons draw their icons at one size, so none looks smaller than the rest
 const TOOL_ICON = 20;
 // a speech bubble with «!»: something wrong, or an event the page does not have; the form says what was looked at
 const REPORT = '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/>';
-const reportHref = () => anyReportUrl(location.hostname, everyDay ? "alle dage" : until ? `${day()} til ${until}` : day(), [when(), whatLabel(filters), whereLabel(areas)]);
+const reportHref = () => anyReportUrl(location.hostname, everyDay ? "alle dage" : until ? `${day()} til ${until}` : day(), [when(), whatLabel(filters)]);
 // light or dark: the page is as the system is until one chooses
 function setTheme(dark: boolean): void {
   const root = document.documentElement;
@@ -616,7 +588,7 @@ function pickTheme(dark: boolean): void {
   store(THEME_KEY, dark === systemDark.matches ? "" : dark ? "dark" : "light");
 }
 systemDark.addEventListener("change", () => !stored(THEME_KEY) && setTheme(systemDark.matches));
-// «⋯»: the theme, the language and «Meld fejl»
+// «⋯»: the city, the theme, the language and «Meld fejl»
 const othersButton = $("others");
 othersButton.prepend(icon(TOOL_ICON, '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/>'));
 othersButton.title = t.others;
@@ -836,7 +808,6 @@ function exitVenue(): void {
   renderOverview();
   if (PHONE.matches) setSheet(listSheet());
   render();
-  map?.areas(areas);
   scroller.scrollTop = 0;
   if (focused) list.focus({ preventScroll: true });
 }
@@ -960,9 +931,9 @@ function renderNone(): void {
     const failed = !asked;
     say = failed ? t.failed : t.loading;
     if (failed) help = [button(t.retry, () => void load())];
-  } else if (!(multi() ? inArea(week!.events, week!.places, areas) : inAreaNow()).length) {
+  } else if (!(multi() ? week!.events : (data?.events ?? [])).length) {
     say = t.none;
-    help = [button(t.otherTime, () => openPop("when")), areas.length > 0 && button(t.otherArea, () => openPop("where"))];
+    help = [button(t.otherTime, () => openPop("when"))];
   } else if (!filtersOn(filters)) {
     say = t.noTime;
     help = [button(t.otherTime, () => openPop("when"))];
@@ -1166,8 +1137,6 @@ function renderCard(pinMap: Map<string, Event[]>): void {
 }
 /** The map opens on the pins first shown, unless a card or a place is opened before them; true: it has, and nothing frames it again. */
 let framed = false;
-/** The box it opened on, and the areas chosen then. */
-let openedOn: { box: Box; areas: string[] } | null = null;
 function frameOnce(pins: Pin[]): void {
   if (framed || !map) return;
   if (isOpen()) return void (framed = true);
@@ -1177,7 +1146,6 @@ function frameOnce(pins: Pin[]): void {
   framed = multi() || asked === null;
   const box = boxOf(pins);
   if (!box) return;
-  openedOn = { box, areas };
   map.frame(box);
 }
 /** The pins on the map, by their places; the map is framed on others when a filter changes them. */
@@ -1374,13 +1342,8 @@ async function goLive(): Promise<void> {
     live.createMap($("map"), mapOptions, picture.view, (drawn) => {
       map = drawn;
       $("map").inert = false;
-      // what was chosen while it loaded
-      if (areas.length) {
-        map.areas(areas);
-        // the areas it opened with leave it at the pins; those chosen since move it
-        if (openedOn?.areas === areas) map.frame(openedOn.box);
-        // one pin alone: framed again, so that it stays in the middle as the sheet changes the map's height
-      } else if (oneSpot(picture.framedOn())) map.frame(picture.framedOn());
+      // one pin alone: framed again, so that it stays in the middle as the sheet changes the map's height
+      if (oneSpot(picture.framedOn())) map.frame(picture.framedOn());
       const p = venue?.place ?? placeOf(eventOf(eventId)) ?? (placeId ? placesNow().get(placeId) : undefined);
       if (p?.point) map.show(p, !opener?.place, PHONE.matches || venue ? 0 : 250);
       select();
@@ -1395,13 +1358,13 @@ async function goLive(): Promise<void> {
     $("map").replaceChildren();
     $("map").className = "";
     locate.hidden = true;
-    // nor can it be zoomed out: the whole city, or the areas, again
-    picture.map.areas([]);
+    // nor can it be zoomed out: the whole city again
+    picture.map.frame(city.frame);
   }
 }
 for (const type of ["pointerdown", "pointermove", "wheel", "keydown"]) addEventListener(type, () => void goLive(), { passive: true, signal: waking.signal });
-// a link to a place, an event or areas opens there
-if (linked || linkedPlace || areas.length) void goLive();
+// a link to a place or an event opens there
+if (linked || linkedPlace) void goLive();
 function tick(): void {
   if (document.hidden) return;
   const before = now;

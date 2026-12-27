@@ -5,7 +5,7 @@ import "./page";
 import { SOURCES } from "../../src/collect/types";
 import { CATEGORIES, SUBCATEGORIES } from "../../src/analyse";
 import { da, en, pickLang, setLang } from "../../web/i18n";
-import { AREAS, areasFrom, cardBack, choiceFrom, choiceLink, type Choice, colorOf, COLORS, KINDS, kindChosen, SUBS, toggleSub, toggleWhole, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inArea, inWindow, isFree, isNight, mapsUrl, periodLabel, placeAs, pressDay, begun, agesLabel, fitsAges, slotLabel, weekdays, weeks, MAX, meta, MIN, minutes, NO_FILTERS, notes, pins, price, anyReportUrl, reportUrl, sections, slideAge, slotSpans, SOURCE_NAMES, stateOf, tags, timeAt, todayOf, toggled, toggleSlot, whatLabel, whereLabel, where, whereMore, type Event, type Place, subName } from "../../web/model";
+import { AREAS, cardBack, choiceFrom, choiceLink, type Choice, colorOf, COLORS, KINDS, kindChosen, SUBS, toggleSub, toggleWhole, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inArea, inWindow, isFree, isNight, mapsUrl, periodLabel, placeAs, pressDay, begun, agesLabel, fitsAges, pillLabel, slotLabel, weekdays, weeks, MAX, meta, MIN, minutes, NO_FILTERS, notes, pins, price, anyReportUrl, reportUrl, sections, slideAge, slotSpans, SOURCE_NAMES, stateOf, tags, timeAt, todayOf, toggled, toggleSlot, whatLabel, where, whereMore, type Event, type Place, subName } from "../../web/model";
 
 const DAY = "2026-12-05";
 const NOW = `${DAY}T13:12`;
@@ -18,12 +18,12 @@ const cost = (kind: "free" | "known" | "unknown", min: number | null = null, max
 const css = readFileSync(join(import.meta.dir, "..", "..", "web", "style.css"), "utf8");
 
 describe("what is chosen has an address", () => {
-  const none: Choice = { chosen: null, until: null, everyDay: false, times: [], areas: [], filters: NO_FILTERS };
+  const none: Choice = { chosen: null, until: null, everyDay: false, times: [], filters: NO_FILTERS };
   const read = (search: string) => choiceFrom(new URLSearchParams(search), DAY);
   test("written and read back, it is the same", () => {
     const cases: [Partial<Choice>, string][] = [
       [{ chosen: "2026-12-07", filters: { ...NO_FILTERS, kinds: ["klub"] } }, "?d=2026-12-07&k=klub"],
-      [{ chosen: "2026-12-07", until: "2026-12-09", times: ["evening", "night"], areas: ["1", "9"] }, "?d=2026-12-07,2026-12-09&t=evening,night&a=1,9"],
+      [{ chosen: "2026-12-07", until: "2026-12-09", times: ["evening", "night"] }, "?d=2026-12-07,2026-12-09&t=evening,night"],
       [{ until: "2026-12-06" }, `?d=${DAY},2026-12-06`],
       [{ everyDay: true, times: ["all"], filters: { ...NO_FILTERS, kinds: ["koncert"], subs: ["scene/comedy"], free: true, kids: true, ages: [1, 4] } }, "?d=all&t=all&k=koncert,scene/comedy&f=free,kids&age=1-4"],
       [{ times: ["now"], filters: { ...NO_FILTERS, adults: true } }, "?t=now&f=adults"],
@@ -36,6 +36,8 @@ describe("what is chosen has an address", () => {
   });
   test("nothing chosen has none", () => {
     expect([choiceLink(none, DAY), read(""), read("?p=x&utm_source=x")]).toEqual(["", null, null]);
+    // an older address's areas, which are no longer chosen, open the whole city
+    expect([read("?a=1,9"), read("?d=2026-12-07&a=1")]).toEqual([null, { ...none, chosen: "2026-12-07" }]);
   });
   test("what there is not is left out, and a day gone by is today", () => {
     expect(read("?d=2026-12-01&t=x&k=x,klub,scene/x&f=x&age=1-4&a=x")).toEqual({ ...none, filters: { ...NO_FILTERS, kinds: ["klub"] } });
@@ -114,6 +116,8 @@ describe("the time chosen", () => {
     expect([periodLabel(DAY, DAY, false, NOW), periodLabel("2026-12-06", "2026-12-06", false, NOW), periodLabel("2026-12-19", "2026-12-19", false, NOW), periodLabel(DAY, DAY, false, NIGHT), periodLabel("2026-12-06", "2026-12-06", false, NIGHT)]).toEqual(["I dag", "I morgen", "Lør 19. dec.", "I nat", "Søn 6. dec."]);
     expect([periodLabel("2026-12-18", "2026-12-20", false, NOW), periodLabel("2026-12-30", "2027-01-02", false, NOW), periodLabel(DAY, "2026-12-18", true, NOW)]).toEqual(["18.–20. dec.", "30. dec.–2. jan.", "Alle 14 dage"]);
     expect([slotLabel([], true), slotLabel([], false), slotLabel(["evening"], false), slotLabel(["now"], true), slotLabel(["day", "evening"], false)]).toEqual(["Resten af dagen", "Hele dagen", "Aften", "Resten af dagen", "Dag og aften"]);
+    // in a line: the time only when one is chosen, and «Resten af dagen» is today's own
+    expect([pillLabel("I dag", [], "Resten af dagen"), pillLabel("I dag", ["now"], "Resten af dagen"), pillLabel("I dag", ["evening"], "Aften"), pillLabel("18.–20. dec.", ["day", "evening"], "Dag og aften"), pillLabel("Lør 19. dec.", ["all"], "Hele dagen")]).toEqual(["I dag", "I dag", "I dag · aften", "18.–20. dec. · dag og aften", "Lør 19. dec. · hele dagen"]);
   });
   test("a day pressed in the calendar is that day; a second makes a period, either way round; a third begins again", () => {
     const one = pressDay(null, "2026-12-18");
@@ -269,8 +273,6 @@ describe("the filters", () => {
   test("«Hvad?» answered: the first category and how many more, then for kids and free; nothing is everything", () => {
     expect([whatLabel(NO_FILTERS), whatLabel({ ...NO_FILTERS, kinds: ["koncert"] }), whatLabel({ ...NO_FILTERS, kinds: ["koncert", "scene", "wellness"] })]).toEqual(["Alt", "Koncert", "Koncert +2"]);
     expect([whatLabel({ ...NO_FILTERS, kinds: ["koncert"], kids: true, free: true }), whatLabel({ ...NO_FILTERS, free: true })]).toEqual(["Koncert, for børn, gratis", "Gratis"]);
-    expect([areasFrom("9,frederiksberg,1,x"), areasFrom(""), areasFrom(null)]).toEqual([["1", "frederiksberg", "9"], [], []]);
-    expect([whereLabel([]), whereLabel([AREAS[0]!.id]), whereLabel([AREAS[0]!.id, AREAS[1]!.id])]).toEqual(["Hele byen", AREAS[0]!.name, `${AREAS[0]!.name} +1`]);
   });
   test("the marks under an event, each of its kind, and the colour of its category", () => {
     const marks = (e: Event) => tags(e).map((x) => `${x.kind}:${x.text}`);
