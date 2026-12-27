@@ -4,7 +4,7 @@ import type { FilterSpecification, LayerSpecification, StyleSpecification } from
 import { city } from "./city";
 import { t } from "./i18n";
 import type { Place } from "./model";
-import { dress, frameOf, isDark, NEAREST, pinButton, type Box, type Options, type Pin } from "./view";
+import { dress, frameOf, isDark, NEAREST, oneSpot, pinButton, type Box, type Options, type Pin } from "./view";
 
 const CARD = 520;
 /** Between the pin and the card. */
@@ -87,7 +87,10 @@ export function wire(lib: typeof maplibregl, map: maplibregl.Map, container: HTM
   map.on("click", o.onEmpty);
   /** The visitor has moved the map themselves. */
   let moved = false;
-  map.on("movestart", (e: { originalEvent?: unknown }) => e.originalEvent && (moved = true));
+  /** The one spot the map is framed on, while nothing has moved it since: it stays in the middle as the map's height changes. */
+  let alone: Box | null = null;
+  map.on("movestart", (e: { originalEvent?: unknown }) => e.originalEvent && ((moved = true), (alone = null)));
+  const fitOn = (box: Box, duration: number) => map.fitBounds(box, { padding: o.padding(box), maxZoom: NEAREST, duration });
   let outlined: string[] = [];
   let ready = false;
   const chosen = (): FilterSpecification => ["in", ["get", "id"], ["literal", outlined]];
@@ -159,25 +162,29 @@ export function wire(lib: typeof maplibregl, map: maplibregl.Map, container: HTM
       const p = o.padding();
       const offset: [number, number] = [0, down + (p.top - p.bottom) / 2];
       flying = !still.matches;
+      alone = null;
       fit();
       map.easeTo({ center: place.point!, zoom: Math.max(map.getZoom(), closer ? 14 : 0), offset, duration: ms(350) });
     },
-    /** To its box; `grown`: the box grew down by so much, and what was on the map stays where it was. */
-    resize(grown = 0): void {
+    /** To its box; `grown`: the box grew down by so much, and what was on the map stays where it was, but one spot framed alone is put in the middle again, unless the sheet is `dragged` and the map reaches under it. */
+    resize(grown = 0, dragged = false): void {
       map.resize();
       // not while it eases somewhere: a pan would stop it half way
-      if (grown && !map.isEasing()) map.panBy([0, grown / 2], { duration: 0 });
+      if (grown && !map.isEasing()) alone && !dragged ? fitOn(alone, 0) : map.panBy([0, grown / 2], { duration: 0 });
       // drawn at once: a map made another size is blank, grey, until it is drawn, which it would do a frame later.
       map.redraw();
     },
     /** Looks for where the visitor is; false: the map is not ready to. */
-    locate: (): boolean => ((moved = true), geolocate.trigger()),
+    locate: (): boolean => ((moved = true), (alone = null), geolocate.trigger()),
     /** On the box of the pins shown, unless the visitor has already moved it; `changed`: a filter changed which pins there are, and it eases there however the visitor has moved it. */
     frame(box: Box, changed = false): void {
-      if (changed || !moved) map.fitBounds(box, { padding: o.padding(), maxZoom: NEAREST, duration: changed ? ms(400) : 0 });
+      if (!changed && moved) return;
+      alone = oneSpot(box) ? box : null;
+      fitOn(box, changed ? ms(400) : 0);
     },
     areas(ids: string[]): void {
       outlined = ids;
+      alone = null;
       outline();
       map.fitBounds(frameOf(ids), { padding: o.padding(), duration: ms(400) });
     },

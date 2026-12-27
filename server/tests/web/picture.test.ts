@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import "./page";
 import { opening } from "../../web/picture";
-import { BOX, boxOf, frameOf, mercator, NEAREST, type Box, type Pin } from "../../web/view";
+import { BOX, boxOf, frameOf, framing, mercator, NEAREST, type Box, type Pin } from "../../web/view";
 
 const wide: Box = [BOX[0] - 0.2, BOX[1] - 0.08, BOX[2] + 0.2, BOX[3] + 0.08];
 const CITY = frameOf([]);
@@ -41,10 +41,15 @@ test("framed on pins, they are all inside the padding, closer than the whole cit
   }
   expect(v.size).toBeGreaterThan(opening(412, 545, PHONE, wide).size);
 });
-test("one pin alone is in the middle of what the padding leaves, no closer than zoom 14", () => {
-  const v = opening(412, 545, PHONE, wide, boxOf([pin(12.57, 55.68)])!);
+test("one pin alone is in the middle of the map that is seen, not of what the buttons leave, no closer than zoom 14", () => {
+  const box = boxOf([pin(12.57, 55.68)])!;
+  const v = opening(412, 545, framing(box, PHONE, 24), wide, box);
   expect(v.size).toBe(512 * 2 ** NEAREST);
   const { x, y } = at(v, 12.57, 55.68);
-  expect(x).toBeCloseTo((PHONE.left + 412 - PHONE.right) / 2, 3);
-  expect(y).toBeCloseTo((PHONE.top + 545 - PHONE.bottom) / 2, 3);
+  expect(x).toBeCloseTo(412 / 2, 3);
+  // a phone's sheet lies over the map's foot
+  expect(y).toBeCloseTo((545 - 24) / 2, 3);
+});
+test("several pins keep the room past the buttons", () => {
+  expect(framing(boxOf([pin(12.55, 55.67), pin(12.59, 55.69)])!, PHONE, 24)).toBe(PHONE);
 });

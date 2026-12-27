@@ -48,7 +48,7 @@ export function createPicture(container: HTMLElement, o: Options, live: () => vo
     // the page may not be laid out yet; and once it is held, a sheet that moves leaves what is on the map where it was
     if (!container.clientWidth || !container.clientHeight || (held && width === container.clientWidth)) return;
     width = container.clientWidth;
-    at = opening(width, container.clientHeight, o.padding(), common().maxBounds, framed);
+    at = opening(width, container.clientHeight, o.padding(framed), common().maxBounds, framed);
     const zoom = Math.log2(at.size / 512);
     container.dataset.zoom = zoom < 11 ? "far" : "mid";
     shown = PICTURES.toSorted((a, b) => Math.abs(a.zoom - zoom) - Math.abs(b.zoom - zoom))[0]!;
@@ -101,6 +101,8 @@ export function createPicture(container: HTMLElement, o: Options, live: () => vo
     map,
     /** From now on it stays where it is, for the live map to come up under it. */
     hold: () => void (held = true),
+    /** The box it was last framed on. */
+    framedOn: () => framed,
     /** Where it is, for the live map to open at. */
     view(): View {
       const x = (at.x + container.clientWidth / 2) / at.size, y = (at.y + container.clientHeight / 2) / at.size;
