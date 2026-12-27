@@ -5,7 +5,7 @@ import { Protocol } from "pmtiles";
 import { city } from "./city";
 import { lang } from "./i18n";
 import { FONT, over, sources, tracks, wire, type CityMap } from "./map";
-import { common, isDark, type Options, type View } from "./view";
+import { bounded, common, isDark, type Options, type View } from "./view";
 
 const LAND = "#f4f1ef", GREEN = "#b9ebae", WOOD = "#a6e0a0", SAND = "#f7eed3";
 const ROAD = "#c5cbe2", MAIN = "#b4bcda", MINOR = "#d6daea", PATH = "#e6e3e6", EDGE = "#f9f8fa";
@@ -71,7 +71,13 @@ export function style(dark: boolean): StyleSpecification {
 /** `view`: where the picture is, which the sheet may change while this loads; `drawn`: the whole of it is there, and it can take the picture's place; or most of it, when a part is long in coming. */
 export function createMap(container: HTMLElement, o: Options, view: () => View, drawn: (map: CityMap) => void) {
   let dark = isDark();
-  const map = new maplibregl.Map({ container, style: style(dark), ...view(), ...common() });
+  const options = common();
+  // zoomed out as far as maxBounds says, and moved as far as there are tiles (view.ts)
+  const transformConstrain = (at: maplibregl.LngLat, zoom: number) => {
+    const b = bounded(at.lng, at.lat, zoom, container.clientWidth, container.clientHeight, options.maxBounds);
+    return { center: new maplibregl.LngLat(b.lng, b.lat), zoom: b.zoom };
+  };
+  const map = new maplibregl.Map({ container, style: style(dark), ...view(), ...options, transformConstrain });
   const wired = wire(maplibregl, map, container, o, style);
   let done = false;
   const show = () => {

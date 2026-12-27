@@ -31,10 +31,25 @@ export interface Pin { place: Place; n: number; on: boolean; color: string; now:
 /** `onLocated`: the visitor's place was looked for; `denied`: they said no, and the map will not get it; `away`: they are outside the city's map, which then neither moves nor shows them. `peek`: what a pin under the mouse shows of its place, before it is pressed; null, nothing. */
 export interface Options { padding: (on?: Box) => Padding; onPin: (id: string) => void; onEmpty: () => void; onLocated: (denied: boolean, away: boolean) => void; peek: (id: string) => HTMLElement | null }
 
+/** As far as there are tiles: the box and a phone's margin around it (scripts/make-map.ts). */
+export const TILED: Box = [BOX[0] - PHONE_MARGIN.lng, BOX[1] - PHONE_MARGIN.lat, BOX[2] + PHONE_MARGIN.lng, BOX[3] + PHONE_MARGIN.lat];
+/**
+ * Where the live map may be, `width` x `height` px of it: zoomed out no further than `bounds` fills it, and moved anywhere
+ * the tiles are. So a pressed pin near the box's edge can still come down under its card.
+ */
+export function bounded(lng: number, lat: number, zoom: number, width: number, height: number, bounds: Box): { lng: number; lat: number; zoom: number } {
+  const fill = square(bounds), tiled = square(TILED);
+  const z = Math.max(zoom, Math.log2(Math.max(width / (fill.b.x - fill.a.x), height / (fill.b.y - fill.a.y)) / 512));
+  const size = 512 * 2 ** z, at = mercator(lng, lat);
+  const between = (v: number, low: number, high: number) => Math.min(Math.max(v, low), high);
+  const x = between(at.x, tiled.a.x + width / 2 / size, tiled.b.x - width / 2 / size), y = between(at.y, tiled.a.y + height / 2 / size, tiled.b.y - height / 2 / size);
+  return { lng: x * 360 - 180, lat: (Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180) / Math.PI, zoom: z };
+}
+
 /** What the map is made with, beside its style. */
 export const common = () => ({
   // a phone's map is a strip over the sheet: the city fits under the buttons only if the map may go further
-  maxBounds: matchMedia("(max-width: 760px)").matches ? [BOX[0] - PHONE_MARGIN.lng, BOX[1] - PHONE_MARGIN.lat, BOX[2] + PHONE_MARGIN.lng, BOX[3] + PHONE_MARGIN.lat] as Box : BOX,
+  maxBounds: matchMedia("(max-width: 760px)").matches ? TILED : BOX,
   attributionControl: false as const, // index.html has ours
   dragRotate: false,
   pitchWithRotate: false,
