@@ -21,7 +21,16 @@ finish() { echo "$1"; [ -n "$peek" ] && exit "$2"; exit 0; }
 # since <issue> <label>: when it last got the label, or nothing. Asked anew each time: the lock is about now.
 since() { gh api --paginate "repos/$REPO/issues/$1/events?per_page=100" --jq ".[] | select(.event == \"labeled\" and .label.name == \"$2\") | .created_at" | tail -1; }
 # The issues that hold the lock's label, closed ones too: an issue a run merged or closed is still its until it ends.
-locked() { gh api --paginate "repos/$REPO/issues?state=all&labels=$WORKING&per_page=100" --jq '.[].number'; }
+# GitHub's list lags: one this run ended a second ago is still in it (#548, and #539 waited an hour), so the issue itself
+# says. One that cannot be read holds it.
+locked() {
+  local list i l
+  list="$(gh api --paginate "repos/$REPO/issues?state=all&labels=$WORKING&per_page=100" --jq '.[].number')" || return 1
+  for i in $list; do
+    ! l="$(gh api "repos/$REPO/issues/$i" --jq '.labels[].name')" || grep -qxF "$WORKING" <<<"$l" || continue
+    echo "$i"
+  done
+}
 
 prev=
 if [ -z "$peek" ]; then

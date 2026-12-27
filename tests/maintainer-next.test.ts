@@ -170,6 +170,15 @@ describe("next", () => {
     labelled(6, ["maintainer-working", ago(4)]);
     expect(next().out).toBe("5 general\n");
   });
+  test("an issue that lost its lock a second ago is still in GitHub's list: no lock, as the issue itself says", () => {
+    open(issue(5));
+    locks(6);
+    labelled(6, ["maintainer-working", ago(0.1)]);
+    answer("issues/6", issue(6, { labels: ["needs-you"] }));
+    expect(next("--peek").out).toStartWith("5 general");
+    answer("issues/6", issue(6, { labels: ["maintainer-working"] }));
+    expect(next("--peek").out).toBe("BUSY\n");
+  });
   test("an issue a dead run left is taken anew, the lock's time now", () => {
     open(issue(5, { labels: ["maintainer-working"] }));
     locks(5);
