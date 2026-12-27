@@ -18,6 +18,7 @@ Read the issue and its comments, the server's log (the collector's events, such 
 | up, but nothing collected for hours, no stack | the collector is stuck | step 2 |
 | `collector: <city> analyse: failed`, the log names the endpoint (timeouts, 5xx, 429) | DeepInfra, not the repo; the step waits an hour and tries again by itself | probe it (below); when it is down, `maintainer/later` and change nothing |
 | `crash`, `bug`, `failed` with a stack in `server/` | a bug of ours | step 3 |
+| `collector: <city> facebook <page>: input` | Facebook no longer shows that page to a visitor who is not signed in: hidden, renamed or gone | look for the page's new name (its venue's own website often links to it), and put that in `server/cities/<city>/facebook-pages.json`, else take the page out; the collector then closes the issue. A page that reads again closes it by itself |
 | `timeout` or `input` of one source | the server asks it something it cannot answer, or waits too briefly; or the skill is at fault | step 3 when it is `server/`, else the skill |
 
 Probe the analysis's endpoint with the real call: the `input` of four events of yesterday's archive (`curl -fsS -H "Authorization: Bearer $ARCHIVE_TOKEN" https://kbh.hvaskerder.dk/api/archive/<yesterday>`), as a JSON array of strings in `/tmp/fix/inputs.json`, then `railway run -s hvaskerder -e production -- bun server/scripts/try-prompt.ts /tmp/fix/inputs.json`. Four answers: the endpoint is fine.
