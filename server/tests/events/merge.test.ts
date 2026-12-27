@@ -31,10 +31,24 @@ describe("titles", () => {
     ["Hamlet (EN)", "Hamlet (EN)", true],
     // a compound written apart (#187)
     ["Den Forrykte Julefreds Koncert 2026", "Den Forrykte Julefredskoncert - 2026 !", true],
+    // a dinner for all, in Danish and in English (#564)
+    ["Communal Dinner at Absalon", "Fællesspisning", true],
+    ["Community Dinner at Flok Nordvest", "Fællesspisning tirsdag i FLOK", true],
+    ["Communal Dinner at Absalon", "Fællessang", false],
+    // two English ones still share two words
+    ["Thursday Community Dinner", "Community Dinner Night", true],
   ])("%s / %s", (a, b, same) => {
     expect(likeness(a, b) > 0).toBe(same);
     expect(likeness(b, a) > 0).toBe(same);
   });
+});
+
+test("one house's dinner in two languages is one event (#564)", () => {
+  const point = { lat: 55.66539, lng: 12.55031 };
+  expect(sources([
+    row({ source: "mato", title: "Communal Dinner at Absalon", venue: "Absalon Cph", time: "18:00", point }),
+    row({ source: "absalon", title: "Fællesspisning", venue: "Folkehuset Absalon", time: "18:00", point }),
+  ])).toEqual([["absalon", "mato"]]);
 });
 
 describe("start", () => {
