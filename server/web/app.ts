@@ -5,7 +5,7 @@ import { da, en, lang, pickLang, setLang, t } from "./i18n";
 import type { CityMap } from "./map";
 import { createPicture } from "./picture";
 import { ageName, cardBack, AREAS, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inArea, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, stateOf, tags, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, weekdays, weeks, whatLabel, where, whereLabel, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
-import { boxOf, isDark, type Box, type Pin } from "./view";
+import { boxOf, framing, isDark, oneSpot, type Box, type Pin } from "./view";
 import { registerTools } from "./webmcp";
 
 const REFRESH_MS = 10 * 60_000;
@@ -1282,7 +1282,9 @@ grip.onclick = () => {
 };
 
 /** Clear of the map's buttons, at its top and at its foot on the right, and of the credit, with room for a pin and its ring. */
-const padding = () => (PHONE.matches ? { top: 92, right: 76, left: 28, bottom: 64 } : { top: 100, right: 80, left: 48, bottom: 56 });
+const buttonsPadding = () => (PHONE.matches ? { top: 92, right: 76, left: 28, bottom: 64 } : { top: 100, right: 80, left: 48, bottom: 56 });
+/** The map's padding; `on`: the box it is framed on. A phone's sheet lies 24 px over the map's foot, its round corners (style.css, #stage). */
+const padding = (on?: Box) => (on ? framing(on, buttonsPadding(), PHONE.matches ? 24 : 0) : buttonsPadding());
 const foldCredit = () => ($<HTMLDetailsElement>("credit").open = !PHONE.matches);
 const layout = () => {
   foldCredit();
@@ -1347,7 +1349,8 @@ async function goLive(): Promise<void> {
         map.areas(areas);
         // the areas it opened with leave it at the pins; those chosen since move it
         if (openedOn?.areas === areas) map.frame(openedOn.box);
-      }
+        // one pin alone: framed again, so that it stays in the middle as the sheet changes the map's height
+      } else if (oneSpot(picture.framedOn())) map.frame(picture.framedOn());
       const p = venue?.place ?? placeOf(eventOf(eventId)) ?? (placeId ? placesNow().get(placeId) : undefined);
       if (p?.point) map.show(p, !opener?.place, PHONE.matches || venue ? 0 : 250);
       select();
