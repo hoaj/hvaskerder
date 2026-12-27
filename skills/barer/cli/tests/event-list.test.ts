@@ -34,6 +34,8 @@ const TEXT: Record<PageKey, string> = {
   pv: `Stand-up hver onsdag\nGratis stand-up open mic i Aarhus\nHver onsdag kl. 20:00 · gratis entré\nTil PV's open mic er scenen åben for komikere.\nHver onsdag kl. 20.00 fyldes kælderen.\nGør aftenen længere\nBemærk: Der er 20+ aldersgrænse fredag og lørdag aften.`,
   kaelderbar: `TIRSDAGS TURNERING\nTirsdags turnering i pool\nTILMELD DIG TIRSDAG TURNERINGEN\nKælder Bar inviterer til poolturnering med formatet Last Man Standing.\nTurneringen koster 30 kr. at deltage i.\n🕖 Start: 19:00\n🕘 Slutter senest: 21:00\nSpilpakken på Kælderbar`,
   studenterbaren: `Pub Quiz\n9 kategorier.\nGratis – ingen tilmelding.\nHver mandag kl. 20:00 i Studenterbaren.\nder er quiz hver anden mandag kl. 20:00.\nOBS: Quizzen skifter mellem at være på dansk og engelsk.\nTilmeld`,
+  proudmary: `Live musik\nHver fredag og lørdag fra 20:00–22:00 vil vores live musikere få dig til at synge med.\nLæs mere\nThe Mary Plan\nProud Mary har planer hele ugen. Det er gratis at være med, så book dit bord for at sikre en plads.\nBeer Pong Tournament\nHver tirsdag kl. 21:00\nFind på et holdnavn.\nLæs mere\nMusic Bingo\nHver onsdag kl. 20:00\nKryds DJ'ens sange af.\nPub Quiz\nHver torsdag kl. 19:00\nVi kalder alle hjerner.\nMaryoke\nHver torsdag kl. 21:00\nDu synger med ægte musikere.\nLive musik\nHver fredag og lørdag kl. 20:00\nVores musikere indtager scenen.\nLæs mere\nSports & Burgers\nHver søndag og mandag\nÅbningstider\nAldersgrænse\n20+ (23+ Fre–Lør)`,
+  downtownhostel: `Upcoming Events\nEvery Sunday\nGAME NIGHT\nMeet your new best friend.\nStarts at 19:00\nEvery other Wednesday\nPUB QUIZ\nHow much do you know?\nStarts at 20:00\nEvery Monday\nBEER PONG TOURNAMENT\nBuy a pitcher of beer and play!\nStarts at 20:00\nEvery Tuesday, Thursday\nLive music with Morten\nFamous Morten is playing.\nStarts at 20:00\nEvery Friday\nFireball Friday\nThe wildest party.\nStarts at 20:00`,
 };
 const block = (text: string, attrs = "") => `<div${attrs}>${text.split("\n").map((l) => `<p>${l.replaceAll("&", "&amp;")}</p>`).join("")}</div>`;
 const page = (text: string, hidden = "") => `<!doctype html><html><body>${block(text)}${hidden && block(hidden, ' class="elementor-section elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile"')}</body></html>`;
@@ -60,7 +62,7 @@ const run = async (args: Record<string, unknown>, over: Partial<Record<PageKey |
   eventList.output!.parse(out);
   return { out, calls: f.calls };
 };
-const WEEK = { from: "2031-01-06", to: "2031-01-12", limit: 300 };
+const WEEK = { city: "aarhus", from: "2031-01-06", to: "2031-01-12", limit: 300 };
 const lines = (out: any) => out.events.map((e: any) => `${e.date.slice(8)} ${e.time ?? "--:--"} ${e.title}`);
 const of = (out: any, venue: string) => lines({ events: out.events.filter((e: any) => e.venue === venue) });
 
@@ -98,6 +100,30 @@ describe("event list", () => {
       "11 22:00 Karaoke på To Kolde",
       "11 23:00 Musikbingo på Den Gyldne Kro",
     ]);
+  });
+
+  test("Copenhagen, the city by default: its own bars alone, without the concerts and what is every other week", async () => {
+    const { city: _, ...week } = WEEK;
+    const { out, calls } = await run(week);
+    expect(calls.map((c) => c.url).sort()).toEqual([PAGES.proudmary.url, PAGES.downtownhostel.url].sort());
+    expect(out).toMatchObject({ complete: true, unreadable: 0, notRead: [] });
+    expect(lines(out)).toEqual([
+      "06 20:00 Beer pong-turnering på Copenhagen Downtown Hostel",
+      "07 20:00 Livemusik på Copenhagen Downtown Hostel",
+      "07 21:00 Beer pong-turnering på Proud Mary",
+      "08 20:00 Musikbingo på Proud Mary",
+      "09 19:00 Pub quiz på Proud Mary",
+      "09 20:00 Livemusik på Copenhagen Downtown Hostel",
+      "09 21:00 Maryoke: karaoke med liveband på Proud Mary",
+      "10 20:00 Fireball Friday på Copenhagen Downtown Hostel",
+      "10 20:00 Livemusik på Proud Mary",
+      "11 20:00 Livemusik på Proud Mary",
+      "12 19:00 Spilleaften på Copenhagen Downtown Hostel",
+    ]);
+    const facts = (id: string) => (({ area, free, ageFrom, description }) => [area, free, ageFrom, description])(out.events.find((e: any) => e.id === id));
+    expect(facts("proudmary-quiz-2031-01-09")).toEqual(["kbh", true, 20, "Vi kalder alle hjerner."]);
+    expect(facts("proudmary-livemusik-2031-01-10")).toEqual(["kbh", true, 23, "Vores musikere indtager scenen."]);
+    expect(facts("downtownhostel-spil-2031-01-12")).toEqual(["kbh", null, null, "Meet your new best friend."]);
   });
 
   test("a row has the price, \"free\" and the age limit only where the page states them for that night", async () => {
@@ -174,7 +200,7 @@ describe("event list", () => {
 
   test("no weekly night on 24-26 December, New Year's Eve and New Year's Day; a concert on one of them stays", async () => {
     setSystemTime(new Date("2030-12-20T10:00:00Z"));
-    const { out } = await run({ from: "2030-12-23", to: "2031-01-02", limit: 300 }, { concerts: concerts({ dates: "20301226T190000Z/20301226T210000Z" }) });
+    const { out } = await run({ ...WEEK, from: "2030-12-23", to: "2031-01-02" }, { concerts: concerts({ dates: "20301226T190000Z/20301226T210000Z" }) });
     const days = [...new Set(out.events.filter((e: any) => e.category !== "Koncert").map((e: any) => e.date.slice(5)))];
     expect(days).toEqual(["12-23", "12-27", "12-28", "12-30", "01-02"]);
     expect(out.events.filter((e: any) => e.category === "Koncert").map((e: any) => e.date)).toEqual(["2030-12-26"]);
@@ -228,10 +254,10 @@ describe("event list", () => {
   });
 
   test("only the pages with a night in the period are asked, each once at its own host, saying what it is and with no query", async () => {
-    const { calls } = await run({ from: "2031-01-10" });
+    const { calls } = await run({ city: "aarhus", from: "2031-01-10" });
     expect(calls.map((c) => c.url).sort()).toEqual([PAGES.boulevarden.url, PAGES.dengyldnekro.url, PAGES.tokolde.url, CONCERTS].sort());
     const week = await run(WEEK);
-    expect(week.calls).toHaveLength(PAGE_KEYS.length + 1);
+    expect(week.calls).toHaveLength(PAGE_KEYS.filter((k) => PAGES[k].city === "aarhus").length + 1);
     for (const c of week.calls) {
       expect(c.method).toBe("GET");
       expect(c.url).not.toContain("?"); // Café Smagløs's robots.txt disallows its query strings
@@ -251,7 +277,7 @@ describe("event list", () => {
 describe("the concerts at Café Smagløs", () => {
   test("a card is a row at the start its calendar link holds, in Copenhagen time, summer and winter", async () => {
     const list = concerts({ slug: "a" }, { slug: "b", dates: "20310701T180000Z/20310701T200000Z", text: "Gratis entré" });
-    const [a, b] = await Promise.all(["2031-01-07", "2031-07-01"].map(async (from) => (await run({ from }, { concerts: list })).out.events.find((e: any) => e.category === "Koncert")));
+    const [a, b] = await Promise.all(["2031-01-07", "2031-07-01"].map(async (from) => (await run({ city: "aarhus", from }, { concerts: list })).out.events.find((e: any) => e.category === "Koncert")));
     expect(a).toMatchObject({ id: "smagloes-a", title: "The Planteds", date: "2031-01-07", time: "20:00", endTime: "22:00", venue: "Café Smagløs", address: "Klostertorvet 7, 8000 Aarhus C", priceDKK: null, free: null, url: `${CONCERTS}/a`, description: "A band." });
     expect(b).toMatchObject({ date: "2031-07-01", time: "20:00", endTime: "22:00", priceDKK: 0, free: true, priceText: "Gratis entré" });
   });

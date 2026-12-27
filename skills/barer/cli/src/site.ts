@@ -8,7 +8,7 @@ const ROBOTS = "Café Smagløs's robots.txt disallows it, and no Task needs it";
 
 export default defineSite({
   plugin: "hvaskerder",
-  skill: "aarhusbarer",
+  skill: "barer",
   repo: "hoaj/hvaskerder",
   version: "0.75.0",
   generatedWith: "0.35.6",

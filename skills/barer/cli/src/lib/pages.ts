@@ -1,3 +1,5 @@
+import type { CityId } from "../../../../cities";
+
 // The bars' pages, and what each must still say for a weekly night to be given. The table holds what a night is and its
 // weekday; the hour, the price, "free", the age limit and the text are read from the page on every run, and a night whose
 // words are no longer there gives no row. A night is here only when the bar's own page states its weekday; one whose hour
@@ -16,7 +18,7 @@ const on = (days: string, line: string) => part(days, DAYS, line);
 
 export type Night = {
   title: string;
-  category: "Quiz" | "Bingo" | "Karaoke" | "Comedy" | "Løb" | "Pool";
+  category: "Quiz" | "Bingo" | "Karaoke" | "Comedy" | "Løb" | "Pool" | "Beer pong" | "Spil" | "Koncert" | "Fest";
   /** 1 is Monday, 7 Sunday. */
   days: readonly number[];
   /** The words that make it a night, its weekday among them. Groups: `time`, and `end` when the page may state one. */
@@ -30,10 +32,11 @@ export type Night = {
   /** Group `about`: a line that tells what the night is. */
   about?: RegExp;
 };
-export type Page = { venue: string; address: string; url: string; nights: Record<string, Night> };
+export type Page = { city: CityId; venue: string; address: string; url: string; nights: Record<string, Night> };
 
 export const PAGES = {
   dengyldnekro: {
+    city: "aarhus",
     venue: "Den Gyldne Kro",
     address: "Åboulevarden 17, 8000 Aarhus C",
     url: "https://dengyldnekro.dk/underholdning/",
@@ -44,6 +47,7 @@ export const PAGES = {
     },
   },
   boulevarden: {
+    city: "aarhus",
     venue: "Boulevarden",
     address: "Åboulevarden 30, 8000 Aarhus C",
     url: "https://boulevarden-aarhus.dk/underholdning/",
@@ -56,6 +60,7 @@ export const PAGES = {
     },
   },
   guldhornene: {
+    city: "aarhus",
     venue: "Café Guldhornene",
     address: "Klostergade 28, 8000 Aarhus C",
     url: "https://cafeguldhornene.dk/aarhus",
@@ -66,6 +71,7 @@ export const PAGES = {
     },
   },
   willis: {
+    city: "aarhus",
     venue: "Willi's",
     address: "Åboulevarden 39, 8000 Aarhus C",
     url: "https://willis.nu/",
@@ -77,6 +83,7 @@ export const PAGES = {
     },
   },
   tokolde: {
+    city: "aarhus",
     venue: "To Kolde",
     address: "Åboulevarden 18, 8000 Aarhus C",
     url: "https://to-kolde.dk/underholdning/",
@@ -88,6 +95,7 @@ export const PAGES = {
     },
   },
   smagloesquiz: {
+    city: "aarhus",
     venue: "Café Smagløs",
     address: "Klostertorvet 7, 8000 Aarhus C",
     url: "https://www.cafesmaglos.com/quiz",
@@ -96,6 +104,7 @@ export const PAGES = {
     },
   },
   smagloesloeb: {
+    city: "aarhus",
     venue: "Café Smagløs",
     address: "Klostertorvet 7, 8000 Aarhus C",
     url: "https://www.cafesmaglos.com/lbeklubben",
@@ -104,6 +113,7 @@ export const PAGES = {
     },
   },
   pv: {
+    city: "aarhus",
     venue: "PV Kaffe & Cocktails",
     address: "Rosensgade 21, 8000 Aarhus C",
     url: "https://pustervig.dk/pustervig-aarhus-c/gratis-open-mic/",
@@ -112,6 +122,7 @@ export const PAGES = {
     },
   },
   kaelderbar: {
+    city: "aarhus",
     venue: "Kælder Bar",
     address: "Fiskergade 4, 8000 Aarhus C",
     url: "https://xn--klderbar-j0a.dk/",
@@ -127,11 +138,38 @@ export const PAGES = {
     },
   },
   studenterbaren: {
+    city: "aarhus",
     venue: "Studenterbaren",
     address: "Nordre Ringgade 3, 8000 Aarhus C",
     url: "https://www.studenterhusaarhus.dk/studenterbaren/",
     nights: {
       quiz: { title: "Pub Quiz i Studenterbaren", category: "Quiz", days: [1], says: part("Pub Quiz", "Tilmeld", `Hver mandag ${AT} i Studenterbaren`), free: part("Pub Quiz", "Tilmeld", "Gratis"), about: /(?<about>Quizzen skifter mellem .*)/iu },
+    },
+  },
+  proudmary: {
+    city: "kbh",
+    venue: "Proud Mary Pub",
+    address: "Vesterbrogade 2A, 1620 København V",
+    url: "https://proudmarypub.dk/copenhagen",
+    nights: {
+      beerpong: proudmary("Beer Pong Tournament", "tirsdag", { title: "Beer pong-turnering på Proud Mary", category: "Beer pong", days: [2] }),
+      musikbingo: proudmary("Music Bingo", "onsdag", { title: "Musikbingo på Proud Mary", category: "Bingo", days: [3] }),
+      quiz: proudmary("Pub Quiz", "torsdag", { title: "Pub quiz på Proud Mary", category: "Quiz", days: [4] }),
+      maryoke: proudmary("Maryoke", "torsdag", { title: "Maryoke: karaoke med liveband på Proud Mary", category: "Karaoke", days: [4] }),
+      livemusik: proudmary("Live musik", "fredag og lørdag", { title: "Livemusik på Proud Mary", category: "Koncert", days: [5, 6] }),
+    },
+  },
+  downtownhostel: {
+    city: "kbh",
+    venue: "Copenhagen Downtown Hostel",
+    address: "Vandkunsten 5, 1467 København K",
+    url: "https://www.copenhagendowntown.com/events",
+    // its quiz and its drag bingo are "every other Wednesday": the page does not say which
+    nights: {
+      beerpong: hostel("BEER PONG TOURNAMENT", "Every Monday", { title: "Beer pong-turnering på Copenhagen Downtown Hostel", category: "Beer pong", days: [1] }),
+      livemusik: hostel("Live music with Morten", "Every Tuesday, Thursday", { title: "Livemusik på Copenhagen Downtown Hostel", category: "Koncert", days: [2, 4] }),
+      fest: hostel("Fireball Friday", "Every Friday", { title: "Fireball Friday på Copenhagen Downtown Hostel", category: "Fest", days: [5] }),
+      spil: hostel("GAME NIGHT", "Every Sunday", { title: "Spilleaften på Copenhagen Downtown Hostel", category: "Spil", days: [7] }),
     },
   },
 } satisfies Record<string, Page>;
@@ -159,4 +197,17 @@ function guldhornene(name: string, weekday: string): Pick<Night, "says" | "age">
 }
 function willis(name: string, category: Night["category"], day: number): Night {
   return { title: `${name} på Willi's`, category, days: [day], says: part("Hverdags koncepter", "Hver dag .*", `^${name}$`), about: part(name, String.raw`\d+`, "(?<about>.*)") };
+}
+/** Proud Mary's plan for the week: the night, its weekday and hour, a line on it. The plan is free to join, and Friday and Saturday have an age limit of their own. */
+function proudmary(name: string, days: string, night: Pick<Night, "title" | "category" | "days">): Night {
+  return {
+    ...night,
+    says: new RegExp(`^${name}$\\nHver ${days} ${AT}$`, "imu"),
+    free: /hele ugen\. Det er\s+gratis\s+at være med/iu,
+    age: night.days[0]! >= 5 ? /^Aldersgrænse$\n.*\((?<age>\d{2})\+ Fre/imu : /^Aldersgrænse$\n(?<age>\d{2})\+/imu,
+    about: new RegExp(`^${name}$\\nHver ${days} kl\\..*\\n(?<about>.*)`, "imu"),
+  };
+}
+function hostel(name: string, days: string, night: Pick<Night, "title" | "category" | "days">): Night {
+  return { ...night, says: new RegExp(`^${days}$\\n${name}\\n.*\\nStarts at ${AT}$`, "imu"), about: new RegExp(`^${days}$\\n${name}\\n(?<about>.*)`, "imu") };
 }

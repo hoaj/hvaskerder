@@ -7,7 +7,7 @@
  * shows), Luma and Salsa Vida (their terms), parkrun (refuses our own user agent). CYKOM, SwingShoes, MATO and the tango
  * calendar have nothing here.
  */
-import aarhusbarer from "../../src/collect/sources/aarhusbarer";
+import barer from "../../src/collect/sources/barer";
 import alberts from "../../src/collect/sources/alberts";
 import aof from "../../src/collect/sources/aof";
 import aros from "../../src/collect/sources/aros";
@@ -39,7 +39,7 @@ const ALL = {
   robertas,
   alberts,
   tanken,
-  aarhusbarer,
+  barer,
   yogo,
   bookspot,
   flexybox,

@@ -3,8 +3,10 @@
 import listConcerts from "./operations/listConcerts";
 import readBoulevarden from "./operations/readBoulevarden";
 import readDenGyldneKro from "./operations/readDenGyldneKro";
+import readDowntownHostel from "./operations/readDowntownHostel";
 import readGuldhornene from "./operations/readGuldhornene";
 import readKaelderBar from "./operations/readKaelderBar";
+import readProudMary from "./operations/readProudMary";
 import readPv from "./operations/readPv";
 import readSmagloesLoeb from "./operations/readSmagloesLoeb";
 import readSmagloesQuiz from "./operations/readSmagloesQuiz";
@@ -13,5 +15,5 @@ import readToKolde from "./operations/readToKolde";
 import readWillis from "./operations/readWillis";
 import eventListCommand from "./commands/event-list";
 
-export const operations = [listConcerts, readBoulevarden, readDenGyldneKro, readGuldhornene, readKaelderBar, readPv, readSmagloesLoeb, readSmagloesQuiz, readStudenterbaren, readToKolde, readWillis];
+export const operations = [listConcerts, readBoulevarden, readDenGyldneKro, readDowntownHostel, readGuldhornene, readKaelderBar, readProudMary, readPv, readSmagloesLoeb, readSmagloesQuiz, readStudenterbaren, readToKolde, readWillis];
 export const commands = [eventListCommand];

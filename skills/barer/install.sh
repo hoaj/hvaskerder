@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Installs this CLI skill's binary as bin/aarhusbarer (bin/aarhusbarer.exe on Windows).
+# Installs this CLI skill's binary as bin/barer (bin/barer.exe on Windows).
 # Run it once, when the binary is missing:  bash install.sh   (Git Bash on Windows)
 #
 # It stops with a clear message at the first step that fails:
 #   1. curl or GitHub CLI (gh) present
 #   2. Google Chrome present, when this skill needs it
 #   3. this platform has a release binary
-#   4. download aarhusbarer-<target>[.exe] from release v<version>: over HTTPS with curl, which
+#   4. download barer-<target>[.exe] from release v<version>: over HTTPS with curl, which
 #      needs no login (a public repo); when that finds nothing and gh is logged in, with
 #      `gh release download` (a private repo the user can see)
 #   5. macOS: strip quarantine, ad-hoc sign if the signature is invalid.
@@ -23,7 +23,7 @@
 #   SITE_CLI_INSTALL_BASE_URL  replaces https://github.com in the download URL (tests only)
 set -euo pipefail
 
-SKILL="aarhusbarer"
+SKILL="barer"
 REPO="hoaj/hvaskerder"
 # Release tags are v<version>, or <plugin>-v<version> in a repo that holds other plugins too.
 TAG_PREFIX="v"

@@ -1,11 +1,14 @@
 import { z } from "zod";
+import { citiesOf, CITY_HELP } from "../../../../cities";
 import { defineCommand, inputFailure } from "../runtime/command";
 import { Failure } from "../runtime/envelope";
 import listConcerts from "../operations/listConcerts";
 import readBoulevarden from "../operations/readBoulevarden";
 import readDenGyldneKro from "../operations/readDenGyldneKro";
+import readDowntownHostel from "../operations/readDowntownHostel";
 import readGuldhornene from "../operations/readGuldhornene";
 import readKaelderBar from "../operations/readKaelderBar";
+import readProudMary from "../operations/readProudMary";
 import readPv from "../operations/readPv";
 import readSmagloesLoeb from "../operations/readSmagloesLoeb";
 import readSmagloesQuiz from "../operations/readSmagloesQuiz";
@@ -71,14 +74,15 @@ const dropped = (e: Failure) => {
 export default defineCommand({
   name: "event list",
   summary:
-    "The weekly nights at bars in Aarhus on a day or period, soonest first: pub quizzes, music bingo, karaoke, a free stand-up open mic, a pool tournament and a 5 km run from a café, at Den Gyldne Kro, Boulevarden, Café Guldhornene, Willi's, To Kolde, Café Smagløs, PV, Kælder Bar and Studenterbaren, and the concerts at Café Smagløs, each with the start, price and age limit that the bar's page states",
+    "The weekly nights at bars in Copenhagen, or in Aarhus with --city, on a day or period, soonest first: pub quizzes, music bingo, karaoke, beer pong, live music, a game night, a free stand-up open mic, a pool tournament and a 5 km run from a café. Copenhagen: Proud Mary Pub and the bar of Copenhagen Downtown Hostel. Aarhus: Den Gyldne Kro, Boulevarden, Café Guldhornene, Willi's, To Kolde, Café Smagløs (its concerts too), PV, Kælder Bar and Studenterbaren. Each with the start, price and age limit that the bar's page states",
   args: z.object({
+    city: z.enum(citiesOf(Object.fromEntries(PAGE_KEYS.map((key) => [PAGES[key].city, true])))).default("kbh").describe(CITY_HELP),
     from: isoDate.optional().describe("first date, YYYY-MM-DD (default: today)"),
     to: isoDate.optional().describe("last date, YYYY-MM-DD (default: the same as --from)"),
-    includeCancelled: z.boolean().default(false).describe("also concerts whose title says they are cancelled or postponed"),
+    includeCancelled: z.boolean().default(false).describe("also concerts (Aarhus) whose title says they are cancelled or postponed"),
     limit: z.coerce.number().int().min(1).max(300).default(60).describe("most events to return (default 60)"),
   }),
-  uses: [readDenGyldneKro, readBoulevarden, readGuldhornene, readWillis, readToKolde, readSmagloesQuiz, readSmagloesLoeb, listConcerts, readPv, readKaelderBar, readStudenterbaren],
+  uses: [readDenGyldneKro, readBoulevarden, readGuldhornene, readWillis, readToKolde, readSmagloesQuiz, readSmagloesLoeb, listConcerts, readPv, readKaelderBar, readStudenterbaren, readProudMary, readDowntownHostel],
   output: z.object({
     source: z.string().min(1),
     events: z.array(row),
@@ -95,7 +99,7 @@ export default defineCommand({
     // Only the nights that may fall in the period, and their pages. Three weeks hold every weekday, also around New Year.
     const start: string[] = [];
     for (let date = from; date <= to && start.length < 21; date = nextDay(date)) start.push(date);
-    const due = new Map(PAGE_KEYS.map((key) => [key, Object.entries(PAGES[key].nights as Record<string, Night>).filter(([, { days }]) => start.some((date) => fallsOn(days, date)))] as const).filter(([, nights]) => nights.length > 0));
+    const due = new Map(PAGE_KEYS.filter((key) => PAGES[key].city === args.city).map((key) => [key, Object.entries(PAGES[key].nights as Record<string, Night>).filter(([, { days }]) => start.some((date) => fallsOn(days, date)))] as const).filter(([, nights]) => nights.length > 0));
 
     const rows: Row[] = [];
     const nights: { key: PageKey; night: string; days: readonly number[]; stated: Stated; closed: Span[] }[] = [];
@@ -150,7 +154,7 @@ export default defineCommand({
     };
     // Each site on its own, so one that is slow or gone holds up no other; one site's pages a second apart.
     await Promise.all(
-      [...Map.groupBy<string, Read>([...due.keys(), CONCERTS], hostOf).values()].map(async (pages) => {
+      [...Map.groupBy<string, Read>([...due.keys(), ...(PAGES.smagloesquiz.city === args.city ? [CONCERTS] as const : [])], hostOf).values()].map(async (pages) => {
         for (const [i, page] of pages.entries()) {
           if (i) await Bun.sleep(timing.pauseMs);
           await readOne(page);
@@ -170,7 +174,7 @@ export default defineCommand({
     }
     rows.sort((a, b) => `${a.date} ${a.time ?? "99:99"} ${a.id}`.localeCompare(`${b.date} ${b.time ?? "99:99"} ${b.id}`));
     return {
-      source: "Bars in Aarhus (their own websites)",
+      source: "Bars (their own websites)",
       events: rows.slice(0, args.limit),
       // False when an event may be missing. A night that its page no longer states is not missing but off, so it only counts
       // in `unreadable`: the website keeps the rows it has of a day whose answer is not complete, and must not keep that one.

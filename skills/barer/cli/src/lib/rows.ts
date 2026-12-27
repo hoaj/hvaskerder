@@ -1,4 +1,5 @@
 // The command's row, from a weekly night on one of its days or from a card in Café Smagløs's list of concerts.
+import type { CityId } from "../../../../cities";
 import { isRealDate } from "./days";
 import type { Stated } from "./page";
 import { PAGES, type Night, type PageKey } from "./pages";
@@ -6,13 +7,13 @@ import { PAGES, type Night, type PageKey } from "./pages";
 export type Row = {
   id: string;
   title: string;
-  category: Night["category"] | "Koncert";
+  category: Night["category"];
   date: string;
   time: string | null;
   endTime: string | null;
   venue: string;
   address: string;
-  area: "aarhus";
+  area: CityId;
   priceDKK: number | null;
   free: boolean | null;
   priceText: string | null;
@@ -25,7 +26,7 @@ export type Row = {
 };
 
 export function nightRow(key: PageKey, night: string, stated: Stated, date: string): Row {
-  const { venue, address, url, nights } = PAGES[key];
+  const { city, venue, address, url, nights } = PAGES[key];
   const { title, category } = (nights as Record<string, Night>)[night]!;
   const { time, endTime, free, priceDKK, ageFrom, about } = stated;
   return {
@@ -37,7 +38,7 @@ export function nightRow(key: PageKey, night: string, stated: Stated, date: stri
     endTime,
     venue,
     address,
-    area: "aarhus",
+    area: city,
     priceDKK: free ? 0 : priceDKK,
     free: free ?? (priceDKK ? false : null),
     priceText: free ? "Gratis" : priceDKK ? `${priceDKK} kr.` : null,
