@@ -36,8 +36,8 @@ export default defineOperation({
   },
   variables: z.object({}),
   response: z.object({ films: z.array(film) }).superRefine((page, ctx) => {
-    // Films none of which shows a day are a changed layout.
-    if (page.films.length > 0 && !page.films.some((f) => f.title && f.showings.some((s) => s.day))) {
+    // The cinema always has a programme: no film with a showing is a changed layout, never an empty one.
+    if (!page.films.some((f) => f.title && f.showings.some((s) => s.day))) {
       ctx.addIssue({ code: "custom", path: ["films"], message: "no film on the page has a title and a showing with a day" });
     }
   }),

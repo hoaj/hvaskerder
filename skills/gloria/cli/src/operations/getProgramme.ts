@@ -29,8 +29,8 @@ export default defineOperation({
   },
   variables: z.object({ action: z.literal("gloria_get_full_content_ajax_call") }),
   response: z.object({ films: z.array(film) }).superRefine((page, ctx) => {
-    // A programme with films none of which shows a day is a changed layout.
-    if (page.films.length > 0 && !page.films.some((f) => f.title && f.days.some((d) => d.showings.length > 0))) {
+    // The cinema always has a programme: no film with a showing is a changed layout, never an empty one.
+    if (!page.films.some((f) => f.title && f.days.some((d) => d.showings.length > 0))) {
       ctx.addIssue({ code: "custom", path: ["films"], message: "no film in the programme has a title and a showing" });
     }
   }),
