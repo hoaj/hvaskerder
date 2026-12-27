@@ -14,6 +14,7 @@
   { "key": "a:mozarts plads 1a", "name": "ANKER", "lat": 55.64864, "lng": 12.53491 },
   { "key": "a:kastanie allé 20", "name": "Copenhagen Salsa Academy", "lat": 55.68409, "lng": 12.49062 },
   { "key": "n:anker", "source": "facebook", "name": "ANKER", "lat": 55.64864, "lng": 12.53491 },
+  { "key": "n:bobuska tilfældets have", "source": "facebook", "name": "Bobuska, Linnésgade 24", "lat": 55.68451, "lng": 12.57145 },
   { "key": "n:mojo blues bar", "name": "Mojo Blues Bar, Løngangstræde 21C", "lat": 55.67568, "lng": 12.57375 },
   { "key": "n:christianshavns beboerhus", "name": "Christianshavns Beboerhus, Dronningensgade 34", "lat": 55.67125, "lng": 12.59097 },
   { "key": "n:musik loppen", "name": "Loppen, Christiania", "lat": 55.67402, "lng": 12.59732 },
