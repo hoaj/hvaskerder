@@ -1,12 +1,12 @@
 ---
 name: dgibyen
-description: "Use when the user asks for a saunagus (sauna ritual with a gusmester) at DGI Byen, in Saunahuset of Vandkulturhuset (Tietgensgade 65, Copenhagen V by the Central Station), or what saunagus is on there on a day, a weekend or in a period: the regular 40, 60 and 80 minute classes and the themed saunagus events such as the New Year ones. Reads DGI Byen's own booking list on Halbooking: each class with start, end, gusmester, drop-in price and whether it is full. Read only."
+description: "Use when the user asks what is on at DGI Byen or in Vandkulturhuset (Tietgensgade 65, Copenhagen V by the Central Station) on a day, a weekend or in a period: a saunagus (sauna ritual with a gusmester) in Saunahuset, the regular 40, 60 and 80 minute classes and the themed ones such as the New Year ones; and the events of the house's own calendar: Swim by Night, VandDisco for children, talks, a yoga day, children's camps in the holidays. Reads DGI Byen's booking list on Halbooking and the calendar on dgibyen.dk: each with start, end, price and whether it is full. Read only."
 ---
 <!-- version: 0.75.0 -->
 
 # dgibyen
 
-- `bin/dgibyen` (`bin/dgibyen.exe` on Windows) in this skill's folder is a CLI for https://dgi-byen.halbooking.dk; below, `dgibyen` means that path. Every command prints exactly one JSON document on stdout; progress goes to stderr.
+- `bin/dgibyen` (`bin/dgibyen.exe` on Windows) in this skill's folder is a CLI for https://dgi-byen.halbooking.dk and the calendar on https://www.dgibyen.dk; below, `dgibyen` means that path. Every command prints exactly one JSON document on stdout; progress goes to stderr.
 - Write commands (marked in the table) print a dry run without `--confirm`. Show the user the dry run and get an explicit yes before rerunning with `--confirm`.
 - A Task that spans several logins or sites is never one command: chain commands from each CLI skill.
 - Session, network and input failures are handled here. Only Drift, bugs (a bot block that keeps happening is one), and missing Tasks go to the `hvaskerder-feedback` skill.
@@ -16,7 +16,7 @@ description: "Use when the user asks for a saunagus (sauna ritual with a gusmest
 <!-- commands:start -->
 | Command | Flags | Does |
 |---|---|---|
-| `dgibyen event list` | `[--from <from>]` first date a saunagus is on, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date a saunagus is on, YYYY-MM-DD (default: the same as --from)<br>`[--query <query>]` words that must all be in the title, the place or the gusmester's name (any case, accents ignored)<br>`[--include-cancelled]` also holds the list marks as cancelled<br>`[--limit <n>]` most events to return (default 40) | Saunagus at DGI Byen's Saunahuset in Vandkulturhuset (Tietgensgade 65, Copenhagen V) on a day or period, soonest first: the regular 40, 60 and 80 minute classes and the themed saunagus events, each with start, end, gusmester, drop-in price and whether it is full; booking is on the site |
+| `dgibyen event list` | `[--from <from>]` first date, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date, YYYY-MM-DD (default: the same as --from)<br>`[--query <query>]` words that must all be in the title or the text, for a saunagus the place and the gusmester's name (any case, accents ignored)<br>`[--include-cancelled]` also what is marked as cancelled<br>`[--limit <n>]` most events to return (default 40) | What is on at DGI Byen (Tietgensgade 65, Copenhagen V) on a day or period, soonest first: every saunagus in Vandkulturhuset's Saunahuset (the regular 40, 60 and 80 minute classes and the themed ones, with gusmester), and the events of the house's own calendar (Swim by Night, VandDisco, talks, a yoga day, children's camps), each with start, end, price and whether it is full; booking is on the site |
 <!-- commands:end -->
 
 Built-ins: `help` (commands, flags, exit codes as JSON; `<command> --help` prints one command's flags), `check [--op <name>] [--writes]`, `doctor`, `version`, and `login` when the site needs one. Global flags: `--account <id>`, `--confirm`.
@@ -25,7 +25,16 @@ Run the command the user's question needs. There is no setup step; recover only 
 
 ## Reading the rows
 
-Source: **DGI Byen** (https://www.dgibyen.dk/da/vandkulturhuset/saunagus), read from its booking list on Halbooking (https://dgi-byen.halbooking.dk). Name it when you present a row, and give the row's `url`. One run is one request for the list of every saunagus, and a second for its next page only when the period reaches past the first (48 classes, two to four weeks).
+Source: **DGI Byen**: its saunagus (https://www.dgibyen.dk/da/vandkulturhuset/saunagus) from its booking list on Halbooking (https://dgi-byen.halbooking.dk), its other events from its own calendar (https://www.dgibyen.dk/da/dgi-byens-kalender). Name it when you present a row, and give the row's `url`. One run is one request for the list of every saunagus, a second for its next page only when the period reaches past the first (48 classes, two to four weeks), and one for the calendar, which has every coming event on its one page.
+
+**An event of the calendar** has a `category` (the calendar's word: `Event`, `Camp`, `Foredrag`); a saunagus has none.
+
+- `audience` is who the calendar says it is for (`Alle`, `Voksne`, `For større børn og unge`), and `ageFrom` the age its text gives (Swim by Night is only for people over 20, VandDisco for 9-14 years); null when it gives none.
+- `priceDKK` is the price for one, the lowest when there are several (`priceMaxDKK` is then the highest); members' own prices are not given. `ticketUrl` is where one signs up: a form on Halbooking, or Billetto for the talks.
+- **An event of several days is one row, on its first day**: a holiday camp is signed up for as a whole. Its days start the `description` (`15. - 17. februar.`), and `time` and `endTime` are each day's.
+- **Left out:** a saunagus the calendar also announces (it is the booking list's), courses (`Forløb`), what is only for members, and fairs and conferences for a trade.
+
+**A saunagus:**
 
 - **Each class is a row**: two classes on one afternoon are two rows, each with its own `id` (the booking system's). Give the user one line with the starts.
 - **Prices:** `priceDKK` is the drop-in price, which includes entry to Vandkulturhuset: 150, 200 or 250 kr. for 40, 60 or 80 minutes, and the price of an event as the list shows it (the New Year saunagus is 279 kr.). The list shows a price only while there are places left, so a full regular class gets the price of its length from DGI Byen's page, and a full event has none (`priceDKK` null). No membership is needed; members pay 50 kr. less. A wristband for Vandkulturhuset (50 kr., to buy or to rent and get back) comes on top for one who has none. `free` is never true. The age limit is 16.
@@ -33,8 +42,8 @@ Source: **DGI Byen** (https://www.dgibyen.dk/da/vandkulturhuset/saunagus), read 
 - `description` is the room and the gusmester. The class's page (`url`) has the full text.
 - **Only for members:** a class the list marks as only for members is left out, as hvaskerder shows nothing that needs a membership or subscription. None does today.
 - Cancelled classes (`Aflyst` in the list) are left out unless you pass `--include-cancelled`.
-- `--query` searches the title, the room and the gusmester.
-- `complete: false` means something may be missing: `unreadable` counts classes in the period that could not be read (say so instead of "no more"), the `--limit` cut the list, the period reaches past the list's second page, or the period takes in today or earlier (the list drops a class once it is over).
+- `--query` searches the title, the room and the gusmester, and an event's text.
+- `complete: false` means something may be missing: `unreadable` counts classes and events in the period that could not be read (say so instead of "no more"), the `--limit` cut the list, the period reaches past the list's second page, or the period takes in today or earlier (the list drops a class once it is over). When either site cannot be read the command fails, also for the other's rows.
 
 ## When it fails
 
@@ -59,7 +68,7 @@ On Drift the site has changed away from what the CLI understands. Stop the task 
 ## When NOT to use
 
 - Booking, the waiting list or signing in: never. Give the user the row's `url`.
-- DGI Byen's swimming, fitness classes, padel, bowling or the hotel: the CLI reads only the saunagus.
+- DGI Byen's plain swimming, courses, fitness classes, padel, bowling or the hotel: the CLI reads only the saunagus and the calendar's events.
 - Private saunagus for a group, or plain entry to the sauna without a gus: on https://www.dgibyen.dk.
 - Saunagus elsewhere: use `sjaellandsgadebad event list`, or `migogkbh` for other places.
 - Anything the Commands table does not list: offer a feature request instead of improvising, except what the lines at the end of this list name, which the user always does on the site.
@@ -71,4 +80,5 @@ On Drift the site has changed away from what the CLI understands. Stop the task 
 - Booking a saunagus, joining a waiting list, signing in or creating an account is the user's own, on the site. The CLI never sends `DELETE /*`; the user does it on the site.
 - Halbooking's robots.txt disallows it. The CLI never sends `/newlook/proc_side.asp*`; the user does it on the site.
 - Halbooking's robots.txt disallows it, and it is a booking's receipt. The CLI never sends `/newlook/proc_kvittering.asp*`; the user does it on the site.
+- www.dgibyen.dk's robots.txt disallows it. The CLI never sends `/cdn-cgi/*`; the user does it on the site.
 <!-- never:end -->
