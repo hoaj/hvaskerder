@@ -283,6 +283,11 @@ export function pressDay(pending: string | null, d: string): { from: string; to:
   if (pending && pending !== d) return { from: pending < d ? pending : d, to: pending < d ? d : pending, pending: null };
   return { from: d, to: d, pending: d };
 }
+/** «Weekend» in the days' box: the first Saturday from `today` and the Sunday after it; on a Sunday the next weekend's. */
+export function weekendOf(today: string): [string, string] {
+  const saturday = addDays(today, (6 - new Date(`${today}T12:00:00Z`).getUTCDay()) % 7);
+  return [saturday, addDays(saturday, 1)];
+}
 /** The 14 days from `first` in weeks from Monday: null for the days before it in its week. */
 export const weeks = (first: string): (string | null)[] => [...Array<null>((new Date(`${first}T12:00:00Z`).getUTCDay() + 6) % 7).fill(null), ...days(first)];
 /** The days of the week from Monday, short: "M", "T"... over the calendar. */

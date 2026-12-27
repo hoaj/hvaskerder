@@ -5,7 +5,7 @@ import "./page";
 import { SOURCES } from "../../src/collect/types";
 import { CATEGORIES, SUBCATEGORIES } from "../../src/analyse";
 import { da, en, pickLang, setLang } from "../../web/i18n";
-import { AREAS, cardBack, choiceFrom, choiceLink, type Choice, colorOf, COLORS, KINDS, kindChosen, SUBS, toggleSub, toggleWhole, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inArea, inWindow, isFree, isNight, mapsUrl, periodLabel, placeAs, pressDay, begun, agesLabel, fitsAges, pillLabel, slotLabel, weekdays, weeks, MAX, meta, MIN, minutes, NO_FILTERS, notes, pins, price, anyReportUrl, reportUrl, sections, slideAge, slotSpans, SOURCE_NAMES, stateOf, tags, timeAt, todayOf, toggled, toggleSlot, whatLabel, where, whereMore, type Event, type Place, subName } from "../../web/model";
+import { AREAS, cardBack, choiceFrom, choiceLink, type Choice, colorOf, COLORS, KINDS, kindChosen, SUBS, toggleSub, toggleWhole, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inArea, inWindow, isFree, isNight, mapsUrl, periodLabel, placeAs, pressDay, begun, agesLabel, fitsAges, pillLabel, slotLabel, weekdays, weekendOf, weeks, MAX, meta, MIN, minutes, NO_FILTERS, notes, pins, price, anyReportUrl, reportUrl, sections, slideAge, slotSpans, SOURCE_NAMES, stateOf, tags, timeAt, todayOf, toggled, toggleSlot, whatLabel, where, whereMore, type Event, type Place, subName } from "../../web/model";
 
 const DAY = "2026-12-05";
 const NOW = `${DAY}T13:12`;
@@ -125,6 +125,12 @@ describe("the time chosen", () => {
     expect([one, two, pressDay(two.pending, "2026-12-19")]).toEqual([{ from: "2026-12-18", to: "2026-12-18", pending: "2026-12-18" }, { from: "2026-12-18", to: "2026-12-20", pending: null }, { from: "2026-12-19", to: "2026-12-19", pending: "2026-12-19" }]);
     expect(pressDay("2026-12-20", "2026-12-18")).toEqual({ from: "2026-12-18", to: "2026-12-20", pending: null });
     expect(pressDay("2026-12-18", "2026-12-18")).toEqual({ from: "2026-12-18", to: "2026-12-18", pending: "2026-12-18" });
+  });
+  test("«Weekend» is the coming Saturday and Sunday; on a Sunday the next ones", () => {
+    // 5 December 2026 is a Saturday
+    expect([weekendOf("2026-12-02"), weekendOf(DAY), weekendOf("2026-12-06")]).toEqual([["2026-12-05", "2026-12-06"], [DAY, "2026-12-06"], ["2026-12-12", "2026-12-13"]]);
+    // into the new year
+    expect(weekendOf("2026-12-27")).toEqual(["2027-01-02", "2027-01-03"]);
   });
   test("the calendar's weeks begin on Monday", () => {
     // 5 December 2026 is a Saturday
