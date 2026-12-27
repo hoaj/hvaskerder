@@ -7,6 +7,7 @@
  * shows), Luma and Salsa Vida (their terms), parkrun (refuses our own user agent). CYKOM, SwingShoes, MATO and the tango
  * calendar have nothing here.
  */
+import aarhusklatreklub from "../../src/collect/sources/aarhusklatreklub";
 import alberts from "../../src/collect/sources/alberts";
 import aof from "../../src/collect/sources/aof";
 import aros from "../../src/collect/sources/aros";
@@ -28,6 +29,8 @@ import robertas from "../../src/collect/sources/robertas";
 import smagfoerst from "../../src/collect/sources/smagfoerst";
 import tanken from "../../src/collect/sources/tanken";
 import tophaandbold from "../../src/collect/sources/tophaandbold";
+import vigirbyenpuls from "../../src/collect/sources/vigirbyenpuls";
+import volleyligaen from "../../src/collect/sources/volleyligaen";
 import yogo from "../../src/collect/sources/yogo";
 import faellesskabetshus from "../../src/collect/sources/faellesskabetshus";
 import osalling from "../../src/collect/sources/osalling";
@@ -48,6 +51,9 @@ const ALL = {
   forelsketienfart,
   tophaandbold,
   basketligaen,
+  volleyligaen,
+  vigirbyenpuls,
+  aarhusklatreklub,
   kjaersommerfeldt,
   smagfoerst,
   folkeuni,

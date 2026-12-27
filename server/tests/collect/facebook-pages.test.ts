@@ -51,6 +51,15 @@ describe("daysOf", () => {
     expect(complete({ ...fresh, b: reading("b", {}, { unreadable: 1 }) })).toBe(false);
     expect(complete({ ...fresh, b: reading("b", {}, { total: 2 }) })).toBe(false);
   });
+  test("a single event of the city's is on its day, and once when a page lists it too, as the page has it", () => {
+    const single = { id: "1", title: "Planted single", date: "2026-12-03", time: "18:00", venue: "Planted hall", address: "Plantevej 1, 2100 København Ø" };
+    const day = (r: Reading) => daysOf(["a"], { a: r }, ["2026-12-03"], START, [single])[0]!.items;
+    expect(day(reading("a")).map((i) => [i.id, i.time, i.venue, i.address, i.url])).toEqual([
+      ["facebook:a-2026-12-03", "20:00", "a", null, "https://www.facebook.com/events/a-2026-12-03/"],
+      ["facebook:1", "18:00", "Planted hall", "Plantevej 1, 2100 København Ø", "https://www.facebook.com/events/1/"],
+    ]);
+    expect(day(reading("a", {}, { events: [{ ...ev("a", "2026-12-03", "1"), cancelled: true }] })).map((i) => [i.id, i.extra.cancelled])).toEqual([["facebook:1", true]]);
+  });
   test("a date no reading asked for is not covered", () => {
     const [inside, outside] = daysOf(["a"], { a: reading("a") }, ["2026-12-03", "2026-12-16"], START);
     expect([inside!.covered, outside!.covered]).toEqual([true, false]);
