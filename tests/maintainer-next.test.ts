@@ -318,9 +318,9 @@ describe("the ends", () => {
     answer("issues/5", issue(5, { labels: ["website"], title: "TEST: does it start" }));
     expect(run("close", ["5", "It started."]).code).toBe(0);
   });
-  test("report-generator: an issue on site-cli-creator that names ours, and its link on ours; not twice, and not blind", () => {
+  test("report-fault: an issue on the other repo that names ours, and its link on ours; not twice, and not blind", () => {
     const theirs = join(dir, "repos/hoaj/site-cli-creator/issues?state=open&per_page=100".replace(/[^A-Za-z0-9]/g, "_"));
-    const report = () => run("report-generator", ["5", "capture: hangs", "It hangs."]);
+    const report = () => run("report-fault", ["5", "site-cli-creator", "capture: hangs", "It hangs."]);
     const from = "Found by hvaskerder's maintainer routine on https://github.com/owner/repo/issues/5.";
     expect(report().code).toBe(3); // site-cli-creator's issues cannot be read
     expect(calls()).toBe("");
@@ -340,6 +340,15 @@ describe("the ends", () => {
     comments(5);
     expect(report().out).toBe("reported already: u/9\n");
     expect(calls()).toContain("This is a fault in site-cli-creator: u/9");
-    expect(run("report-generator", ["5", "capture: hangs"]).code).toBe(2);
+    expect(run("report-fault", ["5", "site-cli-creator", "capture: hangs"]).code).toBe(2);
+    // a plugin's, and no other repo
+    writeFileSync(join(dir, "calls"), "");
+    writeFileSync(join(dir, "repos/hoaj/instagram-posts-plugin/issues?state=open&per_page=100".replace(/[^A-Za-z0-9]/g, "_")), "[]");
+    writeFileSync(join(dir, "gh-hook"), '[[ "$p" != repos/hoaj/* ]] || echo https://github.com/hoaj/instagram-posts-plugin/issues/3');
+    expect(run("report-fault", ["5", "instagram-posts-plugin", "bug: x", "It fails."]).out).toBe("https://github.com/hoaj/instagram-posts-plugin/issues/3\n");
+    expect(calls()).toContain("This is a fault in instagram-posts-plugin: https://github.com/hoaj/instagram-posts-plugin/issues/3");
+    writeFileSync(join(dir, "calls"), "");
+    for (const repo of ["boligher", "hoaj/site-cli-creator", ""]) expect(run("report-fault", ["5", repo, "bug: x", "It fails."]).code).toBe(2);
+    expect(calls()).toBe("");
   });
 });
