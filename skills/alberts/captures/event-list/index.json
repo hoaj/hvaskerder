@@ -1,0 +1,23 @@
+{
+  "task": "event-list",
+  "startPath": "/stand-up/",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /stand-up/",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "albertsbar.dk",
+      "path": "/stand-up/",
+      "file": "GET-stand-up.shape.json",
+      "pages": [
+        "/stand-up/"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}

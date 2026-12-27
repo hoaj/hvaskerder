@@ -1,0 +1,127 @@
+{
+  "operation": "POST /wp-admin/admin-ajax.php",
+  "kind": "rest",
+  "effect": "write",
+  "allowedRead": true,
+  "resourceType": "xhr",
+  "host": "robertassociety.dk",
+  "method": "POST",
+  "path": "/wp-admin/admin-ajax.php",
+  "request": {
+    "headers": {
+      "accept": "application/json, text/javascript, */*; q=0.01",
+      "content-type": "application/x-www-form-urlencoded",
+      "cookie": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-requested-with": "XMLHttpRequest"
+    },
+    "body": {
+      "kind": "form",
+      "shape": {
+        "type": "object",
+        "fields": {
+          "action": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-credentials": null,
+        "access-control-allow-origin": null,
+        "alt-svc": null,
+        "cache-control": null,
+        "cf-cache-status": null,
+        "cf-ray": null,
+        "content-encoding": null,
+        "content-security-policy": null,
+        "content-type": "application/json",
+        "date": null,
+        "expires": null,
+        "priority": null,
+        "referrer-policy": null,
+        "server": null,
+        "server-timing": null,
+        "vary": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "x-powered-by": null,
+        "x-robots-tag": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "success": {
+              "type": "boolean"
+            },
+            "data": {
+              "type": "object",
+              "fields": {
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "start": {
+                        "type": "string",
+                        "format": "datetime"
+                      },
+                      "end": {
+                        "type": "string",
+                        "format": "datetime"
+                      },
+                      "color": {
+                        "type": "string"
+                      },
+                      "link": {
+                        "type": "string"
+                      },
+                      "image": {
+                        "type": "string"
+                      },
+                      "imageSrcset": {
+                        "type": "string"
+                      },
+                      "imageWidth": {
+                        "type": "number"
+                      },
+                      "imageHeight": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

@@ -1,0 +1,53 @@
+{
+  "task": "event-list",
+  "startPath": "/widget/v3",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /api/guest/v3/widgets/:id",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.bookspot.io",
+      "path": "/api/guest/v3/widgets/:id",
+      "file": "GET-api-guest-v3-widgets-id.shape.json",
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /api/guest/v3/available-products",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "api.bookspot.io",
+      "path": "/api/guest/v3/available-products",
+      "file": "GET-api-guest-v3-available-products.shape.json",
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "POST /api/guest/v3/available-products/calendar",
+      "kind": "rest",
+      "effect": "write",
+      "allowedRead": true,
+      "method": "POST",
+      "host": "api.bookspot.io",
+      "path": "/api/guest/v3/available-products/calendar",
+      "file": "POST-api-guest-v3-available-products-calendar.shape.json",
+      "seen": 2,
+      "aborted": 0
+    },
+    {
+      "operation": "POST /api/guest/v3/available-products/calendar/:id",
+      "kind": "rest",
+      "effect": "write",
+      "allowedRead": true,
+      "method": "POST",
+      "host": "api.bookspot.io",
+      "path": "/api/guest/v3/available-products/calendar/:id",
+      "file": "POST-api-guest-v3-available-products-calendar-id.shape.json",
+      "seen": 2,
+      "aborted": 0
+    }
+  ]
+}

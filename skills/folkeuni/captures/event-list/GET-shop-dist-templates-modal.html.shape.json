@@ -1,0 +1,234 @@
+{
+  "operation": "GET /shop-dist/templates/modal.html",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "fuau.dk",
+  "method": "GET",
+  "path": "/shop-dist/templates/modal.html",
+  "request": {
+    "headers": {
+      "accept": "application/json, text/plain, */*",
+      "cookie": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "c": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/html",
+      "headers": {
+        "accept-ranges": null,
+        "content-encoding": null,
+        "content-type": "text/html",
+        "date": null,
+        "etag": null,
+        "last-modified": null,
+        "strict-transport-security": null,
+        "vary": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "x-xss-protection": null
+      },
+      "body": {
+        "kind": "html",
+        "outline": [
+          {
+            "tag": "div",
+            "classes": [
+              "wrap"
+            ],
+            "children": [
+              {
+                "tag": "div",
+                "classes": [
+                  "fixed"
+                ],
+                "attrs": [
+                  "ng-class",
+                  "ng-click",
+                  "ng-if"
+                ],
+                "many": true,
+                "children": [
+                  {
+                    "tag": "article",
+                    "classes": [
+                      "animate-fadeIn",
+                      "flex",
+                      "flex-col",
+                      "max-w-lg",
+                      "mx-2",
+                      "p-4",
+                      "pointer-events-auto",
+                      "relative",
+                      "rounded-md",
+                      "shadow-lg",
+                      "text-black",
+                      "w-full"
+                    ],
+                    "attrs": [
+                      "ng-class",
+                      "ng-if",
+                      "ng-style"
+                    ],
+                    "children": [
+                      {
+                        "tag": "button",
+                        "classes": [
+                          "absolute",
+                          "btn",
+                          "circle",
+                          "hexary__bg",
+                          "right-2",
+                          "tertiary__text",
+                          "top-2"
+                        ],
+                        "attrs": [
+                          "aria-label",
+                          "ng-click",
+                          "ng-if"
+                        ],
+                        "children": [
+                          {
+                            "tag": "icon",
+                            "attrs": [
+                              "icon"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "classes": [
+                          "flex-1",
+                          "overflow-y-auto"
+                        ],
+                        "children": [
+                          {
+                            "tag": "header",
+                            "classes": [
+                              "m-0"
+                            ],
+                            "attrs": [
+                              "ng-if"
+                            ],
+                            "children": [
+                              {
+                                "tag": "h1",
+                                "classes": [
+                                  "font-bold",
+                                  "m-0",
+                                  "text-xl"
+                                ],
+                                "text": true
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "main",
+                            "classes": [
+                              "my-4"
+                            ],
+                            "children": [
+                              {
+                                "tag": "fu-modal-content-host",
+                                "attrs": [
+                                  "component-bindings",
+                                  "component-name",
+                                  "ng-if"
+                                ]
+                              },
+                              {
+                                "tag": "div",
+                                "attrs": [
+                                  "ng-bind-html",
+                                  "ng-if"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "footer",
+                        "classes": [
+                          "flex",
+                          "flex-col",
+                          "gap-2",
+                          "mt-4",
+                          "w-full"
+                        ],
+                        "attrs": [
+                          "ng-if"
+                        ],
+                        "children": [
+                          {
+                            "tag": "div",
+                            "classes": [
+                              "flex",
+                              "flex-col",
+                              "gap-2",
+                              "w-full"
+                            ],
+                            "attrs": [
+                              "ng-repeat"
+                            ],
+                            "children": [
+                              {
+                                "tag": "a",
+                                "classes": [
+                                  "btn",
+                                  "outlined",
+                                  "w-full"
+                                ],
+                                "attrs": [
+                                  "href",
+                                  "ng-if",
+                                  "target"
+                                ],
+                                "text": true
+                              },
+                              {
+                                "tag": "button",
+                                "classes": [
+                                  "btn",
+                                  "outlined",
+                                  "w-full"
+                                ],
+                                "attrs": [
+                                  "ng-click",
+                                  "ng-if"
+                                ],
+                                "text": true
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "seen": 2,
+  "aborted": 0,
+  "html": true
+}

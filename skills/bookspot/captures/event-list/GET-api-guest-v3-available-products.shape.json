@@ -1,0 +1,772 @@
+{
+  "operation": "GET /api/guest/v3/available-products",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "api.bookspot.io",
+  "method": "GET",
+  "path": "/api/guest/v3/available-products",
+  "request": {
+    "headers": {
+      "accept": "application/json",
+      "baggage": null,
+      "locale": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "sentry-trace": null,
+      "user-agent": null,
+      "x-correlation-id": null,
+      "x-router-path": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "startDate": {
+          "type": "string"
+        },
+        "startTime": {
+          "type": "string"
+        },
+        "endDate": {
+          "type": "string"
+        },
+        "endTime": {
+          "type": "string"
+        },
+        "participants": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "durationId": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "addon": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-credentials": null,
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "cache-control": null,
+        "cdn-cache": null,
+        "cdn-cachedat": null,
+        "cdn-edgestorageid": null,
+        "cdn-proxyver": null,
+        "cdn-pullzone": null,
+        "cdn-requestcountrycode": null,
+        "cdn-requestid": null,
+        "cdn-requestpullcode": null,
+        "cdn-requestpullsuccess": null,
+        "cdn-requesttime": null,
+        "cdn-status": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "pragma": null,
+        "server": null,
+        "vary": null,
+        "x-correlation-id": null,
+        "x-ratelimit-limit": null,
+        "x-ratelimit-remaining": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "object",
+                "fields": {
+                  "da": {
+                    "type": "string"
+                  },
+                  "en": {
+                    "type": "string"
+                  },
+                  "de": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": {
+                "type": "object",
+                "fields": {
+                  "da": {
+                    "type": "string"
+                  },
+                  "en": {
+                    "type": "string"
+                  },
+                  "de": {
+                    "type": "string"
+                  }
+                }
+              },
+              "availability": {
+                "type": "number"
+              },
+              "maxCapacity": {
+                "type": "number"
+              },
+              "seats": {
+                "type": "number"
+              },
+              "coverPhoto": {
+                "type": "union",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "photos": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "available": {
+                "type": "boolean"
+              },
+              "limited": {
+                "type": "boolean"
+              },
+              "position": {
+                "type": "number"
+              },
+              "durations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "label": {
+                      "type": "object",
+                      "fields": {
+                        "sv": {
+                          "type": "string"
+                        },
+                        "en": {
+                          "type": "string"
+                        },
+                        "da": {
+                          "type": "string"
+                        }
+                      },
+                      "optional": [
+                        "en",
+                        "sv"
+                      ]
+                    },
+                    "amount": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "adminOnly": {
+                      "type": "boolean"
+                    },
+                    "lengthInSeconds": {
+                      "type": "number"
+                    },
+                    "lastReturnTime": {
+                      "type": "null"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "datetime"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "datetime"
+                    },
+                    "position": {
+                      "type": "number"
+                    },
+                    "pivot": {
+                      "type": "object",
+                      "fields": {
+                        "rentalProductId": {
+                          "type": "number"
+                        },
+                        "durationId": {
+                          "type": "number"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "datetime"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "datetime"
+                        },
+                        "rentalProductCapacityScheduleStartTimeId": {
+                          "type": "number"
+                        }
+                      },
+                      "optional": [
+                        "rentalProductCapacityScheduleStartTimeId",
+                        "rentalProductId"
+                      ]
+                    }
+                  }
+                }
+              },
+              "prices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "priceCategory": {
+                      "type": "object",
+                      "fields": {
+                        "id": {
+                          "type": "number"
+                        },
+                        "title": {
+                          "type": "object",
+                          "fields": {
+                            "sv": {
+                              "type": "string"
+                            },
+                            "no": {
+                              "type": "string"
+                            },
+                            "en": {
+                              "type": "string"
+                            },
+                            "da": {
+                              "type": "string"
+                            }
+                          },
+                          "optional": [
+                            "da",
+                            "en",
+                            "no",
+                            "sv"
+                          ]
+                        },
+                        "description": {
+                          "type": "null"
+                        },
+                        "adminOnly": {
+                          "type": "boolean"
+                        },
+                        "hasMasterPriceCategory": {
+                          "type": "boolean"
+                        },
+                        "masterPriceCategoryId": {
+                          "type": "null"
+                        },
+                        "maxPerMasterPriceCategory": {
+                          "type": "number"
+                        },
+                        "hasMaxOnDependingPriceCategories": {
+                          "type": "boolean"
+                        },
+                        "maxOnDependingPriceCategories": {
+                          "type": "number"
+                        },
+                        "position": {
+                          "type": "number"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "datetime"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "datetime"
+                        }
+                      }
+                    },
+                    "price": {
+                      "type": "number"
+                    },
+                    "originalPrice": {
+                      "type": "number"
+                    },
+                    "priceScheduleId": {
+                      "type": "null"
+                    },
+                    "position": {
+                      "type": "number"
+                    },
+                    "quantity": {
+                      "type": "number"
+                    },
+                    "bulkDiscounts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "fields": {
+                          "minQuantity": {
+                            "type": "number"
+                          },
+                          "maxQuantity": {
+                            "type": "union",
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "unitPrice": {
+                            "type": "number"
+                          },
+                          "discountText": {
+                            "type": "string"
+                          },
+                          "originalUnitPrice": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "bundlePrices": {
+                      "type": "array"
+                    },
+                    "bundleFromPrice": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "categories": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "label": {
+                      "type": "object",
+                      "fields": {
+                        "sv": {
+                          "type": "string"
+                        },
+                        "en": {
+                          "type": "string"
+                        },
+                        "da": {
+                          "type": "string"
+                        },
+                        "de": {
+                          "type": "string"
+                        }
+                      },
+                      "optional": [
+                        "de",
+                        "en",
+                        "sv"
+                      ]
+                    },
+                    "position": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "depositPercentage": {
+                "type": "number"
+              },
+              "addons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "minimumQuantityPerStartTime": {
+                "type": "number"
+              },
+              "minimumQuantity": {
+                "type": "number"
+              },
+              "addon": {
+                "type": "boolean"
+              },
+              "tax": {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "label": {
+                    "type": "object",
+                    "fields": {
+                      "sv": {
+                        "type": "string"
+                      },
+                      "en": {
+                        "type": "string"
+                      },
+                      "no": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "percentage": {
+                    "type": "number"
+                  },
+                  "inclusiveInPrice": {
+                    "type": "boolean"
+                  },
+                  "position": {
+                    "type": "number"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "datetime"
+                  }
+                }
+              },
+              "rebookable": {
+                "type": "boolean"
+              },
+              "rebookingFeeAmount": {
+                "type": "number"
+              },
+              "rebookableUntilTimeBeforeStart": {
+                "type": "number"
+              },
+              "quantityLabelPlural": {
+                "type": "object",
+                "fields": {
+                  "da": {
+                    "type": "string"
+                  },
+                  "en": {
+                    "type": "string"
+                  },
+                  "de": {
+                    "type": "string"
+                  }
+                },
+                "optional": [
+                  "de",
+                  "en"
+                ]
+              },
+              "useIdentifiers": {
+                "type": "boolean"
+              },
+              "autoAssignIdentifiersPublic": {
+                "type": "boolean"
+              },
+              "autoAssignIdentifiersAdmin": {
+                "type": "boolean"
+              },
+              "availableIdentifiers": {
+                "type": "array"
+              },
+              "hidePickStartTime": {
+                "type": "boolean"
+              },
+              "allowCreateBookingAfterStartTime": {
+                "type": "boolean"
+              },
+              "hidePickQuantity": {
+                "type": "boolean"
+              },
+              "availableStartTimes": {
+                "type": "array"
+              },
+              "aliasAvailability": {
+                "type": "boolean"
+              },
+              "aliasRentalProductId": {
+                "type": "null"
+              },
+              "useResources": {
+                "type": "boolean"
+              },
+              "advertisedPrice": {
+                "type": "union",
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rentalProductBundles": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "rentalProductId": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "object",
+                      "fields": {
+                        "da": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "description": {
+                      "type": "object",
+                      "fields": {
+                        "da": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "canSelectProduct": {
+                      "type": "boolean"
+                    },
+                    "canSelectDate": {
+                      "type": "boolean"
+                    },
+                    "canSelectStartTime": {
+                      "type": "boolean"
+                    },
+                    "canSelectDuration": {
+                      "type": "boolean"
+                    },
+                    "canSelectPriceCategory": {
+                      "type": "boolean"
+                    },
+                    "quantityOption": {
+                      "type": "string"
+                    },
+                    "quantityMin": {
+                      "type": "number"
+                    },
+                    "quantityMax": {
+                      "type": "number"
+                    },
+                    "quantityRelativeToParent": {
+                      "type": "boolean"
+                    },
+                    "canOnlySelectOneProduct": {
+                      "type": "boolean"
+                    },
+                    "dateOption": {
+                      "type": "string"
+                    },
+                    "dateOptionXDays": {
+                      "type": "number"
+                    },
+                    "dateOptionDaysMin": {
+                      "type": "number"
+                    },
+                    "dateOptionDaysMax": {
+                      "type": "number"
+                    },
+                    "startTimeOption": {
+                      "type": "string"
+                    },
+                    "startTime": {
+                      "type": "null"
+                    },
+                    "startTimeRelativeTo": {
+                      "type": "string"
+                    },
+                    "startTimeOffsetMinutes": {
+                      "type": "number"
+                    },
+                    "durationOption": {
+                      "type": "string"
+                    },
+                    "durationId": {
+                      "type": "number"
+                    },
+                    "pricePercentage": {
+                      "type": "number"
+                    },
+                    "priceFixed": {
+                      "type": "number"
+                    },
+                    "showPrice": {
+                      "type": "boolean"
+                    },
+                    "useFixedPrice": {
+                      "type": "boolean"
+                    },
+                    "position": {
+                      "type": "number"
+                    },
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "datetime"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "datetime"
+                    },
+                    "deletedAt": {
+                      "type": "null"
+                    },
+                    "hasOptions": {
+                      "type": "boolean"
+                    },
+                    "hasDateOptions": {
+                      "type": "boolean"
+                    },
+                    "hasPriceIncludedInParent": {
+                      "type": "boolean"
+                    },
+                    "canSelectQuantity": {
+                      "type": "boolean"
+                    },
+                    "useSwitchForQuantity": {
+                      "type": "boolean"
+                    },
+                    "isOptional": {
+                      "type": "boolean"
+                    },
+                    "isMultipleChoice": {
+                      "type": "boolean"
+                    },
+                    "rentalProductBundleItems": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "fields": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "rentalProductBundleId": {
+                            "type": "number"
+                          },
+                          "rentalProductId": {
+                            "type": "number"
+                          },
+                          "position": {
+                            "type": "number"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "format": "datetime"
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "datetime"
+                          }
+                        }
+                      }
+                    },
+                    "duration": {
+                      "type": "object",
+                      "fields": {
+                        "id": {
+                          "type": "number"
+                        },
+                        "label": {
+                          "type": "object",
+                          "fields": {
+                            "da": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "amount": {
+                          "type": "number"
+                        },
+                        "unit": {
+                          "type": "string"
+                        },
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "adminOnly": {
+                          "type": "boolean"
+                        },
+                        "lengthInSeconds": {
+                          "type": "number"
+                        },
+                        "lastReturnTime": {
+                          "type": "null"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "datetime"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "datetime"
+                        },
+                        "position": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "waitlistEnabled": {
+                "type": "boolean"
+              },
+              "waitlistShowSignupCount": {
+                "type": "boolean"
+              },
+              "waitlistCutOffMinutes": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

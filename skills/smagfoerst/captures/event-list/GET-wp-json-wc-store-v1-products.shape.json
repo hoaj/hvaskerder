@@ -1,0 +1,297 @@
+{
+  "operation": "GET /wp-json/wc/store/v1/products",
+  "kind": "rest",
+  "effect": "read",
+  "navigation": true,
+  "resourceType": "document",
+  "host": "smagfoerst.dk",
+  "method": "GET",
+  "path": "/wp-json/wc/store/v1/products",
+  "request": {
+    "headers": {
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "cookie": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "upgrade-insecure-requests": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "search": {
+          "type": "string"
+        },
+        "per_page": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-credentials": null,
+        "access-control-allow-headers": null,
+        "access-control-allow-methods": null,
+        "access-control-expose-headers": null,
+        "allow": null,
+        "connection": null,
+        "content-encoding": null,
+        "content-length": null,
+        "content-type": "application/json",
+        "date": null,
+        "keep-alive": null,
+        "link": null,
+        "server": null,
+        "vary": null,
+        "x-content-type-options": null,
+        "x-powered-by": null,
+        "x-robots-tag": null,
+        "x-wp-total": null,
+        "x-wp-totalpages": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "parent": {
+                "type": "number"
+              },
+              "type": {
+                "type": "string"
+              },
+              "variation": {
+                "type": "string"
+              },
+              "permalink": {
+                "type": "string"
+              },
+              "sku": {
+                "type": "string",
+                "format": "numeric"
+              },
+              "short_description": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "on_sale": {
+                "type": "boolean"
+              },
+              "prices": {
+                "type": "object",
+                "fields": {
+                  "price": {
+                    "type": "string",
+                    "format": "numeric"
+                  },
+                  "regular_price": {
+                    "type": "string",
+                    "format": "numeric"
+                  },
+                  "sale_price": {
+                    "type": "string",
+                    "format": "numeric"
+                  },
+                  "price_range": {
+                    "type": "null"
+                  },
+                  "currency_code": {
+                    "type": "string"
+                  },
+                  "currency_symbol": {
+                    "type": "string"
+                  },
+                  "currency_minor_unit": {
+                    "type": "number"
+                  },
+                  "currency_decimal_separator": {
+                    "type": "string"
+                  },
+                  "currency_thousand_separator": {
+                    "type": "string"
+                  },
+                  "currency_prefix": {
+                    "type": "string"
+                  },
+                  "currency_suffix": {
+                    "type": "string"
+                  }
+                }
+              },
+              "price_html": {
+                "type": "string"
+              },
+              "average_rating": {
+                "type": "string",
+                "format": "numeric"
+              },
+              "review_count": {
+                "type": "number"
+              },
+              "images": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "src": {
+                      "type": "string"
+                    },
+                    "thumbnail": {
+                      "type": "string"
+                    },
+                    "srcset": {
+                      "type": "string"
+                    },
+                    "sizes": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "format": "numeric"
+                    },
+                    "alt": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "categories": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "slug": {
+                      "type": "string"
+                    },
+                    "link": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "tags": {
+                "type": "array"
+              },
+              "attributes": {
+                "type": "array"
+              },
+              "variations": {
+                "type": "array"
+              },
+              "has_options": {
+                "type": "boolean"
+              },
+              "is_purchasable": {
+                "type": "boolean"
+              },
+              "is_in_stock": {
+                "type": "boolean"
+              },
+              "is_on_backorder": {
+                "type": "boolean"
+              },
+              "low_stock_remaining": {
+                "type": "null"
+              },
+              "sold_individually": {
+                "type": "boolean"
+              },
+              "add_to_cart": {
+                "type": "object",
+                "fields": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "minimum": {
+                    "type": "number"
+                  },
+                  "maximum": {
+                    "type": "number"
+                  },
+                  "multiple_of": {
+                    "type": "number"
+                  }
+                }
+              },
+              "extensions": {
+                "type": "object",
+                "fields": {}
+              }
+            }
+          }
+        }
+      },
+      "htmlInJson": [
+        {
+          "path": "[].description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true,
+              "many": true,
+              "children": [
+                {
+                  "tag": "br",
+                  "many": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "[].price_html",
+          "outline": [
+            {
+              "tag": "span",
+              "classes": [
+                "amount"
+              ],
+              "text": true,
+              "children": [
+                {
+                  "tag": "span",
+                  "text": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

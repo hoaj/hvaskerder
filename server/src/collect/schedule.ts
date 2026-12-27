@@ -4,6 +4,7 @@ import { addDays, copenhagen, DAYS, days } from "../clock";
 export { DAYS };
 import { dayOfTime } from "../events/showings";
 import type { FetchState } from "../store";
+import { SOURCE_DEFS } from "./sources";
 import { SOURCES, type Source } from "./types";
 
 /** 14 days, and the date after them: its early hours are the last night's. After midnight they are counted from the new date. */
@@ -31,6 +32,13 @@ function lastHour(now: number, hours: string[]): string {
   return hour ? `${date}T${hour}` : `${addDays(date, -1)}T${hours.at(-1)}`;
 }
 
+/** Whether its site may be visited now (`visitTime`). */
+function open(source: Source, now: number): boolean {
+  const hours = SOURCE_DEFS[source].visitTime;
+  const time = new Date(now).toISOString().slice(11, 16);
+  return !hours || (hours[0] <= time && time < hours[1]);
+}
+
 /**
  * Earliest date first, from the calendar's on: after midnight some sources may no longer list the evening that is still
  * the day. A date that failed is tried again at the next of the hours, whichever date it is.
@@ -43,6 +51,7 @@ export function due(states: FetchState[], now: number, sources: readonly Source[
   return days(first, DAYS + 1).flatMap((date, i) =>
     sources
       .filter((source) => {
+        if (!open(source, now)) return false;
         const s = known.get(`${source} ${date}`);
         if (!s) return true;
         const failed = s.error !== null && s.error !== "incomplete";

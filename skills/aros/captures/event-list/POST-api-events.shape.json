@@ -1,0 +1,196 @@
+{
+  "operation": "POST /api/events",
+  "kind": "rest",
+  "effect": "write",
+  "allowedRead": true,
+  "resourceType": "fetch",
+  "host": "www.aros.dk",
+  "method": "POST",
+  "path": "/api/events",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    },
+    "body": {
+      "kind": "json",
+      "shape": {
+        "type": "object",
+        "fields": {
+          "culture": {
+            "type": "string"
+          },
+          "categoryIds": {
+            "type": "array"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "content-security-policy": null,
+        "content-type": "application/json",
+        "cross-origin-embedder-policy": null,
+        "cross-origin-opener-policy": null,
+        "cross-origin-resource-policy": null,
+        "date": null,
+        "permissions-policy": null,
+        "referrer-policy": null,
+        "server": null,
+        "strict-transport-security": null,
+        "x-content-type-options": null,
+        "x-frame-options": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "date": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "dateLabel": {
+                    "type": "string"
+                  },
+                  "dateLabelNumeric": {
+                    "type": "string"
+                  },
+                  "categoryLabels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "timeLabel": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "linkTitle": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "object",
+                    "fields": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "alt": {
+                        "type": "string"
+                      },
+                      "focalPoint": {
+                        "type": "string"
+                      },
+                      "disableCropping": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "exhibitions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "startDate": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "endDate": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "startDateIsUndefined": {
+                    "type": "boolean"
+                  },
+                  "endDateIsUndefined": {
+                    "type": "boolean"
+                  },
+                  "dateLabel": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "linkTitle": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "object",
+                    "fields": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "alt": {
+                        "type": "string"
+                      },
+                      "focalPoint": {
+                        "type": "string"
+                      },
+                      "disableCropping": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "availableEventTypes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "string",
+                    "format": "numeric"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

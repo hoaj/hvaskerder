@@ -1,0 +1,82 @@
+{
+  "operation": "GET /shop-dist/templates/add-to-favorites.html",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "fuau.dk",
+  "method": "GET",
+  "path": "/shop-dist/templates/add-to-favorites.html",
+  "request": {
+    "headers": {
+      "accept": "application/json, text/plain, */*",
+      "cookie": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/html",
+      "headers": {
+        "accept-ranges": null,
+        "content-encoding": null,
+        "content-type": "text/html",
+        "date": null,
+        "etag": null,
+        "last-modified": null,
+        "strict-transport-security": null,
+        "vary": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "x-xss-protection": null
+      },
+      "body": {
+        "kind": "html",
+        "outline": [
+          {
+            "tag": "a",
+            "classes": [
+              "add-to-favorites-simple",
+              "button"
+            ],
+            "attrs": [
+              "ng-class",
+              "ng-click"
+            ],
+            "children": [
+              {
+                "tag": "span",
+                "classes": [
+                  "icon-wrapper"
+                ],
+                "children": [
+                  {
+                    "tag": "svg",
+                    "id": "Component_:id_2",
+                    "classes": [
+                      "tertiary__text--hover"
+                    ],
+                    "attrs": [
+                      "data-name",
+                      "height",
+                      "ng-class",
+                      "viewbox",
+                      "width",
+                      "xmlns"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "seen": 2,
+  "aborted": 0
+}

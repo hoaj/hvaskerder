@@ -1,0 +1,110 @@
+{
+  "operation": "GET /shop-dist/templates/toasts.html",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "fuau.dk",
+  "method": "GET",
+  "path": "/shop-dist/templates/toasts.html",
+  "request": {
+    "headers": {
+      "accept": "application/json, text/plain, */*",
+      "cookie": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "c": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/html",
+      "headers": {
+        "accept-ranges": null,
+        "content-encoding": null,
+        "content-type": "text/html",
+        "date": null,
+        "etag": null,
+        "last-modified": null,
+        "strict-transport-security": null,
+        "vary": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "x-xss-protection": null
+      },
+      "body": {
+        "kind": "html",
+        "outline": [
+          {
+            "tag": "div",
+            "classes": [
+              "toasts"
+            ],
+            "children": [
+              {
+                "tag": "div",
+                "classes": [
+                  "toast__wrapper"
+                ],
+                "attrs": [
+                  "ng-repeat"
+                ],
+                "children": [
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "pentary__bg",
+                      "secondary__text",
+                      "toast"
+                    ],
+                    "children": [
+                      {
+                        "tag": "div",
+                        "classes": [
+                          "toast__close"
+                        ],
+                        "attrs": [
+                          "ng-click"
+                        ],
+                        "children": [
+                          {
+                            "tag": "icon",
+                            "attrs": [
+                              "height",
+                              "icon",
+                              "width"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "classes": [
+                          "toast__text"
+                        ],
+                        "text": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "seen": 2,
+  "aborted": 0,
+  "html": true
+}

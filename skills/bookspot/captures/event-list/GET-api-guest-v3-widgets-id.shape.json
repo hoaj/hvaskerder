@@ -1,0 +1,500 @@
+{
+  "operation": "GET /api/guest/v3/widgets/:id",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "api.bookspot.io",
+  "method": "GET",
+  "path": "/api/guest/v3/widgets/:id",
+  "request": {
+    "headers": {
+      "accept": "application/json",
+      "baggage": null,
+      "cookie": null,
+      "locale": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "sentry-trace": null,
+      "user-agent": null,
+      "x-correlation-id": null,
+      "x-requested-with": "XMLHttpRequest",
+      "x-router-path": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-credentials": null,
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "cache-control": null,
+        "cdn-cache": null,
+        "cdn-cachedat": null,
+        "cdn-edgestorageid": null,
+        "cdn-proxyver": null,
+        "cdn-pullzone": null,
+        "cdn-requestcountrycode": null,
+        "cdn-requestid": null,
+        "cdn-requestpullcode": null,
+        "cdn-requestpullsuccess": null,
+        "cdn-requesttime": null,
+        "cdn-status": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "pragma": null,
+        "server": null,
+        "vary": null,
+        "x-correlation-id": null,
+        "x-ratelimit-limit": null,
+        "x-ratelimit-remaining": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "status": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "fields": {
+                "widgetConfig": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "locale": {
+                      "type": "null"
+                    },
+                    "btnText": {
+                      "type": "object",
+                      "fields": {
+                        "da": {
+                          "type": "string"
+                        },
+                        "de": {
+                          "type": "string"
+                        },
+                        "en": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "trigger": {
+                      "type": "string"
+                    },
+                    "btnStyle": {
+                      "type": "object",
+                      "fields": {
+                        "bg": {
+                          "type": "string",
+                          "format": "numeric"
+                        },
+                        "size": {
+                          "type": "string"
+                        },
+                        "color": {
+                          "type": "string"
+                        },
+                        "mobilePosition": {
+                          "type": "string"
+                        },
+                        "desktopPosition": {
+                          "type": "string"
+                        },
+                        "mobileBtnFullWidth": {
+                          "type": "boolean"
+                        },
+                        "mobileMarginSideInPx": {
+                          "type": "number"
+                        },
+                        "desktopMarginSideInPx": {
+                          "type": "number"
+                        },
+                        "mobileMarginBottomInPx": {
+                          "type": "number"
+                        },
+                        "desktopMarginBottomInPx": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "listView": {
+                      "type": "string"
+                    },
+                    "products": {
+                      "type": "array"
+                    },
+                    "vouchers": {
+                      "type": "array"
+                    },
+                    "categories": {
+                      "type": "array"
+                    },
+                    "affiliateTag": {
+                      "type": "string"
+                    },
+                    "productTypes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "automaticLocale": {
+                      "type": "boolean"
+                    },
+                    "hideProductImage": {
+                      "type": "boolean"
+                    },
+                    "triggerProductId": {
+                      "type": "null"
+                    },
+                    "hideProductDescription": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "shop": {
+                  "type": "object",
+                  "fields": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "addressStreet": {
+                      "type": "string"
+                    },
+                    "addressZip": {
+                      "type": "string",
+                      "format": "numeric"
+                    },
+                    "addressCity": {
+                      "type": "string"
+                    },
+                    "openHours": {
+                      "type": "string"
+                    },
+                    "contactPhone": {
+                      "type": "object",
+                      "fields": {
+                        "e164": {
+                          "type": "string"
+                        },
+                        "countryCode": {
+                          "type": "string",
+                          "format": "numeric"
+                        },
+                        "country": {
+                          "type": "string"
+                        },
+                        "areaCode": {
+                          "type": "string"
+                        },
+                        "rawPhoneNumber": {
+                          "type": "string",
+                          "format": "numeric"
+                        },
+                        "typeOfPhone": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "contactEmail": {
+                      "type": "string"
+                    },
+                    "rentalAgreement": {
+                      "type": "object",
+                      "fields": {
+                        "title": {
+                          "type": "object",
+                          "fields": {
+                            "da": {
+                              "type": "string"
+                            },
+                            "en": {
+                              "type": "string"
+                            },
+                            "de": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "content": {
+                          "type": "object",
+                          "fields": {
+                            "da": {
+                              "type": "string"
+                            },
+                            "en": {
+                              "type": "string"
+                            },
+                            "de": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "terms": {
+                      "type": "object",
+                      "fields": {
+                        "title": {
+                          "type": "object",
+                          "fields": {
+                            "sv": {
+                              "type": "string"
+                            },
+                            "en": {
+                              "type": "string"
+                            },
+                            "da": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "content": {
+                          "type": "object",
+                          "fields": {
+                            "sv": {
+                              "type": "string"
+                            },
+                            "en": {
+                              "type": "string"
+                            },
+                            "da": {
+                              "type": "string"
+                            },
+                            "de": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "locales": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "logo": {
+                      "type": "string"
+                    },
+                    "settings": {
+                      "type": "object",
+                      "fields": {
+                        "voucherSalesEnabled": {
+                          "type": "boolean"
+                        },
+                        "paymentProviders": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "fields": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "object",
+                                "fields": {
+                                  "da": {
+                                    "type": "string"
+                                  },
+                                  "en": {
+                                    "type": "string"
+                                  },
+                                  "de": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "logo": {
+                                "type": "string"
+                              },
+                              "instructions": {
+                                "type": "array"
+                              },
+                              "isOnline": {
+                                "type": "boolean"
+                              },
+                              "usableUntilXHoursBeforeBooking": {
+                                "type": "number"
+                              },
+                              "enablePaymentTokenization": {
+                                "type": "boolean"
+                              }
+                            }
+                          }
+                        },
+                        "tracking": {
+                          "type": "object",
+                          "fields": {
+                            "ga4": {
+                              "type": "string"
+                            },
+                            "metaPixel": {
+                              "type": "string",
+                              "format": "numeric"
+                            },
+                            "gtm": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "displayApproveMailingList": {
+                          "type": "boolean"
+                        },
+                        "daysOfCacheCalendar": {
+                          "type": "number"
+                        },
+                        "maxBookableDaysForward": {
+                          "type": "null"
+                        },
+                        "integrations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "fields": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "active": {
+                                "type": "boolean"
+                              }
+                            }
+                          }
+                        },
+                        "shopOptions": {
+                          "type": "object",
+                          "fields": {
+                            "bookingDisplayAvailability": {
+                              "type": "boolean"
+                            },
+                            "newOrderShowFilterDuration": {
+                              "type": "boolean"
+                            },
+                            "newOrderShowCurrencySelect": {
+                              "type": "boolean"
+                            },
+                            "showFullyBookedStartTimes": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "shopInfo": {
+                          "type": "object",
+                          "fields": {
+                            "displayName": {
+                              "type": "string"
+                            },
+                            "companyName": {
+                              "type": "string"
+                            },
+                            "companyOrgNo": {
+                              "type": "string"
+                            },
+                            "companyAddressStreet": {
+                              "type": "string"
+                            },
+                            "companyAddressZip": {
+                              "type": "string",
+                              "format": "numeric"
+                            },
+                            "companyAddressCity": {
+                              "type": "string"
+                            },
+                            "companyPhone": {
+                              "type": "object",
+                              "fields": {
+                                "e164": {
+                                  "type": "string"
+                                },
+                                "countryCode": {
+                                  "type": "string",
+                                  "format": "numeric"
+                                },
+                                "country": {
+                                  "type": "string"
+                                },
+                                "areaCode": {
+                                  "type": "string"
+                                },
+                                "rawPhoneNumber": {
+                                  "type": "string",
+                                  "format": "numeric"
+                                },
+                                "typeOfPhone": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "companyEmail": {
+                              "type": "string"
+                            },
+                            "companyUrl": {
+                              "type": "string"
+                            },
+                            "logoUrl": {
+                              "type": "string"
+                            },
+                            "currency": {
+                              "type": "string"
+                            },
+                            "countryCode": {
+                              "type": "string"
+                            },
+                            "timezone": {
+                              "type": "string"
+                            },
+                            "startOfWeek": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "exchangeRates": {
+                      "type": "object",
+                      "fields": {
+                        "DKK": {
+                          "type": "number"
+                        },
+                        "EUR": {
+                          "type": "number"
+                        },
+                        "USD": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                },
+                "key": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

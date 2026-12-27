@@ -1,0 +1,22 @@
+{
+  "task": "event-list",
+  "startPath": "/wp-json/wc/store/v1/products",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /wp-json/wc/store/v1/products",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "method": "GET",
+      "host": "smagfoerst.dk",
+      "path": "/wp-json/wc/store/v1/products",
+      "file": "GET-wp-json-wc-store-v1-products.shape.json",
+      "pages": [
+        "/wp-json/wc/store/v1/products"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}

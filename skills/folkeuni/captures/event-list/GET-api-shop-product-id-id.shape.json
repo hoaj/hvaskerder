@@ -1,0 +1,333 @@
+{
+  "operation": "GET /api/shop/product/:id/:id",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "fuau.dk",
+  "method": "GET",
+  "path": "/api/shop/product/:id/:id",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "cookie": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-requested-with": "XMLHttpRequest"
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "crop": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "api-supported-versions": null,
+        "content-type": "application/json",
+        "date": null,
+        "strict-transport-security": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "x-xss-protection": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "id": {
+              "type": "number"
+            },
+            "categoryId": {
+              "type": "number"
+            },
+            "teaser": {
+              "type": "string"
+            },
+            "note": {
+              "type": "null"
+            },
+            "imageUrl": {
+              "type": "string"
+            },
+            "imageCropUrl": {
+              "type": "string"
+            },
+            "startDateEnd": {
+              "type": "string",
+              "format": "datetime"
+            },
+            "publishedTo": {
+              "type": "null"
+            },
+            "ended": {
+              "type": "boolean"
+            },
+            "dateSummary": {
+              "type": "null"
+            },
+            "locationSummary": {
+              "type": "null"
+            },
+            "hideDate": {
+              "type": "boolean"
+            },
+            "hideTime": {
+              "type": "boolean"
+            },
+            "hideOptions": {
+              "type": "boolean"
+            },
+            "colorThemeId": {
+              "type": "number"
+            },
+            "areaId": {
+              "type": "number"
+            },
+            "clerkAltRelated": {
+              "type": "null"
+            },
+            "organizer": {
+              "type": "null"
+            },
+            "buttonText": {
+              "type": "null"
+            },
+            "buttonLink": {
+              "type": "null"
+            },
+            "buttonDisabled": {
+              "type": "boolean"
+            },
+            "organization": {
+              "type": "boolean"
+            },
+            "priceSummary": {
+              "type": "null"
+            },
+            "durationSummary": {
+              "type": "null"
+            },
+            "hidePracticalInfo": {
+              "type": "boolean"
+            },
+            "enableKAPriceOption": {
+              "type": "boolean"
+            },
+            "links": {
+              "type": "array"
+            },
+            "relations": {
+              "type": "array"
+            },
+            "options": {
+              "type": "array"
+            },
+            "areas": {
+              "type": "array"
+            },
+            "allowPurchaseAfterEnded": {
+              "type": "boolean"
+            },
+            "visibleId": {
+              "type": "string"
+            },
+            "categoryName": {
+              "type": "string"
+            },
+            "productTypeName": {
+              "type": "string"
+            },
+            "productTypeId": {
+              "type": "number"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "shortDescription": {
+              "type": "string"
+            },
+            "imageId": {
+              "type": "number"
+            },
+            "startDate": {
+              "type": "string",
+              "format": "datetime"
+            },
+            "endDate": {
+              "type": "string",
+              "format": "datetime"
+            },
+            "publishedFrom": {
+              "type": "null"
+            },
+            "areaName": {
+              "type": "null"
+            },
+            "events": {
+              "type": "number"
+            },
+            "primaryUrl": {
+              "type": "string"
+            },
+            "prices": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "courses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "available": {
+                    "type": "number"
+                  },
+                  "maxAttendance": {
+                    "type": "number"
+                  },
+                  "hideEvents": {
+                    "type": "boolean"
+                  },
+                  "fewAvailable": {
+                    "type": "boolean"
+                  },
+                  "cancelled": {
+                    "type": "null"
+                  },
+                  "registrationOpen": {
+                    "type": "boolean"
+                  },
+                  "registrationText": {
+                    "type": "null"
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "fields": {
+                        "id": {
+                          "type": "number"
+                        },
+                        "startDate": {
+                          "type": "string",
+                          "format": "datetime"
+                        },
+                        "endDate": {
+                          "type": "string",
+                          "format": "datetime"
+                        },
+                        "title": {
+                          "type": "null"
+                        },
+                        "description": {
+                          "type": "null"
+                        },
+                        "cancelled": {
+                          "type": "null"
+                        },
+                        "location": {
+                          "type": "object",
+                          "fields": {
+                            "id": {
+                              "type": "number"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "filterName": {
+                              "type": "null"
+                            },
+                            "phoneNumber": {
+                              "type": "null"
+                            },
+                            "address": {
+                              "type": "string"
+                            },
+                            "address2": {
+                              "type": "null"
+                            },
+                            "postalCode": {
+                              "type": "number"
+                            },
+                            "city": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "employees": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "fields": {
+                              "id": {
+                                "type": "number"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "companyName": {
+                                "type": "null"
+                              },
+                              "hasDescription": {
+                                "type": "boolean"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "htmlInJson": [
+        {
+          "path": "description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true,
+              "many": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

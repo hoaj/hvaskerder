@@ -1,0 +1,237 @@
+{
+  "operation": "GET /shop-dist/templates/products-list-item.html",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "fuau.dk",
+  "method": "GET",
+  "path": "/shop-dist/templates/products-list-item.html",
+  "request": {
+    "headers": {
+      "accept": "application/json, text/plain, */*",
+      "cookie": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "c": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/html",
+      "headers": {
+        "accept-ranges": null,
+        "content-encoding": null,
+        "content-type": "text/html",
+        "date": null,
+        "etag": null,
+        "last-modified": null,
+        "strict-transport-security": null,
+        "vary": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "x-xss-protection": null
+      },
+      "body": {
+        "kind": "html",
+        "outline": [
+          {
+            "tag": "a",
+            "classes": [
+              "pentary__bg--hover",
+              "product-card"
+            ],
+            "attrs": [
+              "data-productid",
+              "href"
+            ],
+            "children": [
+              {
+                "tag": "div",
+                "classes": [
+                  "product-card__image"
+                ],
+                "children": [
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "pentary-bg"
+                    ],
+                    "attrs": [
+                      "ng-if",
+                      "ng-style"
+                    ],
+                    "children": [
+                      {
+                        "tag": "div",
+                        "classes": [
+                          "lazy"
+                        ],
+                        "attrs": [
+                          "afkl-lazy-image",
+                          "afkl-lazy-image-options"
+                        ],
+                        "children": [
+                          {
+                            "tag": "div",
+                            "classes": [
+                              "lazy",
+                              "static-image"
+                            ],
+                            "attrs": [
+                              "afkl-lazy-image"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "ribbons"
+                    ],
+                    "children": [
+                      {
+                        "tag": "div",
+                        "classes": [
+                          "quaternary__text",
+                          "ribbons__item",
+                          "tertiary__bg",
+                          "ticketStatus"
+                        ],
+                        "attrs": [
+                          "ng-repeat"
+                        ],
+                        "text": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "classes": [
+                  "event-info",
+                  "product-card__info"
+                ],
+                "children": [
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "mobile",
+                      "ribbons"
+                    ],
+                    "children": [
+                      {
+                        "tag": "div",
+                        "classes": [
+                          "mobile",
+                          "quaternary__text",
+                          "ribbons__item",
+                          "tertiary__bg",
+                          "ticketStatus"
+                        ],
+                        "attrs": [
+                          "ng-repeat"
+                        ],
+                        "text": true
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "quaternary__text"
+                    ],
+                    "children": [
+                      {
+                        "tag": "span",
+                        "text": true
+                      },
+                      {
+                        "tag": "add-to-favorites-simple",
+                        "attrs": [
+                          "current-event"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "h3",
+                    "classes": [
+                      "tertiary__text"
+                    ],
+                    "text": true
+                  },
+                  {
+                    "tag": "p",
+                    "classes": [
+                      "_hide-xs",
+                      "secondary__text"
+                    ],
+                    "text": true
+                  },
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "secondary__text"
+                    ],
+                    "children": [
+                      {
+                        "tag": "strong",
+                        "text": true
+                      },
+                      {
+                        "tag": "span",
+                        "attrs": [
+                          "ng-if"
+                        ],
+                        "text": true,
+                        "children": [
+                          {
+                            "tag": "span",
+                            "attrs": [
+                              "ng-if"
+                            ]
+                          }
+                        ],
+                        "many": true
+                      },
+                      {
+                        "tag": "div",
+                        "attrs": [
+                          "ng-if"
+                        ],
+                        "text": true,
+                        "children": [
+                          {
+                            "tag": "strong",
+                            "text": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0,
+  "html": true
+}
