@@ -6,7 +6,7 @@ import { extractHtml } from "../runtime/html";
 export const AREAS: Partial<Record<CityId, number>> = { kbh: 2, aarhus: 1 };
 
 /** About one request a second: an answer takes some 0.2 s. A run that reads for longer than `maxMs` stops there. */
-export const timing = { pauseMs: 800, maxMs: 90_000 };
+export const timing = { pauseMs: 800, maxMs: 200_000 };
 
 export type Product = {
   id: number;

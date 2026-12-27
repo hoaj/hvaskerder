@@ -126,7 +126,7 @@ describe("event list", () => {
     expect(calls.slice(3).map((c) => [c.url.split("/").at(-1), c.body.products])).toEqual([["2030-12-23", [1]], ["2030-12-22", [2, 1]]]);
   });
 
-  test("no row for what is private, hired, a membership, a course over days, or what the shop's own list leaves out", async () => {
+  test("no row for what is private, hired, a membership, a course, or what the shop's own list leaves out", async () => {
     const products = [
       product(1, "Privat Saunagus Event 🔥"),
       product(2, "Møde- og selskabslokale \"Surfers Room\""),
@@ -138,12 +138,13 @@ describe("event list", () => {
       product(8, "SUP Intro kursus 🏄‍♂️"),
       product(9, "Social Run × Social Sauna"),
       product(10, "Saunagus Mester Kursus🌿"),
+      product(11, "2-timers Nordic Cold Training med Planted"),
     ];
     const ids = products.map((p) => p.id);
-    const { out, calls } = await run({ products, days: { "2030-12-22": { ids, starts: [[9, "2030-12-22T16:45:00+01:00"], [10, "2030-12-22T17:00:00+01:00"]] } } }, AARHUS);
-    expect(calls.at(-1)!.body.products).toEqual([9, 10]);
+    const { out, calls } = await run({ products, days: { "2030-12-22": { ids, starts: [[9, "2030-12-22T16:45:00+01:00"]] } } }, AARHUS);
+    expect(calls.at(-1)!.body.products).toEqual([9]);
     expect(out).toMatchObject({ complete: true, unreadable: 0 });
-    expect(out.events.map((e: any) => e.title)).toEqual(["Social Run × Social Sauna", "Saunagus Mester Kursus"]);
+    expect(out.events.map((e: any) => e.title)).toEqual(["Social Run × Social Sauna"]);
   });
 
   test("sold out from the day's sold-out starts or when no place is left, once", async () => {

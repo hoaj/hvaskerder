@@ -92,10 +92,10 @@ const later = (time: string, seconds: number) => new Date(Date.parse(`2000-01-01
 
 const titleOf = (p: Product) => plain(p.displayName?.da) ?? plain(p.name);
 
-/** What is hired, or only for some: a private event, a room, a board, the shop's membership. */
-const NOT_PUBLIC = /(?<!\p{L})privat|medlem|udlejning|leje(?!\p{L})|lokale/iu;
+/** What is hired, or only for some: a private event, a room, a board, the shop's membership, a course (Surf Agency's for gus masters, Havgus' "Nordic Cold Training" of three Thursdays). */
+const NOT_PUBLIC = /(?<!\p{L})privat|medlem|udlejning|leje(?!\p{L})|lokale|kursus|(?<!\p{L})training/iu;
 
-/** Whether a product is a session with a ticket for one person: not one booked for a group, nor a course over several days. */
+/** Whether a product is a session with a ticket for one person: not one booked for a group, nor a course. */
 export function isSession(shop: Shop, p: Product): boolean {
   const title = titleOf(p) ?? "";
   return p.minimumQuantityPerStartTime <= 1 && !p.durations.some((d) => d.lengthInSeconds >= 86_400) && !NOT_PUBLIC.test(title) && !shop.skips?.test(title);

@@ -6,6 +6,8 @@ import type { SourceDef } from "./source";
 
 const source: SourceDef = {
   name: "Alberts",
+  // the page ends before the last of the 14 days, so a visit asks a few shorter periods after each other
+  crawlDelayMs: 1_000,
   row: () => ({ categories: ["Comedy"] }),
 };
 export default source;

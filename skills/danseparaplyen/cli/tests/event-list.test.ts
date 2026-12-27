@@ -142,7 +142,7 @@ test("the price as the text says it", () => {
   expect(price("– 🎟 Free but please order a drink 🍺 (mandatory).")).toEqual([null, null, "Free but please order a drink 🍺 (mandatory)."]);
   expect(price(`Pris: 80 kr. ${"Tag en ven med. ".repeat(20)}`)[2]).toMatch(/^Pris: 80 kr\. .{80,107} …$/);
   expect(price("Feel free to bring knee pads.", "Der er gratis parkering.", "Free of worries")).toEqual([null, null, null]);
-  expect(Object.values(priceOf(["Price: 2400 kr."], true))).toEqual([null, false, "Price: 2400 kr."]);
+  expect(Object.values(priceOf(["Price: 2400 kr."], true))).toEqual([null, false, null]);
 });
 
 test("left out: an audition, a general meeting, a course of several meetings, a workshop of several days", () => {

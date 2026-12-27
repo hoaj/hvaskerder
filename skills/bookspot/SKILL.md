@@ -16,7 +16,7 @@ description: "Use when the user asks for a saunagus (a guided sauna session) wit
 <!-- commands:start -->
 | Command | Flags | Does |
 |---|---|---|
-| `bookspot event list` | `[--from <from>]` first date a session is on, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date a session is on, YYYY-MM-DD (default: the same as --from; at most 31 days in all)<br>`[--query <query>]` words that must all be in the title or the text (any case, accents ignored)<br>`[--include-cancelled]` also cancelled sessions (the booking lists none, so this changes nothing)<br>`[--city <kbh\|aarhus>]` the city, by its word in <city>.hvaskerder.dk (default kbh: Københavns and Frederiksberg Kommune)<br>`[--limit <n>]` most sessions to return (default 40) | Saunagus with a single ticket in Copenhagen on a day or period, soonest first, from the BookSpot booking of the sauna ship Havgus (Holmen), or in another city with --city (Aarhus: Surf Agency at the marina, also its run with sauna, full moon ceremony and gus master course): each session with start, end and the ticket price; not private events, hire or plain sauna time |
+| `bookspot event list` | `[--from <from>]` first date a session is on, YYYY-MM-DD (default: today)<br>`[--to <to>]` last date a session is on, YYYY-MM-DD (default: the same as --from; at most 31 days in all)<br>`[--query <query>]` words that must all be in the title or the text (any case, accents ignored)<br>`[--include-cancelled]` also cancelled sessions (the booking lists none, so this changes nothing)<br>`[--city <kbh\|aarhus>]` the city, by its word in <city>.hvaskerder.dk (default kbh: Københavns and Frederiksberg Kommune)<br>`[--limit <n>]` most sessions to return (default 40) | Saunagus with a single ticket in Copenhagen on a day or period, soonest first, from the BookSpot booking of the sauna ship Havgus (Holmen), or in another city with --city (Aarhus: Surf Agency at the marina, also its run with sauna and full moon ceremony): each session with start, end and the ticket price; not private events, hire, courses or plain sauna time |
 <!-- commands:end -->
 
 Built-ins: `help` (commands, flags, exit codes as JSON; `<command> --help` prints one command's flags), `check [--op <name>] [--writes]`, `doctor`, `version`, and `login` when the site needs one. Global flags: `--account <id>`, `--confirm`.
@@ -25,11 +25,11 @@ Run the command the user's question needs. There is no setup step; recover only 
 
 | City | Sauna (`venue`) | Where | Sessions |
 |---|---|---|---|
-| kbh | Havgus | a ship at Krudtløbsvej 35, 1439 København K | Two hours of saunagus on board (250 kr.), about twice a week, now and then a ceremony, a New Year's gus or an evening of cold training |
-| aarhus | Surf Agency | Fiskerivej 2F, 8000 Aarhus C | Saunagus of 75 minutes (160 kr.), one or two most days, a run with sauna on Tuesdays (95 kr.), a ceremony at full moon, New Year's wellness, a day's course for gus masters |
+| kbh | Havgus | a ship at Krudtløbsvej 35, 1439 København K | Two hours of saunagus on board (250 kr.), about twice a week, now and then a ceremony or a New Year's gus |
+| aarhus | Surf Agency | Fiskerivej 2F, 8000 Aarhus C | Saunagus of 75 minutes (160 kr.), one or two most days, a run with sauna on Tuesdays (95 kr.), a ceremony at full moon, New Year's wellness |
 
 - **Each session is a row**: several gus a day are several rows. Give the user one line with the starts.
-- **Only what one person can buy a ticket for:** private events, hot tubs, boards and rooms for hire, memberships and courses over several days are left out, and so are Surf Agency's Social Sauna (sauna time without a gus master) and its SUP lessons.
+- **Only what one person can buy a ticket for:** private events, hot tubs, boards and rooms for hire, memberships and courses are left out, and so are Surf Agency's Social Sauna (sauna time without a gus master) and its SUP lessons.
 - **Prices:** `priceDKK` is the single ticket's price. Members of Havgus and holders of a punch card at Surf Agency pay less.
 - `soldOut` is true when every place is booked; Surf Agency then has a waiting list. Havgus' booking just drops a session that is sold out, so one that is gone may be sold out: say so, not "cancelled".
 - `ticketUrl` is the shop's whole booking calendar, where the user finds the day and books.

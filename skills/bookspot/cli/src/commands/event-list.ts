@@ -34,7 +34,7 @@ const row = z.object({
 export default defineCommand({
   name: "event list",
   summary:
-    "Saunagus with a single ticket in Copenhagen on a day or period, soonest first, from the BookSpot booking of the sauna ship Havgus (Holmen), or in another city with --city (Aarhus: Surf Agency at the marina, also its run with sauna, full moon ceremony and gus master course): each session with start, end and the ticket price; not private events, hire or plain sauna time",
+    "Saunagus with a single ticket in Copenhagen on a day or period, soonest first, from the BookSpot booking of the sauna ship Havgus (Holmen), or in another city with --city (Aarhus: Surf Agency at the marina, also its run with sauna and full moon ceremony): each session with start, end and the ticket price; not private events, hire, courses or plain sauna time",
   args: z.object({
     from: isoDate.optional().describe("first date a session is on, YYYY-MM-DD (default: today)"),
     to: isoDate.optional().describe(`last date a session is on, YYYY-MM-DD (default: the same as --from; at most ${MAX_DAYS} days in all)`),

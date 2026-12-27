@@ -37,7 +37,7 @@ Source: **Folkeuniversitetet** (https://fuau.dk/aarhus/program/, https://fuau.dk
 - A day at 1,600 kr. at Moesgaard is for people at work (leadership, communication); the site does not say so in a field, so read `description`.
 - **Cancelled lectures** are left out unless you pass `--include-cancelled`; then `cancelled` is true on them.
 - Courses of several meetings, weekends of two days and livestreams (Teams, YouTube) are left out.
-- `complete: false` means something may be missing: `unreadable` counts lectures that could not be read or name no place; the `--limit` or the time (90 seconds) cut the list; the programme is empty; or the period takes in today or earlier (the programme may drop today's once it is over).
+- `complete: false` means something may be missing: `unreadable` counts lectures that could not be read or name no place; the `--limit` or the time (200 seconds) cut the list; the programme is empty; or the period takes in today or earlier (the programme may drop today's once it is over).
 
 ## When it fails
 

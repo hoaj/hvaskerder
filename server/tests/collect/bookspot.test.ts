@@ -19,13 +19,12 @@ const row = (over: Record<string, unknown> = {}) => ({
 describe("bookspot", () => {
   test("is a source", () => expect(SOURCES).toContain("bookspot"));
 
-  test("a saunagus with its price, indoors, also one by its text alone; a run with sauna, a course; only the asked day; sold out", () => {
+  test("a saunagus with its price, indoors, also one by its text alone; a run with sauna; only the asked day; sold out", () => {
     const rows = [
       row(),
       row({ id: "2", date: "2030-12-21" }),
       row({ id: "3", title: "Fuldmåneceremoni", description: "Tre gus-runder med klangskåle" }),
       row({ id: "4", title: "Social Run × Social Sauna", soldOut: true }),
-      row({ id: "5", title: "Saunagus Mester Kursus" }),
     ];
     expect(itemsOf("bookspot", { events: rows }, DATE)).toEqual([
       expect.objectContaining({
@@ -35,7 +34,6 @@ describe("bookspot", () => {
       }),
       expect.objectContaining({ id: "bookspot:3", categories: ["Saunagus"] }),
       expect.objectContaining({ id: "bookspot:4", categories: ["Løb", "Sauna"], indoor: false, extra: { onSale: false } }),
-      expect.objectContaining({ id: "bookspot:5", categories: ["Kursus"] }),
     ]);
   });
 

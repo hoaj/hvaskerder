@@ -108,7 +108,9 @@ const bare = (line: string) => {
 /** The price as a line of the text says it. An event of several days has prices for its parts, so no one price. */
 export function priceOf(lines: readonly string[], severalDays: boolean): Pick<Row, "priceDKK" | "free" | "priceText"> {
   const priced = lines.find((l) => PRICE.test(l));
-  if (priced) return { priceDKK: severalDays ? null : Number(PRICE.exec(priced)![1]!.replace(".", "")), free: false, priceText: bare(priced) };
+  // the price of all its days, where one comes to the first alone
+  if (priced && severalDays) return { priceDKK: null, free: false, priceText: null };
+  if (priced) return { priceDKK: Number(PRICE.exec(priced)![1]!.replace(".", "")), free: false, priceText: bare(priced) };
   const free = lines.flatMap((l) => l.split(/(?<=[.!?])\s+/)).filter((s) => FREE.test(s)).sort((a, b) => a.length - b.length)[0];
   if (!free) return { priceDKK: null, free: null, priceText: null };
   // free, but one must buy a drink

@@ -10,7 +10,7 @@ let home: ReturnType<typeof tempHome>;
 beforeEach(() => {
   home = tempHome();
   timing.pauseMs = 0;
-  timing.maxMs = 90_000;
+  timing.maxMs = 200_000;
 });
 afterEach(() => home.cleanup());
 
