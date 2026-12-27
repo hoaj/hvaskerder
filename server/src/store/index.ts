@@ -57,6 +57,7 @@ export class Store {
     ) WITHOUT ROWID`);
     // a store from before what changed was kept
     if (!this.db.query("SELECT 1 FROM pragma_table_info('fetches') WHERE name = 'changed_at'").get()) this.db.run("ALTER TABLE fetches ADD COLUMN changed_at TEXT");
+    if (!this.db.query("SELECT 1 FROM pragma_table_info('fetches') WHERE name = 'read_at'").get()) this.db.run("ALTER TABLE fetches ADD COLUMN read_at TEXT");
     // when each event of a date was first fetched, and how much each source is asked a day: how often to ask it
     this.db.run(`CREATE TABLE IF NOT EXISTS seen (
       id TEXT NOT NULL, date TEXT NOT NULL, source TEXT NOT NULL, first_at TEXT NOT NULL, PRIMARY KEY (id, date)
@@ -111,7 +112,7 @@ export class Store {
       this.db.query("DELETE FROM rows WHERE source = ? AND date = ?").run(source, date);
       const insert = this.db.query("INSERT INTO rows (source, date, n, id, item) VALUES (?, ?, ?, ?, ?)");
       for (const [n, i] of items.entries()) insert.run(source, date, n, i.id, JSON.stringify(i));
-      this.db.query("INSERT INTO fetches (source, date, ok_at, tried_at, error, changed_at) VALUES (?1, ?2, ?3, ?3, ?4, ?3) ON CONFLICT DO UPDATE SET ok_at = CASE WHEN ?4 IS NULL THEN ?3 ELSE COALESCE(ok_at, ?3) END, tried_at = ?3, error = ?4, changed_at = CASE WHEN ?5 OR changed_at IS NULL THEN ?3 ELSE changed_at END").run(source, date, at, complete ? null : "incomplete", changed ? 1 : 0);
+      this.db.query("INSERT INTO fetches (source, date, ok_at, tried_at, error, changed_at, read_at) VALUES (?1, ?2, ?3, ?3, ?4, ?3, ?3) ON CONFLICT DO UPDATE SET read_at = ?3, ok_at = CASE WHEN ?4 IS NULL THEN ?3 ELSE COALESCE(ok_at, ?3) END, tried_at = ?3, error = ?4, changed_at = CASE WHEN ?5 OR changed_at IS NULL THEN ?3 ELSE changed_at END").run(source, date, at, complete ? null : "incomplete", changed ? 1 : 0);
     })();
   }
 
@@ -125,7 +126,7 @@ export class Store {
 
   /** When a fetch of the source last worked, complete or not, among the dates the store has; null when none did. */
   lastReadAt(source: Source): string | null {
-    return (this.db.query("SELECT MAX(COALESCE(CASE WHEN error IS NULL OR error = 'incomplete' THEN tried_at END, ok_at)) AS at FROM fetches WHERE source = ?").get(source) as { at: string | null }).at;
+    return (this.db.query("SELECT MAX(COALESCE(read_at, ok_at)) AS at FROM fetches WHERE source = ?").get(source) as { at: string | null }).at;
   }
 
   /** From `from` to `to`, both included. */

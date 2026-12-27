@@ -400,7 +400,10 @@ export function createCollector(o: CollectorOptions) {
         const readAt = SOURCE_DEFS[source].rateLimits ? store.lastReadAt(source) : null;
         const routine = readAt !== null && now() - Date.parse(readAt) < DAY;
         const filed = routine ? errors.filter((e) => !(e.kind === "network" && e.message.includes("(HTTP 429)"))) : errors;
-        if (errors.length) { if (filed.length) turnFailed(source, source, filed); }
+        // such a visit that read some of its dates works
+        const worked = errors.length > 0 && !filed.length && errors.length < todo.length;
+        if (filed.length) turnFailed(source, source, filed);
+        else if (errors.length) { if (worked) turnWorked(source); }
         else if (empty) turnFailed(source, source, [{ kind: "empty" }]);
         else if (rows || store.seenOn(source) < EMPTY_AFTER) turnWorked(source);
         // each extra skill is a subject of its own, so its issue names it, and a failing source does not hide it;
