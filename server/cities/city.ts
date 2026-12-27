@@ -10,6 +10,9 @@ import type { Source } from "../src/collect/types";
 import type { CityWords, Lang } from "../web/i18n";
 import type { Box } from "../web/view";
 
+/** How much further than its box a phone's map may go, west and east, south and north: its map is a strip over the sheet, and the city fits under its buttons only so (web/view.ts). The tiles cover it (scripts/make-map.ts). */
+export const PHONE_MARGIN = { lng: 0.2, lat: 0.08 };
+
 export interface City {
   id: CityId;
   /** Who leads an event first. */
@@ -26,10 +29,10 @@ export interface City {
   /** What is drawn over the map: `areas` simplified, the stations, and the lines between them. */
   drawn: { areas: GeoJson; stations: GeoJson; lines: GeoJson };
   /**
-   * What there are tiles for, `box`: west, south, east, north. Outside it the map is empty, so it has a margin around the
-   * areas that fills a 1400x900 screen, both when it shows them all and centred anywhere in them from zoom 14: Svendborg's
-   * is 2.4 times as wide as its areas and 1.6 times as high. The rest is written by scripts/make-map.ts:
-   * the release that has the tiles and fonts, and the tiles' file in it.
+   * Where the map may be moved, `box`: west, south, east, north. It has a margin around the areas that fills a 1400x900
+   * screen, both when it shows them all and centred anywhere in them from zoom 14: Svendborg's is 2.4 times as wide as its
+   * areas and 1.6 times as high. A phone may go PHONE_MARGIN further, and there are tiles for that too. The rest is written
+   * by scripts/make-map.ts: the release that has the tiles and fonts, and the tiles' file in it.
    */
   map: { box: number[]; tag: string; sha256: string; tiles: string };
   /** The zoom each picture of the map is made at (scripts/make-pictures.ts), near the one its screens open at. */

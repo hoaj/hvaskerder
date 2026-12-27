@@ -27,15 +27,6 @@ export const CITIES = {
     center: { lat: 55.6761, lng: 12.5683 }, // Rådhuspladsen
     radiusKm: 10,
   },
-  svendborg: {
-    name: "Svendborg",
-    municipalities: ["Svendborg Kommune"],
-    towns: ["Svendborg", "Thurø", "Tåsinge", "Troense", "Vester Skerninge", "Stenstrup", "Hesselager", "Skårup Fyn", "Skårup", "Vejstrup", "Oure", "Gudme", "Gudbjerg Sydfyn", "Gudbjerg"],
-    // Svendborg with Thurø and Tåsinge, then Vester Skerninge, Stenstrup, Hesselager, Skårup, Vejstrup, Oure, Gudme, Gudbjerg
-    postcodes: [5700, 5762, 5771, 5874, [5881, 5884], 5892],
-    center: { lat: 55.0598, lng: 10.6073 }, // Torvet
-    radiusKm: 20,
-  },
   aarhus: {
     name: "Aarhus",
     municipalities: ["Aarhus Kommune"],
@@ -44,6 +35,15 @@ export const CITIES = {
     postcodes: [[8000, 8270], 8310, 8320, 8330, 8340, 8355, 8361, 8380, 8381, 8462, 8471, 8520, 8530, 8541],
     center: { lat: 56.1567, lng: 10.2108 }, // Store Torv
     radiusKm: 15,
+  },
+  svendborg: {
+    name: "Svendborg",
+    municipalities: ["Svendborg Kommune"],
+    towns: ["Svendborg", "Thurø", "Tåsinge", "Troense", "Vester Skerninge", "Stenstrup", "Hesselager", "Skårup Fyn", "Skårup", "Vejstrup", "Oure", "Gudme", "Gudbjerg Sydfyn", "Gudbjerg"],
+    // Svendborg with Thurø and Tåsinge, then Vester Skerninge, Stenstrup, Hesselager, Skårup, Vejstrup, Oure, Gudme, Gudbjerg
+    postcodes: [5700, 5762, 5771, 5874, [5881, 5884], 5892],
+    center: { lat: 55.0598, lng: 10.6073 }, // Torvet
+    radiusKm: 20,
   },
 } as const satisfies Record<string, City>;
 

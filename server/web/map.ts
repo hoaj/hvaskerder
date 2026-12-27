@@ -46,7 +46,7 @@ const names = { type: "FeatureCollection", features: city.areas.map(({ name, fra
 /** Those of the city's own files are fetched by the map itself. */
 export const sources = () => {
   const own = (path: string) => ({ type: "geojson" as const, data: location.origin + path });
-  return { names: { type: "geojson" as const, data: names as any }, areas: own(city.map.areas), stations: own(city.map.stations), lines: own(city.map.lines) };
+  return { names: { type: "geojson" as const, data: names as any }, areas: own(city.map.areas), stations: own(city.map.stations), lines: own(city.map.lines), border: own(city.map.border) };
 };
 /** The S-train's and the Metro's tracks, thin and under the base map's labels; the Metro's dashed, as it runs underground. */
 export const tracks = (dark: boolean) => ["S", "M"].map((mode): LayerSpecification => ({
@@ -55,9 +55,10 @@ export const tracks = (dark: boolean) => ["S", "M"].map((mode): LayerSpecificati
 }));
 /** The one font on the map, which its own glyphs have. */
 export const FONT = ["Noto Sans Medium"];
-/** Over the base map's labels: the areas and, zoomed out, their names, the chosen one, and the S-train and Metro stations, with their names when zoomed in. */
+/** Over the base map's labels: the areas, the border of where events are collected from, the areas' names zoomed out, the chosen one, and the S-train and Metro stations, with their names when zoomed in. */
 export const over = (dark: boolean): LayerSpecification[] => [
   { id: "areas", type: "line", source: "areas", paint: { "line-color": dark ? "#f1eefb" : "#16142b", "line-opacity": dark ? 0.3 : 0.22, "line-width": 1 } },
+  { id: "border", type: "line", source: "border", layout: { "line-join": "round" }, paint: { "line-color": dark ? "#f1eefb" : "#16142b", "line-opacity": dark ? 0.6 : 0.5, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.5, 14, 2.5], "line-dasharray": [3, 2] } },
   {
     id: "names", type: "symbol", source: "names", maxzoom: 12.5,
     layout: { "text-field": ["get", "name"], "text-font": FONT, "text-size": 12, "text-transform": "uppercase", "text-letter-spacing": 0.1, "text-max-width": 8 },

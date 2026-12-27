@@ -1,6 +1,6 @@
 {
   "box": [9.64, 55.89, 10.7, 56.43],
-  "tag": "map-data-aarhus-2026-12-26",
-  "sha256": "04883194491f4d747bda3ce70eb5a820e9446b2f4a892fe25d60c8aec5a5ebc4",
+  "tag": "map-data-aarhus-2026-12-27",
+  "sha256": "5ff5cebb6de2b5a41c1b2f5a8c8ffccba29bfb76bc2b6fc5aa629195cb39f8ff",
   "tiles": "aarhus.pmtiles"
 }

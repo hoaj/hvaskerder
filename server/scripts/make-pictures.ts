@@ -6,11 +6,13 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { cities, type City } from "../cities";
+import { outline } from "../src/outline";
 import { cityPage, sendMap } from "../src/site";
 
 const city = (cities as Partial<Record<string, City>>)[process.argv[2] ?? ""];
 if (!city) throw new Error(`usage: bun server/scripts/make-pictures.ts <${Object.keys(cities).join("|")}>`);
-const drawn = { areas: "/areas.geojson", stations: "/stations.geojson", lines: "/lines.geojson" };
+const drawn = { areas: "/areas.geojson", stations: "/stations.geojson", lines: "/lines.geojson", border: "/border.geojson" };
+const shapes = { ...city.drawn, border: outline(city.drawn.areas) };
 const { root } = cityPage(city, drawn, () => "").map;
 const pictures = join(import.meta.dir, "..", "cities", city.id, "pictures");
 
@@ -54,13 +56,13 @@ const server = Bun.serve({
     if (path === "/inter.woff2") return new Response(inter);
     if (path.startsWith(`${root}/`)) return sendMap(join(import.meta.dir, "..", "map", city.id, path.slice(root.length + 1)));
     const of = (Object.keys(drawn) as (keyof typeof drawn)[]).find((k) => drawn[k] === path);
-    if (of) return Response.json(city.drawn[of]);
+    if (of) return Response.json(shapes[of]);
     if (path.startsWith("/made/")) {
       const file = join(pictures, `${path.slice("/made/".length)}.webp`);
       console.log(file, await Bun.write(file, await req.arrayBuffer()));
     }
     if (path === "/done") done.resolve();
-    return new Response(path === "/" ? `<!doctype html><html lang="da"><style>@font-face{font-family:Inter;font-weight:100 900;src:url(/inter.woff2)}body{margin:0}</style><body><script type="application/json" id="city">${JSON.stringify(cityPage(city, drawn, () => ""))}</script><script type="module" src="/page.js"></script>` : null, { headers: { "content-type": "text/html" } });
+    return new Response(path === "/" ? `<!doctype html><html lang="da"><style>@font-face{font-family:Inter;font-weight:100 900;src:url(/inter.woff2)}body{margin:0}</style><body><script type="application/json" id="city">${JSON.stringify(cityPage(city, drawn, () => ""))}</script><script type="module" src="/page.js"></script>` : null, { headers: { "content-type": "text/html; charset=utf-8" } });
   },
 });
 const browser = Bun.spawn([chrome, "--headless=new", "--no-sandbox", "--no-first-run", `--user-data-dir=${join(tmp, "profile")}`, "--window-size=2200,2000", `http://localhost:${server.port}/`], { stdout: "ignore", stderr: "ignore" });

@@ -6,6 +6,7 @@
 // commits pin it.
 import { cpSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { PHONE_MARGIN } from "../cities/city";
 
 const ASSETS = "028c18f713baecad011301ff7a69acc39bcc2ae7"; // a commit of protomaps/basemaps-assets
 const FONTS = ["Noto Sans Regular", "Noto Sans Medium", "Noto Sans Italic", "Noto Sans Devanagari Regular v1"];
@@ -35,7 +36,9 @@ const download = async (url: string) => {
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(map, { recursive: true });
-run("pmtiles", "extract", `https://build.protomaps.com/${build}.pmtiles`, join(map, tiles), `--bbox=${box.join()}`);
+// as far as a phone's map may go, too
+const [w, s, e, n] = box;
+run("pmtiles", "extract", `https://build.protomaps.com/${build}.pmtiles`, join(map, tiles), `--bbox=${[w - PHONE_MARGIN.lng, s - PHONE_MARGIN.lat, e + PHONE_MARGIN.lng, n + PHONE_MARGIN.lat].join()}`);
 run("pmtiles", "verify", join(map, tiles));
 
 await Bun.write(join(dist, "assets.tar.gz"), await download(`https://codeload.github.com/protomaps/basemaps-assets/tar.gz/${ASSETS}`));

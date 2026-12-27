@@ -508,8 +508,9 @@ function renderPop(): void {
       filters.kids && h("button", { type: "button", class: "skip", "data-key": "kids-off", click: () => { setFilters(toggled(filters, "kids")); openPop(popUnder); } }, t.kidsOff),
     ];
   } else if (pop === "where") {
-    // the cities, each a page of its own, which opens at what is chosen here; then this one's areas, each with how many there are in it
-    const chose = choiceLink({ chosen, until, everyDay, times, areas: [], filters }, today());
+    // the cities, each a page of its own, which opens at what is chosen here and in this theme (src/theme.ts); then this one's areas, each with how many there are in it
+    const choice = choiceLink({ chosen, until, everyDay, times, areas: [], filters }, today());
+    const chose = `${choice || "?"}${choice ? "&" : ""}theme=${isDark() ? "dark" : "light"}`;
     body = [
       head(t.whereTitle),
       h("h3", {}, t.city),
@@ -1283,8 +1284,19 @@ grip.onclick = () => {
 
 /** Clear of the map's buttons, at its top and at its foot on the right, and of the credit, with room for a pin and its ring. */
 const buttonsPadding = () => (PHONE.matches ? { top: 92, right: 76, left: 28, bottom: 64 } : { top: 100, right: 80, left: 48, bottom: 56 });
+/** A mouse, which is shown what a pin has before it presses it (map.ts). */
+const POINTER = matchMedia("(hover: hover) and (pointer: fine)");
+/**
+ * Framed on pins for a mouse, the outer ones lie far enough in for what such a pin shows (.peek, map.ts: at most 280 px wide,
+ * centred over it, about 145 px over it with three events) to be read whole, clear of the buttons at the top; when the map
+ * has room for that.
+ */
+const pinsPadding = () => {
+  const m = $("map");
+  return !PHONE.matches && POINTER.matches && m.clientWidth >= 640 && m.clientHeight >= 480 ? { ...buttonsPadding(), top: 68 + 145, right: 152, left: 152 } : buttonsPadding();
+};
 /** The map's padding; `on`: the box it is framed on. A phone's sheet lies 24 px over the map's foot, its round corners (style.css, #stage). */
-const padding = (on?: Box) => (on ? framing(on, buttonsPadding(), PHONE.matches ? 24 : 0) : buttonsPadding());
+const padding = (on?: Box) => (on ? framing(on, pinsPadding(), PHONE.matches ? 24 : 0) : buttonsPadding());
 const foldCredit = () => ($<HTMLDetailsElement>("credit").open = !PHONE.matches);
 const layout = () => {
   foldCredit();

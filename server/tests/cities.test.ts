@@ -87,7 +87,7 @@ test("each city has all that the page and the collector ask of one", () => {
 });
 
 test("a city's page has every city to go to, by its name in both languages", () => {
-  const drawn = { areas: "", stations: "", lines: "" };
+  const drawn = { areas: "", stations: "", lines: "", border: "" };
   for (const city of Object.values(cities)) {
     const page = cityPage(city, drawn, () => "");
     expect(page.id).toBe(city.id);

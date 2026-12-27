@@ -1,4 +1,5 @@
 /** What the live map (map.ts) and the picture before it (picture.ts) have in common: where it opens, and its pins. */
+import { PHONE_MARGIN } from "../cities/city";
 import { city } from "./city";
 import { lang, t } from "./i18n";
 import type { Place } from "./model";
@@ -32,8 +33,8 @@ export interface Options { padding: (on?: Box) => Padding; onPin: (id: string) =
 
 /** What the map is made with, beside its style. */
 export const common = () => ({
-  // a phone's map is a strip over the sheet: the city fits under the buttons only if the map may show more than the tiles
-  maxBounds: matchMedia("(max-width: 760px)").matches ? [BOX[0] - 0.2, BOX[1] - 0.08, BOX[2] + 0.2, BOX[3] + 0.08] as Box : BOX,
+  // a phone's map is a strip over the sheet: the city fits under the buttons only if the map may go further
+  maxBounds: matchMedia("(max-width: 760px)").matches ? [BOX[0] - PHONE_MARGIN.lng, BOX[1] - PHONE_MARGIN.lat, BOX[2] + PHONE_MARGIN.lng, BOX[3] + PHONE_MARGIN.lat] as Box : BOX,
   attributionControl: false as const, // index.html has ours
   dragRotate: false,
   pitchWithRotate: false,
