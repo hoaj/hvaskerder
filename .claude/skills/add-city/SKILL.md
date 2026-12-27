@@ -7,7 +7,7 @@ description: Use when adding a city to hvaskerder, so it gets its own map at htt
 
 The page, its design and the collector are every city's already ([Cities](../../../server/README.md#cities)). A city is an entry in `skills/cities.ts`, a folder `server/cities/<city>/` and, most of the work, its sources. `<city>` is the word in its address, in a–z.
 
-Svendborg is the worked example of a small city, live in a day: [the city](https://github.com/hoaj/hvaskerder/pull/475), then its own sources ([#476](https://github.com/hoaj/hvaskerder/pull/476), [#484](https://github.com/hoaj/hvaskerder/pull/484), [#486](https://github.com/hoaj/hvaskerder/pull/486), [#489](https://github.com/hoaj/hvaskerder/pull/489)) and [the look for missing events](https://github.com/hoaj/hvaskerder/pull/497). Aarhus is that of a large one: [the city with the CLIs the repo had](https://github.com/hoaj/hvaskerder/pull/515), then ten new sources in one pull request (PRNEW).
+Svendborg is the worked example of a small city, live in a day: [the city](https://github.com/hoaj/hvaskerder/pull/475), then its own sources ([#476](https://github.com/hoaj/hvaskerder/pull/476), [#484](https://github.com/hoaj/hvaskerder/pull/484), [#486](https://github.com/hoaj/hvaskerder/pull/486), [#489](https://github.com/hoaj/hvaskerder/pull/489)) and [the look for missing events](https://github.com/hoaj/hvaskerder/pull/497). Aarhus is that of a large one: [the city with the CLIs the repo had](https://github.com/hoaj/hvaskerder/pull/515), then ten new sources in one pull request ([#516](https://github.com/hoaj/hvaskerder/pull/516)).
 
 ## 1. The domain
 
