@@ -1,7 +1,9 @@
 // The site this CLI skill wraps. Public, no sign-in.
+// Øst for Paradis in Aarhus. Park Bio in Copenhagen has the same ticket system on its own website, which
+// operations/listProgramme.ts reads there (its `host`). Neither site has a robots.txt (404); Park Bio's terms (/terms_and_conditions) are on buying tickets.
 import { defineSite, type Auth } from "./runtime/site";
 
-const WRITES = "Buying tickets, signing up or sending anything to Øst for Paradis is the user's own, on the site";
+const WRITES = "Buying tickets, signing up or sending anything to Øst for Paradis or Park Bio is the user's own, on the site";
 
 export default defineSite({
   plugin: "hvaskerder",
@@ -15,7 +17,7 @@ export default defineSite({
   needsChrome: false,
   // Whether the plugin repo's daily drift check (.github/workflows/drift-check.yml) runs this skill's read-only `check`.
   dailyCheck: true,
-  // A server-rendered page, read through an HTML Operation (operations/); no cookie or token needed.
+  // Server-rendered pages, read through HTML Operations (operations/); no cookie or token needed.
   bootstrap: async () => ({ headers: {} }),
   // Says what it is.
   headers: { "user-agent": "hvaskerder (+https://github.com/hoaj/hvaskerder)" },

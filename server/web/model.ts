@@ -15,7 +15,8 @@ export type { Category, Day, Event, Place };
 export const AREAS = city.areas;
 export const areaName = (id: string | null): string => AREAS.find((a) => a.id === id)?.name ?? "";
 
-export const SOURCE_NAMES = sourceNames();
+/** As this city has them. */
+export const SOURCE_NAMES = Object.fromEntries(Object.entries(sourceNames()).map(([s, name]) => [s, typeof name === "string" ? name : name[city.id as keyof typeof name]])) as Record<Source, string>;
 const and = (names: string[]): string => names.join(", ").replace(/, ([^,]*)$/, ` ${t.and} $1`);
 
 /** Copenhagen's time, "2026-12-05T13:12". Every time here is one, so they are compared as text. */

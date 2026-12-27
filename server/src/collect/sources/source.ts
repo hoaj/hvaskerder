@@ -1,12 +1,13 @@
 /** What a source is to the website: its file here holds all of it (see ./index). */
 import { base, describe, hhmm, num, type Raw } from "../normalise";
+import type { CityId } from "../../../../skills/cities";
 import type { Item, Source } from "../types";
 
 export type { Raw };
 
 export interface SourceDef {
-  /** The name the map shows. */
-  name: string;
+  /** The name the map shows; one for each city when its skill reads a place of its own in each (paradisbio: two cinemas). */
+  name: string | Partial<Record<CityId, string>>;
   /** The place of an event whose row names none. */
   venue?: string;
   /** Which of the asked date's rows count. Default: all. */

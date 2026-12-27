@@ -164,10 +164,10 @@ function answeredWithSuccess(op: Operation, res: Answer): boolean {
 /** What a browser asks for when it loads a page. */
 const HTML_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
 
-/** The headers an Operation's request goes with: accept, then the session's, then what the Operation fixes. */
-function requestHeaders(op: Pick<Operation, "html">, session: Record<string, string>, contentType?: string): Record<string, string> {
+/** The headers an Operation's request goes with: accept, then the session's (on another host, that host's), then what the Operation fixes. */
+function requestHeaders(op: Pick<Operation, "html" | "host">, session: Record<string, string>, contentType?: string): Record<string, string> {
   const headers: Record<string, string> = { accept: "application/json" };
-  for (const [k, v] of Object.entries(session)) headers[k.toLowerCase()] = v;
+  for (const [k, v] of Object.entries(op.host?.headers ?? session)) headers[k.toLowerCase()] = v;
   // An HTML Operation asks for the page; one whose HTML comes inside JSON (html.from) asks for JSON.
   if (op.html && !op.html.from) headers.accept = HTML_ACCEPT;
   if (contentType !== undefined) headers["content-type"] = contentType;
@@ -193,7 +193,7 @@ export function buildRequest(op: Operation, vars: unknown, base: { origin: strin
     if (value === undefined || value === null) throw new ContractError(`${op.name}: no variable for :${key}`);
     return encodeURIComponent(String(value));
   });
-  const url = new URL(base.origin + path);
+  const url = new URL((op.host?.origin ?? base.origin) + path);
   for (const [k, val] of Object.entries(op.rest.query?.(vars) ?? {})) {
     for (const item of Array.isArray(val) ? val : [val]) {
       if (item !== undefined && item !== null) url.searchParams.append(k, String(item));
@@ -1023,7 +1023,7 @@ export class Client {
       const why =
         transport !== undefined ? `connection failed: ${transport}` : res!.status < 500 && serverError ? `GraphQL ${serverError}` : `HTTP ${res!.status}`;
       if (!retryable || attempt >= delays.length) {
-        throw new Failure("network", `${this.origin} isn't responding (${why}).`);
+        throw new Failure("network", `${op.host?.origin ?? this.origin} isn't responding (${why}).`);
       }
       this.deps.note(`${op.name}: ${why}, retrying`);
       await this.deps.sleep(delays[attempt]);

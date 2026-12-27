@@ -422,6 +422,8 @@ describe("the sources", () => {
   });
   test("each has a name, and there are twelve areas", () => {
     for (const s of SOURCES) expect(SOURCE_NAMES[s]).toBeTruthy();
+    // two cinemas, one CLI: the page's own city's
+    expect(SOURCE_NAMES.paradisbio).toBe("Park Bio");
     expect(AREAS).toHaveLength(12);
   });
 });
