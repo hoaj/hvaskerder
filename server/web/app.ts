@@ -466,10 +466,11 @@ function renderPop(): void {
     const [from, to] = [day(), until ?? day()];
     const counts = perDay();
     const [saturday, sunday] = weekendOf(today());
-    // «I dag» (or «I nat»), «I morgen» (or the day's name after midnight), «Weekend» and «14 dage», which pressed again is the day chosen alone
+    // «I dag» (or «I nat»), «I morgen» (or after midnight the day's name, short, so that it fits the narrowest phone), «Weekend» and «14 dage», which pressed again is the day chosen alone
+    const next = dayChoice(all[1]!, 1, now).main;
     const quick: [string, boolean, () => void][] = [
       [dayChoice(all[0]!, 0, now).main, single() && isToday(), () => pickDays(null, null)],
-      [dayChoice(all[1]!, 1, now).main, single() && day() === all[1], () => pickDays(all[1]!, null)],
+      [next === t.tomorrow ? next : next.slice(0, 3), single() && day() === all[1], () => pickDays(all[1]!, null)],
       [t.weekend, !everyDay && day() === saturday && until === sunday, () => pickDays(saturday, sunday)],
       [t.fortnight, everyDay, () => (everyDay ? ((everyDay = false), void choose(chosen)) : setEveryDay())],
     ];
@@ -583,8 +584,9 @@ function pressCal(d: string): void {
   const r = pressDay(pending, d);
   everyDay = false;
   until = r.to === r.from ? null : r.to;
-  void choose(r.from === today() ? null : r.from);
+  // before the box is drawn again: its hint says whether one more day makes a period
   pending = r.pending;
+  void choose(r.from === today() ? null : r.from);
 }
 /** A quick pick: one day, or the weekend's two. */
 function pickDays(from: string | null, to: string | null): void {
