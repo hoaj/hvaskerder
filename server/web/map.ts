@@ -92,7 +92,10 @@ export function wire(lib: typeof maplibregl, map: maplibregl.Map, container: HTM
   let moved = false;
   /** The one spot the map is framed on, while nothing has moved it since: it stays in the middle as the map's height changes. */
   let alone: Box | null = null;
-  map.on("movestart", (e: { originalEvent?: unknown }) => e.originalEvent && ((moved = true), (alone = null)));
+  const byHand = () => ((moved = true), (alone = null));
+  map.on("movestart", (e: { originalEvent?: unknown }) => e.originalEvent && byHand());
+  // a zoom with the wheel starts its move without the wheel's event
+  map.on("wheel", byHand);
   const fitOn = (box: Box, duration: number) => map.fitBounds(box, { padding: o.padding(box), maxZoom: NEAREST, duration });
   let outlined: string[] = [];
   let ready = false;
@@ -179,11 +182,16 @@ export function wire(lib: typeof maplibregl, map: maplibregl.Map, container: HTM
     },
     /** Looks for where the visitor is; false: the map is not ready to. */
     locate: (): boolean => ((moved = true), (alone = null), geolocate.trigger()),
-    /** On the box of the pins shown, unless the visitor has already moved it; `changed`: a filter changed which pins there are, and it eases there however the visitor has moved it. */
-    frame(box: Box, changed = false): void {
-      if (!changed && moved) return;
+    /**
+     * On the box of the pins shown. `open`: as it opens, unless the visitor has already moved it. `filter`: a filter changed
+     * which pins there are, and it eases there however the visitor has moved it; a move of theirs is then over. `back`: a
+     * card closed, and it eases back to them, unless the visitor has moved it, as one does who looks around among the pins.
+     */
+    frame(box: Box, why: "open" | "filter" | "back" = "open"): void {
+      if (why !== "filter" && moved) return;
+      moved = false;
       alone = oneSpot(box) ? box : null;
-      fitOn(box, changed ? ms(400) : 0);
+      fitOn(box, why === "open" ? 0 : ms(400));
     },
     areas(ids: string[]): void {
       outlined = ids;

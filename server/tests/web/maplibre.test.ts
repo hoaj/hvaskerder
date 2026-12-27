@@ -115,14 +115,37 @@ test("one pin framed alone is kept in the middle as the sheet changes the map's 
   class GeolocateControl { on() {} }
   const map = wire({ GeolocateControl } as any, fake, { dataset: {}, style: { setProperty() {} } } as any, { padding: () => ({ top: 0, right: 0, bottom: 0, left: 0 }) } as any, () => ({}) as any);
   const after = (f: () => void) => (f(), calls.splice(0));
-  map.frame([12.5, 55.6, 12.6, 55.7], true);
+  map.frame([12.5, 55.6, 12.6, 55.7], "filter");
   calls.splice(0);
   expect(after(() => map.resize(-39))).toEqual(["pan"]);
-  map.frame([12.57, 55.68, 12.57, 55.68], true);
+  map.frame([12.57, 55.68, 12.57, 55.68], "filter");
   calls.splice(0);
   expect(after(() => map.resize(-39))).toEqual(["fit"]);
   // while the sheet is dragged the map reaches under it: the middle of it would be behind the sheet
   expect(after(() => map.resize(500, true))).toEqual(["pan"]);
   for (const f of on.movestart!) f({ originalEvent: {} });
   expect(after(() => map.resize(39))).toEqual(["pan"]);
+});
+
+test("a closed card takes the map back to all the pins, unless the visitor has moved it since, until a filter frames them again", async () => {
+  (globalThis as any).window ??= globalThis;
+  globalThis.matchMedia ??= (() => ({ matches: false })) as any;
+  (globalThis as any).location ??= { origin: "http://localhost" };
+  const { wire } = await import("../../web/map");
+  const calls: string[] = [];
+  const on: Record<string, ((e: object) => void)[]> = {};
+  const noop: any = new Proxy(() => noop, { get: (_, k) => (k === "getZoom" ? () => 12 : noop), apply: () => noop });
+  const fake: any = new Proxy({ on: (type: string, f: (e: object) => void) => (on[type] ??= []).push(f), fitBounds: () => calls.push("fit") } as Record<string, unknown>, { get: (t, k: string) => t[k] ?? noop[k] });
+  class GeolocateControl { on() {} }
+  const map = wire({ GeolocateControl } as any, fake, { dataset: {}, style: { setProperty() {} } } as any, { padding: () => ({ top: 0, right: 0, bottom: 0, left: 0 }) } as any, () => ({}) as any);
+  const box = [12.5, 55.6, 12.6, 55.7] as [number, number, number, number];
+  const after = (f: () => void) => (f(), calls.splice(0));
+  expect(after(() => map.frame(box, "back"))).toEqual(["fit"]);
+  // the map moved by the page itself, to a pressed pin, is not the visitor's move
+  for (const f of on.movestart!) f({});
+  expect(after(() => map.frame(box, "back"))).toEqual(["fit"]);
+  for (const f of on.movestart!) f({ originalEvent: {} });
+  expect(after(() => map.frame(box, "back"))).toEqual([]);
+  expect(after(() => map.frame(box, "filter"))).toEqual(["fit"]);
+  expect(after(() => map.frame(box, "back"))).toEqual(["fit"]);
 });
