@@ -262,20 +262,6 @@ function pickSlot(s: Slot): void {
   clear();
   render();
 }
-/** Under each date in the calendar: how many the day has in the time chosen, with the filters, as if it alone were chosen. Null while the 14 days load. */
-function perDay(): Map<string, number> | null {
-  if (week?.state !== "done" || week.day !== today()) return null;
-  const w = week;
-  // «Resten af dagen» is today's alone: another day is whole
-  const spansOn = new Map(days(today()).map((d) => [d, slotSpans(d === today() ? times : times.filter((s) => s !== "now"), startNow(), d === today())] as const));
-  const live = !times.length || times.includes("now");
-  const n = new Map<string, number>();
-  for (const e of filtered(w.events, w.places, filters)) {
-    const d = w.dayOf.get(e.id)!;
-    if (spansOn.get(d)?.some(([a, b]) => inWindow(e, timeAt(d, a), timeAt(d, b), d === today() && live && a === startNow()))) n.set(d, (n.get(d) ?? 0) + 1);
-  }
-  return n;
-}
 
 // --- what is collected
 
@@ -434,8 +420,6 @@ function openPop(p: Pop | null): void {
   popBox.style.removeProperty("min-height");
   if (p && p !== "others") close();
   if (!p) popClosedAt = performance.now();
-  // the count under each date in the calendar
-  if (p === "when") void loadWeek();
   render();
   // back from the ages: to the button that asked for them
   if (p) popBox.querySelector<HTMLElement>(was === "kids" && p === "filters" ? '[data-key="flag-kids"]' : "h2")?.focus({ preventScroll: true });
@@ -464,7 +448,6 @@ function renderPop(): void {
   if (pop === "when") {
     const all = days(today());
     const [from, to] = [day(), until ?? day()];
-    const counts = perDay();
     const [saturday, sunday] = weekendOf(today());
     // «I dag» (or «I nat»), «I morgen» (or after midnight the day's name, short, so that it fits the narrowest phone), «Weekend» and «14 dage», which pressed again is the day chosen alone
     const next = dayChoice(all[1]!, 1, now).main;
@@ -478,18 +461,14 @@ function renderPop(): void {
       if (d === null) return h("span", {});
       const on = everyDay || (d >= from && d <= to);
       const end = !everyDay && (d === from || d === to);
-      const title = dayTitle(d, all.indexOf(d), now);
-      return h("button", { type: "button", class: `d${end ? " end" : on ? " in" : ""}${d === today() ? " today" : ""}`, "data-key": d, "aria-pressed": String(on), "aria-label": counts ? `${title}, ${t.count(counts.get(d) ?? 0)}` : title, click: () => pressCal(d) },
-        h("b", {}, String(Number(d.slice(8)))), h("small", {}, counts ? String(counts.get(d) ?? 0) : ""));
+      return h("button", { type: "button", class: `d${end ? " end" : on ? " in" : ""}${d === today() ? " today" : ""}`, "data-key": d, "aria-pressed": String(on), "aria-label": dayTitle(d, all.indexOf(d), now), click: () => pressCal(d) }, String(Number(d.slice(8))));
     });
     const slotButton = (s: Slot) => h("button", { type: "button", class: `slot${PART_ICONS[s] ? " part" : ""}`, "data-key": `slot-${s}`, "aria-pressed": String(slotOn(s)), click: () => pickSlot(s) },
       PART_ICONS[s] && icon(20, PART_ICONS[s]), h("b", {}, t.slots[s][0]!), h("span", {}, s === "now" ? t.fromTime(hm(startNow())) : t.slots[s][1]!));
     body = [
       head(t.when),
       h("div", { class: "quick", role: "group", "aria-label": t.quick }, ...quick.map(([name, on, pick], i) => h("button", { type: "button", class: "flag", "data-key": `quick-${i}`, "aria-pressed": String(on), click: pick }, name))),
-      h("div", { class: "days" },
-        h("div", { class: "cal", role: "group", "aria-label": t.day }, ...weekdays().map((w) => h("span", { class: "wd", "aria-hidden": "true" }, w)), ...cells),
-        h("p", { class: `hint${pending ? " next" : ""}` }, pending ? t.pendingHint(dayLabel(pending, all.indexOf(pending), now)) : t.periodHint)),
+      h("div", { class: "cal", role: "group", "aria-label": t.day }, ...weekdays().map((w) => h("span", { class: "wd", "aria-hidden": "true" }, w)), ...cells),
       h("div", { class: "times", role: "group", "aria-labelledby": "times-title" }, h("h3", { id: "times-title" }, t.timeRange),
         h("div", { class: "wholes" }, ...tiles().filter((s) => !PARTS.includes(s)).map(slotButton)),
         h("div", { class: "parts" }, ...PARTS.map(slotButton))),
@@ -584,7 +563,7 @@ function pressCal(d: string): void {
   const r = pressDay(pending, d);
   everyDay = false;
   until = r.to === r.from ? null : r.to;
-  // before the box is drawn again: its hint says whether one more day makes a period
+  // before the box is drawn again
   pending = r.pending;
   void choose(r.from === today() ? null : r.from);
 }

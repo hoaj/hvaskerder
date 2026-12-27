@@ -118,12 +118,10 @@ export const da = {
   toMap: "Kort",
   /** The pill over the map: the days and times chosen. */
   whenPill: (when: string) => `Hvornår: ${when}`,
-  periodHint: "Tryk på en dag, eller på to for en periode.",
-  /** The days' box: four quick picks over the calendar, and what a first press waits for. */
+  /** The days' box: four quick picks over the calendar. */
   quick: "Hurtigvalg",
   weekend: "Weekend",
   fortnight: "14 dage",
-  pendingHint: (day: string) => `Tryk på en dag mere for en periode fra ${day.toLocaleLowerCase("da-DK")}.`,
   noneThen: "Intet her med dine valg. Prøv en anden dag eller tid.",
   freeFilter: "Gratis",
   kidsFilter: "For børn",
@@ -282,11 +280,9 @@ export const en: typeof da = {
   toList: "List",
   toMap: "Map",
   whenPill: (when) => `When: ${when}`,
-  periodHint: "Press a day, or two for a period.",
   quick: "Quick picks",
   weekend: "Weekend",
   fortnight: "14 days",
-  pendingHint: (day) => `Press another day for a period from ${day}.`,
   noneThen: "Nothing here with your choices. Try another day or time.",
   freeFilter: "Free",
   kidsFilter: "For kids",
