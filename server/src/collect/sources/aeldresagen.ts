@@ -9,12 +9,13 @@ import type { SourceDef } from "./source";
 
 const WALK = /(?<!\p{L})(?:gåtur\p{L}*|travetur\p{L}*|vandretur\p{L}*|stavgang\p{L}*|gå en tur)(?!\p{L})/iu;
 /** The site's own words, where the map has another for it. */
-const KINDS: Record<string, string[]> = { It: ["IT-café"], "Foredrag og møder": ["Foredrag"], Sang: ["Fællessang"], Andet: [] };
+const KINDS: Record<string, string[]> = { "Foredrag og møder": ["Foredrag"], Sang: ["Fællessang"], Andet: [] };
 
 const source: SourceDef = {
   name: "Ældre Sagen",
   row: (e) => {
     const walk = WALK.test(e.title);
+    if (e.category === "It") return { categories: [/workshop/i.test(e.title) ? "Workshop" : "IT-café"] };
     return { categories: walk ? ["Gåtur"] : KINDS[e.category] ?? (e.category ? [e.category] : []), indoor: !walk };
   },
 };

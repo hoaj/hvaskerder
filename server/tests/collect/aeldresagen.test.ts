@@ -28,8 +28,8 @@ describe("aeldresagen", () => {
   });
 
   test("a walk is outdoors, whatever class it is filed under; the site's word is the kind, but for those the map has another for", () => {
-    const rows = [row(), row({ id: "2", title: "Ud at gå en tur", category: "Motion", soldOut: null }), row({ id: "3", title: "Stavgang på Planted", category: "Motion" }), row({ id: "4", title: "IT-Café", category: "It" }), row({ id: "5", title: "Suppe", category: "Fællesspisning", soldOut: true }), row({ id: "6", title: "Suppe", category: "Andet" }), row({ id: "7", date: "2031-01-15" })];
-    expect(itemsOf("aeldresagen", { events: rows }, DATE).map((i) => [i.categories, i.indoor])).toEqual([[["Foredrag"], true], [["Gåtur"], false], [["Gåtur"], false], [["IT-café"], true], [["Fællesspisning"], true], [[], true]]);
+    const rows = [row(), row({ id: "2", title: "Ud at gå en tur", category: "Motion", soldOut: null }), row({ id: "3", title: "Stavgang på Planted", category: "Motion" }), row({ id: "4", title: "IT-Café", category: "It" }), row({ id: "5", title: "Suppe", category: "Fællesspisning", soldOut: true }), row({ id: "6", title: "Suppe", category: "Andet" }), row({ id: "7", title: "IT-workshop: Planted", category: "It" }), row({ id: "8", date: "2031-01-15" })];
+    expect(itemsOf("aeldresagen", { events: rows }, DATE).map((i) => [i.categories, i.indoor])).toEqual([[["Foredrag"], true], [["Gåtur"], false], [["Gåtur"], false], [["IT-café"], true], [["Fællesspisning"], true], [[], true], [["Workshop"], true]]);
     expect(itemsOf("aeldresagen", { events: rows }, DATE)[0]).toMatchObject({ id: "aeldresagen:751516320", priceMin: 95, priceMax: 95, free: false, venue: "Arions Hus", url: URL_, extra: { description: "A planted line.", onSale: null } });
   });
 

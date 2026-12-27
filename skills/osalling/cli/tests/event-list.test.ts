@@ -133,5 +133,5 @@ test("the programme is every day of its half-year, or nothing", () => {
 test("the programme's links, and the evening's words", () => {
   expect(programmesOf([`/s/${FILE}`, `https://www.osalling.dk/s/${FILE}`, "/s/Planted-poster.pdf", "https://example.com/s/kalender.pdf", "/s/kalender-2-halv%C3%A5r.pdf"])).toEqual([FILE, "kalender-2-halvår.pdf"]);
   expect(rowsOf({ date: "2031-01-05", lines: ["Nytårsdag", "kl. 11 - 16:'Absolut' (AFLYST)", "m. Planted"] }).rows).toMatchObject([{ title: "'Absolut' (AFLYST) m. Planted", cancelled: true }]);
-  expect(aboutOf(["Heading", "Kom som ny", ...FOOT])).toEqual({ description: "Kom som ny", priceDKK: null, free: null, priceText: null });
+  expect(aboutOf(["Heading", "Hver fredag kl. 16 – 18", "Kom som ny", ...FOOT])).toEqual({ description: "Kom som ny", priceDKK: null, free: null, priceText: null });
 });

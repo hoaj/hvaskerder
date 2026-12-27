@@ -148,6 +148,7 @@ export function aboutOf(lines: string[]): Pick<Row, "description" | "priceDKK" |
   const foot = lines.findIndex((l) => /^øsal ling|^fredensgade|@/i.test(l));
   const own = foot < 0 ? lines : lines.slice(0, foot);
   const kr = /(?:deltagergebyr|deltagerpris|pris|entré):? ?(\d{1,4}) ?kr/i.exec(own.join(" "))?.[1];
-  // the page's heading is its first line
-  return { description: own.slice(1).join("\n") || null, priceDKK: kr ? Number(kr) : null, free: kr ? false : null, priceText: kr ? `${kr} kr.` : null };
+  // The page's heading is its first line. "Hver fredag kl. 16 – 18" goes too: the programme may have other hours that day.
+  const text = own.slice(1).filter((l) => !/^hver \p{L}+dag(?!\p{L}).*\d/iu.test(l));
+  return { description: text.join("\n") || null, priceDKK: kr ? Number(kr) : null, free: kr ? false : null, priceText: kr ? `${kr} kr.` : null };
 }

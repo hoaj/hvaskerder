@@ -158,6 +158,8 @@ export function titleOf(raw: string): string {
     .replace(/\s*[-–] ?A\.?$/u, "")
     .replace(new RegExp(String.raw`\s*[-–,]?\s*(?:d\. )?\d{1,2}\. ${SEASON}(?: \d{4})?$`, "iu"), "")
     .replace(/^(?:temamøde|foredrag)\s?[.:]\s*|^temamøde - /iu, "")
+    // the season: "Stavgang 2026/27"
+    .replace(/\s+20\d\d\/(?:20)?\d\d$/u, "")
     // not the point of "m.m."
     .replace(/(?<!\.\p{L})[\s.]+$/u, "");
   return t ? t[0]!.toUpperCase() + t.slice(1) : line(raw);

@@ -184,6 +184,7 @@ test("titles lose the branch's own number, letter and date", () => {
     ["Anders Planted – Linie 3 - 277", "Anders Planted – Linie 3"],
     ["286.47 Suppeaften - 13. januar 2031", "Suppeaften"],
     ["31672 Temamøde - Information om arv m.m.", "Information om arv m.m."],
+    ["325 Stavgang 2030/31", "Stavgang"],
     ["100 år med Planted", "100 år med Planted"],
   ] as const)
     expect(titleOf(raw)).toBe(title);
