@@ -16,12 +16,15 @@ export interface GroupOptions {
 /** The lead first. */
 export type Group = Showing[];
 
+/** A dinner for all, which a post in English and the house's own list in Danish name differently (#564). */
+const DINNER = /(?<!\p{L})(?:communal|community) dinner(?!\p{L})/gu;
+const oneLanguage = (title: string): string => title.replace(DINNER, "fællesspisning");
 /** What a title is compared by. */
-const titleKey = memo((title: string) => norm(plainTitle(title)));
+const titleKey = memo((title: string) => oneLanguage(norm(plainTitle(title))));
 /** A code of two or three letters in brackets, such as a country's after a name: "Roya (dk)", "Kontravoid (US/CA)". */
 const CODE = /\(\s*\p{L}{2,3}(?:\s*[/,&+]\s*\p{L}{2,3})*\s*\)/gu;
 const codes = memo((title: string) => (plainTitle(title).match(CODE) ?? []).map(norm).sort().join());
-const bareKey = memo((title: string) => norm(plainTitle(title).replace(CODE, " ")));
+const bareKey = memo((title: string) => oneLanguage(norm(plainTitle(title).replace(CODE, " "))));
 /** Without their codes, unless both have codes and not the same: "Omvisning (EN)" is not "Omvisning (DA)". */
 const keys = (a: string, b: string): [string, string] =>
   codes(a) && codes(b) && codes(a) !== codes(b) ? [titleKey(a), titleKey(b)] : [bareKey(a), bareKey(b)];
