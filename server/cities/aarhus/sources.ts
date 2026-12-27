@@ -13,6 +13,7 @@ import aros from "../../src/collect/sources/aros";
 import basketligaen from "../../src/collect/sources/basketligaen";
 import bookspot from "../../src/collect/sources/bookspot";
 import danseparaplyen from "../../src/collect/sources/danseparaplyen";
+import detskeriaarhus from "../../src/collect/sources/detskeriaarhus";
 import facebook from "../../src/collect/sources/facebook";
 import flexybox from "../../src/collect/sources/flexybox";
 import folkeuni from "../../src/collect/sources/folkeuni";
@@ -49,6 +50,7 @@ const ALL = {
   facebook,
   // calendars
   danseparaplyen,
+  detskeriaarhus,
   kultunaut,
   loppemarkeder,
   aof,
