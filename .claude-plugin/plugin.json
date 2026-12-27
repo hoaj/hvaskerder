@@ -11,6 +11,7 @@
     "hvaskerder"
   ],
   "skills": [
+    "./skills/aarhusklatreklub",
     "./skills/absalon",
     "./skills/alberts",
     "./skills/amagerrecords",
@@ -117,7 +118,9 @@
     "./skills/ungdomshuset",
     "./skills/vartov",
     "./skills/vega",
+    "./skills/vigirbyenpuls",
     "./skills/visitorservice",
+    "./skills/volleyligaen",
     "./skills/yogo"
   ]
 }

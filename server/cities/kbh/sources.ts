@@ -69,6 +69,7 @@ import vartov from "../../src/collect/sources/vartov";
 import empirebio from "../../src/collect/sources/empirebio";
 import tophaandbold from "../../src/collect/sources/tophaandbold";
 import basketligaen from "../../src/collect/sources/basketligaen";
+import volleyligaen from "../../src/collect/sources/volleyligaen";
 import kbhallen from "../../src/collect/sources/kbhallen";
 import facebook from "../../src/collect/sources/facebook";
 import billetto from "../../src/collect/sources/billetto";
@@ -170,6 +171,7 @@ const ALL = {
   empirebio,
   tophaandbold,
   basketligaen,
+  volleyligaen,
   kbhallen,
   gloria,
   grandteatret,
