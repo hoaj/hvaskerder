@@ -21,4 +21,7 @@ describe("instagram", () => {
   });
 
   test("leaves out places whose own programme is a source", () => expect(itemsOf("instagram", { events: [row({ account: "kayakbar" })] }, DATE)).toEqual([]));
+  test("and the places MATO's and Polomaps' rows are left out at: one list", () => {
+    for (const source of ["instagram", "polomaps"] as const) expect(itemsOf(source, { events: [row({ account: "nordhus_cph" }), row({ account: "bruscph" })] }, DATE)).toEqual([]);
+  });
 });

@@ -71,6 +71,7 @@ export type Row = {
   soldOut: true | null;
   cancelled: boolean;
   url: string;
+  account: string | null;
   ticketUrl: string | null;
   categories: string[];
   description: string | null;
@@ -259,6 +260,7 @@ export function toRow(e: Entry, city: CityId = "kbh"): Row | null {
     soldOut: /\b(?:sold[\s-]?out|udsolgt)\b/i.test(title) ? true : null,
     cancelled: /\b(?:cancell?ed|aflyst)\b/i.test(title),
     url,
+    account: (e.venueUsername || e.username)?.toLowerCase() || null,
     ticketUrl: ticketOf(e.ticketLink?.href),
     categories: (e.categories ?? []).map((c) => oneLine(c.name)).filter((c): c is string => c !== null),
     description: oneLine(e.longDescription) ?? oneLine(e.description),
