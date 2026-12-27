@@ -180,6 +180,14 @@ describe("the collector's Facebook", () => {
     expect(asked.slice(6)).toEqual(["a", "b", "c", "a"]);
     expect(filed).toEqual(["facebook a"]);
   });
+  test("a page taken off the list has its issue closed at the next start, and its events are gone", async () => {
+    const closed: string[] = [];
+    const filer = { file: async () => "created" as const, keep: async () => true, resolve: async (s: string) => (closed.push(s), 0) };
+    await collector(() => false).round();
+    await collector(() => false, { facebookPages: ["b", "c"], filer }).round();
+    expect(closed).toContain("facebook a");
+    expect(store.rows("2026-12-03").map((r) => r.id).sort()).toEqual(["facebook:b-2026-12-03", "facebook:c-2026-12-03"]);
+  });
   test("three hidden pages in a row end the visit, and are the source's failure the second time", async () => {
     const c = collector(() => false, { ...hiding(() => ["a", "b", "c"]), facebookPages: ["a", "b", "c", "d"] });
     await c.round();

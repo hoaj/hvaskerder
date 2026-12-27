@@ -235,6 +235,8 @@ export function createCollector(o: CollectorOptions) {
       else if (!known && error) store.failDay("facebook", d.date, error.kind, at);
     }
     changed ||= known;
+    // a page taken off the list is asked no more: its issue is closed
+    if (!facebookSaved) for (const p of Object.keys(facebook.state.attempts)) if (!facebookPages.includes(p)) (maybeOpen.add(`facebook ${p}`), turnWorked(`facebook ${p}`));
     facebookSaved = true;
   }
   /**
