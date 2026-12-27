@@ -7,6 +7,7 @@ import type { CityPage } from "../web/city";
 import { da } from "../web/i18n";
 import type { Box } from "../web/view";
 import { asset, type Asset } from "./assets";
+import { outline } from "./outline";
 import { THEME_CSP, THEME_SCRIPT } from "./theme";
 
 export interface Site {
@@ -34,7 +35,7 @@ const HEADERS = {
 const rootOf = (city: City): string => `/map/${city.map.tag}`;
 
 /** What the page's code gets of its city. `drawn`: where the files of what is drawn over the map are; `picture`: where one of its pictures is. */
-export function cityPage(city: City, drawn: Record<keyof City["drawn"], string>, picture: (name: string) => string): CityPage {
+export function cityPage(city: City, drawn: Record<keyof City["drawn"] | "border", string>, picture: (name: string) => string): CityPage {
   const areas = city.drawn.areas.features.map((f) => ({ id: f.properties.id as string, name: f.properties.name as string, frame: f.properties.frame as Box }));
   const pictureOf = (size: "phone" | "desk") => ({ zoom: city.zooms[size], light: picture(`${size}.webp`), dark: picture(`${size}-dark.webp`) });
   return {
@@ -92,7 +93,8 @@ export async function buildSite(mapDir = join(import.meta.dir, "..", "map")): Pr
     }
     const picture = (name: string) => keep(name, "image/webp", new Uint8Array(readFileSync(join(import.meta.dir, "..", "cities", city.id, "pictures", name))));
     const drawn = (what: keyof City["drawn"]) => keep(`${what}.geojson`, "application/geo+json", JSON.stringify(city.drawn[what]));
-    const page = cityPage(city, { areas: drawn("areas"), stations: drawn("stations"), lines: drawn("lines") }, picture);
+    const border = keep("border.geojson", "application/geo+json", JSON.stringify(outline(city.drawn.areas)));
+    const page = cityPage(city, { areas: drawn("areas"), stations: drawn("stations"), lines: drawn("lines"), border }, picture);
     return [city.id, asset(filled(html, city, JSON.stringify(page)), "text/html; charset=utf-8", "no-cache")];
   })) as Site["pages"];
   return { pages, files, map, headers: HEADERS };

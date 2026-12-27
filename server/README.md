@@ -178,7 +178,7 @@ Each city's is in its folder, `cities/<city>/`.
 
 | Path | What |
 |---|---|
-| `<city>.pmtiles` (`copenhagen.pmtiles`) | A Protomaps extract, zoom 0–15, of the `box` in `map.json`. Outside it there is nothing to draw, so the page sets `maxBounds`. |
+| `<city>.pmtiles` (`kbh.pmtiles`) | A Protomaps extract, zoom 0–15, of the `box` in `map.json` and `PHONE_MARGIN` (`cities/city.ts`) around it. The page keeps the map in the `box` with `maxBounds`, and a phone's in the margin too: outside the extract there is nothing to draw. |
 | `fonts/<font>/<range>.pbf` | The four Noto Sans fonts `@protomaps/basemaps` asks for. |
 | `sprites/<flavor>[@2x].{json,png}` | The sprites of the flavors `light`, `grayscale` and `white`. |
 | `LICENSES.txt` | Where they come from. |

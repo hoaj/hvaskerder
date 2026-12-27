@@ -1,6 +1,6 @@
 {
   "box": [12.42, 55.58, 12.77, 55.75],
-  "tag": "map-data-2026-11-29",
-  "sha256": "c0b941abb52ee9a7cf7198fd0a2edbee8a38c678dd75c2c621ab1e01b4912f91",
-  "tiles": "copenhagen.pmtiles"
+  "tag": "map-data-kbh-2026-12-27",
+  "sha256": "58c17d94959e90392926357353a4253a4a39e26eb13f60394b8df0b69c63ea07",
+  "tiles": "kbh.pmtiles"
 }

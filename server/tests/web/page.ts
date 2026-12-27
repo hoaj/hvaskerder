@@ -2,5 +2,5 @@
 import KBH from "../../cities/kbh";
 import { cityPage } from "../../src/site";
 
-const page = cityPage(KBH, { areas: "/a.geojson", stations: "/s.geojson", lines: "/l.geojson" }, (name) => `/${name}`);
+const page = cityPage(KBH, { areas: "/a.geojson", stations: "/s.geojson", lines: "/l.geojson", border: "/b.geojson" }, (name) => `/${name}`);
 (globalThis as { document?: unknown }).document ??= { getElementById: (id: string) => (id === "city" ? { textContent: JSON.stringify(page) } : null) };

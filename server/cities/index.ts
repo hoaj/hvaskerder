@@ -7,7 +7,7 @@ import kbh from "./kbh";
 import svendborg from "./svendborg";
 
 export type { City } from "./city";
-export const cities: Record<CityId, City> = { kbh, svendborg, aarhus };
+export const cities: Record<CityId, City> = { kbh, aarhus, svendborg };
 
 /** Whose page an address is; an address of no city (Railway's own, localhost) is the first's. */
 export function cityAt(host: string): City {

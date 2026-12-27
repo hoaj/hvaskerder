@@ -11,10 +11,10 @@ export interface CityPage {
   areas: { id: string; name: string; frame: Box }[];
   /** Where its map opens. */
   frame: Box;
-  /** What there are tiles for: west, south, east, north. Outside it the map is empty. */
+  /** Where the map may be moved: west, south, east, north. A phone's may go PHONE_MARGIN (cities/city.ts) further, where there are tiles too. */
   box: Box;
-  /** The map's files: the folder of the fonts and the tiles, and what is drawn over them. */
-  map: { root: string; tiles: string; areas: string; stations: string; lines: string };
+  /** The map's files: the folder of the fonts and the tiles, and what is drawn over them: `border` is the areas' outline (src/outline.ts). */
+  map: { root: string; tiles: string; areas: string; stations: string; lines: string; border: string };
   /** The map before it is live, and the zoom it is made at (picture.ts). */
   pictures: Record<"phone" | "desk", { zoom: number; light: string; dark: string }>;
   /** Names the tiles have that nobody uses any more. */
