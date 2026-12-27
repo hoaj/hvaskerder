@@ -35,6 +35,8 @@ describe("titles", () => {
     ["Communal Dinner at Absalon", "Fællesspisning", true],
     ["Community Dinner at Flok Nordvest", "Fællesspisning tirsdag i FLOK", true],
     ["Communal Dinner at Absalon", "Fællessang", false],
+    // two English ones still share two words
+    ["Thursday Community Dinner", "Community Dinner Night", true],
   ])("%s / %s", (a, b, same) => {
     expect(likeness(a, b) > 0).toBe(same);
     expect(likeness(b, a) > 0).toBe(same);

@@ -16,9 +16,9 @@ export interface GroupOptions {
 /** The lead first. */
 export type Group = Showing[];
 
-/** A dinner for all, which a post in English and the house's own list in Danish name differently (#564). */
+/** A dinner for all, which a post in English and the house's own list in Danish name differently (#564). "dinner" stays: two English titles share two words. */
 const DINNER = /(?<!\p{L})(?:communal|community) dinner(?!\p{L})/gu;
-const oneLanguage = (title: string): string => title.replace(DINNER, "fællesspisning");
+const oneLanguage = (title: string): string => title.replace(DINNER, "fællesspisning dinner");
 /** What a title is compared by. */
 const titleKey = memo((title: string) => oneLanguage(norm(plainTitle(title))));
 /** A code of two or three letters in brackets, such as a country's after a name: "Roya (dk)", "Kontravoid (US/CA)". */
