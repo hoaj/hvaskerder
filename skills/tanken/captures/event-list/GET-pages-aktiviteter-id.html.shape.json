@@ -1,0 +1,214 @@
+{
+  "operation": "GET /pages/aktiviteter/:id.html",
+  "kind": "rest",
+  "effect": "read",
+  "navigation": true,
+  "resourceType": "document",
+  "host": "www.tankenkiosk.dk",
+  "method": "GET",
+  "path": "/pages/aktiviteter/:id.html",
+  "request": {
+    "headers": {
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "upgrade-insecure-requests": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/html",
+      "headers": {
+        "alt-svc": null,
+        "content-encoding": null,
+        "content-type": "text/html",
+        "date": null,
+        "etag": null,
+        "last-modified": null,
+        "server": null,
+        "simplycom-server": null,
+        "vary": null,
+        "x-content-type-options": null
+      },
+      "body": {
+        "kind": "html",
+        "outline": [
+          {
+            "tag": "header",
+            "classes": [
+              "detail-header"
+            ],
+            "children": [
+              {
+                "tag": "a",
+                "classes": [
+                  "detail-logo"
+                ],
+                "attrs": [
+                  "aria-label",
+                  "href"
+                ],
+                "children": [
+                  {
+                    "tag": "img",
+                    "attrs": [
+                      "alt",
+                      "src"
+                    ]
+                  },
+                  {
+                    "tag": "span",
+                    "text": true
+                  }
+                ]
+              },
+              {
+                "tag": "nav",
+                "classes": [
+                  "detail-navigation"
+                ],
+                "attrs": [
+                  "aria-label"
+                ],
+                "children": [
+                  {
+                    "tag": "a",
+                    "attrs": [
+                      "href"
+                    ],
+                    "text": true,
+                    "many": true
+                  }
+                ]
+              },
+              {
+                "tag": "a",
+                "classes": [
+                  "detail-webshop"
+                ],
+                "attrs": [
+                  "href"
+                ],
+                "text": true
+              },
+              {
+                "tag": "span",
+                "classes": [
+                  "detail-header-title"
+                ],
+                "text": true
+              }
+            ]
+          },
+          {
+            "tag": "main",
+            "classes": [
+              "event-detail"
+            ],
+            "children": [
+              {
+                "tag": "div",
+                "classes": [
+                  "detail-title-row"
+                ],
+                "children": [
+                  {
+                    "tag": "h1",
+                    "text": true
+                  },
+                  {
+                    "tag": "p",
+                    "classes": [
+                      "detail-schedule"
+                    ],
+                    "text": true,
+                    "children": [
+                      {
+                        "tag": "time",
+                        "attrs": [
+                          "datetime"
+                        ],
+                        "text": true,
+                        "many": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "p",
+                "classes": [
+                  "detail-intro"
+                ],
+                "text": true,
+                "children": [
+                  {
+                    "tag": "br",
+                    "many": true
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "classes": [
+                  "detail-content"
+                ],
+                "children": [
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "detail-description"
+                    ],
+                    "children": [
+                      {
+                        "tag": "p",
+                        "text": true,
+                        "children": [
+                          {
+                            "tag": "br",
+                            "many": true
+                          }
+                        ],
+                        "many": true
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "detail-images"
+                    ],
+                    "children": [
+                      {
+                        "tag": "img",
+                        "classes": [
+                          "detail-image"
+                        ],
+                        "attrs": [
+                          "alt",
+                          "height",
+                          "sizes",
+                          "src",
+                          "srcset",
+                          "width"
+                        ],
+                        "many": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0,
+  "html": true
+}

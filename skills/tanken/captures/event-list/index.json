@@ -1,0 +1,39 @@
+{
+  "task": "event-list",
+  "startPath": "/pages/aktiviteter/aktiviteter.html",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /pages/aktiviteter/aktiviteter.html",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "www.tankenkiosk.dk",
+      "path": "/pages/aktiviteter/aktiviteter.html",
+      "file": "GET-pages-aktiviteter-aktiviteter.html.shape.json",
+      "pages": [
+        "/pages/aktiviteter/aktiviteter.html"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /pages/aktiviteter/:id.html",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "www.tankenkiosk.dk",
+      "path": "/pages/aktiviteter/:id.html",
+      "file": "GET-pages-aktiviteter-id.html.shape.json",
+      "pages": [
+        "/pages/aktiviteter/:id.html"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}
