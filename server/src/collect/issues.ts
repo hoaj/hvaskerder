@@ -51,7 +51,9 @@ export const issueBody = (r: FailureReport) =>
       ? "Filed by the website's collector when a source's response no longer matched its Contract twice in a row. The website shows what was last collected until this is fixed (site-cli-creator `fix` mode)."
       : r.kind === "empty"
         ? "Filed by the website's collector when a visit to this source gave no row twice in a row, though its command did not fail: it had given at least 3 events for the dates it was asked, or some and its answer could not read more than one of its rows. The server's log on Railway has the counts (`source_done`, `empty`). The website keeps the source's rows of the dates whose answer called itself incomplete; an answer that called itself complete has removed them."
-        : `Filed by the website's collector when this failed twice in a row (kind \`${r.kind}\`). The server's log on Railway has the message. The website shows what was last collected until then.`,
+        : r.kind === "input" && /^\w+ facebook \S+$/.test(r.source)
+          ? "Filed by the website's collector when Facebook twice in a row did not show this page to a visitor who is not signed in: it is hidden, renamed or gone. Its events leave the map 3 days after it was last read. If it does not come back, take it out of the city's `facebook-pages.json`, or give its new name there; the collector then no longer asks for it, so the pull request closes this issue (`Fixes`)."
+          : `Filed by the website's collector when this failed twice in a row (kind \`${r.kind}\`). The server's log on Railway has the message. The website shows what was last collected until then.`,
     "",
     "The collector closes this issue when it works again.",
   ].join("\n");
