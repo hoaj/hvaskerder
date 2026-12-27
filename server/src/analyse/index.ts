@@ -18,7 +18,7 @@ export const SUBCATEGORIES = {
   koncert: ["rock-pop", "jazz", "klassisk", "faellessang", "folk"],
   klub: ["klubnat", "fest", "dansefest"],
   scene: ["teater", "comedy", "opera", "foredrag"],
-  film: [],
+  film: ["drama", "komedie", "spaending", "dokumentar", "boern", "laerred"],
   kunst: ["udstilling", "rundvisning", "byvandring"],
   marked: ["jul", "loppe", "design", "mad"],
   mad: ["faellesspisning", "smagning", "middag", "kursus"],
@@ -84,7 +84,7 @@ export interface LlmConfig {
 }
 
 /** Raised when the prompt or the answer's shape changes, so every event is asked again. */
-export const PROMPT_VERSION = 13;
+export const PROMPT_VERSION = 14;
 const TEXT_MAX = 1500;
 
 export const promptOf = (city: City): string => `You read one event ${city.words.en.at} and answer with one JSON object, nothing else:
@@ -106,7 +106,13 @@ category, exactly one of, each thing in one only; subcategory, exactly one of th
   - "comedy": comedy to watch: stand-up, a comedy club night, a comedy open mic, improv comedy, a comedian's show or a roast, a satirical music act, a live comedy podcast recording. Not a comic play (teater), not a drag show (teater), not drag bingo (spil)
   - "opera": opera, operetta, ballet and dance to watch, a musical on a stage. Opera or ballet on a cinema screen is film
   - "foredrag": a talk, a debate, a lecture, a conversation on a stage, an author meeting, a book launch, reading aloud (højtlæsning, fælleslæsning), also in a sauna, a book club, poetry, a poetry slam, story time, a planetarium show
-- "film": a screening (subcategory null): a film, a film club, a church cinema, a children's film, a film with a talk, a concert film, an opera or ballet broadcast or recorded and shown on a screen. A talk about film with no screening is scene/foredrag
+- "film": a screening: a film, a film club, a church cinema, a children's film, a film with a talk, a concert film, an opera or ballet broadcast or recorded and shown on a screen. A talk about film with no screening is scene/foredrag. File it by the film that is shown, from the text and from what you know of that film, also a classic, a premiere or one with a talk; null when it shows several of different kinds, or when nothing says what it is. laerred and boern go before the others
+  - "drama": a drama, a love story, a historical film, a film of a real person's life played by actors
+  - "komedie": a comedy, a romantic or a black one too
+  - "spaending": a thriller, crime, film noir, horror, action, war, a western, science fiction, fantasy, adventure
+  - "dokumentar": a documentary, a nature film, a filmed portrait of a real person or place. Not a concert film (laerred)
+  - "boern": every film made for children or families (forKids true), a funny one, a cartoon or an adventure too; short films for small children
+  - "laerred": what was held on a stage, shown on a screen, a funny play too: every opera, ballet or play at a cinema (National Theatre Live, operakino), every concert film or filmed tour of a band or a singer
 - "kunst": art and the city's history to look at: a museum, an exhibition, an art installation, a guided tour, a tower climb, a guided walk
   - "udstilling": an exhibition, an opening (fernisering), a gallery, an art installation, an open studio to see artists' work, a museum's own day, free entry, an evening at a museum (a LATE), a museum game; also an exhibition of a painting group's work («Kunstgruppen X udstiller»)
   - "rundvisning": a guided tour inside a building, a museum, a historic home or an exhibition; a tower climb
