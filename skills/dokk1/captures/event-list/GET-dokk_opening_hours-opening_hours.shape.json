@@ -1,0 +1,218 @@
+{
+  "operation": "GET /dokk_opening_hours/opening_hours",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "dokk1.dk",
+  "method": "GET",
+  "path": "/dokk_opening_hours/opening_hours",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "cache-control": null,
+        "content-language": null,
+        "content-length": null,
+        "content-type": "application/json",
+        "date": null,
+        "expires": null,
+        "server": null,
+        "x-content-type-options": null,
+        "x-drupal-cache": null,
+        "x-frame-options": null,
+        "x-generator": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "days": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "config": {
+              "type": "object",
+              "fields": {
+                "footer_text": {
+                  "type": "string"
+                },
+                "footer_title": {
+                  "type": "string"
+                },
+                "friday_description": {
+                  "type": "string"
+                },
+                "friday_hours": {
+                  "type": "string"
+                },
+                "holidays": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "holidays_description": {
+                  "type": "string"
+                },
+                "monday_description": {
+                  "type": "string"
+                },
+                "monday_hours": {
+                  "type": "string"
+                },
+                "opening_hours_nid": {
+                  "type": "string",
+                  "format": "numeric"
+                },
+                "saturday_description": {
+                  "type": "string"
+                },
+                "saturday_hours": {
+                  "type": "string"
+                },
+                "sunday_description": {
+                  "type": "string"
+                },
+                "sunday_hours": {
+                  "type": "string"
+                },
+                "thursday_description": {
+                  "type": "string"
+                },
+                "thursday_hours": {
+                  "type": "string"
+                },
+                "tuesday_description": {
+                  "type": "string"
+                },
+                "tuesday_hours": {
+                  "type": "string"
+                },
+                "wednesday_description": {
+                  "type": "string"
+                },
+                "wednesday_hours": {
+                  "type": "string"
+                }
+              }
+            },
+            "active_opening_hours": {
+              "type": "object",
+              "fields": {
+                "opening_hours": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "htmlInJson": [
+        {
+          "path": "config.friday_description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true
+            }
+          ]
+        },
+        {
+          "path": "config.holidays_description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true
+            }
+          ]
+        },
+        {
+          "path": "config.monday_description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true
+            }
+          ]
+        },
+        {
+          "path": "config.saturday_description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true
+            }
+          ]
+        },
+        {
+          "path": "config.sunday_description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true
+            }
+          ]
+        },
+        {
+          "path": "config.thursday_description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true
+            }
+          ]
+        },
+        {
+          "path": "config.tuesday_description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true
+            }
+          ]
+        },
+        {
+          "path": "config.wednesday_description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true
+            }
+          ]
+        },
+        {
+          "path": "active_opening_hours.description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seen": 3,
+  "aborted": 0,
+  "html": true
+}

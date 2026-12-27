@@ -15,6 +15,7 @@ import barer from "../../src/collect/sources/barer";
 import basketligaen from "../../src/collect/sources/basketligaen";
 import bookspot from "../../src/collect/sources/bookspot";
 import danseparaplyen from "../../src/collect/sources/danseparaplyen";
+import dokk1 from "../../src/collect/sources/dokk1";
 import facebook from "../../src/collect/sources/facebook";
 import flexybox from "../../src/collect/sources/flexybox";
 import folkeuni from "../../src/collect/sources/folkeuni";
@@ -41,6 +42,7 @@ const ALL = {
   // venues and organisers
   aros,
   moesgaard,
+  dokk1,
   paradisbio,
   robertas,
   alberts,
