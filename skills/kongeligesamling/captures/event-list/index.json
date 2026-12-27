@@ -1,0 +1,68 @@
+{
+  "task": "event-list",
+  "startPath": "/det-sker/",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /det-sker/",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "denkongeligesamling.dk",
+      "path": "/det-sker/",
+      "file": "GET-det-sker.shape.json",
+      "pages": [
+        "/det-sker/"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /api/events",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "denkongeligesamling.dk",
+      "path": "/api/events",
+      "file": "GET-api-events.shape.json",
+      "pages": [
+        "/det-sker/"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "POST /cdn-cgi/rum",
+      "kind": "rest",
+      "effect": "write",
+      "method": "POST",
+      "host": "denkongeligesamling.dk",
+      "path": "/cdn-cgi/rum",
+      "file": "POST-cdn-cgi-rum.shape.json",
+      "pages": [
+        "/det-sker/",
+        "/christiansborg-slot/kalender/:id/"
+      ],
+      "seen": 2,
+      "aborted": 2
+    },
+    {
+      "operation": "GET /christiansborg-slot/kalender/:id/",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "denkongeligesamling.dk",
+      "path": "/christiansborg-slot/kalender/:id/",
+      "file": "GET-christiansborg-slot-kalender-id.shape.json",
+      "pages": [
+        "/christiansborg-slot/kalender/:id/"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}
