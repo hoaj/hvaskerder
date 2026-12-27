@@ -91,6 +91,7 @@ import polomaps from "../../src/collect/sources/polomaps";
 import bookspot from "../../src/collect/sources/bookspot";
 import kjaersommerfeldt from "../../src/collect/sources/kjaersommerfeldt";
 import folkeuni from "../../src/collect/sources/folkeuni";
+import aeldresagen from "../../src/collect/sources/aeldresagen";
 
 const ALL = {
   // venues and organisers
@@ -159,6 +160,7 @@ const ALL = {
   nordatlantens,
   vartov,
   folkeuni,
+  aeldresagen,
   empirebio,
   tophaandbold,
   basketligaen,

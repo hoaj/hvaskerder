@@ -11,6 +11,7 @@
   ],
   "skills": [
     "./skills/absalon",
+    "./skills/aeldresagen",
     "./skills/alberts",
     "./skills/amagerrecords",
     "./skills/aof",
@@ -38,6 +39,7 @@
     "./skills/dyremark",
     "./skills/empirebio",
     "./skills/facebook",
+    "./skills/faellesskabetshus",
     "./skills/femoeren",
     "./skills/ffi",
     "./skills/flexybox",
@@ -75,6 +77,7 @@
     "./skills/nationalmuseet",
     "./skills/nordatlantens",
     "./skills/nordhus",
+    "./skills/osalling",
     "./skills/paradisbio",
     "./skills/parken",
     "./skills/parkrun",

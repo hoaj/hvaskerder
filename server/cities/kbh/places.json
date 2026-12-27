@@ -184,5 +184,17 @@
   { "key": "a:dronningens tværgade 2", "name": "Moltkes Palæ", "lat": 55.68321, "lng": 12.58905 },
   { "key": "a:krudtløbsvej 35", "name": "Havgus", "lat": 55.687271, "lng": 12.608422 },
   { "key": "a:ahornsgade 24", "name": "Tanken i Guldbergsgade", "lat": 55.691539, "lng": 12.558659 },
-  { "key": "n:sophienholm", "none": "Nybrovej 401, Kongens Lyngby: outside the two municipalities" }
+  { "key": "n:sophienholm", "none": "Nybrovej 401, Kongens Lyngby: outside the two municipalities" },
+  { "key": "a:holmbladsgade 73", "name": "Holmbladsgade 73", "lat": 55.666267, "lng": 12.61172 },
+  { "key": "a:brydes allé 30", "name": "Hørgårdens Aktivitetscenter", "lat": 55.65928, "lng": 12.597927 },
+  { "key": "a:frederikssundsvej 122d", "name": "Frederikssundsvej 122D", "lat": 55.706106, "lng": 12.510447 },
+  { "key": "a:christen bergs allé 5", "name": "Timotheuskirken", "lat": 55.666182, "lng": 12.504088 },
+  { "key": "a:howitzvej 1", "name": "Ældre Sagen, Frederiksberg", "lat": 55.679135, "lng": 12.532777 },
+  { "key": "a:howitzvej 1m", "name": "Ældre Sagen, Frederiksberg", "lat": 55.679135, "lng": 12.532777 },
+  { "key": "a:snorresgade 17", "name": "Ældre Sagens hovedkontor", "lat": 55.6637, "lng": 12.576869 },
+  { "key": "a:bellmannsgade 3c", "name": "Kildevæld Kulturcenter", "lat": 55.715583, "lng": 12.568404 },
+  { "key": "n:kildevæld kulturcenter", "name": "Kildevæld Kulturcenter", "lat": 55.715583, "lng": 12.568404 },
+  { "key": "a:bulowsvej 17", "name": "Landbohøjskolen", "lat": 55.679602, "lng": 12.5421 },
+  { "key": "n:uden for metrostation islands brygge", "name": "Islands Brygge Station", "lat": 55.663411, "lng": 12.585211 },
+  { "key": "n:trianglen ved nedgang til metroen", "name": "Trianglen Station", "lat": 55.699251, "lng": 12.575555 }
 ]

@@ -29,6 +29,9 @@ import smagfoerst from "../../src/collect/sources/smagfoerst";
 import tanken from "../../src/collect/sources/tanken";
 import tophaandbold from "../../src/collect/sources/tophaandbold";
 import yogo from "../../src/collect/sources/yogo";
+import faellesskabetshus from "../../src/collect/sources/faellesskabetshus";
+import osalling from "../../src/collect/sources/osalling";
+import aeldresagen from "../../src/collect/sources/aeldresagen";
 
 const ALL = {
   // venues and organisers
@@ -48,6 +51,9 @@ const ALL = {
   kjaersommerfeldt,
   smagfoerst,
   folkeuni,
+  faellesskabetshus,
+  osalling,
+  aeldresagen,
   facebook,
   // calendars
   danseparaplyen,

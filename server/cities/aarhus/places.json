@@ -13,5 +13,12 @@
   { "key": "n:strandskolen", "name": "Strandskolen, Risskov", "lat": 56.199389, "lng": 10.244334 },
   { "key": "a:klostergade 37", "name": "KlostergadeCentret", "lat": 56.158794, "lng": 10.206451 },
   { "key": "n:klostergadecentret", "name": "KlostergadeCentret", "lat": 56.158794, "lng": 10.206451 },
-  { "key": "a:graven 26", "name": "Tanken i Graven", "lat": 56.15885, "lng": 10.209938 }
+  { "key": "a:graven 26", "name": "Tanken i Graven", "lat": 56.15885, "lng": 10.209938 },
+  { "key": "a:ringen 6", "name": "Fællesskabets Hus", "lat": 56.234013, "lng": 10.205314 },
+  { "key": "a:fredensgade 39c", "name": "Øsal Ling", "lat": 56.152689, "lng": 10.209072 },
+  { "key": "a:vester allé 8", "name": "Vester Allé 8", "lat": 56.154058, "lng": 10.202063 },
+  { "key": "a:viby ringvej 2b", "name": "Ældre Sagen, Viby", "lat": 56.129456, "lng": 10.162747 },
+  { "key": "a:tulipanvej 28a", "name": "Arions Hus", "lat": 56.199275, "lng": 10.238123 },
+  { "key": "a:tulianvej 28a", "name": "Arions Hus", "lat": 56.199275, "lng": 10.238123 },
+  { "key": "n:p pladsen ved stationsgade", "name": "Riis Skov, P-pladsen ved Stationsgade", "lat": 56.182417, "lng": 10.235002 }
 ]
