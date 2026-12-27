@@ -88,6 +88,7 @@ import loppemarkeder from "../../src/collect/sources/loppemarkeder";
 import aof from "../../src/collect/sources/aof";
 import gloria from "../../src/collect/sources/gloria";
 import grandteatret from "../../src/collect/sources/grandteatret";
+import paradisbio from "../../src/collect/sources/paradisbio";
 import mato from "../../src/collect/sources/mato";
 import polomaps from "../../src/collect/sources/polomaps";
 import bookspot from "../../src/collect/sources/bookspot";
@@ -179,6 +180,7 @@ const ALL = {
   kbhallen,
   gloria,
   grandteatret,
+  paradisbio,
   // the ticket sellers, and Facebook
   facebook,
   billetto,
