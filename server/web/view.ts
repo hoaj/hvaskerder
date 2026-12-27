@@ -11,6 +11,9 @@ export const BOX = city.box;
 export const boxOf = (pins: Pin[]): Box | null => (!pins.length ? null : pins.reduce<Box>((a, { place }) => [Math.min(a[0], place.point!.lng), Math.min(a[1], place.point!.lat), Math.max(a[2], place.point!.lng), Math.max(a[3], place.point!.lat)], [180, 90, -180, -90]));
 /** The closest the map opens at when it is framed on its pins: one pin alone keeps its surroundings. */
 export const NEAREST = 14;
+/** The padding a framing on `box` has: `buttons`, which keeps the pins clear of them; one pin alone (or pins on one spot) is in the middle of the map that is seen, all but the `under` px at its foot. */
+export const framing = (box: Box, buttons: Padding, under: number): Padding => (oneSpot(box) ? { top: 0, right: 0, bottom: under, left: 0 } : buttons);
+export const oneSpot = ([w, s, e, n]: Box): boolean => w === e && s === n;
 /** Where a point is in the world's square, 0 to 1 each way (Web Mercator). */
 export const mercator = (lng: number, lat: number) => ({ x: (lng + 180) / 360, y: (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2 });
 export const square = ([w, s, e, n]: Box) => ({ a: mercator(w, n), b: mercator(e, s) });
@@ -24,8 +27,8 @@ export const isDark = () => document.documentElement.dataset.theme === "dark";
 
 export interface Padding { top: number; right: number; bottom: number; left: number }
 export interface Pin { place: Place; n: number; on: boolean; color: string; now: boolean }
-/** `onLocated`: the visitor's place was looked for; `denied`: they said no, and the map will not get it. `peek`: what a pin under the mouse shows of its place, before it is pressed; null, nothing. */
-export interface Options { padding: () => Padding; onPin: (id: string) => void; onEmpty: () => void; onLocated: (denied: boolean) => void; peek: (id: string) => HTMLElement | null }
+/** `onLocated`: the visitor's place was looked for; `denied`: they said no, and the map will not get it; `away`: they are outside the city's map, which then neither moves nor shows them. `peek`: what a pin under the mouse shows of its place, before it is pressed; null, nothing. */
+export interface Options { padding: (on?: Box) => Padding; onPin: (id: string) => void; onEmpty: () => void; onLocated: (denied: boolean, away: boolean) => void; peek: (id: string) => HTMLElement | null }
 
 /** What the map is made with, beside its style. */
 export const common = () => ({

@@ -5,7 +5,7 @@ import { da, en, lang, pickLang, setLang, t } from "./i18n";
 import type { CityMap } from "./map";
 import { createPicture } from "./picture";
 import { ageName, cardBack, AREAS, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inArea, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, stateOf, tags, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, weekdays, weeks, whatLabel, where, whereLabel, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
-import { boxOf, isDark, type Box, type Pin } from "./view";
+import { boxOf, framing, isDark, oneSpot, type Box, type Pin } from "./view";
 import { registerTools } from "./webmcp";
 
 const REFRESH_MS = 10 * 60_000;
@@ -84,7 +84,7 @@ let times: Slot[] = [];
 /** On a phone, what the sheet under the map shows: the overview of the kinds, the list, or the search. Wider, the overview and the list are side by side, and the search is over them. */
 type View = "map" | "list" | "search";
 let view: View = "map";
-/** Where the search goes back to. */
+/** Where «Tilbage til listen» goes, when the search finds nothing. */
 let beforeSearch: View = "map";
 /** The last day of a period chosen in the calendar; null: one day. */
 let until: string | null = null;
@@ -625,9 +625,16 @@ const locate = $<HTMLButtonElement>("locate");
 locate.prepend(icon(TOOL_ICON, '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'));
 locate.title = t.findMe;
 locate.onclick = () => map?.locate() && locate.classList.add("busy");
-function located(denied: boolean): void {
+// outside the city a short note over the button says so, and goes by itself
+const away = $("away");
+let awayTimer = 0;
+function located(denied: boolean, outside: boolean): void {
   locate.classList.remove("busy");
   if (denied) (locate.disabled = true), (locate.title = t.notFound), locate.setAttribute("aria-label", t.notFound);
+  clearTimeout(awayTimer);
+  if (!outside) return away.replaceChildren();
+  away.replaceChildren(icon(22, '<path d="M5.2 6.6A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21s2.3-2 4.3-4.7"/><path d="M8.3 3.5A7 7 0 0 1 19 9.5c0 1.4-.4 2.8-1 4.1"/><path d="M3 3l18 18"/>'), h("span", {}, h("b", {}, t.notHere(words)), " ", t.onlyHere));
+  awayTimer = window.setTimeout(() => away.replaceChildren(), 4000);
 }
 
 // --- the overview under the map: how many, the flags and the kinds, each with how many it has; the list, and the search
@@ -722,9 +729,13 @@ function setView(v: View): void {
 $("to-list").onclick = () => setView(view === "map" ? "list" : "map");
 $("open-search").onclick = () => setView("search");
 $("open-filters").onclick = () => openPop("filters");
-$("search-cancel").onclick = () => setView(beforeSearch);
+/** Out of the search to the map, so on a phone the sheet is down again also when the search was opened from the list. */
+const leaveSearch = () => setView("map");
+$("search-cancel").onclick = leaveSearch;
+// as the finger is lifted, not at the click after it: with the keyboard up a phone may spend the first tap on closing that. A touch that has scrolled cannot be cancelled
+$("search-cancel").addEventListener("touchend", (e) => e.cancelable && (e.preventDefault(), leaveSearch()));
 // Escape in the search goes back, unless it closes a card
-search.addEventListener("keydown", (e) => e.key === "Escape" && !eventId && !placeId && setView(beforeSearch));
+search.addEventListener("keydown", (e) => e.key === "Escape" && !eventId && !placeId && leaveSearch());
 search.addEventListener("input", () => {
   query = search.value;
   clear();
@@ -1204,9 +1215,9 @@ function under(): void {
   const was = stage.offsetHeight;
   stage.style.bottom = `${height("down") - 24}px`;
   stage.style.setProperty("--lower", `${stage.offsetHeight - was}px`);
-  map?.resize(stage.offsetHeight - was);
+  map?.resize(stage.offsetHeight - was, true);
 }
-/** The map is above the sheet, but no smaller than when an event is shown; what is on it stays where it was. Under the high sheet it keeps its size: made smaller, it leaves a gap over the sheet on its way up. */
+/** The map is above the sheet, but no smaller than when an event is shown; what is on it stays where it was. Under the high sheet it keeps its size: made smaller, it leaves a gap over the sheet on its way up. One pin framed alone is put in the middle of the map's new height. */
 function setSheet(s: Sheet): void {
   sheet = s;
   side.dataset.sheet = s;
@@ -1271,7 +1282,9 @@ grip.onclick = () => {
 };
 
 /** Clear of the map's buttons, at its top and at its foot on the right, and of the credit, with room for a pin and its ring. */
-const padding = () => (PHONE.matches ? { top: 92, right: 76, left: 28, bottom: 64 } : { top: 100, right: 80, left: 48, bottom: 56 });
+const buttonsPadding = () => (PHONE.matches ? { top: 92, right: 76, left: 28, bottom: 64 } : { top: 100, right: 80, left: 48, bottom: 56 });
+/** The map's padding; `on`: the box it is framed on. A phone's sheet lies 24 px over the map's foot, its round corners (style.css, #stage). */
+const padding = (on?: Box) => (on ? framing(on, buttonsPadding(), PHONE.matches ? 24 : 0) : buttonsPadding());
 const foldCredit = () => ($<HTMLDetailsElement>("credit").open = !PHONE.matches);
 const layout = () => {
   foldCredit();
@@ -1336,7 +1349,8 @@ async function goLive(): Promise<void> {
         map.areas(areas);
         // the areas it opened with leave it at the pins; those chosen since move it
         if (openedOn?.areas === areas) map.frame(openedOn.box);
-      }
+        // one pin alone: framed again, so that it stays in the middle as the sheet changes the map's height
+      } else if (oneSpot(picture.framedOn())) map.frame(picture.framedOn());
       const p = venue?.place ?? placeOf(eventOf(eventId)) ?? (placeId ? placesNow().get(placeId) : undefined);
       if (p?.point) map.show(p, !opener?.place, PHONE.matches || venue ? 0 : 250);
       select();

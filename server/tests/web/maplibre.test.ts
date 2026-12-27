@@ -75,3 +75,54 @@ test("on the dark map the S-tog and Metro lines stand apart from the roads they 
     }
   }
 });
+
+test("outside the city's map the location button says so: the map tells the page the visitor is away, not that they said no", async () => {
+  globalThis.matchMedia ??= (() => ({ matches: false })) as any;
+  (globalThis as any).location ??= { origin: "http://localhost" };
+  (globalThis as any).document.documentElement ??= { dataset: {} };
+  const { wire } = await import("../../web/map");
+  const on: Record<string, (e: { code?: number }) => void> = {};
+  class GeolocateControl { on(type: string, f: (e: { code?: number }) => void) { on[type] = f; } }
+  // a map that takes any call and does nothing, at zoom 12
+  const noop: any = new Proxy(() => noop, { get: (_, k) => (k === "getZoom" ? () => 12 : noop), apply: () => noop });
+  const calls: [boolean, boolean][] = [];
+  wire({ GeolocateControl } as any, noop, { dataset: {}, style: { setProperty() {} } } as any, { onLocated: (...a: [boolean, boolean]) => calls.push(a) } as any, () => ({}) as any);
+  on.outofmaxbounds!({}), on.geolocate!({}), on.error!({ code: 1 }), on.error!({ code: 3 });
+  expect(calls).toEqual([[false, true], [false, false], [true, false], [false, false]]);
+});
+
+test("the note outside the city names the city in both languages", async () => {
+  const { da, en } = await import("../../web/i18n");
+  const c = { short: "svendborg", name: "Svendborg", at: "i Svendborg", around: "" };
+  expect([da.notHere(c), da.onlyHere]).toEqual(["Du er ikke i Svendborg", "Din placering vises kun i den by, du er i."]);
+  expect(en.notHere({ ...c, at: "in Svendborg" })).toBe("You are not in Svendborg");
+});
+
+test("one pin framed alone is kept in the middle as the sheet changes the map's height, until the visitor moves the map", async () => {
+  (globalThis as any).window ??= globalThis;
+  globalThis.matchMedia ??= (() => ({ matches: false })) as any;
+  (globalThis as any).location ??= { origin: "http://localhost" };
+  const { wire } = await import("../../web/map");
+  const calls: string[] = [];
+  const on: Record<string, ((e: object) => void)[]> = {};
+  const noop: any = new Proxy(() => noop, { get: (_, k) => (k === "getZoom" ? () => 12 : noop), apply: () => noop });
+  const fake: any = new Proxy({
+    on: (type: string, f: (e: object) => void) => (on[type] ??= []).push(f),
+    isEasing: () => false,
+    fitBounds: () => calls.push("fit"),
+    panBy: () => calls.push("pan"),
+  } as Record<string, unknown>, { get: (t, k: string) => t[k] ?? noop[k] });
+  class GeolocateControl { on() {} }
+  const map = wire({ GeolocateControl } as any, fake, { dataset: {}, style: { setProperty() {} } } as any, { padding: () => ({ top: 0, right: 0, bottom: 0, left: 0 }) } as any, () => ({}) as any);
+  const after = (f: () => void) => (f(), calls.splice(0));
+  map.frame([12.5, 55.6, 12.6, 55.7], true);
+  calls.splice(0);
+  expect(after(() => map.resize(-39))).toEqual(["pan"]);
+  map.frame([12.57, 55.68, 12.57, 55.68], true);
+  calls.splice(0);
+  expect(after(() => map.resize(-39))).toEqual(["fit"]);
+  // while the sheet is dragged the map reaches under it: the middle of it would be behind the sheet
+  expect(after(() => map.resize(500, true))).toEqual(["pan"]);
+  for (const f of on.movestart!) f({ originalEvent: {} });
+  expect(after(() => map.resize(39))).toEqual(["pan"]);
+});

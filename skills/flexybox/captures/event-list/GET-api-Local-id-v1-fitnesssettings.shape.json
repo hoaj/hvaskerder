@@ -1,0 +1,164 @@
+{
+  "operation": "GET /api/Local/:id/v1/fitnesssettings",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "flexybox-proxy.azurewebsites.net",
+  "method": "GET",
+  "path": "/api/Local/:id/v1/fitnesssettings",
+  "request": {
+    "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "locale": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "sentry-trace": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "departmentId": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-origin": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "server": null,
+        "strict-transport-security": null,
+        "transfer-encoding": null,
+        "vary": null,
+        "x-flexybox-traceid": null,
+        "x-powered-by": null
+      },
+      "setCookies": [
+        "ARRAffinity",
+        "ARRAffinitySameSite"
+      ],
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "Settings": {
+              "type": "object",
+              "fields": {
+                "HideParticipantCount": {
+                  "type": "boolean"
+                },
+                "HideParticipantCountPublic": {
+                  "type": "boolean"
+                },
+                "HideParticipantCountWaitingList": {
+                  "type": "boolean"
+                },
+                "ShowContractPasswordsOnline": {
+                  "type": "boolean"
+                },
+                "Culture": {
+                  "type": "string"
+                },
+                "CurrencyCode": {
+                  "type": "string"
+                },
+                "AttendeeNameVisibility": {
+                  "type": "boolean"
+                },
+                "ServiceId": {
+                  "type": "null"
+                },
+                "AppStyleId": {
+                  "type": "string"
+                },
+                "OnlineContractShopPayCreation": {
+                  "type": "boolean"
+                },
+                "ShowLanes": {
+                  "type": "boolean"
+                },
+                "ShowClasses": {
+                  "type": "boolean"
+                },
+                "ShowPersonalDevelopment": {
+                  "type": "boolean"
+                },
+                "ShowShop": {
+                  "type": "boolean"
+                },
+                "ShowMyBookings": {
+                  "type": "boolean"
+                },
+                "MaximumBookingDaysAhead": {
+                  "type": "number"
+                },
+                "MaximumViewDaysAhead": {
+                  "type": "null"
+                },
+                "OnlinePaymentVersion": {
+                  "type": "number"
+                },
+                "AgreementId": {
+                  "type": "string"
+                },
+                "SessionId": {
+                  "type": "string"
+                },
+                "SolutionId": {
+                  "type": "number"
+                },
+                "Headers": {
+                  "type": "null"
+                },
+                "Stylesheet": {
+                  "type": "string"
+                },
+                "DefaultCultureName": {
+                  "type": "string"
+                },
+                "ShowOnlyTeamsForCurrentDepartment": {
+                  "type": "boolean"
+                },
+                "DisableOnlineBooking": {
+                  "type": "boolean"
+                },
+                "ClassShopUrl": {
+                  "type": "null"
+                },
+                "UseIdentityV3": {
+                  "type": "boolean"
+                },
+                "ThemeId": {
+                  "type": "string"
+                },
+                "GtmContainerId": {
+                  "type": "string"
+                },
+                "UsesStandardGoogleCookies": {
+                  "type": "boolean"
+                },
+                "ConsentHandoffDomains": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 2,
+  "aborted": 0
+}
