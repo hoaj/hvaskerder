@@ -4,7 +4,7 @@ import { city } from "./city";
 import { da, en, lang, pickLang, setLang, t } from "./i18n";
 import type { CityMap } from "./map";
 import { createPicture } from "./picture";
-import { ageName, cardBack, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pillLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, stateOf, tags, timed, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, weekdays, weeks, whatLabel, where, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
+import { ageName, cardBack, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pillLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, stateOf, tags, timed, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, weekdays, weekendOf, weeks, whatLabel, where, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
 import { boxOf, framing, isDark, oneSpot, type Box, type Pin } from "./view";
 import { registerTools } from "./webmcp";
 
@@ -262,6 +262,20 @@ function pickSlot(s: Slot): void {
   clear();
   render();
 }
+/** Under each date in the calendar: how many the day has in the time chosen, with the filters, as if it alone were chosen. Null while the 14 days load. */
+function perDay(): Map<string, number> | null {
+  if (week?.state !== "done" || week.day !== today()) return null;
+  const w = week;
+  // «Resten af dagen» is today's alone: another day is whole
+  const spansOn = new Map(days(today()).map((d) => [d, slotSpans(d === today() ? times : times.filter((s) => s !== "now"), startNow(), d === today())] as const));
+  const live = !times.length || times.includes("now");
+  const n = new Map<string, number>();
+  for (const e of filtered(w.events, w.places, filters)) {
+    const d = w.dayOf.get(e.id)!;
+    if (spansOn.get(d)?.some(([a, b]) => inWindow(e, timeAt(d, a), timeAt(d, b), d === today() && live && a === startNow()))) n.set(d, (n.get(d) ?? 0) + 1);
+  }
+  return n;
+}
 
 // --- what is collected
 
@@ -379,6 +393,13 @@ async function loadWeek(retry = false): Promise<void> {
 const PIN = '<path d="M12 21c4.5-5 7-8.4 7-11.4A7 7 0 0 0 5 9.6c0 3 2.5 6.4 7 11.4z"/><circle cx="12" cy="9.6" r="2.5"/>';
 const CALENDAR = '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>';
 const DOWN = '<path stroke-width="2.6" d="M6 9.5l6 6 6-6"/>';
+/** The parts of the day in the days' box: the sun rising, high, setting, and the moon. */
+const PART_ICONS: Partial<Record<Slot, string>> = {
+  morning: '<path d="M4 18h16M7 14a5 5 0 0 1 10 0M12 4v3M5.6 7.6L7 9M18.4 7.6L17 9"/>',
+  day: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  evening: '<path d="M4 18h16M7 14a5 5 0 0 1 10 0M12 4v6M9.5 7.5L12 10l2.5-2.5"/>',
+  night: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+};
 const whenButton = $("when-btn");
 whenButton.querySelector(".mark")!.prepend(icon(20, CALENDAR));
 whenButton.append(icon(13, DOWN));
@@ -413,6 +434,8 @@ function openPop(p: Pop | null): void {
   popBox.style.removeProperty("min-height");
   if (p && p !== "others") close();
   if (!p) popClosedAt = performance.now();
+  // the count under each date in the calendar
+  if (p === "when") void loadWeek();
   render();
   // back from the ages: to the button that asked for them
   if (p) popBox.querySelector<HTMLElement>(was === "kids" && p === "filters" ? '[data-key="flag-kids"]' : "h2")?.focus({ preventScroll: true });
@@ -441,18 +464,36 @@ function renderPop(): void {
   if (pop === "when") {
     const all = days(today());
     const [from, to] = [day(), until ?? day()];
+    const counts = perDay();
+    const [saturday, sunday] = weekendOf(today());
+    // «I dag» (or «I nat»), «I morgen» (or after midnight the day's name, short, so that it fits the narrowest phone), «Weekend» and «14 dage», which pressed again is the day chosen alone
+    const next = dayChoice(all[1]!, 1, now).main;
+    const quick: [string, boolean, () => void][] = [
+      [dayChoice(all[0]!, 0, now).main, single() && isToday(), () => pickDays(null, null)],
+      [next === t.tomorrow ? next : next.slice(0, 3), single() && day() === all[1], () => pickDays(all[1]!, null)],
+      [t.weekend, !everyDay && day() === saturday && until === sunday, () => pickDays(saturday, sunday)],
+      [t.fortnight, everyDay, () => (everyDay ? ((everyDay = false), void choose(chosen)) : setEveryDay())],
+    ];
     const cells = weeks(today()).map((d) => {
       if (d === null) return h("span", {});
       const on = everyDay || (d >= from && d <= to);
       const end = !everyDay && (d === from || d === to);
-      return h("button", { type: "button", class: `d${end ? " end" : on ? " in" : ""}${d === today() ? " today" : ""}`, "data-key": d, "aria-pressed": String(on), "aria-label": dayTitle(d, all.indexOf(d), now), click: () => pressCal(d) }, String(Number(d.slice(8))));
+      const title = dayTitle(d, all.indexOf(d), now);
+      return h("button", { type: "button", class: `d${end ? " end" : on ? " in" : ""}${d === today() ? " today" : ""}`, "data-key": d, "aria-pressed": String(on), "aria-label": counts ? `${title}, ${t.count(counts.get(d) ?? 0)}` : title, click: () => pressCal(d) },
+        h("b", {}, String(Number(d.slice(8)))), h("small", {}, counts ? String(counts.get(d) ?? 0) : ""));
     });
+    const slotButton = (s: Slot) => h("button", { type: "button", class: `slot${PART_ICONS[s] ? " part" : ""}`, "data-key": `slot-${s}`, "aria-pressed": String(slotOn(s)), click: () => pickSlot(s) },
+      PART_ICONS[s] && icon(20, PART_ICONS[s]), h("b", {}, t.slots[s][0]!), h("span", {}, s === "now" ? t.fromTime(hm(startNow())) : t.slots[s][1]!));
     body = [
       head(t.when),
-      h("div", { class: "hint-row" }, h("p", { class: "hint" }, t.periodHint), h("button", { type: "button", class: "flag", "data-key": "every", "aria-pressed": String(everyDay), click: () => (everyDay ? ((everyDay = false), void choose(chosen)) : setEveryDay()) }, t.everyDay)),
-      h("div", { class: "cal", role: "group", "aria-label": t.day }, ...weekdays().map((w) => h("span", { class: "wd", "aria-hidden": "true" }, w)), ...cells),
-      h("div", { class: "slots", role: "group", "aria-label": t.timeRange }, ...tiles().map((s) => h("button", { type: "button", class: "slot", "data-key": `slot-${s}`, "aria-pressed": String(slotOn(s)), click: () => pickSlot(s) },
-        h("b", {}, t.slots[s][0]!), h("span", {}, s === "now" ? t.fromTime(hm(startNow())) : t.slots[s][1]!)))),
+      h("div", { class: "quick", role: "group", "aria-label": t.quick }, ...quick.map(([name, on, pick], i) => h("button", { type: "button", class: "flag", "data-key": `quick-${i}`, "aria-pressed": String(on), click: pick }, name))),
+      h("div", { class: "days" },
+        h("div", { class: "cal", role: "group", "aria-label": t.day }, ...weekdays().map((w) => h("span", { class: "wd", "aria-hidden": "true" }, w)), ...cells),
+        h("p", { class: `hint${pending ? " next" : ""}` }, pending ? t.pendingHint(dayLabel(pending, all.indexOf(pending), now)) : counts ? t.countHint : t.periodHint)),
+      h("div", { class: "times", role: "group", "aria-labelledby": "times-title" }, h("h3", { id: "times-title" }, t.timeRange),
+        h("div", { class: "wholes" }, ...tiles().filter((s) => !PARTS.includes(s)).map(slotButton)),
+        h("div", { class: "parts" }, ...PARTS.map(slotButton))),
+      !waiting && !n && h("p", { class: "none", role: "status" }, t.noneThen),
       show,
     ];
   } else if (pop === "kids") {
@@ -543,8 +584,16 @@ function pressCal(d: string): void {
   const r = pressDay(pending, d);
   everyDay = false;
   until = r.to === r.from ? null : r.to;
-  void choose(r.from === today() ? null : r.from);
+  // before the box is drawn again: its hint says whether one more day makes a period
   pending = r.pending;
+  void choose(r.from === today() ? null : r.from);
+}
+/** A quick pick: one day, or the weekend's two. */
+function pickDays(from: string | null, to: string | null): void {
+  everyDay = false;
+  pending = null;
+  until = to;
+  void choose(from === today() ? null : from);
 }
 function setEveryDay(): void {
   everyDay = true;
