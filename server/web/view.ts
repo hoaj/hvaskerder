@@ -8,8 +8,8 @@ export type Box = [number, number, number, number];
 export const BOX = city.box;
 /** The box around the pins; null with none. */
 export const boxOf = (pins: Pin[]): Box | null => (!pins.length ? null : pins.reduce<Box>((a, { place }) => [Math.min(a[0], place.point!.lng), Math.min(a[1], place.point!.lat), Math.max(a[2], place.point!.lng), Math.max(a[3], place.point!.lat)], [180, 90, -180, -90]));
-/** The closest the map opens at when it is framed on its pins: one pin alone keeps its surroundings. */
-export const NEAREST = 14;
+/** The closest the map is framed on its pins at, as it opens and after a filter: one pin alone, or a few close together, keep their part of the city around them (14 was a few streets). */
+export const NEAREST = 13;
 /** The padding a framing on `box` has: `buttons`, which keeps the pins clear of them; one pin alone (or pins on one spot) is in the middle of the map that is seen, all but the `under` px at its foot. */
 export const framing = (box: Box, buttons: Padding, under: number): Padding => (oneSpot(box) ? { top: 0, right: 0, bottom: under, left: 0 } : buttons);
 export const oneSpot = ([w, s, e, n]: Box): boolean => w === e && s === n;

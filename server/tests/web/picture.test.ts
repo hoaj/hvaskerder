@@ -42,7 +42,7 @@ test("framed on pins, they are all inside the padding, closer than the whole cit
   }
   expect(v.size).toBeGreaterThan(opening(412, 545, PHONE, wide).size);
 });
-test("one pin alone is in the middle of the map that is seen, not of what the buttons leave, no closer than zoom 14", () => {
+test("one pin alone is in the middle of the map that is seen, not of what the buttons leave, no closer than zoom 13", () => {
   const box = boxOf([pin(12.57, 55.68)])!;
   const v = opening(412, 545, framing(box, PHONE, 24), wide, box);
   expect(v.size).toBe(512 * 2 ** NEAREST);
