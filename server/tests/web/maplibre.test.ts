@@ -121,6 +121,8 @@ test("one pin framed alone is kept in the middle as the sheet changes the map's 
   map.frame([12.57, 55.68, 12.57, 55.68], true);
   calls.splice(0);
   expect(after(() => map.resize(-39))).toEqual(["fit"]);
+  // while the sheet is dragged the map reaches under it: the middle of it would be behind the sheet
+  expect(after(() => map.resize(500, true))).toEqual(["pan"]);
   for (const f of on.movestart!) f({ originalEvent: {} });
   expect(after(() => map.resize(39))).toEqual(["pan"]);
 });

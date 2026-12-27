@@ -1215,9 +1215,9 @@ function under(): void {
   const was = stage.offsetHeight;
   stage.style.bottom = `${height("down") - 24}px`;
   stage.style.setProperty("--lower", `${stage.offsetHeight - was}px`);
-  map?.resize(stage.offsetHeight - was);
+  map?.resize(stage.offsetHeight - was, true);
 }
-/** The map is above the sheet, but no smaller than when an event is shown; what is on it stays where it was. Under the high sheet it keeps its size: made smaller, it leaves a gap over the sheet on its way up. */
+/** The map is above the sheet, but no smaller than when an event is shown; what is on it stays where it was. Under the high sheet it keeps its size: made smaller, it leaves a gap over the sheet on its way up. One pin framed alone is put in the middle of the map's new height. */
 function setSheet(s: Sheet): void {
   sheet = s;
   side.dataset.sheet = s;

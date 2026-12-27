@@ -166,11 +166,11 @@ export function wire(lib: typeof maplibregl, map: maplibregl.Map, container: HTM
       fit();
       map.easeTo({ center: place.point!, zoom: Math.max(map.getZoom(), closer ? 14 : 0), offset, duration: ms(350) });
     },
-    /** To its box; `grown`: the box grew down by so much, and what was on the map stays where it was. */
-    resize(grown = 0): void {
+    /** To its box; `grown`: the box grew down by so much, and what was on the map stays where it was, but one spot framed alone is put in the middle again, unless the sheet is `dragged` and the map reaches under it. */
+    resize(grown = 0, dragged = false): void {
       map.resize();
       // not while it eases somewhere: a pan would stop it half way
-      if (grown && !map.isEasing()) alone ? fitOn(alone, 0) : map.panBy([0, grown / 2], { duration: 0 });
+      if (grown && !map.isEasing()) alone && !dragged ? fitOn(alone, 0) : map.panBy([0, grown / 2], { duration: 0 });
       // drawn at once: a map made another size is blank, grey, until it is drawn, which it would do a frame later.
       map.redraw();
     },
