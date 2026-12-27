@@ -60,8 +60,9 @@ Download the 14 days as the add-site skill's step 2 does (start, title, place, s
 Group the missing events by host. When the card gives only an address, open one of its events and read «Event by» and the ticket link. For each host with events the map should have:
 
 1. **Its own calendar** (its website, or a booking page it links to) that lists the events with dates: a new source, through the add-site skill. Read the site's terms and robots.txt first; terms that forbid automated reading or showing the events elsewhere end it there.
-2. **Only Facebook:** add the page to `server/cities/<city>/facebook-pages.json`, after `facebook event list --page <page>` has read it signed out. Compare a few of its dates with the host's own website, where it has one. When a card gives a name and no address, or the host's name stands for the place, add the house to the city's `places.json`. Bars often hide their page from visitors who are not signed in (an age limit); those cannot be followed.
-3. **Neither:** note it below, to look at again next time.
+2. **Only Facebook, and often something on** (every week or month): add the page to `server/cities/<city>/facebook-pages.json`, after `facebook event list --page <page>` has read it signed out. Compare a few of its dates with the host's own website, where it has one. When a card gives a name and no address, or the host's name stands for the place, add the house to the city's `places.json`. Bars often hide their page from visitors who are not signed in (an age limit); those cannot be followed.
+3. **One event or two:** add each event, open to everyone and with a time and a place, to `server/cities/<city>/facebook-events.json`, after `facebook event show --url <id>` has read it signed out: one that does not read (an age limit) would only have Facebook wall the server. The map then shows it on its day and reads its page once, which costs nothing of the proxy. What the host changes or cancels later is not seen, so add no event further ahead than the 14 days, and take the past ones out of the file. `title`, `date` and `time` as the page has them; `venue` and `address` as the map finds the place.
+4. **Neither:** note it below, to look at again next time.
 
 ## Runs
 
@@ -123,12 +124,11 @@ Not added, to look at again:
 - Online, or in other cities: BlaBla Language Exchange.
 - Hidden signed out: Radar.
 
-**27 December 2026, Copenhagen.** Read with Discover, 27 December to 9 January: 378 events a day at a time (6 on 1 January, 39 on New Year's Eve), of which the map had about half. The rest are mostly sightseeing tickets, courses that run for weeks, church services, and hosts noted above. Added, two Facebook pages, each readable signed out: Dark Gallery (DarkGalleryCPH; its projection festival is on nearly every day until 31 January, and its website sends you to Facebook for events) and the bar Bobuska (bobuskabob; three jazz evenings to the end of January).
+**27 December 2026, Copenhagen.** Read with Discover, 27 December to 9 January: 378 events a day at a time (6 on 1 January, 39 on New Year's Eve), of which the map had about half. The rest are mostly sightseeing tickets, courses that run for weeks, church services, and hosts noted above. Added, six Facebook pages, each readable signed out: Dark Gallery (DarkGalleryCPH; its projection festival is on nearly every day until 31 January, and its website sends you to Facebook for events), the bar Bobuska (bobuskabob; three jazz evenings to the end of January), Swap Language (swaplanguage; its meetup at Generator on the first Monday of the month), All-Dayer KBH (AllDayerdancelisten; the first Sunday), Offsides Sociale Haver (Offsidessocialehaver; yoga on Tuesdays, one date at a time) and Jernbanecaféen (jernbanecafeenkbh; its Sundays from 3 January and a banko are not in its own calendar, and what is in both is merged). And 25 single events from as many hosts, in `facebook-events.json`: each was read signed out, and its text says that anyone can come. Left out: a get-together for a club's friends, trial classes, and a run from Volver Vinbar, whose address was not to be found.
 
 Not added, to look at again:
 
-- Readable, with one or two events ahead: Bas Under Buen (basunderbuen), Swap Language's meetup at Generator on the first Monday of the month (swaplanguage), All-Dayer KBH on the first Sunday (AllDayerdancelisten), Offsides Sociale Haver's yoga on Tuesdays (Offsidessocialehaver, one date at a time), Beta Boulders.
+- Readable, with one or two events ahead: Bas Under Buen (basunderbuen), Beta Boulders.
+- Park Bio's own calendar (parkbio.dk) becomes part of the `paradisbio` source.
 - H15 (h15.dk) has The Events Calendar's API, with no event in it; what is on there is on the organisers' pages.
-- One event: Son of a Pixel at Valby Kulturhus (27/12), Selene Muñoz at Østerbrohuset (29/12), Devilution's quiz at Luke's Bar (6/1), Ecstatic Dance at Dansekapellet (8/1), Salseros' rueda at Ryparken (9/1).
-- Jernbanecaféen (jernbanecafeenkbh): its Sundays from 3 January and the banko on 31 January are on Facebook, not in its own calendar, which the map reads; the rest is in both.
 - Hidden signed out: Proud Mary (Proudmarycopenhagen), Swing CPH, Copenhagen Downtown Hostel.
