@@ -72,13 +72,15 @@ export const categoriesOf = (text: string | null): string[] => (text ?? "").spli
 
 /**
  * What is not an event one turns up to at a time: an exhibition (open all day for weeks; the list gives it a span of
- * days) and what is for daycares and school classes.
+ * days) and what is for daycares and school classes. The span is in UTC: an evening that ends past midnight there, or a
+ * day from 00:00, is two days, and still one event.
  */
 export const isLeftOut = (item: Item): boolean =>
-  item.from !== item.to || categoriesOf(item.categories).some((c) => /^(?:udstilling|dagtilbud|skole)$/i.test(c));
+  !isRealDate(item.from) || !isRealDate(item.to) || days(item.from, item.to) > 1 || categoriesOf(item.categories).some((c) => /^(?:udstilling|dagtilbud|skole)$/i.test(c));
 
-/** A title the calendar marks "Aflyst: Lyt i mørket". */
-const CANCELLED = /^aflyst\s*[:!-]\s*/i;
+/** A title the calendar marks "Aflyst: Lyt i mørket" or "UDSOLGT - DR Romanklub". */
+const CANCELLED = /^aflyst\s*[:!–-]\s*/i;
+const SOLD_OUT = /^udsolgt\s*[:!–-]\s*/i;
 
 /**
  * The item's row, or null when its date's text cannot be read. The list shows every item the text of the event's first
@@ -90,7 +92,7 @@ export function rowOf(item: Item): Row | null {
   if (!when) return null;
   return {
     id: item.id,
-    title: item.title.replace(CANCELLED, "").trim(),
+    title: item.title.replace(CANCELLED, "").replace(SOLD_OUT, "").trim(),
     ...when,
     venue: VENUE,
     address: ADDRESS,
@@ -99,7 +101,7 @@ export function rowOf(item: Item): Row | null {
     priceDKK: null,
     free: null,
     priceText: null,
-    soldOut: false,
+    soldOut: SOLD_OUT.test(item.title),
     cancelled: CANCELLED.test(item.title),
     url: new URL(item.url, ORIGIN).href,
     ticketUrl: null,
@@ -112,18 +114,28 @@ export function rowOf(item: Item): Row | null {
 export function aboutOf(about: About[], text: string[] | null): Pick<Row, "priceDKK" | "free" | "priceText" | "soldOut" | "ticketUrl"> & { description: string | null } {
   const value = (label: RegExp) => about.find((a) => label.test(a.label ?? ""));
   const price = value(/^pris$/i)?.value ?? null;
-  const kr = price ? /(\d{1,5})(?:[.,]\d\d)?\s*(?:,-|kr)/i.exec(price)?.[1] : undefined;
-  const free = price ? /gratis|fri entré/i.test(price) || (kr !== undefined && Number(kr) === 0) : null;
+  // "20,-", "1.200 kr.", "50-100 kr.", "Gratis for børn, voksne 50,-": the lowest amount the text gives
+  const amounts = price && /,-|kr/i.test(price) ? [...price.matchAll(/\d{1,3}(?:\.\d{3})+|\d+/g)].map((m) => Number(m[0].replaceAll(".", ""))) : [];
+  const paid = amounts.filter((a) => a > 0);
+  const free = price ? paid.length === 0 && (/gratis|fri entré/i.test(price) || amounts.includes(0)) : null;
   const ticket = value(/billet|tilmeld/i);
   return {
     priceText: price,
     free,
-    priceDKK: free ? 0 : kr !== undefined ? Number(kr) : null,
+    priceDKK: free ? 0 : paid.length > 0 ? Math.min(...paid) : null,
     soldOut: about.some((a) => /udsolgt|fuldt booket/i.test(`${a.label} ${a.value}`)),
     ticketUrl: ticket?.link ? new URL(ticket.link, ORIGIN).href : null,
     description: text && text.length > 0 ? text.join("\n") : null,
   };
 }
 
-/** The site shows its default list from today when nothing matches a period: an item that ended before `from` says so. */
-export const ignoredPeriod = (items: Item[], from: string): boolean => items.some((i) => isRealDate(i.to) && days(i.to, from) > 1 && i.to < from);
+/**
+ * The site shows its default list from today when nothing matches a period. A filtered list has only events with a date
+ * in the period, each on all its dates from today: an event of one date outside the period says the filter was ignored.
+ */
+export const ignoredPeriod = (items: Item[], from: string, to: string): boolean =>
+  items.some((i) => {
+    if (i.dates.length !== 1 || isLeftOut(i)) return false;
+    const date = rowOf(i)?.date;
+    return date !== undefined && (date < from || date > to);
+  });

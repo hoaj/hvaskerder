@@ -29,10 +29,10 @@ Source: **Dokk1** (https://dokk1.dk/det-sker). Name it when you present a row, a
 
 - **What there is:** what Aarhus Bibliotekerne and the house's partners hold at Dokk1: talks and debates, concerts and readings for children, Søndagsfilm, workshops, book clubs, chess, mahjong and knitting, and AppsCafé and other help with phones, computers and forms. Most is free and needs no sign-up; a few things cost something and have a `ticketUrl`.
 - `date`, `time` and `endTime` are Copenhagen time. An event held on several dates (AppsCafé twice a week) is one row per date, each with its own hours.
-- `priceDKK`, `priceText`, `ticketUrl` and `description` come from the event's own page. `free` is true for "Gratis". A page that cannot be read leaves them null and keeps the list's short text: null is an unknown price, not a free one.
+- `priceDKK`, `priceText`, `ticketUrl` and `description` come from the event's own page. `free` is true for "Gratis" with no amount; `priceDKK` is the lowest amount the page gives ("Gratis for børn, voksne 50,-" is 50). A page that cannot be read leaves them null and keeps the list's short text: null is an unknown price, not a free one.
 - `categories` are the calendar's own: Børn, Litteratur, Kreativitet, Lyd og musik, Film, Viden og demokrati, Spil og teknologi, Hjælp og vejledning, Bæredygtighed og natur.
 - **Left out:** the exhibitions (open all day for weeks, in the house's hours), and what is for daycares (Dagtilbud) and school classes (Skole).
-- `cancelled: true` (only with `--include-cancelled`) is an event the calendar marks "Aflyst:"; the title has the word taken off.
+- `cancelled: true` (only with `--include-cancelled`) is an event the calendar marks "Aflyst:"; the title has the word taken off. `soldOut: true` is one marked "UDSOLGT -", or sold out on its own page; the title loses that word too.
 - `complete: false` means something may be missing: the period takes in today, the site showed its default list because nothing matched the period, `unreadable` counts dates whose day or hours could not be read, the list ran past 40 pages, or the `--limit` cut it.
 
 ## When it fails

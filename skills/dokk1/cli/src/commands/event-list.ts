@@ -53,7 +53,7 @@ export default defineCommand({
     for (; page < MAX_PAGES; page++) {
       if (page > 0) await Bun.sleep(timing.pauseMs);
       const got = await call(listEvents, { from, to, page: page > 0 ? String(page) : undefined });
-      if (page === 0 && ignoredPeriod(got.items, from)) {
+      if (page === 0 && ignoredPeriod(got.items, from, to)) {
         ignored = true;
         break;
       }
@@ -87,7 +87,7 @@ export default defineCommand({
       try {
         const page = await call(getEvent, { slug });
         const { description, ...about } = aboutOf(page.about, page.text);
-        for (const e of events) if (e.url === url) Object.assign(e, about, description ? { description } : {});
+        for (const e of events) if (e.url === url) Object.assign(e, about, { soldOut: e.soldOut || about.soldOut }, description ? { description } : {});
       } catch (e) {
         // A page that is gone costs its price and text alone: the list says that the event is on.
         if (!(e instanceof Failure) || e.kind !== "drift") throw e;

@@ -38,12 +38,15 @@ const detail = (facts: [string, string, string?][]) =>
 const html = (body: string) => new Response(body, { headers: { "content-type": "text/html; charset=utf-8" } });
 
 const APPS: Fake = { id: "11", from: "2031-01-08", title: "AppsCafé", slug: "appscafe", cat: "Hjælp og vejledning", dates: [["10", "Ons. 7. jan. | 10:00 - 12:00"], ["11", "Tors. 8. jan. | 13:00 - 15:00"], ["12", "Ons. 14. jan. | 10:00 - 12:00"]] };
+const APPS_7: Fake = { ...APPS, id: "10", from: "2031-01-07" };
 const APPS_14: Fake = { ...APPS, id: "12", from: "2031-01-14" };
+/** Sold out, and ending past midnight in UTC: its start and end are two days in UTC. */
+const NIGHT: Fake = { id: "60", from: "2031-01-08", to: "2031-01-09", title: "UDSOLGT - Natlæsning", slug: "nat", cat: "Litteratur", dates: [["60", "Tors. 8. jan. | 22:00 - 01:30"]] };
 const CONCERT: Fake = { id: "20", from: "2031-01-09", title: "Robotten Ibber", slug: "ibber", cat: "Børn<span>,</span>\n Lyd og musik", dates: [["20", "Fre. 9. jan. | 11:00 - 12:00"]] };
 const CANCELLED: Fake = { id: "30", from: "2031-01-09", title: "Aflyst: Lyt i mørket", slug: "lyt", cat: "Lyd og musik", dates: [["30", "Fre. 9. jan. | 13:00 - 14:00"]] };
 const EXHIBITION: Fake = { id: "40", from: "2030-12-06", to: "2031-01-17", title: "Kalk", slug: "kalk", cat: "Udstilling", dates: [["40", "Lør. 7. dec. | 00:00 - 23:59"]] };
 const DAYCARE: Fake = { id: "50", from: "2031-01-09", title: "Sangleg", slug: "sangleg", cat: "Dagtilbud", dates: [["50", "Fre. 9. jan. | 09:00 - 10:00"]] };
-const PAGES = [list([EXHIBITION, APPS, CONCERT, DAYCARE], "?from=2031-01-08&to=2031-01-09&page=1"), list([CANCELLED, APPS_14])];
+const PAGES = [list([EXHIBITION, APPS_7, APPS, NIGHT, CONCERT, DAYCARE], "?from=2031-01-08&to=2031-01-09&page=1"), list([CANCELLED, APPS_14])];
 
 const run = async (args: Record<string, unknown>, pages = PAGES, pages2: Record<string, Response | (() => Response)> = {}) => {
   const f = fakeFetch((req) => {
@@ -78,6 +81,7 @@ describe("event list", () => {
       "https://dokk1.dk/alle-arrangementer?from=2031-01-08&to=2031-01-09",
       "https://dokk1.dk/alle-arrangementer?from=2031-01-08&to=2031-01-09&page=1",
       "https://dokk1.dk/det-sker/appscafe",
+      "https://dokk1.dk/det-sker/nat",
       "https://dokk1.dk/det-sker/ibber",
       "https://dokk1.dk/det-sker/lyt",
     ]);
@@ -105,6 +109,7 @@ describe("event list", () => {
     });
     // the exhibition, the daycares' singing and the date outside the period are left out
     expect(out.events.slice(1).map((e: any) => [e.date, e.time, e.title, e.cancelled, e.priceDKK, e.ticketUrl, e.categories])).toEqual([
+      ["2031-01-08", "22:00", "Natlæsning", false, 0, null, ["Litteratur"]],
       ["2031-01-09", "11:00", "Robotten Ibber", false, 20, "https://pretix.eu/aakb/x", ["Børn", "Lyd og musik"]],
       ["2031-01-09", "13:00", "Lyt i mørket", true, 0, null, ["Lyd og musik"]],
     ]);
@@ -112,18 +117,20 @@ describe("event list", () => {
 
   test("cancelled events only on request", async () => {
     const { out } = await run(DAYS);
-    expect(out.events.map((e: any) => e.title)).toEqual(["AppsCafé", "Robotten Ibber"]);
+    expect(out.events.map((e: any) => [e.title, e.soldOut])).toEqual([["AppsCafé", false], ["Natlæsning", true], ["Robotten Ibber", false]]);
   });
 
   test("today, a period the site did not filter, a date that cannot be read and a cut list are not complete", async () => {
     const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
     expect((await run({ from: today })).out).toMatchObject({ complete: false });
-    // nothing in the period: the site shows its default list, which begins before it
-    const { out, calls } = await run({ from: "2031-03-01" }, [list([CONCERT], "?page=1")]);
+    // nothing in the period: the site shows its default list from today, where an event of one date is outside it
+    const { out, calls } = await run({ from: "2031-01-14" }, [list([APPS_7, CONCERT, APPS_14], "?page=1")]);
     expect(out).toMatchObject({ events: [], complete: false });
     expect(calls).toHaveLength(1);
     expect((await run(DAYS, [list([{ ...CONCERT, dates: [["20", "Fre. 9. jan."], ["21", "Fre. 9. jan. | 11:00"]] }, APPS])])).out).toMatchObject({ complete: false, unreadable: 1 });
     expect((await run({ ...DAYS, limit: 1 })).out).toMatchObject({ complete: false, events: [{}] });
+    // a repeating event's dates before the period are no sign of it
+    expect((await run({ from: "2031-01-14" }, [list([APPS_7, APPS, APPS_14])])).out).toMatchObject({ complete: true, events: [{ title: "AppsCafé", date: "2031-01-14" }] });
   });
 
   test("a page that never ends is cut, not followed for ever", async () => {
@@ -156,5 +163,9 @@ test("the price and ticket of an event's page", () => {
   expect(about("20,-")).toMatchObject({ free: false, priceDKK: 20, priceText: "20,-" });
   expect(about("75 kr.")).toMatchObject({ free: false, priceDKK: 75 });
   expect(about("Se billetsalg")).toMatchObject({ free: false, priceDKK: null, priceText: "Se billetsalg" });
+  expect(about("1.200,-")).toMatchObject({ free: false, priceDKK: 1200 });
+  expect(about("50-100 kr.")).toMatchObject({ free: false, priceDKK: 50 });
+  expect(about("Gratis for børn, voksne 50,-")).toMatchObject({ free: false, priceDKK: 50 });
+  expect(about("0,-")).toMatchObject({ free: true, priceDKK: 0 });
   expect(aboutOf([{ label: "Bestil billet", value: "Udsolgt", link: "/billet" }], [])).toMatchObject({ soldOut: true, ticketUrl: "https://dokk1.dk/billet", free: null, description: null });
 });

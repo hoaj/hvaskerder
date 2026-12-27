@@ -10,6 +10,8 @@ const KIDS = "Børn";
 
 const source: SourceDef = {
   name: "Dokk1",
+  // Each event's own page costs a second: a visit's two weeks in one call (some 80 pages) would pass the collector's time limit.
+  perDate: true,
   row: (e) => ({
     audience: e.categories.includes(KIDS) ? ["børn"] : [],
     categories: e.categories.filter((c: string) => c !== KIDS),
