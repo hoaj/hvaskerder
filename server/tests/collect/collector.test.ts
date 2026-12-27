@@ -226,6 +226,55 @@ describe("issues", () => {
     await visit(c, "19");
     expect(resolved).not.toContain("kultunaut");
   });
+  test("a Shopify shop's 429 is filed only once no read has worked for a day; its other failures as any source's (#566)", async () => {
+    const refused: SourceError = { kind: "network", code: 5, message: "listProducts: https://shop.example isn't responding (HTTP 429).", command: "event list" };
+    let errors: SourceError[] = [];
+    let complete = true;
+    const c = collector({ sources: ["sydhavnensvinbar"], fetchDay: async (s, d) => ({ ...result(s, d, [], errors), complete }) });
+    const visitAfter = async (hours: number) => ((time += hours * 3600_000), await c.round());
+    await c.round();
+    errors = [refused];
+    complete = false;
+    await visitAfter(6);
+    await visitAfter(6);
+    await visitAfter(6);
+    expect(filed).toEqual([]);
+    await visitAfter(7); // 25 hours after the last read that worked
+    await visitAfter(6);
+    expect(filed.map((r) => [r.source, r.kind])).toEqual([["sydhavnensvinbar", "network"]]);
+  });
+  test("a shop's failure that is no 429 is filed at once, also right after a read", async () => {
+    let errors: SourceError[] = [];
+    const c = collector({ sources: ["forelsketienfart"], fetchDay: async (s, d) => result(s, d, [], errors) });
+    const visitAfter = async (hours: number) => ((time += hours * 3600_000), await c.round());
+    await c.round();
+    errors = [network];
+    await visitAfter(3);
+    await visitAfter(3);
+    expect(filed.map((r) => [r.source, r.kind])).toEqual([["forelsketienfart", "network"]]);
+  });
+  test("an incomplete read counts as a read, also after the date failed again", () => {
+    const at = (hour: number) => new Date(START + hour * 3600_000).toISOString();
+    store.saveDay("forelsketienfart", "2026-12-02", [], at(0), false);
+    store.saveDay("forelsketienfart", "2026-12-02", [], at(30), false);
+    store.failDay("forelsketienfart", "2026-12-02", "network", at(33));
+    expect(store.lastReadAt("forelsketienfart")).toBe(at(30));
+    expect(store.lastReadAt("sydhavnensvinbar")).toBeNull();
+  });
+  test("a shop's visit that read some dates and got 429 for the rest works: it closes the open issue and starts the count again", async () => {
+    const refused: SourceError = { kind: "network", code: 5, message: "listProducts: https://shop.example isn't responding (HTTP 429).", command: "event list" };
+    let mixed = false;
+    let errors: SourceError[] = [network];
+    const c = collector({ sources: ["sydhavnensvinbar"], fetchDay: async (s, d) => result(s, d, [], mixed && d !== "2026-12-02" ? [refused] : mixed ? [] : errors) });
+    const visitAfter = async (hours: number) => ((time += hours * 3600_000), await c.round());
+    await c.round(); // one failure
+    mixed = true;
+    await visitAfter(24);
+    expect(resolved.filter((r) => r === "sydhavnensvinbar")).toHaveLength(1);
+    mixed = false;
+    await visitAfter(6); // the first failure since: files nothing
+    expect(filed).toEqual([]);
+  });
   test("absalon's Understory is a subject of its own: its failure keeps the days and files under its name; working again closes it", async () => {
     let warnings: SourceError[] = [{ ...network, command: "understory availability list" }];
     const c = collector({ sources: ["absalon"], fetchDay: async (s, d) => result(s, d, [], [], warnings) });

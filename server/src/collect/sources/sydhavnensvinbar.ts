@@ -8,6 +8,7 @@ const source: SourceDef = {
   name: "Sydhavnens Vinbar",
   // its shop (Shopify) answers the server's own address 429 with Retry-After: 60
   retryDelays: [60_000],
+  rateLimits: true,
   throughProxy: true,
   venue: "Sydhavnens Vinbar",
   row: (e) => ({

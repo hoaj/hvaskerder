@@ -26,6 +26,8 @@ export interface SourceDef {
   visitTime?: [string, string];
   /** The pauses before its skill asks again after a 429 or 5xx, where the skill's own 500 and 1500 ms are too short for the site. */
   retryDelays?: number[];
+  /** Its site refuses some reads as too many now and then: such a failure (HTTP 429) is filed only once no read of the source has worked for a day. */
+  rateLimits?: true;
   /** Its site refuses the server's own address: always read through the proxy, when there is one. */
   throughProxy?: true;
   /** Its skill sends every request from its own Chrome (transport "browser"): a fetch handed to it would replace it. */

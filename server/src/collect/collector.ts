@@ -396,7 +396,14 @@ export function createCollector(o: CollectorOptions) {
         // turn at all of a source that has ever given EMPTY_AFTER events, so it closes no issue of a source that gives
         // nothing: today and tomorrow alone may legitimately have nothing, and an empty source stays open once the
         // dates it had events for have passed
-        if (errors.length) turnFailed(source, source, errors);
+        // a shop that refuses some reads as too many is failing only once no read has worked for a day (#566)
+        const readAt = SOURCE_DEFS[source].rateLimits ? store.lastReadAt(source) : null;
+        const routine = readAt !== null && now() - Date.parse(readAt) < DAY;
+        const filed = routine ? errors.filter((e) => !(e.kind === "network" && e.message.includes("(HTTP 429)"))) : errors;
+        // such a visit that read some of its dates works
+        const worked = errors.length > 0 && !filed.length && errors.length < todo.length;
+        if (filed.length) turnFailed(source, source, filed);
+        else if (errors.length) { if (worked) turnWorked(source); }
         else if (empty) turnFailed(source, source, [{ kind: "empty" }]);
         else if (rows || store.seenOn(source) < EMPTY_AFTER) turnWorked(source);
         // each extra skill is a subject of its own, so its issue names it, and a failing source does not hide it;
