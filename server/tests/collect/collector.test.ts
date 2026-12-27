@@ -226,6 +226,38 @@ describe("issues", () => {
     await visit(c, "19");
     expect(resolved).not.toContain("kultunaut");
   });
+  test("a Shopify shop's 429 is filed only once no read has worked for a day; its other failures as any source's (#566)", async () => {
+    const refused: SourceError = { kind: "network", code: 5, message: "listProducts: the server rate-limited the request (HTTP 429)", command: "event list" };
+    let errors: SourceError[] = [];
+    let complete = true;
+    const c = collector({ sources: ["sydhavnensvinbar"], fetchDay: async (s, d) => ({ ...result(s, d, [], errors), complete }) });
+    const visitAfter = async (hours: number) => ((time += hours * 3600_000), await c.round());
+    await c.round();
+    errors = [refused];
+    complete = false;
+    await visitAfter(6);
+    await visitAfter(6);
+    await visitAfter(6);
+    expect(filed).toEqual([]);
+    await visitAfter(7); // 25 hours after the last read that worked
+    await visitAfter(6);
+    expect(filed.map((r) => [r.source, r.kind])).toEqual([["sydhavnensvinbar", "network"]]);
+  });
+  test("a shop's read that worked but was incomplete counts as a read; a failure that is no 429 is filed at once", async () => {
+    const refused: SourceError = { kind: "network", code: 5, message: "listProducts: the server rate-limited the request (HTTP 429)", command: "event list" };
+    let errors: SourceError[] = [];
+    const c = collector({ sources: ["forelsketienfart"], fetchDay: async (s, d) => ({ ...result(s, d, [], errors), complete: false }) });
+    const visitAfter = async (hours: number) => ((time += hours * 3600_000), await c.round());
+    await c.round();
+    errors = [refused];
+    await visitAfter(20);
+    await visitAfter(3);
+    expect(filed).toEqual([]);
+    errors = [network];
+    await visitAfter(3);
+    await visitAfter(3);
+    expect(filed.map((r) => [r.source, r.kind])).toEqual([["forelsketienfart", "network"]]);
+  });
   test("absalon's Understory is a subject of its own: its failure keeps the days and files under its name; working again closes it", async () => {
     let warnings: SourceError[] = [{ ...network, command: "understory availability list" }];
     const c = collector({ sources: ["absalon"], fetchDay: async (s, d) => result(s, d, [], [], warnings) });

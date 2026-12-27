@@ -123,6 +123,11 @@ export class Store {
       .run(source, date, at, error);
   }
 
+  /** When a fetch of the source last worked, complete or not, among the dates the store has; null when none did. */
+  lastReadAt(source: Source): string | null {
+    return (this.db.query("SELECT MAX(COALESCE(CASE WHEN error IS NULL OR error = 'incomplete' THEN tried_at END, ok_at)) AS at FROM fetches WHERE source = ?").get(source) as { at: string | null }).at;
+  }
+
   /** From `from` to `to`, both included. */
   states(from: string, to: string): FetchState[] {
     return this.db.query("SELECT source, date, ok_at AS okAt, tried_at AS triedAt, error, changed_at AS changedAt FROM fetches WHERE date BETWEEN ? AND ? ORDER BY source, date").all(from, to) as FetchState[];
