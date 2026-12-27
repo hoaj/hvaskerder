@@ -268,11 +268,11 @@ export function periodLabel(from: string, to: string, all: boolean, now: Time): 
   return `${capital(weekday!.slice(0, 3))} ${date.join(" ")}`;
 }
 const RANGE: Record<string, Intl.DateTimeFormat> = {};
-/** Under the days on the pill, the times chosen: none is «Resten af dagen» today (`fromNow`) and «Hele dagen» otherwise; one by its name; parts of the day together, "Dag og aften". */
 /** A time chosen other than the one none stands for, today «Resten af dagen». */
 export const timed = (times: Slot[]): boolean => times.some((s) => s !== "now");
 /** The pill's one line: the days, and the time only when one is chosen: «I dag», «I dag · aften», «18.–20. dec. · dag og aften». */
 export const pillLabel = (period: string, times: Slot[], slot: string): string => (timed(times) ? `${period} · ${slot.toLocaleLowerCase(t.locale)}` : period);
+/** The times chosen: none is «Resten af dagen» today (`fromNow`) and «Hele dagen» otherwise; one by its name; parts of the day together, "Dag og aften". */
 export function slotLabel(times: Slot[], fromNow: boolean): string {
   if (!times.length) return t.slots[fromNow ? "now" : "all"][0]!;
   if (times.length === 1) return t.slots[times[0]!][0]!;
@@ -287,7 +287,6 @@ export function pressDay(pending: string | null, d: string): { from: string; to:
 export const weeks = (first: string): (string | null)[] => [...Array<null>((new Date(`${first}T12:00:00Z`).getUTCDay() + 6) % 7).fill(null), ...days(first)];
 /** The days of the week from Monday, short: "M", "T"... over the calendar. */
 export const weekdays = (): string[] => [...Array(7).keys()].map((i) => capital(new Intl.DateTimeFormat(t.locale, { weekday: "narrow", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 11, 7 + i, 12)))));
-/** The answer to «Hvor skal det være?»: the first area chosen and how many more, or the whole city. */
 /** «For børn», or with ages «Børn 1–4 år». */
 export const kidsName = (f: Filters): string => (f.ages ? t.kidsAges(agesLabel(f.ages)) : t.kidsFilter);
 /** The answer to «Hvad?»: the first category and how many more, then «for børn» or «for voksne», and «gratis»; nothing chosen is everything. */
