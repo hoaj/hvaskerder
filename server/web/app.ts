@@ -1033,11 +1033,11 @@ function close(): void {
   const el = back?.event ? rowEl(back.event) : back?.place ? pinElement(back.place) : null;
   el?.focus({ preventScroll: !PHONE.matches });
 }
-/** Closed with its ✕ (or Escape, or pressed again in the list): the map goes back to all the pins shown, as a filter's change frames them; not in a place's own days, whose pin it is. */
+/** Closed with its ✕ (or Escape, or pressed again in the list): the map goes back to all the pins shown, as a filter's change frames them, unless the visitor has moved it since; not in a place's own days, whose pin it is. */
 function closeToOverview(): void {
   close();
   const box = venue ? null : boxOf(pinsNow);
-  if (box) map?.frame(box, true);
+  if (box) map?.frame(box, "back");
 }
 const pinElement = (id: string) => document.querySelector<HTMLElement>(`.pin[data-place="${CSS.escape(id)}"]`);
 // Escape closes the box over the map first, then a card, then a place's coming days (in the search it clears it, and no more)
@@ -1180,7 +1180,7 @@ function refit(pins: Pin[]): void {
   if (key === pinsShown) return;
   pinsShown = key;
   const box = boxOf(pins);
-  if (framed && !isOpen() && box) map?.frame(box, true);
+  if (framed && !isOpen() && box) map?.frame(box, "filter");
 }
 /** The pins on the map now. */
 let pinsNow: Pin[] = [];
