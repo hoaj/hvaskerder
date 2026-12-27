@@ -59,7 +59,7 @@ describe("the answer", () => {
     expect(moved("sport", "meditation")).toEqual(["wellness", "meditation"]);
     expect(moved("andet", "ceremoni")).toEqual(["wellness", "meditation"]);
     expect(moved("andet", "legestue")).toEqual(["leg", "legestue"]);
-    // a film is its own category again (#539)
+    // a film is its own category again (#539); its kinds came with the next prompt, so one of the prompt before has none yet
     expect(moved("film", null)).toEqual(["film", null]);
     expect([moved("koncert", "hiphop"), moved("scene", "dans"), moved("scene", "litteratur"), moved("kunst", "museum"), moved("workshop", "reparation"), moved("spil", "bingo")]).toEqual([["koncert", "rock-pop"], ["scene", "opera"], ["scene", "foredrag"], ["kunst", "udstilling"], ["workshop", "tekstil"], ["spil", "quiz"]]);
     // what did not move stays, its kind too
