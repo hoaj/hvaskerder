@@ -18,7 +18,8 @@ const reading = (page: string, over: Partial<Reading> = {}, out: Partial<Reading
   at: START, from: "2026-12-01", to: "2026-12-15",
   output: { events: [ev(page, "2026-12-03")], unreadable: 0, total: 1, wholeBefore: null, ...out }, ...over,
 });
-const wall: SourceError = { kind: "input", code: 2, message: "Facebook shows no page", command: "event list" };
+const wall: SourceError = { kind: "network", code: 5, message: "the site showed its sign-in page instead", command: "event list" };
+const hidden: SourceError = { kind: "input", code: 2, message: "Facebook shows no page", command: "event list" };
 
 describe("pagesDue", () => {
   test("a page is read again after READ_EVERY when it worked, RETRY_AFTER when it did not; the one tried longest ago first", () => {
@@ -146,6 +147,102 @@ describe("the collector's Facebook", () => {
     (time += RETRY_AFTER), await c.round();
     expect(filed).toEqual(["facebook a"]);
   });
+  /** Pages Facebook no longer shows to a visitor who is not signed in, as a run of the skill answers them. */
+  const hiding = (pages: () => string[], error = hidden): Partial<CollectorOptions> => ({
+    runSkill: async (_s, argv) => {
+      if (argv[1] === "show") return eventPage(argv[argv.indexOf("--url") + 1]!);
+      const page = argv[argv.indexOf("--page") + 1]!;
+      asked.push(page);
+      return pages().includes(page) ? { ok: false, error } : { ok: true, output: { events: [ev(page, "2026-12-03")], unreadable: 0, total: 1, wholeBefore: null } };
+    },
+  });
+  test("a hidden page does not stop the visit, and gets its issue the second time, also across a restart; then it is asked every READ_EVERY", async () => {
+    let gone = ["a"];
+    await collector(() => false, hiding(() => gone)).round();
+    expect(asked).toEqual(["a", "b", "c"]);
+    expect(store.rows("2026-12-03").map((r) => r.id).sort()).toEqual(["facebook:b-2026-12-03", "facebook:c-2026-12-03"]);
+    expect(filed).toEqual([]);
+    const c = collector(() => false, hiding(() => gone));
+    time += RETRY_AFTER;
+    await c.round();
+    expect(asked.slice(3)).toEqual(["a"]);
+    expect(filed).toEqual(["facebook a"]);
+    time += READ_EVERY - 1;
+    await c.round();
+    expect(asked.slice(4)).toEqual(["b", "c"]);
+    // shown again: read, and a later failure is a first one
+    gone = [];
+    time += 1;
+    await c.round();
+    gone = ["a"];
+    time += READ_EVERY;
+    await c.round();
+    expect(asked.slice(6)).toEqual(["a", "b", "c", "a"]);
+    expect(filed).toEqual(["facebook a"]);
+  });
+  test("a page taken off the list has its issue closed at the next start, and its events are gone", async () => {
+    const closed: string[] = [];
+    const filer = { file: async () => "created" as const, keep: async () => true, resolve: async (s: string) => (closed.push(s), 0) };
+    await collector(() => false).round();
+    await collector(() => false, { facebookPages: ["b", "c"], filer }).round();
+    expect(closed).toContain("facebook a");
+    expect(store.rows("2026-12-03").map((r) => r.id).sort()).toEqual(["facebook:b-2026-12-03", "facebook:c-2026-12-03"]);
+  });
+  test("three hidden pages in a row end the visit, and are Facebook's failure, not theirs", async () => {
+    let gone: string[] = [];
+    const c = collector(() => false, { ...hiding(() => gone), facebookPages: ["a", "b", "c", "d"] });
+    await c.round();
+    gone = ["a", "b", "c", "d"];
+    time += READ_EVERY;
+    await c.round();
+    expect(asked.slice(4)).toEqual(["a", "b", "c"]);
+    time += RETRY_AFTER - 1;
+    await c.round();
+    expect(asked).toHaveLength(7);
+    // the page left is first
+    time += 1;
+    await c.round();
+    expect(asked.slice(7)).toEqual(["d", "a", "b"]);
+    for (let i = 0; i < 6; i++) (time += RETRY_AFTER), await c.round();
+    expect([...new Set(filed)]).toEqual(["facebook"]);
+  });
+  test("Drift on a page ends the visit, and is filed the second time, the page's and not the source's", async () => {
+    const drift: SourceError = { kind: "drift", code: 3, message: "drift", fingerprint: "hvaskerder:facebook:GET /:page:zod:section:invalid_type", command: "event list" };
+    const c = collector(() => false, { ...hiding(() => ["b"], drift) });
+    await c.round();
+    expect(asked).toEqual(["a", "b"]);
+    for (let i = 0; i < 2; i++) (time += RETRY_AFTER), await c.round();
+    expect(asked.slice(2)).toEqual(["c", "b", "b"]);
+    expect(new Set(filed)).toEqual(new Set(["facebook b"]));
+  });
+  test("a page walled until its events left the map, then hidden, has its issue closed when it reads", async () => {
+    let error: SourceError | undefined;
+    const closed: string[] = [];
+    const c = collector(() => false, {
+      facebookPages: ["a"], filer: { file: async (r) => (filed.push(`${r.source} ${r.kind}`), "created"), keep: async () => true, resolve: async (x) => (closed.push(x), 1) },
+      runSkill: async (_s, argv) => argv[1] === "show" ? eventPage(argv[argv.indexOf("--url") + 1]!) : error ? { ok: false, error } : { ok: true, output: { events: [ev("a", "2026-12-10")], unreadable: 0, total: 1, wholeBefore: null } },
+    });
+    await c.round();
+    closed.length = 0;
+    error = wall;
+    while (time < START + KEEP_FOR + 3 * RETRY_AFTER) (time += RETRY_AFTER), await c.round();
+    expect(filed).toContain("facebook a network");
+    error = hidden;
+    (time += RETRY_AFTER), await c.round();
+    error = undefined;
+    (time += RETRY_AFTER), await c.round();
+    expect(closed).toContain("facebook a");
+  });
+  test("the city's single events are on their day from the start, though no page is due or Facebook rests", async () => {
+    await collector((p) => p === "c").round();
+    const single = { id: "1", title: "Planted single", date: "2026-12-03", time: "19:00", venue: "x", address: "Plantedvej 1" };
+    // a deploy that brings it, while the wall lasts
+    const deployed = new Store(":memory:", { ...store.city, facebookEvents: [single] });
+    await collector(() => false, { store: deployed }).round();
+    expect(asked).toEqual(["a", "b", "c"]);
+    expect(deployed.rows("2026-12-03").map((r) => r.id).sort()).toEqual(["facebook:1", "facebook:a-2026-12-03", "facebook:b-2026-12-03"]);
+    deployed.close();
+  });
   test("each page's reading is saved as it comes, so a crash later in the visit keeps it", async () => {
     const c = collector((p) => {
       if (p === "b") throw new Error("crash");
@@ -166,7 +263,7 @@ describe("the collector's Facebook", () => {
     time += RETRY_AFTER;
     await c.round();
     expect(filed).toEqual(["facebook"]);
-    expect(store.states("2026-12-01", "2026-12-15").every((s) => s.error === "input")).toBe(true);
+    expect(store.states("2026-12-01", "2026-12-15").every((s) => s.error === "network")).toBe(true);
 
     filed.length = 0;
     let walled = false;
@@ -189,7 +286,7 @@ describe("the collector's Facebook", () => {
         if (argv[1] === "show") return (shown.push(argv[3]!), { ok: false, error: wall });
         const page = argv[argv.indexOf("--page") + 1]!;
         through.push(`${page} ${proxy ? "proxy" : "own"}`);
-        if (!proxy && page !== "a") return { ok: false, error: { ...wall, kind: "network" } };
+        if (!proxy && page !== "a") return { ok: false, error: wall };
         if (proxy) deps!.note!("proxy traffic: 500 KB");
         return { ok: true, output: { events: [ev(page, "2026-12-03")], unreadable: 0, total: 1, wholeBefore: page === "c" ? "2026-12-19" : null } };
       },
@@ -207,7 +304,7 @@ describe("the collector's Facebook", () => {
     const through: string[] = [];
     const o: Partial<CollectorOptions> = {
       facebookProxy: "http://planted:pw@proxy.example:80",
-      runSkill: async (_s, _argv, deps) => (through.push(deps?.env?.SITE_CLI_PROXY ? "proxy" : "own"), { ok: false, error: { ...wall, kind: "network" } }),
+      runSkill: async (_s, _argv, deps) => (through.push(deps?.env?.SITE_CLI_PROXY ? "proxy" : "own"), { ok: false, error: wall }),
     };
     await collector(() => true, o).round();
     expect(through).toEqual(["own", "proxy"]);

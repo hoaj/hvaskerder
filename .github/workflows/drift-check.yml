@@ -126,10 +126,12 @@ jobs:
         run: |
           day="$(TZ=Europe/Copenhagen date +%F)"
           problem=""
+          # the body goes to a file, which curl empties before a retry, and its errors to another: what a failed try left
+          # before one that worked made the answer no JSON (#548)
           for URL in $URLS; do
-            if ! body="$(curl -fsS --max-time 60 --retry 2 --retry-delay 30 "$URL/api/days/$day" 2>&1)"; then
-              problem="it did not answer \`/api/days/$day\`: $(tail -1 <<<"$body" | cut -c1-200)"
-            elif ! newest="$(jq -er '.collectedAt | if type == "array" then ([.[].at // empty] | max // "") else error end' <<<"$body" 2>/dev/null)"; then
+            if ! curl -fsS --max-time 60 --retry 2 --retry-delay 30 -o "$RUNNER_TEMP/day.json" "$URL/api/days/$day" 2>"$RUNNER_TEMP/curl.err"; then
+              problem="it did not answer \`/api/days/$day\`: $(tail -1 "$RUNNER_TEMP/curl.err" | cut -c1-200)"
+            elif ! newest="$(jq -er '.collectedAt | if type == "array" then ([.[].at // empty] | max // "") else error end' "$RUNNER_TEMP/day.json" 2>/dev/null)"; then
               problem="its answer to \`/api/days/$day\` is not the day's JSON"
             elif [ -z "$newest" ]; then
               problem="no source has collected $day"

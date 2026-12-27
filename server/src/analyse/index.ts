@@ -11,13 +11,14 @@ import type { Log } from "../log";
 import { placedDay, type PlacedDay } from "../places";
 import type { Store } from "../store";
 
-export const CATEGORIES = ["koncert", "klub", "scene", "kunst", "marked", "mad", "workshop", "wellness", "sport", "spil", "leg", "andet"] as const;
+export const CATEGORIES = ["koncert", "klub", "scene", "film", "kunst", "marked", "mad", "workshop", "wellness", "sport", "spil", "leg", "andet"] as const;
 export type Category = (typeof CATEGORIES)[number];
 /** Each category's kinds, the chips inside it on the page; an event of none of them has none. */
 export const SUBCATEGORIES = {
   koncert: ["rock-pop", "jazz", "klassisk", "faellessang", "folk"],
   klub: ["klubnat", "fest", "dansefest"],
   scene: ["teater", "comedy", "opera", "foredrag"],
+  film: [],
   kunst: ["udstilling", "rundvisning", "byvandring"],
   marked: ["jul", "loppe", "design", "mad"],
   mad: ["faellesspisning", "smagning", "middag", "kursus"],
@@ -28,10 +29,10 @@ export const SUBCATEGORIES = {
   leg: ["legestue", "ferie", "unge"],
   andet: ["snak", "dating"],
 } as const satisfies Record<Category, readonly string[]>;
-/** A category, or a category's kind, of an older prompt, and where it is now: answers under the prompt before are served until asked again. Before 9: comedy, foredrag, udstilling; before 11: film, and the kinds that moved or merged. */
+/** A category, or a category's kind, of an older prompt, and where it is now: answers under the prompt before are served until asked again. Before 9: comedy, foredrag, udstilling; before 11: the kinds that moved or merged. */
 const BEFORE: Record<string, [Category, string | null]> = {
   comedy: ["scene", "comedy"], foredrag: ["scene", "foredrag"], udstilling: ["kunst", null],
-  film: ["scene", null], "film/opera": ["scene", "opera"], "koncert/hiphop": ["koncert", "rock-pop"], "scene/dans": ["scene", "opera"], "scene/litteratur": ["scene", "foredrag"],
+  "koncert/hiphop": ["koncert", "rock-pop"], "scene/dans": ["scene", "opera"], "scene/litteratur": ["scene", "foredrag"],
   "kunst/museum": ["kunst", "udstilling"], "workshop/reparation": ["workshop", "tekstil"], "spil/bingo": ["spil", "quiz"],
   "sport/yoga": ["wellness", "yoga"], "sport/meditation": ["wellness", "meditation"], "andet/ceremoni": ["wellness", "meditation"], "andet/legestue": ["leg", "legestue"],
 };
@@ -83,7 +84,7 @@ export interface LlmConfig {
 }
 
 /** Raised when the prompt or the answer's shape changes, so every event is asked again. */
-export const PROMPT_VERSION = 12;
+export const PROMPT_VERSION = 13;
 const TEXT_MAX = 1500;
 
 export const promptOf = (city: City): string => `You read one event ${city.words.en.at} and answer with one JSON object, nothing else:
@@ -100,11 +101,12 @@ category, exactly one of, each thing in one only; subcategory, exactly one of th
   - "klubnat": at a nightclub or with a DJ line-up: techno, house, trance, a rave, a nightclub's New Year. The place decides: a nightclub is klubnat, anywhere else is fest
   - "fest": a party at a bar, a restaurant, a hotel, a university or a venue that is not a nightclub: a New Year's Eve party, a julefrokost or Christmas party anyone may buy a ticket to
   - "dansefest": a social dance night: salsa, bachata, swing, tango, a ball (bal), a dance jam, also with a short class first. A dance class alone is sport
-- "scene": live on a stage, to watch or to listen to: theatre, comedy, opera, ballet, a musical, a talk, a reading; also any screening: a film, a film club, a church cinema, a children's film (subcategory null), an opera or ballet broadcast on a cinema screen (opera), and a planetarium show
+- "scene": live on a stage, to watch or to listen to: theatre, comedy, opera, ballet, a musical, a talk, a reading, and a planetarium show. A screening in a cinema is film
   - "teater": theatre, a comic play (komedie, farce), children's and family theatre even when funny or improvised, a musical story for children, a revue (revy), a drag show, circus, a performance
   - "comedy": comedy to watch: stand-up, a comedy club night, a comedy open mic, improv comedy, a comedian's show or a roast, a satirical music act, a live comedy podcast recording. Not a comic play (teater), not a drag show (teater), not drag bingo (spil)
-  - "opera": opera, operetta, ballet and dance to watch, a musical on a stage, and opera or ballet broadcast on a cinema screen
+  - "opera": opera, operetta, ballet and dance to watch, a musical on a stage. Opera or ballet on a cinema screen is film
   - "foredrag": a talk, a debate, a lecture, a conversation on a stage, an author meeting, a book launch, reading aloud (højtlæsning, fælleslæsning), also in a sauna, a book club, poetry, a poetry slam, story time, a planetarium show
+- "film": a screening (subcategory null): a film, a film club, a church cinema, a children's film, a film with a talk, a concert film, an opera or ballet broadcast or recorded and shown on a screen. A talk about film with no screening is scene/foredrag
 - "kunst": art and the city's history to look at: a museum, an exhibition, an art installation, a guided tour, a tower climb, a guided walk
   - "udstilling": an exhibition, an opening (fernisering), a gallery, an art installation, an open studio to see artists' work, a museum's own day, free entry, an evening at a museum (a LATE), a museum game; also an exhibition of a painting group's work («Kunstgruppen X udstiller»)
   - "rundvisning": a guided tour inside a building, a museum, a historic home or an exhibition; a tower climb
