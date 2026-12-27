@@ -17,11 +17,13 @@
  *   there too ends the visit (`heldUntil`); without one nothing is read. The own address goes first since the proxy
  *   bills by the gigabyte, and alone it is not enough: on 11-12 December 2026 it was let through about 5 pages in 10
  *   hours, 12 a day for 14 pages;
+ * - a city's single events (`facebook-events.json`) are on their days from the start, as if a page had listed them;
  * - each event's own page (its text, end, price and ticket link) is read once, after the pages, at most one every
  *   EVENT_PAGE_EVERY, and never through the proxy.
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import type { FacebookEvent } from "../../cities/city";
 import { dedupe } from "./normalise";
 import { itemsOf } from "./sources";
 import type { Item } from "./types";
@@ -72,6 +74,9 @@ export function pagesDue(pages: readonly string[], attempts: Record<string, Atte
     .sort((a, b) => (attempts[a]?.at ?? 0) - (attempts[b]?.at ?? 0));
 }
 
+/** A single event as the skill's `event list` gives one. */
+const asListed = (e: FacebookEvent) => ({ ...e, area: null, cancelled: false, url: `https://www.facebook.com/events/${e.id}/` });
+
 /**
  * Each date of the period, with the events every page's last good reading (KEEP_FOR at most) holds for it. Complete when
  * every page has a reading within FRESH_FOR that covers the date and is whole on it: nothing unreadable and nothing cut by
@@ -80,7 +85,7 @@ export function pagesDue(pages: readonly string[], attempts: Record<string, Atte
  * does not count from the day of the last one read: reading it again soon would likely stop at the same place, so the
  * days past it are not old.
  */
-export function daysOf(pages: readonly string[], readings: Record<string, Reading>, dates: readonly string[], now: number): { date: string; items: Item[]; complete: boolean; covered: boolean }[] {
+export function daysOf(pages: readonly string[], readings: Record<string, Reading>, dates: readonly string[], now: number, single: readonly FacebookEvent[] = []): { date: string; items: Item[]; complete: boolean; covered: boolean }[] {
   const kept = pages.map((p) => readings[p]).filter((r): r is Reading => !!r && now - r.at <= KEEP_FOR);
   const whole = (r: Reading | undefined, date: string) =>
     !!r &&
@@ -93,7 +98,8 @@ export function daysOf(pages: readonly string[], readings: Record<string, Readin
     const covering = kept.filter((r) => r.from <= date && date <= r.to);
     return {
       date,
-      items: dedupe(covering.flatMap((r) => itemsOf("facebook", r.output, date))),
+      // a page's own row first: it knows a cancelled event
+      items: dedupe([...covering.map((r) => r.output), { events: single.map(asListed) }].flatMap((o) => itemsOf("facebook", o, date))),
       complete: pages.every((p) => whole(readings[p], date)),
       // no reading asked for the date: there is nothing to say about it
       covered: covering.length > 0,
