@@ -31,7 +31,7 @@ describe("titles", () => {
     ["Hamlet (EN)", "Hamlet (EN)", true],
     // a compound written apart (#187)
     ["Den Forrykte Julefreds Koncert 2026", "Den Forrykte Julefredskoncert - 2026 !", true],
-      // a dinner for all, in Danish and in English (#564)
+    // a dinner for all, in Danish and in English (#564)
     ["Communal Dinner at Absalon", "Fællesspisning", true],
     ["Community Dinner at Flok Nordvest", "Fællesspisning tirsdag i FLOK", true],
     ["Communal Dinner at Absalon", "Fællessang", false],
