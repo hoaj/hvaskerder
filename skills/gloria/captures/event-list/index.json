@@ -1,0 +1,23 @@
+{
+  "task": "event-list",
+  "startPath": "/program/",
+  "write": false,
+  "operations": [
+    {
+      "operation": "POST /wp-admin/admin-ajax.php",
+      "kind": "rest",
+      "effect": "write",
+      "allowedRead": true,
+      "html": true,
+      "method": "POST",
+      "host": "gloria.dk",
+      "path": "/wp-admin/admin-ajax.php",
+      "file": "POST-wp-admin-admin-ajax.php.shape.json",
+      "pages": [
+        "/program/"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}
