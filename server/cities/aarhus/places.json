@@ -12,5 +12,6 @@
   { "key": "a:skovgaardsgade 3", "name": "Godsbanen", "lat": 56.15363, "lng": 10.1942 },
   { "key": "n:strandskolen", "name": "Strandskolen, Risskov", "lat": 56.199389, "lng": 10.244334 },
   { "key": "a:klostergade 37", "name": "KlostergadeCentret", "lat": 56.158794, "lng": 10.206451 },
-  { "key": "n:klostergadecentret", "name": "KlostergadeCentret", "lat": 56.158794, "lng": 10.206451 }
+  { "key": "n:klostergadecentret", "name": "KlostergadeCentret", "lat": 56.158794, "lng": 10.206451 },
+  { "key": "a:graven 26", "name": "Tanken i Graven", "lat": 56.15885, "lng": 10.209938 }
 ]

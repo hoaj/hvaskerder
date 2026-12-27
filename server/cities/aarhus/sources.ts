@@ -26,6 +26,7 @@ import polomaps from "../../src/collect/sources/polomaps";
 import quizforliv from "../../src/collect/sources/quizforliv";
 import robertas from "../../src/collect/sources/robertas";
 import smagfoerst from "../../src/collect/sources/smagfoerst";
+import tanken from "../../src/collect/sources/tanken";
 import tophaandbold from "../../src/collect/sources/tophaandbold";
 import yogo from "../../src/collect/sources/yogo";
 
@@ -36,6 +37,7 @@ const ALL = {
   paradisbio,
   robertas,
   alberts,
+  tanken,
   yogo,
   bookspot,
   flexybox,

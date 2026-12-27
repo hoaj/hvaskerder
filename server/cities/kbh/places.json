@@ -181,5 +181,6 @@
   { "key": "a:gammel mønt 4", "name": "Kjær & Sommerfeldt", "lat": 55.68122, "lng": 12.58162 },
   { "key": "a:dronningens tværgade 2", "name": "Moltkes Palæ", "lat": 55.68321, "lng": 12.58905 },
   { "key": "a:krudtløbsvej 35", "name": "Havgus", "lat": 55.687271, "lng": 12.608422 },
+  { "key": "a:ahornsgade 24", "name": "Tanken i Guldbergsgade", "lat": 55.691539, "lng": 12.558659 },
   { "key": "n:sophienholm", "none": "Nybrovej 401, Kongens Lyngby: outside the two municipalities" }
 ]

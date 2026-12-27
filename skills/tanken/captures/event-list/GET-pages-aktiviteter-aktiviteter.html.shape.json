@@ -1,0 +1,313 @@
+{
+  "operation": "GET /pages/aktiviteter/aktiviteter.html",
+  "kind": "rest",
+  "effect": "read",
+  "navigation": true,
+  "resourceType": "document",
+  "host": "www.tankenkiosk.dk",
+  "method": "GET",
+  "path": "/pages/aktiviteter/aktiviteter.html",
+  "request": {
+    "headers": {
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "upgrade-insecure-requests": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "location": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/html",
+      "headers": {
+        "alt-svc": null,
+        "content-encoding": null,
+        "content-type": "text/html",
+        "date": null,
+        "etag": null,
+        "last-modified": null,
+        "server": null,
+        "simplycom-server": null,
+        "vary": null,
+        "x-content-type-options": null
+      },
+      "body": {
+        "kind": "html",
+        "outline": [
+          {
+            "tag": "header",
+            "classes": [
+              "events-header"
+            ],
+            "children": [
+              {
+                "tag": "a",
+                "classes": [
+                  "events-logo"
+                ],
+                "attrs": [
+                  "aria-label",
+                  "href"
+                ],
+                "children": [
+                  {
+                    "tag": "img",
+                    "attrs": [
+                      "alt",
+                      "src"
+                    ]
+                  },
+                  {
+                    "tag": "span",
+                    "text": true
+                  }
+                ]
+              },
+              {
+                "tag": "nav",
+                "classes": [
+                  "main-navigation"
+                ],
+                "attrs": [
+                  "aria-label"
+                ],
+                "children": [
+                  {
+                    "tag": "a",
+                    "attrs": [
+                      "aria-current",
+                      "href"
+                    ],
+                    "text": true,
+                    "many": true
+                  }
+                ]
+              },
+              {
+                "tag": "a",
+                "classes": [
+                  "webshop-link"
+                ],
+                "attrs": [
+                  "href"
+                ],
+                "text": true
+              }
+            ]
+          },
+          {
+            "tag": "main",
+            "classes": [
+              "events-page"
+            ],
+            "children": [
+              {
+                "tag": "div",
+                "classes": [
+                  "events-toolbar"
+                ],
+                "children": [
+                  {
+                    "tag": "h1",
+                    "id": "events-heading",
+                    "text": true
+                  },
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "view-switch"
+                    ],
+                    "attrs": [
+                      "aria-label",
+                      "role"
+                    ],
+                    "children": [
+                      {
+                        "tag": "button",
+                        "attrs": [
+                          "aria-controls",
+                          "aria-pressed",
+                          "data-view",
+                          "type"
+                        ],
+                        "text": true,
+                        "many": true
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "nav",
+                    "classes": [
+                      "location-switch"
+                    ],
+                    "attrs": [
+                      "aria-label"
+                    ],
+                    "children": [
+                      {
+                        "tag": "a",
+                        "attrs": [
+                          "data-location",
+                          "href"
+                        ],
+                        "text": true,
+                        "many": true
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "p",
+                    "id": "mobile-month",
+                    "classes": [
+                      "mobile-month"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "p",
+                "id": "events-status",
+                "classes": [
+                  "sr-only"
+                ],
+                "attrs": [
+                  "role"
+                ]
+              },
+              {
+                "tag": "div",
+                "classes": [
+                  "events-layout"
+                ],
+                "children": [
+                  {
+                    "tag": "section",
+                    "classes": [
+                      "schedule"
+                    ],
+                    "attrs": [
+                      "aria-label"
+                    ],
+                    "children": [
+                      {
+                        "tag": "aside",
+                        "classes": [
+                          "month-rail"
+                        ],
+                        "attrs": [
+                          "aria-label"
+                        ],
+                        "children": [
+                          {
+                            "tag": "span",
+                            "id": "desktop-month"
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "classes": [
+                          "schedule-main"
+                        ],
+                        "children": [
+                          {
+                            "tag": "nav",
+                            "classes": [
+                              "month-navigation"
+                            ],
+                            "attrs": [
+                              "aria-label"
+                            ],
+                            "children": [
+                              {
+                                "tag": "button",
+                                "id": "previous-month",
+                                "attrs": [
+                                  "type"
+                                ],
+                                "text": true
+                              },
+                              {
+                                "tag": "button",
+                                "id": "next-month",
+                                "attrs": [
+                                  "type"
+                                ],
+                                "text": true
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "id": "events-content"
+                          },
+                          {
+                            "tag": "button",
+                            "id": "next-month-bottom",
+                            "classes": [
+                              "next-month-bottom"
+                            ],
+                            "attrs": [
+                              "type"
+                            ],
+                            "text": true
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "aside",
+                    "classes": [
+                      "opening-hours"
+                    ],
+                    "attrs": [
+                      "aria-labelledby"
+                    ],
+                    "children": [
+                      {
+                        "tag": "h2",
+                        "id": "hours-heading",
+                        "text": true
+                      },
+                      {
+                        "tag": "table",
+                        "children": [
+                          {
+                            "tag": "caption",
+                            "id": "hours-caption",
+                            "classes": [
+                              "sr-only"
+                            ],
+                            "text": true
+                          },
+                          {
+                            "tag": "tbody",
+                            "id": "hours-body"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0,
+  "html": true
+}
