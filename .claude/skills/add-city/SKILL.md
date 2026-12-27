@@ -7,7 +7,7 @@ description: Use when adding a city to hvaskerder, so it gets its own map at htt
 
 The page, its design and the collector are every city's already ([Cities](../../../server/README.md#cities)). A city is an entry in `skills/cities.ts`, a folder `server/cities/<city>/` and, most of the work, its sources. `<city>` is the word in its address, in a–z.
 
-Svendborg is the worked example, live in a day: [the city](https://github.com/hoaj/hvaskerder/pull/475), then its own sources ([#476](https://github.com/hoaj/hvaskerder/pull/476), [#484](https://github.com/hoaj/hvaskerder/pull/484), [#486](https://github.com/hoaj/hvaskerder/pull/486), [#489](https://github.com/hoaj/hvaskerder/pull/489)) and [the look for missing events](https://github.com/hoaj/hvaskerder/pull/497).
+Svendborg is the worked example of a small city, live in a day: [the city](https://github.com/hoaj/hvaskerder/pull/475), then its own sources ([#476](https://github.com/hoaj/hvaskerder/pull/476), [#484](https://github.com/hoaj/hvaskerder/pull/484), [#486](https://github.com/hoaj/hvaskerder/pull/486), [#489](https://github.com/hoaj/hvaskerder/pull/489)) and [the look for missing events](https://github.com/hoaj/hvaskerder/pull/497). Aarhus is that of a large one: [the city with the CLIs the repo had](https://github.com/hoaj/hvaskerder/pull/515), then ten new sources in one pull request (PRNEW).
 
 ## 1. The domain
 
@@ -37,7 +37,7 @@ Done when the user has seen the number and wants the city.
 
 In `server/cities/<city>/`, in this order, since each needs the one before:
 
-1. `index.ts` and `sources.ts` as Svendborg's, with `kultunaut` alone for now, `places.json` and `facebook-pages.json` empty (`[]`), and the city's line in `cities/index.ts`. `words` and `zooms` are the city's own: 10.1 on a computer and 9.5 on a phone suit Svendborg's 0.28° from south to north, one less a city twice as high.
+1. `index.ts` and `sources.ts` as Svendborg's, with `kultunaut` alone for now, `places.json` and `facebook-pages.json` empty (`[]`), and the city's line in `cities/index.ts` and in `src/collect/sources/index.ts` (else a source only this city has is no source). `words` and `zooms` are the city's own: 10.1 on a computer and 9.5 on a phone suit Svendborg's 0.28° from south to north, one less a city twice as high.
 2. `bun server/scripts/make-boundary.ts <city>`: its areas, the municipality as one. A city whose districts the page should filter by is made as Copenhagen's ([the map data](../../../server/README.md#the-map-data)).
 3. `map.json` with only its `box` (`City.map` in `cities/city.ts` says how wide), then `bun server/scripts/make-map.ts <city> <build>` (its first lines say where a build is found and what it needs), and upload the archive with the command it prints. The image is built from that release, so it must be there before the merge.
 4. `bun server/scripts/get-map.ts`, then `make-pictures.ts <city>` and `make-icons.ts`.
@@ -56,7 +56,7 @@ Most of a city's events come through CLIs that are here already, so go through a
 
 1. **Those that take `--city`:** `git grep -E '^ +city: z.enum' -- 'skills/*/cli/src/commands/*'`. One with `citiesOf(<TABLE>)` refuses a city its table lacks, which says nothing of its website: look there (Salsavida has a guide to Odense), and add the city to the table when it is covered. Then ask each for the city, this month and next. One that has events there goes into `sources.ts`, in the order of who leads.
 2. **Those that do not, but whose website covers the city too:** a chain, a ticket shop, a national league or calendar, or one with a sister in the city (migogkbh.dk has migogodense.dk, with the same calendar behind it). Go through every other CLI's website (`grep origin: skills/*/cli/src/site.ts`) and look on those that may; the descriptions tell only of the city they were made for. One that has the city gets `--city` ([Cities](../../../server/README.md#cities)), as [#474](https://github.com/hoaj/hvaskerder/pull/474) did for six, and goes into `sources.ts`.
-3. **Platforms the city's venues use** (YOGO, Luma, Understory, Facebook, Instagram): the venue is a line in that CLI's or the city's list, by the table in [add-site](../add-site/SKILL.md)'s step 1. A Facebook page or an Instagram account only after its CLI has read it signed out.
+3. **Platforms the city's venues use** (YOGO, Flexybox, BookSpot, Luma, Understory, Facebook, Instagram): the venue is a line in that CLI's or the city's list, by the table in [add-site](../add-site/SKILL.md)'s step 1. A Facebook page or an Instagram account only after its CLI has read it signed out. Take the Facebook pages that give most, some 20 for a large city: each is read 45 times a month, about 0.3 MB a time, mostly through a proxy whose gigabytes [boligher](https://github.com/hoaj/boligher) shares.
 
 Run `try-city.ts` again and read the whole list of the 14 days, by day (the command in [add-site](../add-site/SKILL.md)'s step 2 without its `grep`, at the local address, with the place's `address` too):
 
@@ -75,13 +75,15 @@ A city goes live with these sources. Its own come after, each in its own pull re
 3. **The visits:** the city's series on hoaj.io, by the "Visits page" section of [its README](https://github.com/hoaj/hoaj.io#readme).
 4. **The search engines**, in the user's Chrome. Google's Search Console and Bing's Webmaster Tools both have `hvaskerder.dk` as one site for every city: no new site and no DNS record. Submit `https://<city>.hvaskerder.dk/sitemap.xml` in both, and at Bing also the sitemap's addresses without `/begivenhed/` under «URL Submission». Bing signs the user out between times: they sign in themselves. In a hidden tab typed text is lost, so set the field's value from the page and dispatch `input`.
 
+A website's day ends at 05:00, so a city launched after midnight has an empty evening until then.
+
 Done when `https://<city>.hvaskerder.dk` shows the city's events, Copenhagen's 14 days are as many as before, and both search engines say «Success» for the sitemap.
 
 ## 6. The city's own sources
 
 Look for what the map lacks, widely, before you build: the town's event calendar, venues, breweries, museums, sports clubs, folkeuniversitet, evening schools. In Svendborg three subagents did it at once: nationwide platforms, the town's own places and societies, its Facebook and Instagram pages. For each candidate they gave the events of the 14 days that the map did not have, and what its terms and robots.txt say.
 
-Expect little beyond KultuNaut from each: in Svendborg it had the library, the theatre, the concert hall, the tourist office and the churches already. Build the ones that add most, with [add-site](../add-site/SKILL.md), whose first step looks once more for a CLI that fits: a new one is the last resort. Only events anyone can join count, free or paid per time.
+Expect little beyond KultuNaut from each: in Svendborg it had the library, the theatre, the concert hall, the tourist office and the churches already. In Aarhus, of 380 events in the 14 days, KultuNaut had 152, the other CLIs the repo had 98, Facebook pages 74, and ten new sources 87: the museums, a cinema, saunas, bars with something every week, the dance societies and the folkeuniversitet. Build the ones that add most, with [add-site](../add-site/SKILL.md), whose first step looks once more for a CLI that fits: a new one is the last resort. Several can be built at once by a subagent each, in a worktree of its own, when each keeps to its skill, its source and its test, and one hand then joins what they share: the cities' `sources.ts` and `places.json`, and the guide. Only events anyone can join count, free or paid per time.
 
 Then run [find-missing-events](../find-missing-events/SKILL.md) for the city.
 
