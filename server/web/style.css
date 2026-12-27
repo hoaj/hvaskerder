@@ -280,8 +280,9 @@ li.sold .title { text-decoration: line-through; }
 .pin::after { content: ""; position: absolute; inset: -8px; border-radius: 99px; }
 [data-zoom="far"] .pin:not(.on) { width: 12px; height: 12px; border-width: 2px; box-shadow: 0 1px 3px rgb(var(--shadow) / 0.35); }
 [data-zoom="mid"] .pin:not(.on) { width: 16px; height: 16px; }
-/* where the visitor is: sky blue, the colour of no category's pin */
-.maplibregl-user-location-dot, .maplibregl-user-location-dot::before { background-color: #0ea5e9; }
+/* where the visitor is: the brand's coral, as a target (a dot, a wide gap, a ring), which no pin looks like */
+.maplibregl-user-location-dot, .maplibregl-user-location-dot::before { background-color: var(--coral); }
+.maplibregl-user-location-dot::after { inset: -5px; width: auto; height: auto; border: 5px solid var(--ring); box-shadow: 0 0 0 3px var(--coral), 0 1px 6px 3px rgb(var(--shadow) / 0.35); }
 .maplibregl-popup { z-index: 70; }
 /* a pin under the mouse: its place and first events, small, over the pin; the mouse goes through it */
 .peek { pointer-events: none; }

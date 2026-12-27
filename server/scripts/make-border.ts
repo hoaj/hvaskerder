@@ -18,6 +18,8 @@ if (!city) throw new Error(`usage: bun server/scripts/make-border.ts <${Object.k
 const PIECE = 100;
 /** How far outside a piece the land is looked for: the areas' coasts and the tiles' lie a little apart. */
 const OUT = [40, 120];
+/** For most of a run, the areas must still be this far inside it, and not again OUT's last outside it: a thin strip of the city, or a slit between two of its areas (one at Sydhavn, 20 m), is no border to show. One piece's own zigzag may fail it. */
+const IN = 150;
 /** The tiles' zoom whose land is used. */
 const Z = 14;
 
@@ -57,6 +59,8 @@ async function onLand([lng, lat]: Point): Promise<boolean> {
 const areas = city.drawn.areas.features.flatMap((f) => (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates).flat() as Point[][]);
 const metres = (lat: number) => ({ lng: 111_320 * Math.cos((lat * Math.PI) / 180), lat: 111_320 });
 const lines: Point[][] = [];
+/** Of each line, by the line: its pieces, and those that are wide on both sides (IN). */
+const deep = new Map<Point[], { pieces: number; deep: number }>();
 for (const line of outline(city.drawn.areas).features[0]!.geometry.coordinates as Point[][]) {
   let run: Point[] | null = null;
   for (let i = 1; i < line.length; i++) {
@@ -75,13 +79,17 @@ for (const line of outline(city.drawn.areas).features[0]!.geometry.coordinates a
       if (!ashore) run = null;
       else if (run) run.push(to);
       else lines.push((run = [from, to]));
+      if (run) {
+        const d = deep.get(run) ?? { pieces: 0, deep: 0 };
+        deep.set(run, { pieces: d.pieces + 1, deep: d.deep + (inside(side(-sign * IN), areas) && !inside(side(sign * OUT.at(-1)!), areas) ? 1 : 0) });
+      }
     }
   }
 }
 /** Shorter bits are where the areas' coasts and the tiles' lie apart, at piers and harbours: specks, not a border. */
 const SHORTEST = 1000;
 const long = (l: Point[]) => l.slice(1).reduce((n, b, i) => n + Math.hypot((b[0] - l[i]![0]) * metres(b[1]).lng, (b[1] - l[i]![1]) * metres(b[1]).lat), 0) >= SHORTEST;
-lines.splice(0, lines.length, ...lines.filter(long));
+lines.splice(0, lines.length, ...lines.filter((l) => long(l) && deep.get(l)!.deep * 2 > deep.get(l)!.pieces));
 const round = (p: Point) => p.map((v) => Math.round(v * 1e5) / 1e5);
 const out = join(import.meta.dir, "..", "cities", city.id, "border.geojson");
 await Bun.write(out, `${JSON.stringify({ type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: lines.map((l) => l.map(round)) } }] })}\n`);
