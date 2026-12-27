@@ -10,6 +10,7 @@
     "hvaskerder"
   ],
   "skills": [
+    "./skills/aarhusklatreklub",
     "./skills/absalon",
     "./skills/alberts",
     "./skills/amagerrecords",
@@ -31,6 +32,7 @@
     "./skills/cykom",
     "./skills/dac",
     "./skills/danseparaplyen",
+    "./skills/davidssamling",
     "./skills/designmuseum",
     "./skills/dgibyen",
     "./skills/dialektbar",
@@ -48,6 +50,7 @@
     "./skills/gloria",
     "./skills/grandteatret",
     "./skills/hangaren",
+    "./skills/hirschsprung",
     "./skills/hvaskerder",
     "./skills/hvaskerder-feedback",
     "./skills/icc",
@@ -60,10 +63,12 @@
     "./skills/kayakbar",
     "./skills/kbhallen",
     "./skills/kbhbadeklub",
+    "./skills/kbhfolkeuni",
     "./skills/kellervenner",
     "./skills/kglteater",
     "./skills/kjaersommerfeldt",
     "./skills/knockknock",
+    "./skills/kongeligesamling",
     "./skills/kultunaut",
     "./skills/kulturkbh",
     "./skills/loppemarkeder",
@@ -112,7 +117,9 @@
     "./skills/ungdomshuset",
     "./skills/vartov",
     "./skills/vega",
+    "./skills/vigirbyenpuls",
     "./skills/visitorservice",
+    "./skills/volleyligaen",
     "./skills/yogo"
   ]
 }

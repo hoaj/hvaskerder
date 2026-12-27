@@ -69,6 +69,7 @@ import vartov from "../../src/collect/sources/vartov";
 import empirebio from "../../src/collect/sources/empirebio";
 import tophaandbold from "../../src/collect/sources/tophaandbold";
 import basketligaen from "../../src/collect/sources/basketligaen";
+import volleyligaen from "../../src/collect/sources/volleyligaen";
 import kbhallen from "../../src/collect/sources/kbhallen";
 import facebook from "../../src/collect/sources/facebook";
 import billetto from "../../src/collect/sources/billetto";
@@ -91,6 +92,10 @@ import polomaps from "../../src/collect/sources/polomaps";
 import bookspot from "../../src/collect/sources/bookspot";
 import kjaersommerfeldt from "../../src/collect/sources/kjaersommerfeldt";
 import folkeuni from "../../src/collect/sources/folkeuni";
+import davidssamling from "../../src/collect/sources/davidssamling";
+import hirschsprung from "../../src/collect/sources/hirschsprung";
+import kbhfolkeuni from "../../src/collect/sources/kbhfolkeuni";
+import kongeligesamling from "../../src/collect/sources/kongeligesamling";
 
 const ALL = {
   // venues and organisers
@@ -159,9 +164,14 @@ const ALL = {
   nordatlantens,
   vartov,
   folkeuni,
+  kbhfolkeuni,
+  kongeligesamling,
+  davidssamling,
+  hirschsprung,
   empirebio,
   tophaandbold,
   basketligaen,
+  volleyligaen,
   kbhallen,
   gloria,
   grandteatret,

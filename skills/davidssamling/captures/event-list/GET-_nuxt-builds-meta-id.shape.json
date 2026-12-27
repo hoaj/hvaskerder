@@ -1,0 +1,62 @@
+{
+  "operation": "GET /_nuxt/builds/meta/:id",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "www.davidmus.dk",
+  "method": "GET",
+  "path": "/_nuxt/builds/meta/:id",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "age": null,
+        "alt-svc": null,
+        "cache-control": null,
+        "cf-cache-status": null,
+        "cf-ray": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "etag": null,
+        "last-modified": null,
+        "priority": null,
+        "server": null,
+        "server-timing": null,
+        "x-do-app-origin": null,
+        "x-do-orig-status": null,
+        "x-robots-tag": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "id": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "number"
+            },
+            "prerendered": {
+              "type": "array"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}
