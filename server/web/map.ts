@@ -57,8 +57,10 @@ export const tracks = (dark: boolean) => ["S", "M"].map((mode): LayerSpecificati
 export const FONT = ["Noto Sans Medium"];
 /** Over the base map's labels: the areas, the border of where events are collected from, the areas' names zoomed out, the chosen one, and the S-train and Metro stations, with their names when zoomed in. */
 export const over = (dark: boolean): LayerSpecification[] => [
-  { id: "areas", type: "line", source: "areas", paint: { "line-color": dark ? "#f1eefb" : "#16142b", "line-opacity": dark ? 0.3 : 0.22, "line-width": 1 } },
-  { id: "border", type: "line", source: "border", layout: { "line-join": "round" }, paint: { "line-color": dark ? "#f1eefb" : "#16142b", "line-opacity": dark ? 0.6 : 0.5, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.5, 14, 2.5], "line-dasharray": [3, 2] } },
+  // a city of one area has nothing between areas to show: its outline would only trace its coasts
+  { id: "areas", type: "line", source: "areas", ...(!city.areas.length && { layout: { visibility: "none" } }), paint: { "line-color": dark ? "#f1eefb" : "#16142b", "line-opacity": dark ? 0.3 : 0.22, "line-width": 1 } },
+  // over land only, as the coasts are the map's own; in the brand's coral, as the chosen area is
+  { id: "border", type: "line", source: "border", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ff5a4e", "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2, 14, 3] } },
   {
     id: "names", type: "symbol", source: "names", maxzoom: 12.5,
     layout: { "text-field": ["get", "name"], "text-font": FONT, "text-size": 12, "text-transform": "uppercase", "text-letter-spacing": 0.1, "text-max-width": 8 },

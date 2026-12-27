@@ -25,3 +25,12 @@ test("each city's border is only its outer edge: Copenhagen's districts share th
     else expect(edges).toBeLessThan(all * 0.6);
   }
 });
+
+test("each city's border is drawn over land only: some of its outline, never all", () => {
+  const length = (ls: number[][][]) => ls.reduce((n, l) => n + l.slice(1).reduce((m, b, i) => m + Math.hypot(b[0]! - l[i]![0]!, b[1]! - l[i]![1]!), 0), 0);
+  for (const city of Object.values(cities)) {
+    const border = length(city.drawn.border.features[0]!.geometry.coordinates), all = length(outline(city.drawn.areas).features[0]!.geometry.coordinates);
+    expect(border).toBeGreaterThan(all * 0.1);
+    expect(border).toBeLessThan(all * 0.9);
+  }
+});

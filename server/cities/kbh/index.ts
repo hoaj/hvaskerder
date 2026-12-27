@@ -1,5 +1,6 @@
 import type { City } from "../city";
 import areasSimple from "./areas-simple.geojson" with { type: "json" };
+import border from "./border.geojson" with { type: "json" };
 import areas from "./areas.geojson" with { type: "json" };
 import facebookPages from "./facebook-pages.json";
 import map from "./map.json";
@@ -22,7 +23,7 @@ const KBH: City = {
   areas,
   areaOfPostcode: (p) => (p >= "1800" && p <= "2000" ? "frederiksberg" : (POSTCODES[p] ?? null)),
   places,
-  drawn: { areas: areasSimple, stations, lines },
+  drawn: { areas: areasSimple, border, stations, lines },
   map,
   zooms: { phone: 10.45, desk: 11.3 },
   oldNames: ["Nørrevold", "Østervold", "Vestervold", "Sundbyerne", "Bjørnsholm"],

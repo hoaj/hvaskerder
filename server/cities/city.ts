@@ -26,8 +26,8 @@ export interface City {
   areaOfPostcode: (postcode: string) => string | null;
   /** Houses the geocoders do not know or get wrong, and the fixed venues. Checked by hand. */
   places: PlaceEntry[];
-  /** What is drawn over the map: `areas` simplified, the stations, and the lines between them. */
-  drawn: { areas: GeoJson; stations: GeoJson; lines: GeoJson };
+  /** What is drawn over the map: `areas` simplified, their border over land (scripts/make-border.ts), the stations, and the lines between them. */
+  drawn: { areas: GeoJson; border: GeoJson; stations: GeoJson; lines: GeoJson };
   /**
    * Where the map may be moved, `box`: west, south, east, north. It has a margin around the areas that fills a 1400x900
    * screen, both when it shows them all and centred anywhere in them from zoom 14: Svendborg's is 2.4 times as wide as its
