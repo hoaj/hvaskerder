@@ -281,7 +281,7 @@ export function createCollector(o: CollectorOptions) {
     }
     const at = iso();
     const known = facebookPages.some((p) => facebook.state.readings[p]);
-    for (const d of daysOf(facebookPages, facebook.state.readings, dates, now())) {
+    for (const d of daysOf(facebookPages, facebook.state.readings, dates, now(), city.facebookEvents)) {
       // the rows are every page's last good events, all there is to show, so they replace the date's even when incomplete
       if (d.covered) store.saveDay("facebook", d.date, d.items, at, d.complete, true);
       else if (!known) store.failDay("facebook", d.date, errors[0]?.kind ?? "bug", at);

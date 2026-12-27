@@ -13,12 +13,24 @@ import type { Box } from "../web/view";
 /** How much further than its box a phone's map may go, west and east, south and north: its map is a strip over the sheet, and the city fits under its buttons only so (web/view.ts). The tiles cover it (scripts/make-map.ts). */
 export const PHONE_MARGIN = { lng: 0.2, lat: 0.08 };
 
+/** `venue` and `address` as the map finds a place by them. */
+export interface FacebookEvent {
+  id: string;
+  title: string;
+  date: string;
+  time: string;
+  venue: string;
+  address: string;
+}
+
 export interface City {
   id: CityId;
   /** Who leads an event first. */
   sources: Partial<Record<Source, SourceDef>>;
   /** The Facebook pages whose events its map shows, chosen by hand: their names in the address. */
   facebookPages: string[];
+  /** Single Facebook events of hosts not followed, found by the find-missing-events skill; only what its page does not say. */
+  facebookEvents: FacebookEvent[];
   words: Record<Lang, CityWords>;
   /** Its parts, which the page filters by, or the whole city as one: then there is nothing to choose. The full boundaries: an event outside them is not on the map. */
   areas: GeoJson;
