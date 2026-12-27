@@ -2,7 +2,7 @@
 name: paradisbio
 description: "Use when the user asks for a special film evening at the cinema Øst for Paradis (Paradisgade 9C, Aarhus C), on a day, a weekend or in a period: a premiere or a preview (forpremiere) with a drink, a film with an introduction (oplæg) or the director, a film from Cinemateket, Opera i Paradis, a Tænkepauser lecture, an author talk (forfattertalk), Filosofiske Filmdage, Grøn Bio, Pitchblack Playback (albums played in the dark) or a free film for children. Reads the cinema's events page on paradisbio.dk: each showing's date, start, text and ticket link, months ahead; not the ordinary film programme. Aarhus only. Read only."
 ---
-<!-- version: 0.74.5 -->
+<!-- version: 0.75.0 -->
 
 # paradisbio
 
