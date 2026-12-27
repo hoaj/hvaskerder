@@ -85,6 +85,9 @@ import loppemarkeder from "../../src/collect/sources/loppemarkeder";
 import aof from "../../src/collect/sources/aof";
 import mato from "../../src/collect/sources/mato";
 import polomaps from "../../src/collect/sources/polomaps";
+import bookspot from "../../src/collect/sources/bookspot";
+import kjaersommerfeldt from "../../src/collect/sources/kjaersommerfeldt";
+import folkeuni from "../../src/collect/sources/folkeuni";
 
 const ALL = {
   // venues and organisers
@@ -109,6 +112,7 @@ const ALL = {
   dyremark,
   parkrun,
   sydhavnensvinbar,
+  kjaersommerfeldt,
   forelsketienfart,
   mojo,
   nationalmuseet,
@@ -134,6 +138,7 @@ const ALL = {
   inipi,
   pluginheatclub,
   flexybox,
+  bookspot,
   frederiksbergbadene,
   dgibyen,
   kbhbadeklub,
@@ -149,6 +154,7 @@ const ALL = {
   designmuseum,
   nordatlantens,
   vartov,
+  folkeuni,
   empirebio,
   tophaandbold,
   basketligaen,

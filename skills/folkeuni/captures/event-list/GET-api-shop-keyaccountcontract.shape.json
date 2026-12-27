@@ -1,0 +1,38 @@
+{
+  "operation": "GET /api/shop/keyaccountcontract",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "fuau.dk",
+  "method": "GET",
+  "path": "/api/shop/keyaccountcontract",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-requested-with": "XMLHttpRequest"
+    }
+  },
+  "responses": [
+    {
+      "status": 204,
+      "headers": {
+        "api-supported-versions": null,
+        "date": null,
+        "strict-transport-security": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "x-xss-protection": null
+      },
+      "body": {
+        "kind": "empty"
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

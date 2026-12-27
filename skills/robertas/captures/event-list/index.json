@@ -1,0 +1,67 @@
+{
+  "task": "event-list",
+  "startPath": "/event-kalender/",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /event-kalender/",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "robertassociety.dk",
+      "path": "/event-kalender/",
+      "file": "GET-event-kalender.shape.json",
+      "pages": [
+        "/event-kalender/"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "POST /cdn-cgi/challenge-platform/h/g/jsd/oneshot/:id/:id/:id",
+      "kind": "rest",
+      "effect": "write",
+      "method": "POST",
+      "host": "robertassociety.dk",
+      "path": "/cdn-cgi/challenge-platform/h/g/jsd/oneshot/:id/:id/:id",
+      "file": "POST-cdn-cgi-challenge-platform-h-g-jsd-oneshot-id-id-id.shape.json",
+      "pages": [
+        "/event-kalender/"
+      ],
+      "seen": 1,
+      "aborted": 1
+    },
+    {
+      "operation": "POST /wp-admin/admin-ajax.php",
+      "kind": "rest",
+      "effect": "write",
+      "allowedRead": true,
+      "method": "POST",
+      "host": "robertassociety.dk",
+      "path": "/wp-admin/admin-ajax.php",
+      "file": "POST-wp-admin-admin-ajax.php.shape.json",
+      "pages": [
+        "/event-kalender/"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /wp-json/wp/v2/event",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "method": "GET",
+      "host": "robertassociety.dk",
+      "path": "/wp-json/wp/v2/event",
+      "file": "GET-wp-json-wp-v2-event.shape.json",
+      "pages": [
+        "/wp-json/wp/v2/event"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}

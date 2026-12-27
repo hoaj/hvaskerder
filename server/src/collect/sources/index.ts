@@ -3,12 +3,13 @@
  * asks them and who leads is the city's own list (server/cities).
  */
 import type { City } from "../../../cities/city";
+import AARHUS from "../../../cities/aarhus/sources";
 import KBH from "../../../cities/kbh/sources";
 import SVENDBORG from "../../../cities/svendborg/sources";
 import type { Item, Source } from "../types";
 import { toItems, type Raw, type SourceDef } from "./source";
 
-const ALL = { ...KBH, ...SVENDBORG };
+const ALL = { ...KBH, ...SVENDBORG, ...AARHUS };
 export type SourceName = keyof typeof ALL;
 export const SOURCE_DEFS: Record<SourceName, SourceDef> = ALL;
 /** Every source of any city. */

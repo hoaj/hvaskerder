@@ -1,0 +1,109 @@
+{
+  "operation": "GET /wp-json/wp/v2/event",
+  "kind": "rest",
+  "effect": "read",
+  "navigation": true,
+  "resourceType": "document",
+  "host": "robertassociety.dk",
+  "method": "GET",
+  "path": "/wp-json/wp/v2/event",
+  "request": {
+    "headers": {
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "cookie": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "upgrade-insecure-requests": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "include": {
+          "type": "string"
+        },
+        "per_page": {
+          "type": "string"
+        },
+        "_fields": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-headers": null,
+        "access-control-expose-headers": null,
+        "allow": null,
+        "alt-svc": null,
+        "cache-control": null,
+        "cf-cache-status": null,
+        "cf-ray": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "last-modified": null,
+        "link": null,
+        "priority": null,
+        "server": null,
+        "server-timing": null,
+        "vary": null,
+        "x-cache": null,
+        "x-cache-group": null,
+        "x-cacheable": null,
+        "x-content-type-options": null,
+        "x-powered-by": null,
+        "x-robots-tag": null,
+        "x-wp-total": null,
+        "x-wp-totalpages": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "number"
+              },
+              "acf": {
+                "type": "object",
+                "fields": {
+                  "event_description": {
+                    "type": "string"
+                  },
+                  "event_recurring_event_days": {
+                    "type": "union",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "numeric"
+                        }
+                      }
+                    ]
+                  },
+                  "booking_link": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

@@ -1,0 +1,108 @@
+{
+  "operation": "GET /api/shop/categories/:id",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "fuau.dk",
+  "method": "GET",
+  "path": "/api/shop/categories/:id",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "cookie": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "api-supported-versions": null,
+        "content-type": "application/json",
+        "date": null,
+        "strict-transport-security": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "x-xss-protection": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "fields": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "urlName": {
+                "type": "string"
+              },
+              "description": {
+                "type": "union",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "color": {
+                "type": "union",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "productCount": {
+                "type": "number"
+              },
+              "imageUrl": {
+                "type": "null"
+              },
+              "imageId": {
+                "type": "null"
+              },
+              "sortOrder": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "htmlInJson": [
+        {
+          "path": "[].description",
+          "outline": [
+            {
+              "tag": "p",
+              "text": true,
+              "many": true,
+              "children": [
+                {
+                  "tag": "br"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seen": 2,
+  "aborted": 0
+}

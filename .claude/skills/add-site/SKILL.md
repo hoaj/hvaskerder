@@ -96,7 +96,7 @@ export default source;
 - **`keep`** says which rows count, when some are to be left out (`polomaps.ts`).
 - **`items`** replaces `row` only when a row is not one event of the standard shape (several rows joined, say). It must keep only the asked date's events, since the collector asks once for all of a visit's dates (`tests/collect/visit.test.ts`); else set `perDate: true`.
 - **`command`** only when it is not `event list --from D --to D --limit 300 --include-cancelled`.
-- **How it is asked:** `crawlDelayMs` when its robots.txt has a Crawl-delay, `throughProxy` when the site refuses the server's address, `fromChrome` when the skill has `transport: "browser"`.
+- **How it is asked:** `crawlDelayMs` when its robots.txt has a Crawl-delay, `visitTime` when it has a Visit-time (then the daily check is off too, unless its hours fit), `throughProxy` when the site refuses the server's address, `fromChrome` when the skill has `transport: "browser"`.
 - **The line in `ALL`** decides who leads an event that several sources have: a venue's own programme goes with the venues, above the ticket sellers and the calendars.
 
 Besides those two files:

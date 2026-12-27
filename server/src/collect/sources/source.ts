@@ -21,6 +21,8 @@ export interface SourceDef {
   perDate?: true;
   /** The pause its robots.txt asks for between requests (Crawl-delay): kept between two of its days. */
   crawlDelayMs?: number;
+  /** The hours its robots.txt asks to be visited in (Visit-time), from and to, HH:MM in UTC: it is never due outside them, not even for a date never fetched. */
+  visitTime?: [string, string];
   /** The pauses before its skill asks again after a 429 or 5xx, where the skill's own 500 and 1500 ms are too short for the site. */
   retryDelays?: number[];
   /** Its site refuses the server's own address: always read through the proxy, when there is one. */

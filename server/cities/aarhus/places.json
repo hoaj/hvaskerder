@@ -1,4 +1,16 @@
 [
   { "key": "n:dokk1", "name": "Dokk1", "lat": 56.153405, "lng": 10.213797 },
-  { "key": "n:hjerterum", "name": "Hjerterum", "lat": 56.159308, "lng": 10.208186 }
+  { "key": "n:hjerterum", "name": "Hjerterum", "lat": 56.159308, "lng": 10.208186 },
+  { "key": "a:aros allé 2", "name": "ARoS", "lat": 56.153905, "lng": 10.199618 },
+  { "key": "a:moesgård allé 15", "name": "Moesgaard Museum", "lat": 56.088945, "lng": 10.22338 },
+  { "key": "a:paradisgade 9c", "name": "Øst for Paradis", "lat": 56.160154, "lng": 10.209431 },
+  { "key": "a:møllegade 3a", "name": "Roberta's Society", "lat": 56.156598, "lng": 10.200203 },
+  { "key": "a:fiskerivej 2f", "name": "Surf Agency", "lat": 56.164305, "lng": 10.218372 },
+  { "key": "a:skovvejen 2a", "name": "Kjær & Sommerfeldt", "lat": 56.16431, "lng": 10.2174 },
+  { "key": "a:kalkværksvej 12", "name": "Turbinehallen", "lat": 56.15085, "lng": 10.21282 },
+  { "key": "a:jægergårdsgade 32", "name": "Smag Først", "lat": 56.14799, "lng": 10.19875 },
+  { "key": "a:skovgaardsgade 3", "name": "Godsbanen", "lat": 56.15363, "lng": 10.1942 },
+  { "key": "n:strandskolen", "name": "Strandskolen, Risskov", "lat": 56.199389, "lng": 10.244334 },
+  { "key": "a:klostergade 37", "name": "KlostergadeCentret", "lat": 56.158794, "lng": 10.206451 },
+  { "key": "n:klostergadecentret", "name": "KlostergadeCentret", "lat": 56.158794, "lng": 10.206451 }
 ]

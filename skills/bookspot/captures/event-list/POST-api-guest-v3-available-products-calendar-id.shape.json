@@ -1,0 +1,180 @@
+{
+  "operation": "POST /api/guest/v3/available-products/calendar/:id",
+  "kind": "rest",
+  "effect": "write",
+  "allowedRead": true,
+  "resourceType": "xhr",
+  "host": "api.bookspot.io",
+  "method": "POST",
+  "path": "/api/guest/v3/available-products/calendar/:id",
+  "request": {
+    "headers": {
+      "accept": "application/json",
+      "baggage": null,
+      "content-type": "application/json",
+      "cookie": null,
+      "locale": null,
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "sentry-trace": null,
+      "user-agent": null,
+      "x-correlation-id": null,
+      "x-requested-with": "XMLHttpRequest",
+      "x-router-path": null
+    },
+    "body": {
+      "kind": "json",
+      "shape": {
+        "type": "object",
+        "fields": {
+          "key": {
+            "type": "string"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "durationRange": {
+            "type": "object",
+            "fields": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "optional": [
+          "durationRange"
+        ]
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-credentials": null,
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "cache-control": null,
+        "cdn-cachedat": null,
+        "cdn-edgestorageid": null,
+        "cdn-proxyver": null,
+        "cdn-pullzone": null,
+        "cdn-requestcountrycode": null,
+        "cdn-requestid": null,
+        "cdn-requestpullcode": null,
+        "cdn-requestpullsuccess": null,
+        "cdn-requesttime": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "pragma": null,
+        "server": null,
+        "x-correlation-id": null,
+        "x-ratelimit-limit": null,
+        "x-ratelimit-remaining": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "status": {
+              "type": "string"
+            },
+            "message": {
+              "type": "null"
+            },
+            "data": {
+              "type": "object",
+              "fields": {
+                "products": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "rentalProductId": {
+                        "type": "number"
+                      },
+                      "availabilities": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "fields": {
+                            "startDateTime": {
+                              "type": "string",
+                              "format": "datetime"
+                            },
+                            "durations": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "fields": {
+                                  "durationId": {
+                                    "type": "number"
+                                  },
+                                  "endDateTime": {
+                                    "type": "string",
+                                    "format": "datetime"
+                                  },
+                                  "availability": {
+                                    "type": "number"
+                                  },
+                                  "resourceAvailability": {
+                                    "type": "union",
+                                    "anyOf": [
+                                      {
+                                        "type": "number"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "capacity": {
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "rentalProductId": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "soldOutStartTimes": {
+                  "type": "record",
+                  "values": {
+                    "type": "record",
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 2,
+  "aborted": 0
+}

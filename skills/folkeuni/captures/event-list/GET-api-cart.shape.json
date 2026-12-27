@@ -1,0 +1,69 @@
+{
+  "operation": "GET /api/cart/",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "fuau.dk",
+  "method": "GET",
+  "path": "/api/cart/",
+  "request": {
+    "headers": {
+      "accept": "application/json, text/plain, */*",
+      "cookie": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "api-supported-versions": null,
+        "content-type": "application/json",
+        "date": null,
+        "strict-transport-security": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "x-xss-protection": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "products": {
+              "type": "array"
+            },
+            "keyAccountFields": {
+              "type": "null"
+            },
+            "orderId": {
+              "type": "null"
+            },
+            "totalQuantity": {
+              "type": "number"
+            },
+            "subtotalAmount": {
+              "type": "number"
+            },
+            "totalDiscount": {
+              "type": "number"
+            },
+            "totalVAT": {
+              "type": "number"
+            },
+            "totalAmount": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 4,
+  "aborted": 0
+}

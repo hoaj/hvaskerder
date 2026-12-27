@@ -1,0 +1,24 @@
+{
+  "operation": "POST /baskets/api/baskets",
+  "kind": "rest",
+  "effect": "write",
+  "resourceType": "xhr",
+  "host": "api.kjaersommerfeldt.dk",
+  "method": "POST",
+  "path": "/baskets/api/baskets",
+  "request": {
+    "headers": {
+      "accept": "application/json, text/plain, */*",
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-anonymous-id": null
+    }
+  },
+  "responses": [],
+  "seen": 1,
+  "aborted": 1
+}

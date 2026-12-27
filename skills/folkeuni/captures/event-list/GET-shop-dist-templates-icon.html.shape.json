@@ -1,0 +1,64 @@
+{
+  "operation": "GET /shop-dist/templates/icon.html",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "xhr",
+  "host": "fuau.dk",
+  "method": "GET",
+  "path": "/shop-dist/templates/icon.html",
+  "request": {
+    "headers": {
+      "accept": "application/json, text/plain, */*",
+      "cookie": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "c": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/html",
+      "headers": {
+        "accept-ranges": null,
+        "content-encoding": null,
+        "content-type": "text/html",
+        "date": null,
+        "etag": null,
+        "last-modified": null,
+        "strict-transport-security": null,
+        "vary": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "x-xss-protection": null
+      },
+      "body": {
+        "kind": "html",
+        "outline": [
+          {
+            "tag": "svg",
+            "attrs": [
+              "fill",
+              "ng-bind-html",
+              "ng-style",
+              "viewbox",
+              "xmlns"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

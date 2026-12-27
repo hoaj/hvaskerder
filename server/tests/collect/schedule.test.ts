@@ -96,3 +96,26 @@ describe("a date that has not changed is asked less often (#299)", () => {
     expect(dates(states, "2026-12-01T13:00")).toEqual(["2026-12-01", "2026-12-02"]);
   });
 });
+
+describe("a site that asks to be visited at night only (visitTime): Moesgaard, 00–04 UTC", () => {
+  const S = ["moesgaard"] as const;
+  const dates = (states: FetchState[], now: number) => due(states.map((s) => ({ ...s, source: "moesgaard" })), now, S).map((d) => d.date);
+  test("not at the day's hours, though today and tomorrow are due, nor at first", () => {
+    expect(dates([], at("2026-12-01T12:00"))).toEqual([]);
+    expect(dates([], at("2026-12-01T00:59"))).toEqual([]);
+    expect(dates([], at("2026-12-01T05:00"))).toEqual([]);
+    for (const hour of ["07:00", "10:00", "13:00", "16:00", "19:00", "22:00"]) expect(dates(all(1, "2026-12-01T03:01"), at(`2026-12-01T${hour}`))).toEqual([]);
+  });
+  test("at night as the others: every date at 03, one that failed too", () => {
+    expect(dates([], at("2026-12-01T03:00"))).toHaveLength(15);
+    expect(dates(all(1, "2026-12-01T03:01"), at("2026-12-02T03:00"))).toHaveLength(15);
+    const states = all(1, "2026-12-02T03:01", 16);
+    states[8] = state("2026-12-09", "2026-12-02T03:01", "network");
+    expect(dates(states, at("2026-12-02T07:00"))).toEqual([]);
+    expect(dates(states, at("2026-12-03T03:00"))).toContain("2026-12-09");
+  });
+  test("in summer 03 in Copenhagen is 01 UTC, in the hours too", () => {
+    expect(dates([], Date.parse("2026-07-01T03:00:00+02:00"))).toHaveLength(15);
+    expect(dates([], Date.parse("2026-07-01T06:00:00+02:00"))).toEqual([]);
+  });
+});

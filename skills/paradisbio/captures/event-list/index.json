@@ -1,0 +1,23 @@
+{
+  "task": "event-list",
+  "startPath": "/cms_page_291",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /cms_page_291",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "www.paradisbio.dk",
+      "path": "/cms_page_291",
+      "file": "GET-cms_page_291.shape.json",
+      "pages": [
+        "/cms_page_291"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}

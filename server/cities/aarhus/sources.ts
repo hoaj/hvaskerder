@@ -7,28 +7,48 @@
  * shows), Luma and Salsa Vida (their terms), parkrun (refuses our own user agent). CYKOM, SwingShoes, MATO and the tango
  * calendar have nothing here.
  */
+import alberts from "../../src/collect/sources/alberts";
 import aof from "../../src/collect/sources/aof";
+import aros from "../../src/collect/sources/aros";
 import basketligaen from "../../src/collect/sources/basketligaen";
+import bookspot from "../../src/collect/sources/bookspot";
+import danseparaplyen from "../../src/collect/sources/danseparaplyen";
 import facebook from "../../src/collect/sources/facebook";
 import flexybox from "../../src/collect/sources/flexybox";
+import folkeuni from "../../src/collect/sources/folkeuni";
 import forelsketienfart from "../../src/collect/sources/forelsketienfart";
+import kjaersommerfeldt from "../../src/collect/sources/kjaersommerfeldt";
 import kultunaut from "../../src/collect/sources/kultunaut";
 import loppemarkeder from "../../src/collect/sources/loppemarkeder";
+import moesgaard from "../../src/collect/sources/moesgaard";
+import paradisbio from "../../src/collect/sources/paradisbio";
 import polomaps from "../../src/collect/sources/polomaps";
 import quizforliv from "../../src/collect/sources/quizforliv";
+import robertas from "../../src/collect/sources/robertas";
+import smagfoerst from "../../src/collect/sources/smagfoerst";
 import tophaandbold from "../../src/collect/sources/tophaandbold";
 import yogo from "../../src/collect/sources/yogo";
 
 const ALL = {
   // venues and organisers
+  aros,
+  moesgaard,
+  paradisbio,
+  robertas,
+  alberts,
   yogo,
+  bookspot,
   flexybox,
   quizforliv,
   forelsketienfart,
   tophaandbold,
   basketligaen,
+  kjaersommerfeldt,
+  smagfoerst,
+  folkeuni,
   facebook,
   // calendars
+  danseparaplyen,
   kultunaut,
   loppemarkeder,
   aof,
