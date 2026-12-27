@@ -15,6 +15,7 @@ export const ACCOUNTS: Partial<Record<CityId, readonly Account[]>> = {
     { user: "broensstreetfood", venue: "Broens Gadekøkken", address: "Strandgade 95, 1401 København K" },
     { user: "jolenebar", venue: "Jolene", address: "Flæsketorvet 81-85, 1711 København V" },
     { user: "baggenkbh", venue: "Baggen", address: "Flæsketorvet 17, 1711 København V" },
+    { user: "nordichealthhouse", venue: "NOR: nordic health house", address: "Hejrevej 30, 2400 København NV" },
     // a weekly round-up of what is on in the city: weekday, title, price and the place's account
     { user: "cphevents" },
   ],

@@ -1,0 +1,684 @@
+{
+  "operation": "GET /umbraco/:id",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "www.davidmus.dk",
+  "method": "GET",
+  "path": "/umbraco/:id",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "culture": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "alt-svc": null,
+        "api-supported-versions": null,
+        "cache-control": null,
+        "cf-cache-status": null,
+        "cf-ray": null,
+        "content-encoding": null,
+        "content-type": "application/json",
+        "date": null,
+        "priority": null,
+        "request-context": null,
+        "server": null,
+        "server-timing": null,
+        "x-do-app-origin": null,
+        "x-do-orig-status": null,
+        "x-ms-middleware-request-id": null
+      },
+      "setCookies": [
+        "ARRAffinity",
+        "ARRAffinitySameSite"
+      ],
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "cultures": {
+              "type": "object",
+              "fields": {
+                "en-us": {
+                  "type": "object",
+                  "fields": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "culture": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "urlSegment": {
+                      "type": "null"
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "datetime"
+                    }
+                  }
+                },
+                "da-dk": {
+                  "type": "object",
+                  "fields": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "culture": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "urlSegment": {
+                      "type": "null"
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "datetime"
+                    }
+                  }
+                }
+              }
+            },
+            "id": {
+              "type": "number"
+            },
+            "name": {
+              "type": "string"
+            },
+            "urlSegment": {
+              "type": "string"
+            },
+            "sortOrder": {
+              "type": "number"
+            },
+            "level": {
+              "type": "number"
+            },
+            "path": {
+              "type": "string"
+            },
+            "creatorName": {
+              "type": "string"
+            },
+            "createDate": {
+              "type": "string",
+              "format": "datetime"
+            },
+            "writerName": {
+              "type": "string"
+            },
+            "updateDate": {
+              "type": "string",
+              "format": "datetime"
+            },
+            "url": {
+              "type": "string"
+            },
+            "currentCulture": {
+              "type": "string"
+            },
+            "itemType": {
+              "type": "string"
+            },
+            "isDraft": {
+              "type": "boolean"
+            },
+            "isPublished": {
+              "type": "boolean"
+            },
+            "contentType": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string"
+            },
+            "properties": {
+              "type": "object",
+              "fields": {
+                "openingHoursTitle": {
+                  "type": "string"
+                },
+                "webshopLink": {
+                  "type": "object",
+                  "fields": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "null"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "openingHours": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "weekday": {
+                        "type": "string"
+                      },
+                      "from": {
+                        "type": "string",
+                        "format": "datetime"
+                      },
+                      "to": {
+                        "type": "string",
+                        "format": "datetime"
+                      },
+                      "description": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "closed": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                },
+                "openingHoursExceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "from": {
+                        "type": "string",
+                        "format": "datetime"
+                      },
+                      "to": {
+                        "type": "string",
+                        "format": "datetime"
+                      },
+                      "description": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "freeTourRequestLink": {
+                  "type": "object",
+                  "fields": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "null"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "searchSuggestions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "null"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "block": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "object",
+                        "fields": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "link": {
+                            "type": "object",
+                            "fields": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "target": {
+                                "type": "null"
+                              },
+                              "url": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "imageLinks": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "fields": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "object",
+                                  "fields": {
+                                    "image": {
+                                      "type": "object",
+                                      "fields": {
+                                        "contentType": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "id": {
+                                          "type": "number"
+                                        },
+                                        "umbracoFile": {
+                                          "type": "object",
+                                          "fields": {
+                                            "src": {
+                                              "type": "string"
+                                            },
+                                            "focalPoint": {
+                                              "type": "null"
+                                            },
+                                            "crops": {
+                                              "type": "array"
+                                            }
+                                          }
+                                        },
+                                        "umbracoWidth": {
+                                          "type": "number"
+                                        },
+                                        "umbracoHeight": {
+                                          "type": "number"
+                                        },
+                                        "umbracoBytes": {
+                                          "type": "number"
+                                        },
+                                        "umbracoExtension": {
+                                          "type": "string"
+                                        },
+                                        "altText": {
+                                          "type": "string"
+                                        },
+                                        "localCrops": {
+                                          "type": "object",
+                                          "fields": {
+                                            "src": {
+                                              "type": "string"
+                                            },
+                                            "focalPoint": {
+                                              "type": "null"
+                                            },
+                                            "crops": {
+                                              "type": "array"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "link": {
+                                      "type": "object",
+                                      "fields": {
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "target": {
+                                          "type": "null"
+                                        },
+                                        "url": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "visitUsTitle": {
+                  "type": "null"
+                },
+                "visitUsImage": {
+                  "type": "null"
+                },
+                "openingHoursLink": {
+                  "type": "object",
+                  "fields": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "null"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "requestATourLink": {
+                  "type": "null"
+                },
+                "mainMenu": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "menuItemTitle": {
+                        "type": "string"
+                      },
+                      "subLinks": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "fields": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "target": {
+                              "type": "null"
+                            },
+                            "url": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "showWebshopLink": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                },
+                "footerLinks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "object",
+                        "fields": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "links": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "fields": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "target": {
+                                  "type": "null"
+                                },
+                                "url": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "companyEmailAddress": {
+                  "type": "string"
+                },
+                "socialMediaLinks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "socialMediaPage": {
+                        "type": "string"
+                      },
+                      "link": {
+                        "type": "object",
+                        "fields": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "target": {
+                            "type": "null"
+                          },
+                          "url": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "legalLinks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "null"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "companyCVRNumber": {
+                  "type": "string",
+                  "format": "numeric"
+                },
+                "companyPhoneNumber": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "companyName": {
+                        "type": "string"
+                      },
+                      "streetName": {
+                        "type": "string"
+                      },
+                      "streetNumber": {
+                        "type": "string"
+                      },
+                      "additionalStreetInfo": {
+                        "type": "null"
+                      },
+                      "zipPostalCode": {
+                        "type": "string",
+                        "format": "numeric"
+                      },
+                      "city": {
+                        "type": "string"
+                      },
+                      "provinceState": {
+                        "type": "null"
+                      },
+                      "country": {
+                        "type": "null"
+                      },
+                      "coordinates": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                },
+                "bottomLinks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "null"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "logoLink": {
+                  "type": "null"
+                },
+                "privacyPolicyLink": {
+                  "type": "object",
+                  "fields": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "null"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "fallbackTitle": {
+                  "type": "string"
+                },
+                "fallbackDescription": {
+                  "type": "string"
+                },
+                "fallbackImage": {
+                  "type": "object",
+                  "fields": {
+                    "contentType": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "number"
+                    },
+                    "umbracoFile": {
+                      "type": "object",
+                      "fields": {
+                        "src": {
+                          "type": "string"
+                        },
+                        "focalPoint": {
+                          "type": "null"
+                        },
+                        "crops": {
+                          "type": "array"
+                        }
+                      }
+                    },
+                    "umbracoWidth": {
+                      "type": "number"
+                    },
+                    "umbracoHeight": {
+                      "type": "number"
+                    },
+                    "umbracoBytes": {
+                      "type": "number"
+                    },
+                    "umbracoExtension": {
+                      "type": "string"
+                    },
+                    "altText": {
+                      "type": "string"
+                    },
+                    "localCrops": {
+                      "type": "object",
+                      "fields": {
+                        "src": {
+                          "type": "string"
+                        },
+                        "focalPoint": {
+                          "type": "null"
+                        },
+                        "crops": {
+                          "type": "array"
+                        }
+                      }
+                    }
+                  }
+                },
+                "links": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "null"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}
