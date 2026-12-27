@@ -98,6 +98,7 @@ import davidssamling from "../../src/collect/sources/davidssamling";
 import hirschsprung from "../../src/collect/sources/hirschsprung";
 import kbhfolkeuni from "../../src/collect/sources/kbhfolkeuni";
 import kongeligesamling from "../../src/collect/sources/kongeligesamling";
+import aeldresagen from "../../src/collect/sources/aeldresagen";
 
 const ALL = {
   // venues and organisers
@@ -171,6 +172,7 @@ const ALL = {
   kongeligesamling,
   davidssamling,
   hirschsprung,
+  aeldresagen,
   empirebio,
   tophaandbold,
   basketligaen,

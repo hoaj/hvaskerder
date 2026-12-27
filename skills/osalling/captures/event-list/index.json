@@ -1,0 +1,23 @@
+{
+  "task": "event-list",
+  "startPath": "/dagskalender",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /dagskalender",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "www.osalling.dk",
+      "path": "/dagskalender",
+      "file": "GET-dagskalender.shape.json",
+      "pages": [
+        "/dagskalender"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}

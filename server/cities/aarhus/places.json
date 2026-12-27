@@ -30,5 +30,12 @@
   { "key": "a:klostertorvet 7", "name": "Café Smagløs", "lat": 56.158132, "lng": 10.206211 },
   { "key": "a:rosensgade 21", "name": "PV", "lat": 56.157942, "lng": 10.208623 },
   { "key": "a:fiskergade 4", "name": "Kælder Bar", "lat": 56.156233, "lng": 10.207064 },
-  { "key": "a:nordre ringgade 3", "name": "Studenterhus Aarhus", "lat": 56.171216, "lng": 10.200344 }
+  { "key": "a:nordre ringgade 3", "name": "Studenterhus Aarhus", "lat": 56.171216, "lng": 10.200344 },
+  { "key": "a:ringen 6", "name": "Fællesskabets Hus", "lat": 56.234013, "lng": 10.205314 },
+  { "key": "a:fredensgade 39c", "name": "Øsal Ling", "lat": 56.152689, "lng": 10.209072 },
+  { "key": "a:vester allé 8", "name": "Vester Allé 8", "lat": 56.154058, "lng": 10.202063 },
+  { "key": "a:viby ringvej 2b", "name": "Ældre Sagen, Viby", "lat": 56.129456, "lng": 10.162747 },
+  { "key": "a:tulipanvej 28a", "name": "Arions Hus", "lat": 56.199275, "lng": 10.238123 },
+  { "key": "a:tulianvej 28a", "name": "Arions Hus", "lat": 56.199275, "lng": 10.238123 },
+  { "key": "n:p pladsen ved stationsgade", "name": "Riis Skov, P-pladsen ved Stationsgade", "lat": 56.182417, "lng": 10.235002 }
 ]

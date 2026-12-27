@@ -21,12 +21,14 @@ import sydfynskalenderen from "../../src/collect/sources/sydfynskalenderen";
 import teaterbilletter from "../../src/collect/sources/teaterbilletter";
 import tophaandbold from "../../src/collect/sources/tophaandbold";
 import yogo from "../../src/collect/sources/yogo";
+import aeldresagen from "../../src/collect/sources/aeldresagen";
 
 const ALL = {
   // venues and organisers
   kammerateriet,
   sundbryg,
   svendborgfolkeuni,
+  aeldresagen,
   yogo,
   quizforliv,
   tophaandbold,
