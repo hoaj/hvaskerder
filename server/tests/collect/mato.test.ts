@@ -40,6 +40,20 @@ describe("mato", () => {
     expect(JSON.stringify(itemsOf("mato", { events: [row(), row({ id: "2", ticketUrl: "https://tickets.example/1" })] }, DATE))).not.toContain("ma.to");
   });
 
+  test("leaves out places whose own programme is a source, by the account or the venue's name, and accounts that post no events", () => {
+    const kept = (over: Record<string, unknown>) => itemsOf("mato", { events: [row(over)] }, DATE).length;
+    for (const account of ["absaloncph", "vegacph", "dgibyen_other", "kellervenner", "nordhus_cph", "torvehallernekbh"].filter((a) => a !== "dgibyen_other")) expect([account, kept({ account })]).toEqual([account, 0]);
+    // a promoter's or an act's post about such a place
+    for (const venue of ["Absalon", "Tårnværelset, Absalon Cph", "Store Vega", "Lille VEGA", "Plugin Heat Club", "Kellervenner", "Culture Box"]) expect([venue, kept({ account: "plantedpromoter", venue })]).toEqual([venue, 0]);
+    expect(kept({ account: "allthingslivedenmark", venue: "Royal Arena" })).toBe(1);
+    expect(kept({ account: null, venue: "Absalonsgade 12" })).toBe(1);
+  });
+
+  test("of DGI Byen only the saunagus is left out, the one thing its own source holds", () => {
+    const at = (title: string) => itemsOf("mato", { events: [row({ account: "dgibyen", venue: "DGI Byens Saunahus", title })] }, DATE).length;
+    expect([at("Nytårs Saunagus"), at("Free Monday Fencing Trial")]).toEqual([0, 1]);
+  });
+
   test("fetchDay runs the real command on the day's listing and the night before's, and maps its rows", async () => {
     const urls: string[] = [];
     const event = (id: string, startDate: string) => ({
