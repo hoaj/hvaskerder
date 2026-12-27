@@ -361,11 +361,11 @@ export function meta(e: Event, p: Place | undefined): string {
 const span = (e: Event): string => (e.start ? `${clock(e.start)}${e.end ? `–${clock(e.end)}` : ""}` : "");
 
 /** Which city's page a report is from: "København (kbh.hvaskerder.dk)". */
-const from = (host: string): string => `**By:** ${city.words.da.name} (${host})`;
+const from = (host: string): string => `${city.words.da.name} (${host})`;
 
 /** The map's «Meld fejl eller manglende begivenhed»: GitHub's form for a new issue, as «Meld fejl» on an event, with what was looked at; in Danish, for the maintainer. */
 export function anyReportUrl(host: string, day: string, answers: string[]): string {
-  const body = [from(host), "", "**Hvad er galt, eller hvad mangler?**", "", "**Begivenheden, hvis det gælder en (navn, dag, sted, link):**", "", "---", `Set på siden: ${[day, ...answers].join(" · ")}`].join("\n");
+  const body = ["**Hvad er galt, eller hvad mangler?**", "", "**Begivenheden, hvis det gælder en (navn, dag, sted, link):**", "", "---", `Set på siden: ${[from(host), day, ...answers].join(" · ")}`].join("\n");
   const q = new URLSearchParams({ title: "Fejl eller manglende begivenhed: ", labels: "event-report", body });
   return `https://github.com/hoaj/hvaskerder/issues/new?${q}`;
 }
@@ -373,7 +373,7 @@ export function anyReportUrl(host: string, day: string, answers: string[]): stri
 /** The maintainer's way to report a wrong event: GitHub's form for a new issue, filled in. It needs a GitHub login. */
 export function reportUrl(host: string, e: Event, p: Place | undefined, day: string): string {
   const body = [
-    from(host),
+    `**By:** ${from(host)}`,
     `**Begivenhed:** ${e.title}`,
     `**Dag:** ${day}${e.start ? `, kl. ${span(e)}` : ""}`,
     `**Sted:** ${p ? [p.name, p.address].filter(Boolean).join(", ") || "ikke oplyst" : "ikke oplyst"}${p?.point ? "" : " (ikke på kortet)"}`,
