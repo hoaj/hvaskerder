@@ -8,10 +8,10 @@ A plugin for coding agents (Claude Code, Cursor, Codex, GitHub Copilot CLI). Eac
 
 ## What belongs on the map
 
-hvaskerder shows single events that anyone can go to on equal terms: one time, at one place, free or paid for that one time. Nobody needs to know someone there, be a member of a club or an association, or have a subscription or a season card. Signing up beforehand is fine, when anyone may.
+hvaskerder shows single events that anyone can go to on equal terms: one time, at one place, free or paid for that one time. Nobody needs to know someone there, work at a place, be a member of a club, an association or a group, or have a subscription or a season card. Signing up beforehand is fine, when anyone may.
 
 - **In:** a concert, a talk, a one-day workshop, a guided tour, a quiz, a drop-in class, a weekly club night. Each date is an event of its own that one can go to alone, recurring or not.
-- **Out:** a course of several meetings one signs up for as a whole («forløb»), a class or a meeting for members, what needs a membership, a subscription or a season card, an event for a closed group (a school's, a workplace's, a hall of residence's, a club's friends), and a private booking.
+- **Out:** a course of several meetings one signs up for as a whole («forløb»), a class or a meeting for members, what needs a membership, a subscription or a season card, an event only for those who work or study at a place (a workplace's or a school's own), an event for a club's, an association's or a group's own members or friends (a hall of residence, a club's friends), and a private booking.
 
 Every source keeps to this: its skill leaves out what does not belong when it can tell, and the analysis leaves out the rest («Hører til» in [server/README.md](server/README.md)).
 
