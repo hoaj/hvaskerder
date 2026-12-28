@@ -65,7 +65,7 @@ export function stateOf(e: Event, now: Time | null): State {
   if (e.end !== null) return e.end > now ? "going" : "over";
   return between(e.start, now) < OPEN_MINUTES ? "started" : "over";
 }
-/** Whether it has begun and goes on, or may: «startet» beside its time. */
+/** Whether it has begun and goes on, or may: «i gang» beside its time. */
 export const begun = (e: Event, now: Time | null): boolean => ["going", "started"].includes(stateOf(e, now));
 /** The time chosen, in minutes after the day's midnight: from 05:00 to 05:00 the next morning, as the day runs. */
 export const MIN = 300;

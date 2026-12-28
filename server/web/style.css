@@ -231,7 +231,7 @@ a.city svg { color: var(--mute); }
 .part li button[aria-pressed="true"] { background: var(--tint); }
 .part li button:focus-visible { outline-offset: -2px; }
 .at { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink); font-variant-numeric: tabular-nums; }
-/* «startet» under the time of what has begun */
+/* «i gang» under the time of what has begun */
 .at small { display: block; font-size: 12px; font-weight: 600; color: var(--mute); }
 .what { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .title { font-weight: 600; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }

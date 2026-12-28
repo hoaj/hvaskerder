@@ -79,7 +79,7 @@ describe("the time now", () => {
     const at = (start: string | null, end: string | null = null) => stateOf(ev({ start, end }), NOW);
     expect([at(`${DAY}T13:13`), at(`${DAY}T13:12`), at(`${DAY}T10:13`), at(`${DAY}T10:12`), at(`${DAY}T10:00`, `${DAY}T13:13`), at(`${DAY}T10:00`, `${DAY}T13:12`), at("2026-12-06T01:00"), at(null)]).toEqual(["later", "started", "started", "over", "going", "over", "later", "untimed"]);
   });
-  test("what has begun, and goes on or may, says «startet» beside its time", () => {
+  test("what has begun, and goes on or may, says «i gang» beside its time", () => {
     expect([begun(ev({ start: `${DAY}T12:00`, end: `${DAY}T14:00` }), NOW), begun(ev({ start: `${DAY}T12:00` }), NOW), begun(ev(), NOW), begun(ev({ start: `${DAY}T09:00` }), NOW), begun(ev({ start: `${DAY}T12:00` }), null)]).toEqual([true, true, false, false, false]);
   });
   test("on another day nothing has begun", () => {
@@ -341,7 +341,7 @@ describe("a pressed event", () => {
     expect(time({ start: null })).toEqual(["Tid: se siden", "Lørdag 5. december"]);
     expect(time({ start: `${DAY}T10:00`, end: `${DAY}T11:00` })).toEqual(["10:00–11:00", "Lørdag 5. december, er slut"]);
     expect(time({ start: `${DAY}T12:00`, end: `${DAY}T14:30` })).toEqual(["12:00–14:30", "Lørdag 5. december, i gang nu"]);
-    expect(time({ start: `${DAY}T12:30` })).toEqual(["Kl. 12:30 · startet", "Lørdag 5. december"]);
+    expect(time({ start: `${DAY}T12:30` })).toEqual(["Kl. 12:30 · i gang", "Lørdag 5. december"]);
     expect(time({ start: `${DAY}T09:00` })).toEqual(["Kl. 09:00", "Lørdag 5. december"]);
     expect(time({ start: `${DAY}T10:00`, end: `${DAY}T11:00` }, null)).toEqual(["10:00–11:00", "Lørdag 5. december"]);
     // after midnight it is the next date
