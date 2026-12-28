@@ -2,7 +2,7 @@
 name: kongeligesamling
 description: "Use when the user asks what is held at a royal castle in Copenhagen (Christiansborg Slot, Amalienborgmuseet, Rosenborg Slot, De Kongelige Stalde, Det Kongelige Festkøkken, Ruinerne) on a day, a weekend or in a period: a special tour, slow looking, a talk, a wine tasting, a drawing or craft evening, a concert, a sound bath, or what there is for children in the winter and Easter holidays. Reads Den Kongelige Samling's own calendar on denkongeligesamling.dk: title, day, start, end, castle and room, price, sold out, ticket link. No exhibitions, no opening hours, nothing for members only. Read only."
 ---
-<!-- version: 0.75.0 -->
+<!-- version: 0.76.0 -->
 
 # kongeligesamling
 
