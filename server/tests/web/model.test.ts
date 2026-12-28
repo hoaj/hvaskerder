@@ -487,3 +487,10 @@ describe("a category's kinds on a phone", () => {
     expect(declared.filter(([n]) => n === "padding" || n === "padding-top" || n === "padding-bottom")).toEqual([]);
   });
 });
+
+// the button sticks at least this far over the sheet's foot: with less room under it in its own place, it is pushed up over the last chips, with nothing to scroll (#579)
+test("the sheet of filters leaves its button room at its end", () => {
+  const px = (rule: string, of: RegExp) => Number(css.split("\n").find((l) => l.trim().startsWith(`${rule} {`))!.match(of)![1]);
+  const under = px("#pop", /gap: (\d+)px/) + px("#pop.sheet::after", /margin-top: (-?\d+)px/) + px("#pop.sheet::after", /height: max\((\d+)px/);
+  expect(under).toBeGreaterThanOrEqual(px("#pop.sheet > .primary", /bottom: max\((\d+)px/));
+});
