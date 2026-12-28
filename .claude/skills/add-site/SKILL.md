@@ -31,7 +31,7 @@ Done when you can say which of them you looked at and why none fits, or one fits
 
 ## 2. Coverage
 
-Before building anything, check what the site would add that the other sources do not already bring. The map holds only the next 14 days (`server/src/collect/schedule.ts`), so count by those, not by a season:
+Before building anything, check what the site would add that the other sources do not already bring. Count only what belongs on the map ([What belongs on the map](../../../README.md#what-belongs-on-the-map)): single events anyone can go to, never a course of several meetings or what needs a membership. The map holds only the next 14 days (`server/src/collect/schedule.ts`), so count by those, not by a season:
 
 - **The site's events.** Its Copenhagen events in the next 14 days, and when the next ones come after that (a site can be empty for months).
 - **Which the map already has.** Look up each of those events on its live day, by title and by venue; the last column names the sources that already bring it:
