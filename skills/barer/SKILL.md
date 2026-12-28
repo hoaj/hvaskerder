@@ -2,7 +2,7 @@
 name: barer
 description: "Use when the user asks for a pub quiz, music bingo, karaoke, beer pong, live music, a game night, stand-up open mic, a pool tournament or a social run at a bar in Copenhagen or Aarhus on a day, a week or in a period, or what is on at Proud Mary Pub or the bar of Copenhagen Downtown Hostel (Copenhagen), or at Den Gyldne Kro, Boulevarden, Café Guldhornene, Willi's, To Kolde, Café Smagløs (its concerts too), PV, Kælder Bar or Studenterbaren (Aarhus, with --city aarhus). Reads each bar's own website: a row for each date of a weekly night, with start, price, age limit and link where the page states them. Read only."
 ---
-<!-- version: 0.75.0 -->
+<!-- version: 0.76.0 -->
 
 # barer
 

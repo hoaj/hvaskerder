@@ -2,7 +2,7 @@
 name: volleyligaen
 description: "Use when the user asks for a volleyball match in Copenhagen or Aarhus, live top sport in a hall in the evening or at the weekend, or when Amager Volley (Sundbyhallen) or in Aarhus (`--city aarhus`) ASV Elite (men or women, Århus Gl. Stadionhal) plays at home in Volleyligaen, on a day, a weekend or in a period. Reads the match programme of Denmark's top volleyball league on volleyligaen.dk: opponent, start, hall and the match's page. Read only."
 ---
-<!-- version: 0.75.0 -->
+<!-- version: 0.76.0 -->
 
 # volleyligaen
 

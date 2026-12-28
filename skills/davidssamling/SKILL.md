@@ -2,7 +2,7 @@
 name: davidssamling
 description: "Use when the user asks for a free guided tour of a museum in Copenhagen, what Davids Samling (The David Collection, by Kongens Have) holds on a day, a weekend or in a period, or a talk on Islamic art and culture: its free tours on Wednesday evenings and Saturdays and Sundays, some in English or Turkish, and the talks, films and concerts of Davids Bazar. Reads the museum's own calendar on davidmus.dk: title, day, start, end, text, whether it is full and where to reserve. No exhibitions and no opening hours. Read only."
 ---
-<!-- version: 0.75.0 -->
+<!-- version: 0.76.0 -->
 
 # davidssamling
 

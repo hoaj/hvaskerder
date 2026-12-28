@@ -2,7 +2,7 @@
 name: bookspot
 description: "Use when the user asks for a saunagus (a guided sauna session) with a single ticket at Havgus, the sauna ship on Holmen in Copenhagen, or in Aarhus (`--city aarhus`) at Surf Agency at Aarhus Lystbådehavn, or for Surf Agency's Social Run × Social Sauna, full moon ceremony or New Year's wellness, on a day, a weekend or in a period. Reads the public calendar of BookSpot, the booking system the saunas sell their sessions through: each session with start, end, the ticket price and, at Surf Agency, whether it is sold out. Read only."
 ---
-<!-- version: 0.75.0 -->
+<!-- version: 0.76.0 -->
 
 # bookspot
 
