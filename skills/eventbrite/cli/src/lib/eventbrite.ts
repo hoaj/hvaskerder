@@ -6,7 +6,7 @@ import { Failure } from "../runtime/envelope";
 const TIMEOUT_MS = 60_000;
 
 const event = z.object({
-  id: z.string(), name: z.string(), summary: z.string().nullable(), start: z.string(), end: z.string().nullable(), online: z.boolean(), cancelled: z.boolean().nullable(), url: z.string(),
+  id: z.string(), name: z.string(), summary: z.string().nullable(), start: z.string(), end: z.string().nullable(), timezone: z.string().nullable(), online: z.boolean(), cancelled: z.boolean().nullable(), url: z.string(),
   venue: z.object({ name: z.string().nullable(), address: z.string().nullable(), city: z.string().nullable(), lat: z.number().nullable(), lng: z.number().nullable() }).nullable(),
   organizerId: z.string().nullable(), tags: z.array(z.string()),
 });

@@ -51,6 +51,23 @@ function leftOut({ name, tags }: Event): boolean {
   return /test[- ]?drive|prøvetur/i.test(name);
 }
 
+/** The clock's offset from UTC in a time zone at a local time, e.g. "GMT+01:00"; null for an unknown zone. */
+function offsetAt(zone: string, local: string): string | null {
+  try {
+    const f = new Intl.DateTimeFormat("en", { timeZone: zone, timeZoneName: "longOffset" });
+    return f.formatToParts(new Date(`${local.slice(0, 16)}:00Z`)).find((p) => p.type === "timeZoneName")?.value ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Set up in a time zone whose clock differs from Copenhagen's (a listing made from London for «Strøget», every day): its
+ * clock time is not the one in the city, and such a listing was no event in the city. Budapest's clock is the same: kept.
+ */
+const otherClock = ({ timezone, start }: Event): boolean =>
+  timezone !== null && timezone !== "Europe/Copenhagen" && offsetAt(timezone, start) !== offsetAt("Europe/Copenhagen", start);
+
 /** Online, also when only the address says so («Online Event, 8000 Aarhus» on an event not marked online). */
 const isOnline = (e: Event): boolean => e.online || /^online event\b/i.test(e.venue?.address ?? "");
 
@@ -124,7 +141,7 @@ export default defineCommand({
 
     // an event can move to the next page between two reads
     const events = [...new Map(found.map((e) => [e.id, e])).values()]
-      .filter((e) => !isOnline(e) && e.venue && isIn(args.city, e.venue) && (args.includeCancelled || e.cancelled !== true) && !leftOut(e))
+      .filter((e) => !isOnline(e) && e.venue && isIn(args.city, e.venue) && (args.includeCancelled || e.cancelled !== true) && !leftOut(e) && !otherClock(e))
       .map((e) => rowOf(e, args.city, free))
       .filter((r) => r.date >= from && r.date <= to)
       .sort((a, b) => `${a.date} ${a.time ?? "99:99"} ${a.title}`.localeCompare(`${b.date} ${b.time ?? "99:99"} ${b.title}`));

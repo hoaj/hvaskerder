@@ -108,6 +108,11 @@ describe("event list", () => {
     expect(ids(await run())).toEqual(["c"]);
   });
 
+  test("an event whose time zone has another clock than Copenhagen's is left out, one with the same clock is not", async () => {
+    answer("all", 1, [event("a", { timezone: "Europe/London" }), event("b", { timezone: "Europe/Budapest" }), event("c", { timezone: null }), event("d", { start: `${day(3)}T19:00`, timezone: "America/New_York" })]);
+    expect(ids(await run())).toEqual(["b", "c"]);
+  });
+
   test("test drives of a shop's product are left out", async () => {
     answer("all", 1, [event("a", { name: "Test Drive the Leica Q" }), event("b", { name: "Test-drive a camera" }), event("c", { name: "Prøvetur på elcykel" })]);
     expect(ids(await run())).toEqual([]);

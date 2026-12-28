@@ -31,7 +31,7 @@ Run the command the user's question needs. Recover only on failure.
 
 - `free` true means Eventbrite's search of free events lists it; `free` null means unknown, never "not free". No row has a price: give the `url` for it.
 - `soldOut` is null: the search does not say.
-- **Left out:** online events, events without a place or outside the city, guided tours (Eventbrite's format "Tour"), self-guided scavenger hunts, escape and treasure games for visitors, private bookings, test drives of a shop's products, and cancelled events unless `--include-cancelled`.
+- **Left out:** online events, events without a place or outside the city, guided tours (Eventbrite's format "Tour"), self-guided scavenger hunts, escape and treasure games for visitors, private bookings, test drives of a shop's products, listings set up in a time zone whose clock differs from Copenhagen's (their start is not the city's), and cancelled events unless `--include-cancelled`.
 - **Svendborg is not covered:** Eventbrite's search for it gives no event in Svendborg, only ones in Copenhagen and northern Germany.
 - `complete: false`: rows may be missing. The period takes in today (Eventbrite drops an event once it has started), a page of the search could not be read, or there were more events than `--limit`.
 
