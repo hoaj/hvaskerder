@@ -74,6 +74,7 @@ import volleyligaen from "../../src/collect/sources/volleyligaen";
 import kbhallen from "../../src/collect/sources/kbhallen";
 import facebook from "../../src/collect/sources/facebook";
 import billetto from "../../src/collect/sources/billetto";
+import eventbrite from "../../src/collect/sources/eventbrite";
 import teaterbilletter from "../../src/collect/sources/teaterbilletter";
 import kulturkbh from "../../src/collect/sources/kulturkbh";
 import cykom from "../../src/collect/sources/cykom";
@@ -184,6 +185,7 @@ const ALL = {
   // the ticket sellers, and Facebook
   facebook,
   billetto,
+  eventbrite,
   teaterbilletter,
   // calendars
   kulturkbh,

@@ -16,6 +16,7 @@ import basketligaen from "../../src/collect/sources/basketligaen";
 import bookspot from "../../src/collect/sources/bookspot";
 import danseparaplyen from "../../src/collect/sources/danseparaplyen";
 import dokk1 from "../../src/collect/sources/dokk1";
+import eventbrite from "../../src/collect/sources/eventbrite";
 import facebook from "../../src/collect/sources/facebook";
 import flexybox from "../../src/collect/sources/flexybox";
 import folkeuni from "../../src/collect/sources/folkeuni";
@@ -64,7 +65,9 @@ const ALL = {
   faellesskabetshus,
   osalling,
   aeldresagen,
+  // ticket sellers, and Facebook
   facebook,
+  eventbrite,
   // calendars
   danseparaplyen,
   kultunaut,

@@ -7,6 +7,9 @@ FROM oven/bun:1.4.3-debian
 # The instagram skill reads its posts with this program (https://github.com/hoaj/instagram-posts-plugin); a newer one is a new number and checksum here.
 ARG INSTAGRAM_POSTS_VERSION=0.1.1
 ARG INSTAGRAM_POSTS_SHA256=9937b464a1963048b0707f196ac821d94f9cfe1fa6e4e1c7146c66a82e72e96d
+# The eventbrite skill reads Eventbrite's search with this program (https://github.com/hoaj/eventbrite-plugin), pinned the same way.
+ARG EVENTBRITE_VERSION=0.2.2
+ARG EVENTBRITE_SHA256=64767a2aeeef6c8e552ee4bd807e893e457f36811d59a636852799df88425960
 
 # Google Chrome stable from Google's apt repo (installs to /opt/google/chrome/chrome) and Noto fonts.
 RUN apt-get update \
@@ -18,6 +21,9 @@ RUN apt-get update \
  && curl -fsSL -o /usr/local/bin/instagram-posts "https://github.com/hoaj/instagram-posts-plugin/releases/download/v${INSTAGRAM_POSTS_VERSION}/instagram-posts-linux-x64" \
  && echo "${INSTAGRAM_POSTS_SHA256}  /usr/local/bin/instagram-posts" | sha256sum -c - \
  && chmod 755 /usr/local/bin/instagram-posts \
+ && curl -fsSL -o /usr/local/bin/eventbrite "https://github.com/hoaj/eventbrite-plugin/releases/download/v${EVENTBRITE_VERSION}/eventbrite-linux-x64" \
+ && echo "${EVENTBRITE_SHA256}  /usr/local/bin/eventbrite" | sha256sum -c - \
+ && chmod 755 /usr/local/bin/eventbrite \
  && apt-get purge -y --auto-remove curl gnupg \
  && rm -rf /var/lib/apt/lists/*
 ENV SITE_CLI_CHROME=/opt/google/chrome/chrome
