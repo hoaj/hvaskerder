@@ -75,7 +75,7 @@ export const da = {
   going: ", i gang nu",
   over: ", er slut",
   /** Beside the time of what has begun. */
-  started: "startet",
+  started: "i gang",
   seePage: "Tid: se siden",
   at: (t: string) => `Kl. ${t}`,
   more: (host: string) => `Læs mere på ${host}`,
