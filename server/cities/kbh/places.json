@@ -227,5 +227,5 @@
   { "key": "a:bulowsvej 17", "name": "Landbohøjskolen", "lat": 55.679602, "lng": 12.5421 },
   { "key": "n:uden for metrostation islands brygge", "name": "Islands Brygge Station", "lat": 55.663411, "lng": 12.585211 },
   { "key": "n:trianglen ved nedgang til metroen", "name": "Trianglen Station", "lat": 55.699251, "lng": 12.575555 },
-  { "key": "n:svanholm gods", "none": "Svanholm Allé 2, 4050 Skibby, in Frederikssund: outside the two municipalities" }
+  { "key": "n:svanholm gods", "none": "Svanholm Gods 4A, 4050 Skibby, in Frederikssund: outside the two municipalities" }
 ]
