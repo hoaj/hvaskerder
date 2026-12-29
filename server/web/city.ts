@@ -20,4 +20,6 @@ export interface CityPage {
   /** Names the tiles have that nobody uses any more. */
   oldNames: string[];
 }
+/** Keeps the city the visitor chose for every address of hvaskerder.dk: the bare domain sends them on to it (src/app.ts). */
+export const cityCookie = (id: string): string => `city=${id}; Domain=hvaskerder.dk; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
 export const city: CityPage = JSON.parse(document.getElementById("city")!.textContent!);

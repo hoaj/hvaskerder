@@ -1,7 +1,7 @@
 /** The page (hoaj/hvaskerder#89, #145): the day, the time, the filters, the list, the map, the pressed event and a place's coming days. */
 import "./clearance";
 import { days } from "../src/clock";
-import { city } from "./city";
+import { city, cityCookie } from "./city";
 import { da, en, lang, pickLang, setLang, t } from "./i18n";
 import type { CityMap } from "./map";
 import { createPicture } from "./picture";
@@ -529,8 +529,8 @@ function renderPop(): void {
       head(t.others),
       h("h3", {}, t.city),
       h("div", { class: "cities", role: "group", "aria-label": t.city }, ...city.cities.map(({ id, name, url }) => id === city.id
-        ? h("button", { type: "button", class: "city", "data-key": `city-${id}`, "aria-current": "true", click: () => openPop(null) }, name[lang], icon(16, CHECK))
-        : h("a", { class: "city", "data-key": `city-${id}`, href: url + chose }, name[lang], icon(18, ARROW)))),
+        ? h("button", { type: "button", class: "city", "data-key": `city-${id}`, "aria-current": "true", click: () => (chooseCity(id), openPop(null)) }, name[lang], icon(16, CHECK))
+        : h("a", { class: "city", "data-key": `city-${id}`, href: url + chose, click: () => chooseCity(id) }, name[lang], icon(18, ARROW)))),
       h("p", { class: "hint" }, t.otherCity),
       either(t.theme, "theme", [[t.light, !isDark(), () => pickTheme(false)], [t.dark, isDark(), () => pickTheme(true)]]),
       either(t.language, "lang", [en.other, da.other].map((o) => [o.name, o.lang === lang, () => pickLanguage(o.lang), o.lang])),
@@ -1331,6 +1331,8 @@ PHONE.addEventListener("change", layout);
 // the map follows its own box; only the sheet's heights are of the window's
 addEventListener("resize", () => PHONE.matches && setSheet(sheet));
 foldCredit();
+
+const chooseCity = (id: string) => void (document.cookie = cityCookie(id));
 
 // --- start, and the time that passes
 

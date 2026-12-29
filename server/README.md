@@ -37,6 +37,8 @@ A change to only this folder, `GLOSSARY.md` or the root `README.md` makes no rel
 | `GET`/`HEAD /robots.txt`, `/sitemap.xml`, `/llms.txt` | For crawlers: all allowed, the sitemap (the front page and each page above that has something on, in both languages, with hreflang), and what the site is for an AI agent. |
 | anything else | a bare `404`. |
 
+On `hvaskerder.dk` and `www.hvaskerder.dk` every path but `/healthz` is instead a 302 to the same path of the city the visitor last chose under «⋯» (the cookie `city`, on all of `hvaskerder.dk`, a year), Copenhagen without one; this is where the app of [#614](https://github.com/hoaj/hvaskerder/issues/614) starts.
+
 Logs are JSON lines on stderr. Every line passes through a redactor that hides bearer tokens and the secret in an address of the retired server.
 
 No limits on requests ([decided](https://github.com/hoaj/hvaskerder/issues/84)).

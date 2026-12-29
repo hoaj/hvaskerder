@@ -1,3 +1,5 @@
+import "./web/page";
+import { cityCookie } from "../web/city";
 // One server, one page and one CLI serve several cities: what differs between them is only in cities/.
 import { expect, test } from "bun:test";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
@@ -93,6 +95,32 @@ test("a city's page has every city to go to, by its name in both languages", () 
     expect(page.id).toBe(city.id);
     expect(page.cities).toEqual(CITY_IDS.map((id) => ({ id, name: { da: cities[id].words.da.name, en: cities[id].words.en.name }, url: `https://${id}.hvaskerder.dk/` })));
   }
+});
+
+test("the bare domain sends a visitor on to the city they last chose, or to Copenhagen", async () => {
+  const server = startServer({ port: 0, log: () => {}, siteKey: "key" });
+  const get = async (host: string, path = "/", cookie?: string, key = "key") => {
+    const r = await fetch(`http://localhost:${server.port}${path}`, { redirect: "manual", headers: { host, "x-hoaj-key": key, ...(cookie && { cookie }) } });
+    return [r.status, r.headers.get("location"), r.headers.get("cache-control")];
+  };
+  const to = (url: string) => [302, url, "private, no-store"];
+  try {
+    expect(await get("hvaskerder.dk")).toEqual(to("https://kbh.hvaskerder.dk/"));
+    expect(await get("hvaskerder.dk", "/", "a=1; city=aarhus; b=2")).toEqual(to("https://aarhus.hvaskerder.dk/"));
+    expect(await get("www.hvaskerder.dk", "/gratis?lang=en", "city=svendborg")).toEqual(to("https://svendborg.hvaskerder.dk/gratis?lang=en"));
+    for (const cookie of ["city=odense", "city=constructor", "oldcity=aarhus", "city="]) expect(await get("hvaskerder.dk", "/", cookie)).toEqual(to("https://kbh.hvaskerder.dk/"));
+    // a path that looks like another host stays on the city's
+    expect(new URL((await get("hvaskerder.dk", "//example.com/x"))[1]!).hostname).toBe("kbh.hvaskerder.dk");
+    expect((await get("hvaskerder.dk", "/", undefined, "no"))[0]).toBe(403);
+    // a city's own address answers itself, whatever was chosen
+    expect((await get("kbh.hvaskerder.dk", "/", "city=aarhus"))[1]).toBeNull();
+  } finally {
+    server.stop(true);
+  }
+});
+
+test("the chosen city is kept for every city's address, a year", () => {
+  expect(cityCookie("aarhus")).toBe("city=aarhus; Domain=hvaskerder.dk; Path=/; Max-Age=31536000; SameSite=Lax; Secure");
 });
 
 test("each address answers with its own city's page and events", async () => {
