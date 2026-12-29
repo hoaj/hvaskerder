@@ -74,10 +74,13 @@ const VAGUE = new Set(
 /** What makes a name a person's, or a message: it must not leave the server. */
 const PERSONAL = /\S@\S+\.\S|(?<!\p{L})(?:v\/|v\.\s|c\/o|(?:hos|tlf|telefon|mobil|privat)(?!\p{L}))|(?:\d[\s.-]?){8}/iu;
 
-/** The house of a venue's text: what stands before the first comma, "|" or room. */
+/** A web address an organiser writes beside the name, with its brackets or the dash before it: a link, not the name. */
+const LINK = /\s*[-–—:]?\s*[([]?\s*(?:https?:\/\/|www\.)[^\s,|)\]]*[)\]]?/giu;
+
+/** The house of a venue's text: what stands before the first comma, "|" or room, without a web address. */
 export const nameQuery = memo((venue: string): PlaceQuery | null => {
-  // the text stays as it is written: it is what is shown
-  const house = venue.split(/,|\||\\/)[0]!.trim();
+  // the text stays as it is written, but for a web address: it is what is shown
+  const house = venue.replace(LINK, "").split(/,|\||\\/)[0]!.trim();
   const name = norm(spelled(house));
   return name.length < 3 || name.length > 60 || VAGUE.has(name) || COMMON.has(name) || PERSONAL.test(house) ? null : { key: `n:${name}`, text: house, kind: "name", name };
 });
