@@ -2,7 +2,7 @@
 name: eventbrite
 description: "Use when the user asks what Eventbrite lists in Copenhagen or Aarhus: meetups, talks, workshops, game and chess nights, singles evenings, parties and other events sold or signed up for on Eventbrite, with date, start, place and a link. No prices, only whether an event is free. Read only."
 ---
-<!-- version: 0.78.1 -->
+<!-- version: 0.79.0 -->
 
 # eventbrite
 
