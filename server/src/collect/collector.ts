@@ -16,6 +16,7 @@ import type { FailureReport, IssueFiler } from "./issues";
 import { askHome, homeKey, homeOf, homePage, homeQuestion, homesDue, quotedYes, readHome, type HomePage } from "./homes";
 import { PAGED, pageArgs, toPage } from "./pages";
 import { missingPins, PINS_LABEL, PINS_TITLE, pinsBody } from "./pins";
+import { UNTIMED_LABEL, UNTIMED_TITLE, untimedBody, untimedEvents } from "./untimed";
 import { DAYS, due, today } from "./schedule";
 import { SOURCE_DEFS } from "./sources";
 import { sourcesOf, type Source } from "./types";
@@ -98,11 +99,14 @@ export function createCollector(o: CollectorOptions) {
       abort.signal.addEventListener("abort", stop, { once: true });
     });
 
-  /** A fetch that counts. Billetto's Chrome start is none, so it is not in the count. */
+  /**
+   * A fetch that counts. Billetto's Chrome start is none, so it is not in the count. A proxied request opens a new tunnel
+   * (`keepalive: false`): Bun would else send the retry after a 429, and the next city's read, through the last one (#641).
+   */
   const counted = (source?: Source) => {
     const c = { requests: 0, fetch };
     const proxy = source && SOURCE_DEFS[source].throughProxy ? o.facebookProxy : undefined;
-    c.fetch = ((url: Parameters<typeof fetch>[0], init?: RequestInit) => (c.requests++, (o.fetch ?? fetch)(url, proxy ? { ...init, proxy } : init))) as typeof fetch;
+    c.fetch = ((url: Parameters<typeof fetch>[0], init?: RequestInit) => (c.requests++, (o.fetch ?? fetch)(url, proxy ? { ...init, proxy, keepalive: false } : init))) as typeof fetch;
     return c;
   };
   const depsOf = (f: typeof fetch): FetchDayDeps => ({ fetch: f, stateRoot: o.stateRoot });
@@ -230,7 +234,7 @@ export function createCollector(o: CollectorOptions) {
   function saveFacebook(error?: SourceError): void {
     const at = iso();
     const known = facebookPages.some((p) => facebook.state.readings[p]);
-    for (const d of daysOf(facebookPages, facebook.state.readings, days(copenhagen(now()).slice(0, 10), DAYS + 1), now(), city.facebookEvents)) {
+    for (const d of daysOf(facebookPages, facebook.state.readings, days(copenhagen(now()).slice(0, 10), DAYS + 1), now(), city.facebookEvents, facebook.state.attempts)) {
       // the rows are every page's last good events, all there is to show, so they replace the date's even when incomplete
       if (d.covered) store.saveDay("facebook", d.date, d.items, at, d.complete, true);
       else if (!known && error) store.failDay("facebook", d.date, error.kind, at);
@@ -503,36 +507,41 @@ export function createCollector(o: CollectorOptions) {
         log("analyse_stopped", { message: (e as Error).message.slice(0, 300) });
       }
     })().finally(() => (analysing = undefined)));
-  /** The store's version when the places without a pin were last listed, and the text the issue then got. */
-  let pinnedAt = -1;
-  let pinsSaid: string | null | undefined;
-  let pinsBroken = 0;
-  let pinning: Promise<void> | undefined;
   /**
-   * The issue of the places without a pin (./pins): once every place has been looked for and every event asked about. A
-   * second call joins the one under way; after a failure it is left alone for an hour.
+   * An issue kept by the server (./pins, ./untimed): once every place has been looked for and every event asked about.
+   * A second call joins the one under way; after a failure it is left alone for an hour.
    */
-  const pins = (): Promise<void> =>
-    (pinning ??= (async () => {
-      if (flights.size || changed || now() < pinsBroken || store.version === pinnedAt || (o.llm && store.version !== analysedAt)) return;
-      const version = store.version;
-      try {
-        const body = pinsBody(city, await missingPins(store, today(now()), !!o.llm));
-        // changed meanwhile: a half of each is no list
-        if (abort.signal.aborted || store.version !== version) return;
-        if (body !== pinsSaid) {
-          let kept = false;
-          queue(PINS_TITLE, async () => void (kept = await o.filer.keep(PINS_TITLE, PINS_LABEL, body)));
-          await filing;
-          if (!kept) return void (pinsBroken = now() + HOUR);
-          pinsSaid = body;
+  const keeper = (title: string, label: string, bodyOf: () => Promise<string | null>, what: string) => {
+    /** The store's version when the list was last made, and the text the issue then got. */
+    let listedAt = -1;
+    let said: string | null | undefined;
+    let broken = 0;
+    let running: Promise<void> | undefined;
+    return (): Promise<void> =>
+      (running ??= (async () => {
+        if (flights.size || changed || now() < broken || store.version === listedAt || (o.llm && store.version !== analysedAt)) return;
+        const version = store.version;
+        try {
+          const body = await bodyOf();
+          // changed meanwhile: a half of each is no list
+          if (abort.signal.aborted || store.version !== version) return;
+          if (body !== said) {
+            let kept = false;
+            queue(title, async () => void (kept = await o.filer.keep(title, label, body)));
+            await filing;
+            if (!kept) return void (broken = now() + HOUR);
+            said = body;
+          }
+          listedAt = version;
+        } catch (e) {
+          broken = now() + HOUR;
+          log(`${what}_failed`, { message: (e as Error).message.slice(0, 300) });
         }
-        pinnedAt = version;
-      } catch (e) {
-        pinsBroken = now() + HOUR;
-        log("pins_failed", { message: (e as Error).message.slice(0, 300) });
-      }
-    })().finally(() => (pinning = undefined)));
+      })().finally(() => (running = undefined)));
+  };
+  const pinsIssue = keeper(PINS_TITLE, PINS_LABEL, async () => pinsBody(city, await missingPins(store, today(now()), !!o.llm)), "pins");
+  const untimedIssue = keeper(UNTIMED_TITLE, UNTIMED_LABEL, async () => untimedBody(city, await untimedEvents(store, today(now()), !!o.llm)), "untimed");
+  const pins = (): Promise<void> => pinsIssue().then(untimedIssue);
   // without the model nothing is dropped, nor by what it said before: removing its key undoes a wrong verdict
   if (!o.llm) store.forgetHomes();
   let homing: Promise<void> | undefined;

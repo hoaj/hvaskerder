@@ -180,6 +180,16 @@ test("an event no source gives a time has the time its text says, and keeps its 
   ]));
 });
 
+test("an event with no start, from its sources or its text, is not served; its id is counted all the same", async () => {
+  const { analyseDays } = await import("../../src/analyse");
+  save(row({ id: "kultunaut:1", title: "Planted bingo", time: null }), row({ id: "kultunaut:2", title: "Planted untold", time: null }), row({ id: "kultunaut:3", title: "Planted jazz", time: "19:00" }));
+  // before the analysis has been asked, no event without a time is served either
+  expect(get().events.map((e) => e.title)).toEqual(["Planted jazz"]);
+  await analyseDays(store, DAY, { llm: { baseUrl: "", apiKey: "", model: "m" }, log: () => {}, now: () => now, stopped: () => false, ask: async (_, _city, input) => ({ analysis: { category: "andet", subcategory: null, forKids: false, minAge: null, maxAge: null, adultsOnly: false, free: null, lowestPrice: null, language: "da", outdoor: null, belongs: true, reason: "", startTime: input.includes("bingo") ? "19:30" : null }, tokens: 1 }) });
+  now += 61_000;
+  expect(get().events.map((e) => [e.title, e.start])).toEqual([["Planted bingo", "2026-12-05T19:30"], ["Planted jazz", "2026-12-05T19:00"]].sort((a, b) => a[1]!.localeCompare(b[1]!)) as any);
+});
+
 describe("which days", () => {
   test("today and the 13 after it, nothing else", () => {
     for (const ok of [DAY, "2026-12-18"]) expect(days(ok)).not.toBeNull();

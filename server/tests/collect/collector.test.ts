@@ -108,12 +108,12 @@ describe("days", () => {
       const seen = new Set<string>();
       await collector({
         sources: ["smk", "forelsketienfart", "sydhavnensvinbar", "cinemateket", "kultunaut"], facebookProxy,
-        fetch: (async (url: string, init?: { proxy?: string; method?: string }) => (seen.add(`${url} ${init?.method} ${init?.proxy ?? "own"}`), new Response())) as unknown as typeof fetch,
+        fetch: (async (url: string, init?: { proxy?: string; method?: string; keepalive?: boolean }) => (seen.add(`${url} ${init?.method} ${init?.proxy ?? "own"}${init?.keepalive === false ? " new tunnel" : ""}`), new Response())) as unknown as typeof fetch,
         fetchDay: async (s, d, o) => (await o!.deps!.fetch!(`https://${s}.example/`, { method: "GET" }), result(s, d, [])),
       }).round();
       return [...seen].sort();
     };
-    const via = (s: string, p = "http://planted:pw@proxy.example:80") => `https://${s}.example/ GET ${p}`;
+    const via = (s: string, p = "http://planted:pw@proxy.example:80 new tunnel") => `https://${s}.example/ GET ${p}`;
     expect(await read("http://planted:pw@proxy.example:80")).toEqual([via("cinemateket"), via("forelsketienfart"), via("kultunaut", "own"), via("smk"), via("sydhavnensvinbar")]);
     store.close();
     store = new Store(":memory:");
@@ -838,24 +838,38 @@ describe("places", () => {
     const c = collector({ sources: ["absalon"], fetchDay: (s, d) => days(rows)(s, d), geocode: async (_, q) => (q.key === "n:known venue" ? { point: POINT, by: "nominatim" } : null) });
     await c.round();
     await c.round();
-    expect(kept).toHaveLength(1);
-    expect(kept[0]![0]).toBe("pins");
-    expect(kept[0]![1]).toContain("`n:planted venue`: `Planted Venue`");
-    expect(kept[0]![1]).not.toContain("nown");
+    const pins = () => kept.filter(([label]) => label === "pins");
+    expect(pins()).toHaveLength(1);
+    expect(pins()[0]![1]).toContain("`n:planted venue`: `Planted Venue`");
+    expect(pins()[0]![1]).not.toContain("nown");
     rows = rows.slice(1);
     time = Date.parse("2026-12-01T13:00:00+01:00");
     await c.round();
-    expect(kept.slice(1)).toEqual([["pins", null]]);
+    expect(pins().slice(1)).toEqual([["pins", null]]);
   });
   test("an issue GitHub did not take is tried again after an hour, not at each source's turn", async () => {
     let up = false, n = 0;
-    const c = collector({ sources: ["absalon"], fetchDay: days([at("Planted Gade 1")]), filer: { file: async () => "created", resolve: async () => 0, keep: async () => (n++, up) } });
+    const c = collector({ sources: ["absalon"], fetchDay: days([at("Planted Gade 1")]), filer: { file: async () => "created", resolve: async () => 0, keep: async (_, label) => (label === "pins" && n++, up) } });
     for (let i = 0; i < 3; i++) await c.round();
     expect(n).toBe(1);
     up = true;
     time += 3600_000;
     for (let i = 0; i < 3; i++) await c.round();
     expect(n).toBe(2);
+  });
+  test("events without a start time are kept in one issue by source, which closes when they have one", async () => {
+    let rows: Item[] = [row({ id: "a1", source: "absalon", date: "2026-12-02", time: null, title: "Planted untimed", url: "https://example.org/a1" }), row({ id: "a2", source: "absalon", date: "2026-12-02", title: "Planted timed" })];
+    const c = collector({ sources: ["absalon"], fetchDay: (s, d) => days(rows)(s, d) });
+    await c.round();
+    await c.round();
+    const untimed = () => kept.filter(([label]) => label === "untimed");
+    expect(untimed()).toHaveLength(1);
+    expect(untimed()[0]![1]).toContain("- `absalon`: 1 event, such as 2026-12-02 `Planted untimed` <https://example.org/a1>");
+    expect(untimed()[0]![1]).not.toContain("Planted timed");
+    rows = [{ ...rows[0]!, time: "19:00" }, rows[1]!];
+    time = Date.parse("2026-12-01T13:00:00+01:00");
+    await c.round();
+    expect(untimed().slice(1)).toEqual([["untimed", null]]);
   });
   test("a slow geocoder holds back no source", async () => {
     let days = 0;

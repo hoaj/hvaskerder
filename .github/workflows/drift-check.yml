@@ -165,6 +165,51 @@ jobs:
           fi
           echo "The website answers, and its newest data of $day is $hours hours old"
           [ -z "$open" ] || gh issue close "$open" --reason completed --comment "The website answers again, and its newest data of $day is $hours hours old. Run: $run" >/dev/null
+      # What a city's page tells its visitors under the list: "<source> er sidst hentet …, så nye begivenheder derfra kan
+      # mangle", by notes() and OLD_MS in server/web/model.ts (keep the hours here in step). A source can read now and then,
+      # so the collector's own issue closes, while the page goes on saying it (#631: one hidden Facebook page for two days).
+      # One issue per city and source, closed once the page no longer says it; today's date, which most visitors see.
+      - name: Does a page say a source is old?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HOAJ_SITE_KEY: ${{ secrets.HOAJ_SITE_KEY }}
+          CITIES: kbh svendborg aarhus
+        run: |
+          # the page's day, which begins at 05:00
+          day="$(TZ=Europe/Copenhagen jq -nr 'now - 5 * 3600 | strflocaltime("%Y-%m-%d")')"
+          now="$(date -u +%s)"
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          open="$(gh issue list --label website --state open --limit 200 --json number,title --jq '.[] | select(.title | test("^website: [a-z]+ [a-z0-9-]+ is old$")) | "\(.number) \(.title)"')"
+          old="" answered=""
+          for city in $CITIES; do
+            # a city that does not answer, or not with the day's JSON, keeps its issues as they are
+            curl -fsS --max-time 60 --retry 2 --retry-delay 30 -H "x-hoaj-key: $HOAJ_SITE_KEY" -o "$RUNNER_TEMP/old.json" "https://$city.hvaskerder.dk/api/days/$day" || continue
+            lines="$(jq -er --arg city "$city" --argjson now "$now" '.collectedAt | map(
+              select(.at == null or ($now - (.at | sub("\\.[0-9]+Z$"; "Z") | fromdate)) > (if .ok then 76 else 30 end) * 3600)
+              | "website: \($city) \(.source) is old\t\(.at // "never")") | join("\n")' "$RUNNER_TEMP/old.json")" || continue
+            answered+=" $city "
+            [ -z "$lines" ] || old+="$lines"$'\n'
+          done
+          opened=""
+          while IFS=$'\t' read -r title at; do
+            [ -n "$title" ] || continue
+            if grep -qx "[0-9]* $title" <<<"$open"; then echo "still: $title"; continue; fi
+            read -r _ city source _ <<<"$title"
+            printf 'The page of https://%s.hvaskerder.dk tells its visitors that %s'"'"'s newest events may be missing: its %s was last collected whole: %s (`notes()` and `OLD_MS` in `server/web/model.ts`: old 30 hours after a try that failed, 76 after one that worked).\n\nWhy is in the server'"'"'s log (`day_failed` with this `source` and `city`, or for Facebook `page_failed`) and in the collector'"'"'s issues for the source, closed ones too: they close at the first try that works. This issue is closed when the page no longer says it.\n\nRun: %s\n' "$city" "$source" "$day" "$at" "$run" | gh issue create --title "$title" --label website --body-file - >/dev/null || { echo "::warning::could not open: $title"; continue; }
+            echo "opened: $title"
+            opened=1
+          done <<<"$old"
+          while read -r n title; do
+            [ -n "$n" ] || continue
+            read -r _ city _ <<<"$title"
+            [[ "$answered" == *" $city "* ]] || continue
+            grep -qxF "$title" <<<"$(cut -f1 <<<"$old")" && continue
+            gh issue close "$n" --reason completed --comment "The page of $city no longer says the source is old. Run: $run" >/dev/null || { echo "::warning::could not close #$n"; continue; }
+            echo "closed: #$n $title"
+          done <<<"$open"
+          # an issue that github.token files starts no workflow
+          [ -z "$opened" ] || gh workflow run maintainer.yml --ref main || echo "::warning::the maintainer routine could not be started"
 
   # Closes the check's issues that no longer happen, and starts the maintainer routine on the rest (maintainer/README.md):
   # maintainer.yml starts it only when an issue may be taken.

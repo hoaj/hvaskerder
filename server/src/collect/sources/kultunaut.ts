@@ -1,10 +1,14 @@
+/**
+ * What KultuNaut's day holds, without what has been going on since before it. An event with no hour and no text is left out: the website shows none without a start.
+ */
 import { base, describe, hhmm } from "../normalise";
 import type { Item } from "../types";
 import type { Raw, SourceDef } from "./source";
 
 function items(raw: Raw, date: string): Item[] {
   return (raw?.events ?? [])
-    .filter((e: Raw) => !e.ongoing)
+    // without an hour or a text to read one in, it could never be shown
+    .filter((e: Raw) => !e.ongoing && (e.time || e.description))
     .map((e: Raw) => {
       const genres = String(e.genre ?? "").split(",").map((s) => s.trim()).filter(Boolean);
       const times = (e.times ?? []) as { time: string; endTime: string | null }[];

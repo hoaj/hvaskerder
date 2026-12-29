@@ -27,11 +27,18 @@ describe("polomaps", () => {
     expect(itemsOf("polomaps", { events: [row({ soldOut: true, cancelled: true })] }, DATE)[0]!.extra).toMatchObject({ onSale: false, cancelled: true });
   });
 
+  test("an event with no start is kept only when its text names one for the analysis to read", () => {
+    const untimed = (description: string) => itemsOf("polomaps", { events: [row({ time: null, description })] }, DATE).length;
+    for (const told of ["Doors kl. 21.", "We start at 19:00", "From 9 pm until late"]) expect([told, untimed(told)]).toEqual([told, 1]);
+    for (const not of ["A planted evening.", "Six courses and a party until 00:30", "Open til kl. 02", "Menu for 12.500 guests"]) expect([not, untimed(not)]).toEqual([not, 0]);
+  });
+
   test("leaves out venues whose own programme is a source", () => expect(itemsOf("polomaps", { events: [row({ account: "vegacph" })] }, DATE)).toEqual([]));
 
-  test("fetchDay runs the real command on the list and the event's page, and maps its rows", async () => {
+  test("fetchDay runs the real command on the list and the event's page; an event at the guessed 19:00 is left out", async () => {
     const event = { id: "p1", slug: "planted-night", title: "Planted Night", description: "Short", date: DATE, endDate: null, startTime: "19:00", location: { name: "Planted Bar" }, categories: ["food"], sourceUrl: "https://www.instagram.com/p/PlAnTeD123/", account: "plantedbar" };
-    const flight = `80:["$","$L80",null,{"initialEvents":${JSON.stringify([event])},"moreEvents":[]}]\n`;
+    const timed = { ...event, id: "p2", slug: "timed-night", title: "Timed Night", startTime: "20:00" };
+    const flight = `80:["$","$L80",null,{"initialEvents":${JSON.stringify([event, timed])},"moreEvents":[]}]\n`;
     const fake = (async (input: RequestInfo | URL) => {
       const url = String(input instanceof Request ? input.url : input);
       const script = url.endsWith("/events/copenhagen")
@@ -41,7 +48,8 @@ describe("polomaps", () => {
     }) as unknown as typeof fetch;
     const r = await fetchDay("polomaps", DATE, { deps: { fetch: fake, stateRoot, retryDelays: [] } });
     expect(r).toMatchObject({ errors: [], calls: 1, complete: true });
-    expect(r.items).toMatchObject([{ id: "polomaps:p1", time: null, point: { lat: 55.7, lng: 12.5 }, categories: ["food"], url: "https://www.instagram.com/p/PlAnTeD123/" }]);
+    expect(r.items).toHaveLength(1);
+    expect(r.items).toMatchObject([{ id: "polomaps:p2", time: "20:00", point: { lat: 55.7, lng: 12.5 }, categories: ["food"], url: "https://www.instagram.com/p/PlAnTeD123/" }]);
     expect(JSON.stringify(r.items)).not.toContain("polomaps.com");
   });
 });

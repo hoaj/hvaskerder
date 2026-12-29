@@ -9,7 +9,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "aarhusklatreklub",
   repo: "hoaj/hvaskerder",
-  version: "0.78.0",
+  version: "0.79.0",
   generatedWith: "0.35.6",
   origin: "https://aarhusklatreklub.klub-modul.dk",
   graphqlPath: "/graphql",

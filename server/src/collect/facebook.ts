@@ -90,9 +90,10 @@ const asListed = (e: FacebookEvent) => ({ ...e, area: null, cancelled: false, ur
  * the limit. The day it was read on counts too: it lacks only what had already ended, and the age says whether new events
  * may be missing. A page whose reading stopped before its last event (`wholeBefore`)
  * does not count from the day of the last one read: reading it again soon would likely stop at the same place, so the
- * days past it are not old.
+ * days past it are not old. A page Facebook hid twice in a row by itself is not waited for: it has its own issue, and
+ * otherwise one hidden page would call every day old.
  */
-export function daysOf(pages: readonly string[], readings: Record<string, Reading>, dates: readonly string[], now: number, single: readonly FacebookEvent[] = []): { date: string; items: Item[]; complete: boolean; covered: boolean }[] {
+export function daysOf(pages: readonly string[], readings: Record<string, Reading>, dates: readonly string[], now: number, single: readonly FacebookEvent[] = [], attempts: Record<string, Attempt> = {}): { date: string; items: Item[]; complete: boolean; covered: boolean }[] {
   const kept = pages.map((p) => readings[p]).filter((r): r is Reading => !!r && now - r.at <= KEEP_FOR);
   const whole = (r: Reading | undefined, date: string) =>
     !!r &&
@@ -107,7 +108,7 @@ export function daysOf(pages: readonly string[], readings: Record<string, Readin
       date,
       // a page's own row first: it knows a cancelled event
       items: dedupe([...covering.map((r) => r.output), { events: single.map(asListed) }].flatMap((o) => itemsOf("facebook", o, date))),
-      complete: pages.every((p) => whole(readings[p], date)),
+      complete: pages.every((p) => whole(readings[p], date) || (attempts[p]?.kind === "input" && (attempts[p]!.failed ?? 0) > 1)),
       // no reading asked for the date: there is nothing to say about it
       covered: covering.length > 0,
     };
