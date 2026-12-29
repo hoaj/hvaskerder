@@ -1,9 +1,13 @@
-import { base, describe, hhmm, rowId, parsePrice, endInText } from "../normalise";
+/**
+ * Free and cheap culture events in Copenhagen from kulturKBH. An event with no hour, and none in its title or text, is left out.
+ */
+import { base, describe, hhmm, rowId, parsePrice, endInText, namesStart } from "../normalise";
 import type { Item } from "../types";
 import type { Raw, SourceDef } from "./source";
 
 function items(raw: Raw, date: string): Item[] {
-  return (raw?.events ?? []).map((e: Raw) => {
+  // an exhibition's free day has no hour, and the website shows no event without one
+  return (raw?.events ?? []).filter((e: Raw) => e.time || namesStart(`${e.title} ${e.description ?? ""}`)).map((e: Raw) => {
     const p = parsePrice(e.price);
     const d = e.date ?? date;
     return base({
