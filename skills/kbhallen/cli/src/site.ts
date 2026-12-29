@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "kbhallen",
   repo: "hoaj/hvaskerder",
-  version: "0.76.0",
+  version: "0.76.1",
   generatedWith: "0.35.6",
   origin: "https://kbhallen.dk",
   graphqlPath: "/graphql",

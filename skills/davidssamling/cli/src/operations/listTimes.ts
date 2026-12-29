@@ -7,11 +7,14 @@ import { defineOperation } from "../runtime/operation";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+// Understory answers nothing when `to` is today: ask to the day after, the command keeps only its own dates (#591)
+const dayAfter = (d: string) => new Date(Date.parse(d) + 86_400_000).toISOString().slice(0, 10);
+
 export default defineOperation({
   name: "GET /companies/:id/upcoming",
   effect: "read",
   host: { origin: "https://bfui7akuui.execute-api.eu-west-1.amazonaws.com", headers: { "user-agent": "hvaskerder (+https://github.com/hoaj/hvaskerder)" } },
-  rest: { method: "GET", path: "/companies/:id/upcoming", query: (v) => ({ language: "da", filterLanguages: "", from: v.from, to: v.to }) },
+  rest: { method: "GET", path: "/companies/:id/upcoming", query: (v) => ({ language: "da", filterLanguages: "", from: v.from, to: v.to && dayAfter(v.to) }) },
   variables: z.object({ id: z.string().min(1), from: isoDate, to: isoDate.optional() }),
   response: z
     .object({

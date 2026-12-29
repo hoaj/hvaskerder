@@ -78,7 +78,7 @@ describe("luma", () => {
     }) as unknown as typeof fetch;
     const r = await fetchDay("luma", DATE, { deps: { fetch: fake, stateRoot, retryDelays: [] } });
     expect(r).toMatchObject({ errors: [], calls: 1, complete: true });
-    expect(urls).toEqual(["/discover/get-paginated-events", "/calendar/get-items", "/calendar/get-items", "/calendar/get-items", "/event/get"]);
+    expect(urls).toEqual(["/discover/get-paginated-events", "/calendar/get-items", "/calendar/get-items", "/calendar/get-items", "/calendar/get-items", "/event/get"]);
     expect(r.items).toMatchObject([{ id: "luma:evt-planted1", title: "Planted Runners", time: "07:00", endTime: null, venue: "Planted Bageri", point: { lat: 55.67, lng: 12.53 }, free: true, categories: ["Løb"], extra: { description: "A & B" } }]);
   });
 });

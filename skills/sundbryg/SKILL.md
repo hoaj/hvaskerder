@@ -2,7 +2,7 @@
 name: sundbryg
 description: "Use when the user asks what is on in Svendborg at the brewery Svendborgsund Bryghus (Sundbryg, Nyborgvej 4D) or its Tasting Room, on a day, a week or in a period: an after-work concert (fyraftenskoncert, Fredagsrock), music bingo (musikbingo), a comedy night, a live show or the brewery's beer festival (Svendborgsund Ølfestival). Reads the events page on sundbryg.dk: each event's title, day, start, price, text and ticket link, months ahead. Svendborg only. Read only."
 ---
-<!-- version: 0.76.0 -->
+<!-- version: 0.76.1 -->
 
 # sundbryg
 

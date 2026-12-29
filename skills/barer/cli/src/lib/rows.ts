@@ -26,8 +26,8 @@ export type Row = {
 };
 
 export function nightRow(key: PageKey, night: string, stated: Stated, date: string): Row {
-  const { city, venue, address, url, nights } = PAGES[key];
-  const { title, category } = (nights as Record<string, Night>)[night]!;
+  const { city, venue, address, url: page, nights } = PAGES[key];
+  const { title, category, url = page } = (nights as Record<string, Night>)[night]!;
   const { time, endTime, free, priceDKK, ageFrom, about } = stated;
   return {
     id: `${key}-${night}-${date}`,

@@ -38,7 +38,7 @@ const run = async (args: Record<string, unknown>) => {
 test("asks the company's times for the period, and only the experiences named", async () => {
   const { out, urls } = await run({ company: COMPANY, from: "2030-12-11", to: "2030-12-12", experience: ["exp-1", "exp-1", "exp-3"] });
   expect(urls[0]!.pathname).toBe(`/companies/${COMPANY}/upcoming`);
-  expect(Object.fromEntries(urls[0]!.searchParams)).toMatchObject({ from: "2030-12-11", to: "2030-12-12", experienceIds: "exp-1,exp-3" });
+  expect(Object.fromEntries(urls[0]!.searchParams)).toMatchObject({ from: "2030-12-11", to: "2030-12-13", experienceIds: "exp-1,exp-3" });
   expect(out).toMatchObject({ company: COMPANY, total: 3, complete: true });
 });
 test("the limit cuts the list and says it is not whole", async () => {
@@ -49,4 +49,17 @@ test("the limit cuts the list and says it is not whole", async () => {
 test("a company id that is no Understory id, or --to before --from, is an input failure", async () => {
   expect(() => (availabilityList.args as any).parse({ company: "absalon" })).toThrow();
   await expect(run({ company: COMPANY, from: "2030-12-12", to: "2030-12-11" })).rejects.toMatchObject({ kind: "input" });
+});
+// Understory answers nothing when `from` and `to` are both today, so a sold-out time went unmarked on the day itself (#591)
+test("asks Understory to the day after the last date, and gives none of that day's times", async () => {
+  for (const [to, asked] of [["2030-12-11", "2030-12-12"], ["2030-12-31", "2031-01-01"]] as const) {
+    const { out, urls } = await run({ company: COMPANY, from: "2030-12-11", to });
+    expect(urls[0]!.searchParams.get("to")).toBe(asked);
+    expect(out.to).toBe(to);
+  }
+  const { out } = await run({ company: COMPANY, from: "2030-12-11" });
+  expect(out.slots.map((s: any) => s.date)).toEqual(["2030-12-11", "2030-12-11"]);
+});
+test("a date that does not exist is refused as input", () => {
+  expect(() => (availabilityList.args as any).parse({ company: COMPANY, from: "2030-12-01", to: "2030-13-01" })).toThrow("no such date");
 });
