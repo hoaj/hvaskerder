@@ -38,7 +38,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .dot { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: 99px; }
 /* a round button on a soft ground: the close buttons */
 .close { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 99px; background: var(--soft); color: var(--ink); }
-.close:hover { background: var(--hover); }
+@media (hover: hover) { .close:hover { background: var(--hover); } }
 
 main { flex: 1; min-height: 0; position: relative; display: flex; }
 #side { flex: none; width: 440px; position: relative; z-index: 1; display: flex; flex-direction: column; background: var(--bg); box-shadow: 1px 0 0 var(--ground); }
@@ -90,25 +90,25 @@ a.flag { text-decoration: none; }
 .field-head :is(.back, .all) { height: 40px; min-height: 0; display: inline-flex; align-items: center; gap: 2px; padding: 0 6px 0 0; border: 0; background: none; color: var(--ink); font-size: 14px; font-weight: 600; }
 .field-head .all { margin-left: auto; padding: 0 0 0 6px; }
 /* no background behind them: on a touch screen it stays after the tap that opened the field, under the finger, as a ring */
-.field-head :is(.back, .all):hover { background: none; }
+@media (hover: hover) { .field-head :is(.back, .all):hover { background: none; } }
 .field .subs { display: flex; flex-wrap: wrap; gap: 6px; }
 .field .chip { background: var(--bg); }
 .field .chip[aria-pressed="true"] { background: var(--c); }
 .link { align-self: flex-start; padding: 2px 0; border: 0; background: none; color: var(--brand); font-size: 14px; font-weight: 600; }
-.link:hover { text-decoration: underline; }
+@media (hover: hover) { .link:hover { text-decoration: underline; } }
 #count { margin: 0; padding: 10px 28px 6px; font-size: 14px; font-weight: 700; color: var(--mute); }
 .hint { margin: 0; font-size: 14px; color: var(--mute); }
 .skip { flex: none; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--brand); font-size: 15px; font-weight: 600; }
-.skip:hover { text-decoration: underline; }
+@media (hover: hover) { .skip:hover { text-decoration: underline; } }
 .primary { flex: none; width: 100%; min-height: 48px; padding: 8px 20px; border: 0; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-weight: 600; }
-.primary:hover { background: var(--brand-hover); }
+@media (hover: hover) { .primary:hover { background: var(--brand-hover); } }
 .primary:disabled { background: var(--line); color: var(--mute); cursor: default; }
 
 /* the pill over the map: the days and the time in a line, a coral dot on the calendar when they are not today's own */
 /* first over the map: the round buttons after it are at the far end, whichever of them are there */
 .pill { flex: 0 1 auto; min-width: 0; margin-right: auto; display: flex; height: 44px; border-radius: 999px; background: var(--raised); box-shadow: var(--rim), 0 2px 10px rgb(var(--shadow) / 0.16); }
 .pill button { display: flex; align-items: center; gap: 8px; padding: 0 14px; border: 0; background: none; color: var(--ink); }
-.pill button:hover { background: var(--faint); }
+@media (hover: hover) { .pill button:hover { background: var(--faint); } }
 .pill button[aria-expanded="true"] { background: var(--tint); }
 .pill-when { min-width: 0; border-radius: 999px; }
 .pill-when .mark { flex: none; position: relative; display: flex; }
@@ -131,7 +131,7 @@ a.flag { text-decoration: none; }
 .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .cal .wd { text-align: center; font-size: 12px; font-weight: 600; color: var(--mute); }
 .cal .d { height: 40px; padding: 0; border: 0; border-radius: 12px; background: var(--soft); color: var(--ink); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.cal .d:hover { background: var(--hover); }
+@media (hover: hover) { .cal .d:hover { background: var(--hover); } }
 .cal .d.in { background: var(--tint); color: var(--brand); }
 .cal .d.end { background: var(--brand); color: var(--on-brand); }
 /* today: a ring, while it is not chosen */
@@ -156,7 +156,7 @@ a.flag { text-decoration: none; }
 .slot { min-height: 50px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 4px 12px; border: 0; border-radius: 14px; background: var(--soft); color: var(--ink); text-align: left; }
 .slot b { font-size: 14px; font-weight: 600; line-height: 1.3; }
 .slot span { font-size: 12px; line-height: 1.3; color: var(--mute); }
-.slot:hover { background: var(--hover); }
+@media (hover: hover) { .slot:hover { background: var(--hover); } }
 .slot[aria-pressed="true"] { background: var(--tint); color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
 .slot[aria-pressed="true"] span { color: var(--brand); }
 .slot.part { min-height: 64px; align-items: center; gap: 1px; padding: 6px 4px; text-align: center; }
@@ -165,7 +165,7 @@ a.flag { text-decoration: none; }
 /* the cities under «⋯», the one shown marked, the others links to their own pages */
 .cities { display: flex; flex-direction: column; gap: 8px; }
 .city { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--soft); color: var(--ink); font-size: 15px; font-weight: 700; text-align: left; text-decoration: none; }
-.city:hover { background: var(--hover); }
+@media (hover: hover) { .city:hover { background: var(--hover); } }
 .city[aria-current] { background: var(--tint); color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
 .city svg { flex: none; }
 a.city svg { color: var(--mute); }
@@ -180,7 +180,7 @@ a.city svg { color: var(--mute); }
 #pop h3 { margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); }
 .colors { display: flex; flex-direction: column; margin: -6px -8px 0; }
 .colors button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; border: 0; border-radius: 12px; background: none; color: inherit; text-align: left; }
-.colors button:hover { background: var(--faint); }
+@media (hover: hover) { .colors button:hover { background: var(--faint); } }
 .colors button[aria-pressed="true"] { background: var(--tint); }
 .colors button > span:not(.box) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .colors b { font-size: 14px; font-weight: 600; color: var(--ink); }
@@ -229,7 +229,10 @@ a.city svg { color: var(--mute); }
 .part h3 .link { display: flex; align-items: center; gap: 4px; margin: -4px 0 -4px auto; padding: 4px 0; }
 .part.live h3::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #16a34a; box-shadow: 0 0 0 4px var(--free-bg); }
 .part li button { width: 100%; display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start; padding: 16px 28px; border: 0; background: none; text-align: left; color: inherit; }
-.part li button:hover { background: var(--faint); }
+@media (hover: hover) { .part li button:hover { background: var(--faint); } }
+/* under a finger a row is marked only as it rests there (press.ts): the browser's own marks show as the list is scrolled */
+.part li button, .card li button { -webkit-tap-highlight-color: transparent; }
+.part li button.held, .card li button.held { background: var(--faint); }
 .part li button[aria-pressed="true"] { background: var(--tint); }
 .part li button:focus-visible { outline-offset: -2px; }
 .at { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -263,7 +266,7 @@ li.sold .title { text-decoration: line-through; }
 .tools { position: absolute; z-index: 3; top: 16px; bottom: 40px; left: 16px; right: 16px; display: flex; align-items: flex-start; gap: 8px; pointer-events: none; }
 .tools > * { pointer-events: auto; }
 .tool { height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border: 0; border-radius: 999px; background-color: var(--raised); box-shadow: var(--rim), 0 2px 10px rgb(var(--shadow) / 0.16); font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
-.tool:hover { background-color: var(--faint); }
+@media (hover: hover) { .tool:hover { background-color: var(--faint); } }
 .tool.icon { flex: none; width: 44px; justify-content: center; padding: 0; }
 #locate { position: absolute; right: 0; bottom: 0; }
 /* «Du er ikke i …» over «Vis hvor jeg er» for a while, when the visitor is outside the city's map */
@@ -316,7 +319,7 @@ li.sold .title { text-decoration: line-through; }
 .bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 16px 0 14px; }
 .bar.solo { position: absolute; z-index: 1; top: 16px; right: 16px; padding: 0; }
 .back { min-width: 0; height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--brand); font-size: 15px; font-weight: 600; }
-.back:hover { background: var(--hover); }
+@media (hover: hover) { .back:hover { background: var(--hover); } }
 .back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .body { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; padding: 24px 28px 28px; }
 /* the body scrolls; what is in it keeps its height */
@@ -339,25 +342,25 @@ li.sold .title { text-decoration: line-through; }
 .fact b { display: block; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 .fact small { display: block; font-size: 15px; }
 .fact .maps { color: var(--ink); text-decoration: none; }
-.fact .maps:hover { color: var(--brand); text-decoration: underline; }
+@media (hover: hover) { .fact .maps:hover { color: var(--brand); text-decoration: underline; } }
 .fact .maps svg { margin: 0 0 -1px 4px; }
 .fact .sold-out { font-weight: 600; color: var(--bad); }
 .more { flex: none; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
-.more:hover { background: var(--brand-hover); color: var(--on-brand); }
+@media (hover: hover) { .more:hover { background: var(--brand-hover); color: var(--on-brand); } }
 .more svg { flex: none; }
 .text { margin: 0; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 .from { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px; color: var(--mute); }
 .report { color: var(--mute); text-decoration: none; }
-.report:hover { color: var(--text); text-decoration: underline; }
+@media (hover: hover) { .report:hover { color: var(--text); text-decoration: underline; } }
 .all { flex: none; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--soft); color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.3; }
-.all:hover { background: var(--hover); }
+@media (hover: hover) { .all:hover { background: var(--hover); } }
 .spot { flex: none; padding: 24px 128px 8px 28px; overflow-wrap: anywhere; }
 .card:has(.bar:not(.solo)) .spot { padding: 8px 28px; }
 .spot h2 { font: 700 24px/1.2 var(--head); color: var(--ink); }
 .spot small { display: block; margin-top: 4px; font-size: 14px; color: var(--mute); }
 .card ul { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 0 8px; }
 .card li button { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 10px 20px 10px 28px; border: 0; background: transparent; text-align: left; color: var(--ink); }
-.card li button:hover { background: var(--faint); }
+@media (hover: hover) { .card li button:hover { background: var(--faint); } }
 .card li button:focus-visible { outline-offset: -2px; }
 .card li b { flex: none; width: 48px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .card li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
