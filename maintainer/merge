@@ -2,7 +2,7 @@
 # How the maintainer routine merges its pull request: maintainer/merge <pull request>, from claude/maintainer-<issue>-…
 # It merges only the commit that maintainer/gate passed and on which every check ran green; a branch that main moved
 # past is brought up to date first (update-branch), and checked again. Then a squash merge with a message of its own,
-# which closes the issue ("Fixes #n"); a collector's, the website's or the `pins` issue closes itself once the subject works again
+# which closes the issue ("Fixes #n"); a collector's, the website's, the `pins` or the `untimed` issue closes itself once the subject works again
 # (server/README.md, Issues), so it is left `waiting` a day instead ("Refs #n"). The weekly check of the analysis stays open too
 # (analysis.md ends it with its report). The merge deploys the server.
 # Waits at most MERGE_WAIT minutes (8: with a question's 90 seconds under the 10 a command may take in the routine), then exits 10: run it
@@ -77,7 +77,7 @@ Merge it yourself if it is right, or tell me what to change.$word"
     dirty) stop "Pull request #$pr no longer merges into main. Shall I make it again from main?";;
     *) pause "GitHub working out whether #$pr merges"; continue;;
   esac
-  word=Fixes; [ -z "$revert" ] || word=Refs; gh api "repos/$REPO/issues/$n" --jq '.labels[].name' | grep -qxE 'collector|website|pins|analysis-check' && word=Refs
+  word=Fixes; [ -z "$revert" ] || word=Refs; gh api "repos/$REPO/issues/$n" --jq '.labels[].name' | grep -qxE 'collector|website|pins|untimed|analysis-check' && word=Refs
   gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash -f sha="$head" \
     -f commit_title="$(jq -r .title <<<"$p") (#$pr)" -f commit_message="$word #$n" >/dev/null ||
     { pause "GitHub refused the merge of #$pr"; continue; }
@@ -86,7 +86,7 @@ done
 
 # Run again after the merge: left waiting once.
 state="$(gh api "repos/$REPO/issues/$n" --jq '[.state, .labels[].name] | join(" ")')" || state=
-if [[ " $state " == " open "* && " $state " =~ \ (collector|website|pins)\  && " $state " != *" waiting "* ]]; then
+if [[ " $state " == " open "* && " $state " =~ \ (collector|website|pins|untimed)\  && " $state " != *" waiting "* ]]; then
   maintainer/later "$n" "$(jq -nr 'now + 86400 | strftime("%Y-%m-%d")')" "Merged #$pr. The issue closes itself once the subject works again; if it is still open then, I look again." >/dev/null ||
     log "could not leave #$n waiting"
 fi
