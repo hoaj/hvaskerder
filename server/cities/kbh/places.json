@@ -228,5 +228,8 @@
   { "key": "n:uden for metrostation islands brygge", "name": "Islands Brygge Station", "lat": 55.663411, "lng": 12.585211 },
   { "key": "n:trianglen ved nedgang til metroen", "name": "Trianglen Station", "lat": 55.699251, "lng": 12.575555 },
   { "key": "n:svanholm gods", "none": "Svanholm Gods 4A, 4050 Skibby, in Frederikssund: outside the two municipalities" },
-  { "key": "n:yōnobi", "name": "YŌNOBI, Nybrogade 28", "lat": 55.676045, "lng": 12.575417 }
+  { "key": "n:yōnobi", "name": "YŌNOBI, Nybrogade 28", "lat": 55.676045, "lng": 12.575417 },
+  { "key": "n:llama restaurante bar", "name": "Llama Restaurante & Bar, Lille Kongensgade 14", "lat": 55.679633, "lng": 12.583828 },
+  { "key": "n:chịba", "name": "CHỊBA, Vesterbrogade 56", "lat": 55.67268, "lng": 12.553733 },
+  { "key": "n:nordisk film cinemas", "none": "Nordisk Film Cinemas: several cinemas, and the post names no one of them" }
 ]
