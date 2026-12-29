@@ -49,7 +49,7 @@ describe("dgibyen", () => {
 
   test("an event the calendar and MATO's Instagram post both have is one, with the calendar's start and price", () => {
     const own = one({ id: "planted-id", title: "Planted By Night", category: "Event", audience: ["Voksne"], ageFrom: 20, time: "18:40", endTime: "20:30", venue: "DGI Byen, Vandkulturhuset", priceDKK: 110, priceText: "110 kr." });
-    const mato = itemsOf("mato", { events: [{ id: "m1", title: "Planted by night", date: DATE, time: null, endTime: null, venue: "Vandkulturhuset", address: null, area: "kbh", categories: ["Sports"], url: "https://www.instagram.com/p/planted/" }] }, DATE);
+    const mato = itemsOf("mato", { events: [{ id: "m1", title: "Planted by night", date: DATE, time: "18:40", endTime: null, venue: "Vandkulturhuset", address: null, area: "kbh", categories: ["Sports"], url: "https://www.instagram.com/p/planted/" }] }, DATE);
     const events = toEvents([...mato, own, one({})], DATE);
     expect(events.map((e) => [e.title, e.start, e.price.min, e.links.map((l) => l.source)])).toEqual([
       ["Saunagus 60 min.", `${DATE}T14:45`, 200, ["dgibyen"]],
