@@ -1,0 +1,27 @@
+{
+  "operation": "POST /systemnative/:id",
+  "kind": "rest",
+  "effect": "write",
+  "resourceType": "fetch",
+  "host": "billet.vestervovvov.dk",
+  "method": "POST",
+  "path": "/systemnative/:id",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "content-type": "text/xml",
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    },
+    "body": {
+      "kind": "text"
+    }
+  },
+  "responses": [],
+  "seen": 1,
+  "aborted": 1
+}
