@@ -102,6 +102,16 @@ describe("event list", () => {
     ]);
   });
 
+  // the bar's front page does not take the reader to the night (#592)
+  test("a night whose bar has a page or a place on the page for it links to that, the others to the bar's page", async () => {
+    const links = async (city: string, venue: string) => Object.fromEntries((await run({ ...WEEK, city })).out.events.filter((e: any) => e.venue === venue).map((e: any) => [e.id.split("-")[1], e.url]));
+    const proud = "https://proudmarypub.dk/copenhagen";
+    expect(await links("kbh", "Proud Mary Pub")).toEqual({ beerpong: `${proud}/beerpong`, musikbingo: `${proud}/musikbingo`, quiz: `${proud}/pubquiz`, maryoke: `${proud}/maryoke`, livemusik: `${proud}/livemusik` });
+    const guld = "https://cafeguldhornene.dk/aarhus";
+    expect(await links("aarhus", "Café Guldhornene")).toEqual({ bingo: `${guld}#bodega-bingo`, quiz: `${guld}#bodega-quiz`, musikquiz: `${guld}#musik-quiz` });
+    expect(await links("aarhus", "Kælder Bar")).toEqual({ pool: "https://xn--klderbar-j0a.dk/" });
+  });
+
   test("Copenhagen, the city by default: its own bars alone, without the concerts and what is every other week", async () => {
     const { city: _, ...week } = WEEK;
     const { out, calls } = await run(week);
