@@ -47,7 +47,7 @@ const PERIOD = { from: "2030-01-01", to: "2030-01-31" };
 
 test("a free tour, a row per start, with the museum's address from the page, in two requests that say what it is", async () => {
   const { out, calls } = await run(page(byDay([{ id: 7, at: "2030-01-05T13:00:00", requestFreeTourUrl: "https://tickets.example/7" }, { id: 7, at: "2030-01-05T14:00:00" }])), PERIOD);
-  expect(calls.map((c) => c.url)).toEqual(["https://www.davidmus.dk/kalender", "https://bfui7akuui.execute-api.eu-west-1.amazonaws.com/companies/c4149a85003a4785884a2b8afa665b60/upcoming?language=da&filterLanguages=&from=2030-01-01&to=2030-01-31"]);
+  expect(calls.map((c) => c.url)).toEqual(["https://www.davidmus.dk/kalender", "https://bfui7akuui.execute-api.eu-west-1.amazonaws.com/companies/c4149a85003a4785884a2b8afa665b60/upcoming?language=da&filterLanguages=&from=2030-01-01&to=2030-02-01"]);
   for (const c of calls) expect(c.headers["user-agent"]).toStartWith("hvaskerder ");
   expect(out).toMatchObject({ total: 2, complete: true, unreadable: 0 });
   expect(out.events.map((e: any) => e.id)).toEqual(["7-2030-01-05-1300", "7-2030-01-05-1400"]);
@@ -93,4 +93,10 @@ test("not complete: a date that cannot be read, and an empty calendar", async ()
 
 test("Drift: no calendar in the page's data, another shape of it, no address, no data at all", async () => {
   for (const body of [page(undefined), page([]), page({ "2030-01-05T00:00:00": { events: [] } }), page({}, { companyName: "Davids Samling" }), "<!doctype html><html><body></body></html>"]) expect((await failure(run(body, PERIOD))).kind).toBe("drift");
+});
+
+// Understory answers nothing when `from` and `to` are both today, so a full tour went unmarked on the day itself (#591)
+test("asks the booking system to the day after the last date", async () => {
+  const { calls } = await run(page(byDay([{ id: 1, at: "2030-01-05T13:00:00" }])), { from: "2030-01-05" });
+  expect(new URL(calls[1]!.url).searchParams.get("to")).toBe("2030-01-06");
 });

@@ -14,13 +14,16 @@ const slot = z.object({
   displayPrice: z.number().nullish(),
 });
 
+// Understory answers nothing when `from` and `to` are both today: ask to the day after, the command keeps only its own dates (#591)
+const dayAfter = (d: string) => new Date(Date.parse(d) + 86_400_000).toISOString().slice(0, 10);
+
 export default defineOperation({
   name: "GET /companies/:id/upcoming",
   effect: "read",
   rest: {
     method: "GET",
     path: "/companies/:id/upcoming",
-    query: (v) => ({ language: "da", filterLanguages: "", from: v.from, to: v.to, experienceIds: v.experienceIds }),
+    query: (v) => ({ language: "da", filterLanguages: "", from: v.from, to: v.to && dayAfter(v.to), experienceIds: v.experienceIds }),
   },
   variables: z.object({
     id: z.string().regex(/^[0-9a-f]{32}$/),
