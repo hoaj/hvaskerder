@@ -12,6 +12,7 @@ export const LISTS: Partial<Record<CityId, { place: string; calendars: { id: str
       { id: "cal-b85oWKGMhn8kPzc", name: "Kani Events (Kani bakery, Frederiksberg)" },
       { id: "cal-pem3s3a3N2qdjDJ", name: "Dear World (runs, quizzes, bar nights)" },
       { id: "cal-YL5ucbimhmz6nn0", name: "Zoku Copenhagen (rooftop)" },
+      { id: "cal-hOZyzYzlFUNlYh2", name: "Film Society Denmark (Kino Klub, a film discussion club at Park Bio)" },
     ],
   },
 };
