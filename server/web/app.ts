@@ -1361,7 +1361,9 @@ async function goLive(): Promise<void> {
   let live: typeof import("./maplibre");
   try {
     live = await import("./maplibre");
-  } catch {
+  } catch (e) {
+    // the browser cannot read the map's code (MapLibre 6 needs Safari 16.4): asking again would not help
+    if (e instanceof SyntaxError) return waking.abort(), noMap();
     // no way to the server: the picture stays, and the next press asks again
     started = false;
     locate.classList.remove("busy");
@@ -1390,13 +1392,17 @@ async function goLive(): Promise<void> {
       if (locate.classList.contains("busy") && !map.locate()) locate.classList.remove("busy");
     });
   } catch {
-    // no WebGL: the picture stays, without what only the live map can do; and what a library that could not start left goes
-    $("map").replaceChildren();
-    $("map").className = "";
-    locate.hidden = true;
-    // nor can it be zoomed out: the whole city again
-    picture.map.frame(city.frame);
+    noMap();
   }
+}
+/** No WebGL2, or a browser too old for the map's code: the picture stays, without what only the live map can do; and what a library that could not start left goes. */
+function noMap(): void {
+  $("map").replaceChildren();
+  $("map").className = "";
+  locate.classList.remove("busy");
+  locate.hidden = true;
+  // nor can it be zoomed out: the whole city again
+  picture.map.frame(city.frame);
 }
 for (const type of ["pointerdown", "pointermove", "wheel", "keydown"]) addEventListener(type, () => void goLive(), { passive: true, signal: waking.signal });
 // a link to a place or an event opens there
