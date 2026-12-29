@@ -882,8 +882,8 @@ function rowOf(e: Event): HTMLElement {
       h("span", { class: "at" }, startClock(e), begun(e, clockOf(e)) && h("small", {}, t.started)),
       h("span", { class: "what" },
         h("span", { class: "title" }, e.title),
-        second && h("span", { class: "where" }, dot(colorOf(e)), h("span", {}, second)),
-        third && h("span", { class: "meta" }, third),
+        second && h("span", { class: "where" }, venue ? dot(colorOf(e)) : icon(14, PIN), h("span", {}, second)),
+        third && h("span", { class: "meta" }, dot(colorOf(e)), h("span", {}, third)),
         marks.length > 0 && h("span", { class: "tags" }, ...marks.map((x) => h("span", { class: `tag ${x.kind}` }, x.text))))));
 }
 const part = (title: string | null, events: Event[], cls = "", beside: string | HTMLElement = "") =>

@@ -494,3 +494,10 @@ test("the sheet of filters leaves its button room at its end", () => {
   const under = px("#pop", /gap: (\d+)px/) + px("#pop.sheet::after", /margin-top: (-?\d+)px/) + px("#pop.sheet::after", /height: max\((\d+)px/);
   expect(under).toBeGreaterThanOrEqual(px("#pop.sheet > .primary", /bottom: max\((\d+)px/));
 });
+
+test("in the list a pin is before the place, and the category's dot before its kind on the line under", () => {
+  const app = readFileSync(join(import.meta.dir, "..", "..", "web", "app.ts"), "utf8");
+  const row = app.slice(app.indexOf("function rowOf("), app.indexOf("const part = "));
+  expect(row).toContain('{ class: "where" }, venue ? dot(colorOf(e)) : icon(14, PIN)');
+  expect(row).toContain('{ class: "meta" }, dot(colorOf(e))');
+});
