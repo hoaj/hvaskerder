@@ -3,7 +3,7 @@ import { defineCommand, inputFailure } from "../runtime/command";
 import listUpcoming from "../operations/listUpcoming";
 import { toSlots } from "../lib/slots";
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "use YYYY-MM-DD");
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "use YYYY-MM-DD").refine((d) => !Number.isNaN(Date.parse(d)), "no such date");
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
 

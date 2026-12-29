@@ -7,7 +7,7 @@ import { defineOperation } from "../runtime/operation";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
-// Understory answers nothing when `from` and `to` are both today: ask to the day after, the command keeps only its own dates (#591)
+// Understory answers nothing when `to` is today: ask to the day after, the command keeps only its own dates (#591)
 const dayAfter = (d: string) => new Date(Date.parse(d) + 86_400_000).toISOString().slice(0, 10);
 
 export default defineOperation({

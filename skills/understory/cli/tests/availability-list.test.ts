@@ -60,3 +60,6 @@ test("asks Understory to the day after the last date, and gives none of that day
   const { out } = await run({ company: COMPANY, from: "2030-12-11" });
   expect(out.slots.map((s: any) => s.date)).toEqual(["2030-12-11", "2030-12-11"]);
 });
+test("a date that does not exist is refused as input", () => {
+  expect(() => (availabilityList.args as any).parse({ company: COMPANY, from: "2030-12-01", to: "2030-13-01" })).toThrow("no such date");
+});
