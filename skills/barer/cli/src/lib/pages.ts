@@ -130,6 +130,7 @@ export const PAGES = {
     url: "https://xn--klderbar-j0a.dk/",
     nights: {
       pool: {
+        url: "https://xn--klderbar-j0a.dk/#tirsdagturnering",
         title: "Tirsdagsturnering i pool på Kælder Bar",
         category: "Pool",
         days: [2],
@@ -198,7 +199,7 @@ function guldhornene(name: string, weekday: string): Pick<Night, "says" | "age">
   return { says: part(name, "BOOK EN BÅS", `hver (?:eneste )?${weekday} ${AT}`), age: /^Aldersgrænse$\n(?<age>\d{2})\+/imu };
 }
 function willis(name: string, category: Night["category"], day: number): Night {
-  return { title: `${name} på Willi's`, category, days: [day], says: part("Hverdags koncepter", "Hver dag .*", `^${name}$`), about: part(name, String.raw`\d+`, "(?<about>.*)") };
+  return { title: `${name} på Willi's`, category, days: [day], url: "https://willis.nu/#ugens-program", says: part("Hverdags koncepter", "Hver dag .*", `^${name}$`), about: part(name, String.raw`\d+`, "(?<about>.*)") };
 }
 /** Proud Mary's plan for the week: the night, its weekday and hour, a line on it. The plan is free to join, and Friday and Saturday have an age limit of their own. */
 function proudmary(name: string, days: string, night: Pick<Night, "title" | "category" | "days" | "url">): Night {
