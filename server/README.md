@@ -209,6 +209,7 @@ To refresh them: `bun server/scripts/make-map.ts <city> <build>`, upload with th
 | `LLM_VISION_MODEL` | The model that reads the `instagram` skill's posts and posters, on the same endpoint. Default `google/gemma-4-31B-it`. |
 | `INSTAGRAM_POSTS_BIN` | The [instagram-posts](https://github.com/hoaj/instagram-posts-plugin) program. Default: the one on the path, which the image has at the version pinned in the Dockerfile. |
 | `EVENTBRITE_BIN` | The [eventbrite](https://github.com/hoaj/eventbrite-plugin) program. Default: the one on the path, which the image has at the version pinned in the Dockerfile. |
+| `LUMA_BIN` | The [luma](https://github.com/hoaj/luma-plugin) program. Default: the one on the path, which the image has at the version pinned in the Dockerfile. |
 | `ARCHIVE_TOKEN` | A long random secret: the maintainer routine reads `/api/archive/<day>` with it. Unset: that route is a 404. |
 
 ## Search engines and AI answers
