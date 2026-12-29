@@ -5,6 +5,7 @@ import { da, en, lang, pickLang, setLang, t } from "./i18n";
 import type { CityMap } from "./map";
 import { createPicture } from "./picture";
 import { ageName, cardBack, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pillLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, tags, timed, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, weekdays, weekendOf, weeks, whatLabel, where, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
+import { longPress } from "./press";
 import { boxOf, framing, isDark, oneSpot, type Box, type Pin } from "./view";
 import { registerTools } from "./webmcp";
 
@@ -772,7 +773,10 @@ function kindNodes(waiting: boolean): HTMLElement[] {
   return KINDS().map((c) => {
     const { whole, some } = kindChosen(filters, c);
     const k = some ? t.someOf(some, SUBS(c).length) : only({ kinds: [c] });
-    return h("button", { type: "button", class: "chip", "data-kind": c, "data-key": `kind-${c}`, "aria-pressed": whole ? "true" : some ? "mixed" : "false", "aria-label": `${t.categories[c]}${k && `, ${k}`}`, style: `--c:${COLORS[c]}`, click: () => openField(c) }, dot(COLORS[c]), t.kindShort[c], h("small", {}, k));
+    const chip = h("button", { type: "button", class: "chip", "data-kind": c, "data-key": `kind-${c}`, "aria-pressed": whole ? "true" : some ? "mixed" : "false", "aria-label": `${t.categories[c]}${k && `, ${k}`}`, style: `--c:${COLORS[c]}`, click: () => openField(c) }, dot(COLORS[c]), t.kindShort[c], h("small", {}, k));
+    // held, all of its kinds at once, or none of them
+    longPress(chip, () => setFilters(toggleWhole(filters, c)));
+    return chip;
   });
 }
 /** The overview: how many there are and of what, and each flag and kind with how many it would show. */
