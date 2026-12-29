@@ -5,7 +5,7 @@ import { today } from "./collect/schedule";
 import { ICON_ROUTES, OG } from "./icons";
 import type { Log } from "./log";
 import type { CityId } from "../../skills/cities";
-import { cityAt } from "../cities";
+import { chosenCity, cityAt, isBare, originOf } from "../cities";
 import type { createPages } from "./seo";
 import { sendMap, type Site } from "./site";
 
@@ -70,6 +70,9 @@ export function createApp(cfg: AppConfig): Handler {
     }
 
     if (cfg.siteKey && !same(req.headers.get("x-hoaj-key") ?? "", cfg.siteKey)) return done(bare(403));
+
+    // the bare domain has no page of its own: on to the city the visitor last chose (web/city.ts)
+    if (isBare(url.hostname)) return done(bare(302, { location: originOf(chosenCity(req.headers.get("cookie"))) + path + url.search, "cache-control": "private, no-store" }));
 
     const archived = path.startsWith("/api/archive/") && city.archive ? path.slice("/api/archive/".length) : null;
     if (archived !== null) {
