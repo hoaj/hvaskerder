@@ -1,0 +1,51 @@
+{
+  "task": "event-list",
+  "startPath": "/",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "method": "GET",
+      "host": "billet.vestervovvov.dk",
+      "path": "/",
+      "file": "GET-root.shape.json",
+      "pages": [
+        "/"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "POST /systemnative/:id",
+      "kind": "rest",
+      "effect": "write",
+      "method": "POST",
+      "host": "billet.vestervovvov.dk",
+      "path": "/systemnative/:id",
+      "file": "POST-systemnative-id.shape.json",
+      "pages": [
+        "/"
+      ],
+      "seen": 1,
+      "aborted": 1
+    },
+    {
+      "operation": "GET /api/movies",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "method": "GET",
+      "host": "billet.vestervovvov.dk",
+      "path": "/api/movies",
+      "file": "GET-api-movies.shape.json",
+      "pages": [
+        "/api/movies"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}

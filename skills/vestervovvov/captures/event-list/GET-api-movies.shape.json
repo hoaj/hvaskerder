@@ -1,0 +1,443 @@
+{
+  "operation": "GET /api/movies",
+  "kind": "rest",
+  "effect": "read",
+  "navigation": true,
+  "resourceType": "document",
+  "host": "billet.vestervovvov.dk",
+  "method": "GET",
+  "path": "/api/movies",
+  "request": {
+    "headers": {
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "upgrade-insecure-requests": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "organizerIds": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "content-type": "application/json",
+        "date": null,
+        "server": null,
+        "strict-transport-security": null,
+        "x-powered-by": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "organizers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "object",
+                    "fields": {
+                      "roadAndNumber": {
+                        "type": "string"
+                      },
+                      "zip": {
+                        "type": "string"
+                      },
+                      "city": {
+                        "type": "string"
+                      },
+                      "region": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "locations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "fields": {
+                        "id": {
+                          "type": "number"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "subName": {
+                          "type": "string"
+                        },
+                        "address": {
+                          "type": "object",
+                          "fields": {
+                            "roadAndNumber": {
+                              "type": "string"
+                            },
+                            "zip": {
+                              "type": "string",
+                              "format": "numeric"
+                            },
+                            "city": {
+                              "type": "string"
+                            },
+                            "region": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "seatCount": {
+                          "type": "number"
+                        },
+                        "organizerId": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  },
+                  "localTime": {
+                    "type": "null"
+                  },
+                  "merchantID": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "movieBases": {
+              "type": "array"
+            },
+            "eventGroups": {
+              "type": "array"
+            },
+            "movies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "baseId": {
+                    "type": "number"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "subName": {
+                    "type": "string"
+                  },
+                  "shortDescription": {
+                    "type": "null"
+                  },
+                  "description": {
+                    "type": "null"
+                  },
+                  "originalName": {
+                    "type": "string"
+                  },
+                  "ageCensoring": {
+                    "type": "string"
+                  },
+                  "posters": {
+                    "type": "object",
+                    "fields": {
+                      "small": {
+                        "type": "string"
+                      },
+                      "large": {
+                        "type": "string"
+                      },
+                      "hd": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "live": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "advertisement": {
+                        "type": "union",
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "trailer": {
+                    "type": "union",
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "genre": {
+                    "type": "string"
+                  },
+                  "length": {
+                    "type": "string"
+                  },
+                  "openingDate": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "imDb": {
+                    "type": "union",
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "dimension": {
+                    "type": "string",
+                    "format": "numeric"
+                  },
+                  "is3D": {
+                    "type": "boolean"
+                  },
+                  "isAtmos": {
+                    "type": "boolean"
+                  },
+                  "pictures": {
+                    "type": "array"
+                  },
+                  "actors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "directors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "scriptwriters": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "names": {
+                    "type": "object",
+                    "fields": {
+                      "da": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "descriptions": {
+                    "type": "object",
+                    "fields": {
+                      "da": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "trailerPoster": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "showtimes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "movieId": {
+                    "type": "number"
+                  },
+                  "movieBaseId": {
+                    "type": "number"
+                  },
+                  "movieBaseShowName": {
+                    "type": "string"
+                  },
+                  "locationId": {
+                    "type": "number"
+                  },
+                  "locationName": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "object",
+                    "fields": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "dateTime": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "hasNumberedSeats": {
+                    "type": "boolean"
+                  },
+                  "duration": {
+                    "type": "string"
+                  },
+                  "info": {
+                    "type": "string"
+                  },
+                  "buyInfo": {
+                    "type": "object",
+                    "fields": {
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "start": {
+                        "type": "string",
+                        "format": "datetime"
+                      },
+                      "end": {
+                        "type": "string",
+                        "format": "datetime"
+                      }
+                    }
+                  },
+                  "reserveInfo": {
+                    "type": "object",
+                    "fields": {
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "pickup": {
+                        "type": "string"
+                      },
+                      "start": {
+                        "type": "string",
+                        "format": "datetime"
+                      },
+                      "end": {
+                        "type": "string",
+                        "format": "datetime"
+                      }
+                    }
+                  },
+                  "freeSeats": {
+                    "type": "number"
+                  },
+                  "organizerId": {
+                    "type": "number"
+                  },
+                  "minPrice": {
+                    "type": "string",
+                    "format": "numeric"
+                  },
+                  "maxPrice": {
+                    "type": "string",
+                    "format": "numeric"
+                  },
+                  "eventGroupNo": {
+                    "type": "number"
+                  },
+                  "showInfo": {
+                    "type": "object",
+                    "fields": {
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "start": {
+                        "type": "string",
+                        "format": "datetime"
+                      },
+                      "end": {
+                        "type": "string",
+                        "format": "datetime"
+                      }
+                    }
+                  },
+                  "durationTicks": {
+                    "type": "number"
+                  },
+                  "eventGroup": {
+                    "type": "null"
+                  },
+                  "eventiveID": {
+                    "type": "null"
+                  },
+                  "maxWebTicketCount": {
+                    "type": "number"
+                  },
+                  "minWebTicketCount": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "showtimeTypes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "id": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}
