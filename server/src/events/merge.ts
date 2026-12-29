@@ -30,7 +30,17 @@ const keys = (a: string, b: string): [string, string] =>
   codes(a) && codes(b) && codes(a) !== codes(b) ? [titleKey(a), titleKey(b)] : [bareKey(a), bareKey(b)];
 
 const FILLER = new Set("a af and at børn de den der det en er et familier for fra i med of og on på the til ved with år".split(" "));
-const words = (title: string): string[] => title.split(" ").filter((w) => !FILLER.has(w) && !/^\d+$/.test(w));
+const DA_DAYS = "mandag tirsdag onsdag torsdag fredag lørdag søndag".split(" ");
+const EN_DAYS = "monday tuesday wednesday thursday friday saturday sunday".split(" ");
+const WEEKDAY = new RegExp(`^(${[...DA_DAYS, ...EN_DAYS].join("|")})(?:s(\\p{L}*))?$`, "u");
+/** A weekday in Danish or English is one word, and apart from what is written on to it: "Onsdagsløb" is "Wednesday" and "løb" (#587). */
+const dayApart = (word: string): string[] => {
+  const [, day, rest] = WEEKDAY.exec(word) ?? [];
+  if (!day) return [word];
+  const da = DA_DAYS[EN_DAYS.indexOf(day)] ?? day;
+  return rest ? [da, rest] : [da];
+};
+const words = (title: string): string[] => title.split(" ").flatMap(dayApart).filter((w) => !FILLER.has(w) && !/^\d+$/.test(w));
 const numbers = (title: string): string => [...new Set(title.match(/\d+/g) ?? [])].sort().join();
 /** 3 the same, 2 one contains the other, 1 most words shared, 0 another event. */
 type Likeness = 0 | 1 | 2 | 3;
@@ -81,7 +91,20 @@ export function metres(a: Point, b: Point): number {
   return Math.hypot(x, y) * 6_371_000;
 }
 
-type Placed = Pick<Row, "title" | "venue" | "point" | "address" | "page" | "source">;
+type Placed = Pick<Row, "title" | "venue" | "point" | "address" | "page" | "source" | "extra">;
+
+/** What follows a 📍 in a text, past a label such as "Meet:". */
+const PINNED = /📍\s*(?:\p{L}+\s*:\s*)?([^\n]{1,80})/gu;
+const pinned = memo((text: string) => [...text.matchAll(PINNED)].map((m) => norm(m[1])).join("\n"));
+/**
+ * A row's text says with a 📍 that it is at the other's venue: Facebook gives an event without a place its page's name,
+ * which may be a house elsewhere (#587).
+ */
+export function namesVenue(a: Pick<Row, "extra" | "page">, b: Pick<Row, "venue">): boolean {
+  const house = names(b.venue ?? "")[0];
+  if (!house) return false;
+  return pinned(a.extra.description ?? a.page?.description ?? "").split("\n").some((p) => `${p} `.startsWith(`${house} `));
+}
 /** The same street and number, unless the points say that it is two houses. */
 function sameHouse(a: Placed, b: Placed): boolean {
   const key = addressQuery(a)?.key;
@@ -91,7 +114,7 @@ function sameHouse(a: Placed, b: Placed): boolean {
 export const HOUSE_METRES = 1000;
 const missing = (p: Placed): boolean => !p.venue && !p.point;
 const together = (a: Placed, b: Placed, limits: Limits): boolean =>
-  sameVenue(a.venue, b.venue) || sameHouse(a, b) || (!!a.point && !!b.point && metres(a.point, b.point) <= limits.pointMetres);
+  namesVenue(a, b) || namesVenue(b, a) || sameVenue(a.venue, b.venue) || sameHouse(a, b) || (!!a.point && !!b.point && metres(a.point, b.point) <= limits.pointMetres);
 function alike(a: Placed, b: Placed, limits: Limits): Likeness {
   const like = likeness(a.title, b.title, limits);
   if (missing(a) || missing(b)) return like === 3 ? 3 : 0;
@@ -112,7 +135,7 @@ function sharedNames(a: Row, b: Row): number {
 /** The lead's title at the group's place, which is the lead's unless it has none. */
 const asPlaced = (g: Group): Placed => {
   const placed = g.find((s) => s.row.venue || s.row.point)?.row;
-  return { title: g[0]!.row.title, venue: placed?.venue ?? null, point: placed?.point ?? null, address: placed?.address ?? null, page: placed?.page, source: (placed ?? g[0]!.row).source };
+  return { title: g[0]!.row.title, venue: placed?.venue ?? null, point: placed?.point ?? null, address: placed?.address ?? null, page: placed?.page, source: (placed ?? g[0]!.row).source, extra: (placed ?? g[0]!.row).extra };
 };
 const minutes = (start: string): number => Date.parse(start + "Z") / 60_000;
 const startOf = (g: Group): string | null => g.find((s) => s.start)?.start ?? null;
