@@ -70,5 +70,8 @@ On Drift the site has changed away from what the CLI understands. Stop the task 
 - Anything the Commands table does not list: offer a feature request instead of improvising, except what the lines at the end of this list name, which the user always does on the site.
 - Bulk scraping or automated polling of the site.
 <!-- never:start -->
-- This skill sends Luma nothing itself: the luma program of hoaj/luma-plugin reads it, and registering is the user's own, on luma.com. The CLI never sends `/*`; the user does it on the site.
+- This skill sends Luma nothing itself: the luma program of hoaj/luma-plugin reads it, and registering is the user's own, on luma.com. The CLI never sends `/discover/*`; the user does it on the site.
+- This skill sends Luma nothing itself: the luma program of hoaj/luma-plugin reads it, and registering is the user's own, on luma.com. The CLI never sends `/event/*`; the user does it on the site.
+- This skill sends Luma nothing itself: the luma program of hoaj/luma-plugin reads it, and registering is the user's own, on luma.com. The CLI never sends `/calendar/*`; the user does it on the site.
+- This skill sends Luma nothing itself: the luma program of hoaj/luma-plugin reads it, and registering is the user's own, on luma.com. The CLI never sends `/url`; the user does it on the site.
 <!-- never:end -->

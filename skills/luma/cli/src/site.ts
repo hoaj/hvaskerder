@@ -18,7 +18,12 @@ export default defineSite({
   dailyCheck: false,
   bootstrap: async () => ({ headers: {} }),
   readOnlyRequests: [],
-  // the API the program reads
-  never: [{ path: "/*", why: WHY }],
+  // the lists, event pages and calendars the program reads
+  never: [
+    { path: "/discover/*", why: WHY },
+    { path: "/event/*", why: WHY },
+    { path: "/calendar/*", why: WHY },
+    { path: "/url", why: WHY },
+  ],
   accounts: async () => [],
 });
