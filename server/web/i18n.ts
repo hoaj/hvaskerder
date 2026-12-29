@@ -18,7 +18,7 @@ export interface CityWords {
 export const da = {
   locale: "da-DK",
   title: (c: CityWords) => `${c.short}, hva' sker der`,
-  description: (c: CityWords) => `Hvad sker der ${c.at} i dag og de næste 13 dage? Koncerter, teater, udstillinger, markeder, foredrag og meget mere, samlet fra byens kalendere og vist på et kort.`,
+  description: (c: CityWords) => `Hvad sker der ${c.at} i dag og de næste 2 uger? Koncerter, teater, udstillinger, markeder, foredrag og meget mere, samlet fra byens kalendere og vist på et kort.`,
   /** The pages made on the server (src/seo.ts), by path: each one's title. */
   landings: {
     "i-dag": (c: CityWords) => `Hvad sker der ${c.at} i dag`,
@@ -191,7 +191,7 @@ export const da = {
 export const en: typeof da = {
   locale: "en-GB",
   title: (c) => `${c.short}, hva' sker der`,
-  description: (c) => `What's on ${c.at} today and the next 13 days? Concerts, theatre, exhibitions, markets, talks and more, gathered from the city's calendars and shown on a map.`,
+  description: (c) => `What's on ${c.at} today and the next 2 weeks? Concerts, theatre, exhibitions, markets, talks and more, gathered from the city's calendars and shown on a map.`,
   landings: {
     "i-dag": (c) => `What's on ${c.at} today`,
     "i-morgen": (c) => `What's on ${c.at} tomorrow`,

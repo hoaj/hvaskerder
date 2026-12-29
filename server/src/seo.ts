@@ -98,7 +98,7 @@ const words = {
     more: (host: string) => `Læs mere på ${host}`,
     gone: "Begivenheden er slut",
     goneLead: `Den er ikke blandt de næste 14 dages begivenheder. Se, hvad der ellers sker ${c.at}.`,
-    llms: `Begivenheder ${c.around} i dag og de næste 13 dage, samlet fra byens kalendere (spillesteder, teatre, museer, biblioteker, kirker, markeder, Facebook-sider og flere) og opdateret hele dagen. Hver begivenhed står én gang, med tid, sted, pris og kategori. Gratis, uden login.`,
+    llms: `Begivenheder ${c.around} i dag og de næste 2 uger, samlet fra byens kalendere (spillesteder, teatre, museer, biblioteker, kirker, markeder, Facebook-sider og flere) og opdateret hele dagen. Hver begivenhed står én gang, med tid, sted, pris og kategori. Gratis, uden login.`,
   }),
   en: (c: CityWords) => ({
     "i-dag": { short: "Today" },
@@ -135,7 +135,7 @@ const words = {
     more: (host: string) => `Read more at ${host}`,
     gone: "The event is over",
     goneLead: `It is not among the events of the next 14 days. See what else is on ${c.at}.`,
-    llms: `Events ${c.around} today and the next 13 days, gathered from the city's calendars (venues, theatres, museums, libraries, churches, markets, Facebook pages and more) and updated all day. Each event appears once, with its time, place, price and category. Free, no login.`,
+    llms: `Events ${c.around} today and the next 2 weeks, gathered from the city's calendars (venues, theatres, museums, libraries, churches, markets, Facebook pages and more) and updated all day. Each event appears once, with its time, place, price and category. Free, no login.`,
   }),
 };
 

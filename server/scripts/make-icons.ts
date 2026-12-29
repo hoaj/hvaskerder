@@ -40,7 +40,7 @@ function og(city: City): Uint8Array {
 html,body{margin:0;width:1200px;height:630px;background:#16142b;font-family:Inter,sans-serif}
 </style><body><div style="box-sizing:border-box;height:630px;padding:96px;display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;align-items:flex-start;font:700 136px/1 'Space Grotesk',sans-serif;letter-spacing:-0.035em;color:#fff4ea"><span>hva</span>${PIN}<span>skerder</span></div>
-<p style="margin:0;max-width:900px;font-size:34px;line-height:1.4;color:#c9c4d9">Hvad sker der i byen i dag og de næste 13 dage? Koncerter, teater, udstillinger, markeder og meget mere, på ét kort.</p>
+<p style="margin:0;max-width:900px;font-size:34px;line-height:1.4;color:#c9c4d9">Hvad sker der i byen i dag og de næste 2 uger? Koncerter, teater, udstillinger, markeder og meget mere, på ét kort.</p>
 <div style="display:flex;gap:14px;font-size:24px">${pill(city.words.da.short, true)}${pill("Koncerter")}${pill("Scene")}${pill("Gratis")}${pill("For børn")}</div>
 </div></body>`, 1200, 630);
 }
