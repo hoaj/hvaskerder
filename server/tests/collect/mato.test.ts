@@ -51,6 +51,10 @@ describe("mato", () => {
     expect(kept({ account: "zokucopenhagen" })).toBe(1);
   });
 
+  test("leaves out an event MATO has no start for: its guess is mostly wrong", () => {
+    expect(itemsOf("mato", { events: [row({ time: null, endTime: null })] }, DATE)).toEqual([]);
+  });
+
   test("of DGI Byen only the saunagus is left out, the one thing its own source holds", () => {
     const at = (title: string) => itemsOf("mato", { events: [row({ account: "dgibyen", venue: "DGI Byens Saunahus", title })] }, DATE).length;
     expect([at("Nytårs Saunagus"), at("Free Monday Fencing Trial")]).toEqual([0, 1]);
