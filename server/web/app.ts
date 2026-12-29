@@ -553,7 +553,7 @@ function renderPop(): void {
       h("h3", {}, t.colorsTitle),
       h("ul", { class: "colors" }, ...KINDS().map((c) => h("li", {},
         h("button", { type: "button", "data-key": `kind-${c}`, "aria-pressed": String(filters.kinds.includes(c)), click: () => setFilters(toggleWhole(filters, c)) },
-          h("i", { class: "swatch", style: `--c:${COLORS[c]}` }), h("span", {}, h("b", {}, t.categories[c]), h("small", {}, t.kindAbout[c])), h("em", {}, waiting ? "" : String(countOf({ ...filters, kinds: [c], subs: [] }))), h("span", { class: "box" }, icon(14, CHECK)))))),
+          h("i", { class: "swatch", style: `--c:${COLORS[c]}` }), h("span", {}, h("b", {}, t.categories[c]), h("small", {}, t.kindAbout[c])), h("em", {}, waiting ? "" : t.num(countOf({ ...filters, kinds: [c], subs: [] }))), h("span", { class: "box" }, icon(14, CHECK)))))),
       show,
     ];
   }
@@ -701,7 +701,7 @@ const withFlag = (key: "free" | "kids" | "adults"): Filters => toggled({ ...filt
 /** A flag in the categories' box, as under the map. */
 const flagButton = (key: "free" | "kids" | "adults", waiting: boolean) =>
   h("button", { type: "button", class: "flag", "data-key": `flag-${key}`, "aria-pressed": String(filters[key]), click: () => (key === "kids" ? openPop("kids") : setFilters(toggled(filters, key))) },
-    h("span", {}, key === "kids" ? kidsName(filters) : t[`${key}Filter`]), h("small", {}, waiting ? "" : String(countOf(withFlag(key)))));
+    h("span", {}, key === "kids" ? kidsName(filters) : t[`${key}Filter`]), h("small", {}, waiting ? "" : t.num(countOf(withFlag(key)))));
 /** To the overview, the list or the search. On a phone the search has the sheet high, above the keyboard. */
 function setView(v: View): void {
   const from = view;
@@ -758,7 +758,7 @@ $("failed").append(failedText, " ", h("button", { type: "button", class: "link",
 /** The categories, or the field of the one that is open, under the map and in the sheet of filters. */
 function kindNodes(waiting: boolean): HTMLElement[] {
   /** How many the other filters leave of a category or a kind alone. */
-  const only = (f: Partial<Filters>): string => (waiting ? "" : String(countOf({ ...filters, kinds: [], subs: [], ...f })));
+  const only = (f: Partial<Filters>): string => (waiting ? "" : t.num(countOf({ ...filters, kinds: [], subs: [], ...f })));
   const c = openKind;
   if (c) {
     const { whole } = kindChosen(filters, c);
@@ -803,7 +803,7 @@ function renderOverview(): void {
   $("f-kids").setAttribute("aria-expanded", String(pop === "kids"));
   for (const [id, key] of FLAGS) {
     $(id).setAttribute("aria-pressed", String(filters[key]));
-    $(id).querySelector("small")!.textContent = waiting ? "" : String(countOf(withFlag(key)));
+    $(id).querySelector("small")!.textContent = waiting ? "" : t.num(countOf(withFlag(key)));
   }
   const chosenOn = filtersOn({ ...filters, q: "" });
   $("open-filters").classList.toggle("on", chosenOn > 0);
