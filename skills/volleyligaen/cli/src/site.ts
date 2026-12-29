@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "volleyligaen",
   repo: "hoaj/hvaskerder",
-  version: "0.78.1",
+  version: "0.79.0",
   generatedWith: "0.35.6",
   origin: "https://volleyligaen.dk",
   graphqlPath: "/graphql",
