@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "tivoli",
   repo: "hoaj/hvaskerder",
-  version: "0.76.1",
+  version: "0.77.0",
   generatedWith: "0.35.6",
   origin: "https://www.tivoli.dk",
   graphqlPath: "/graphql",

@@ -2,7 +2,7 @@
 name: kjaersommerfeldt
 description: "Use when the user asks for a wine tasting (vinsmagning, champagnesmagning) in Copenhagen or Aarhus (`--city aarhus`), or what is on at the wine shop Kjær & Sommerfeldt (Gl. Mønt, Skovvejen), on a day, a week or in a period: Champagne, Burgundy, Riesling, a beginners' evening (Grundskole i vin), its wine festival. Reads the shop's list of tastings: each with date, start, end, place, price, text and whether it is sold out, months ahead. Read only."
 ---
-<!-- version: 0.76.1 -->
+<!-- version: 0.77.0 -->
 
 # kjaersommerfeldt
 

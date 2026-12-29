@@ -32,7 +32,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "ffi",
   repo: "hoaj/hvaskerder",
-  version: "0.76.1",
+  version: "0.77.0",
   generatedWith: "0.35.6",
   origin: "https://widget-data.service.elfsight.com",
   graphqlPath: "/graphql",
