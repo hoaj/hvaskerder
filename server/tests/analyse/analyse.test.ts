@@ -208,6 +208,6 @@ test("what a parent comes to with their baby is for children, also a parent's ow
 });
 
 test("a venue's Friday bar or its own get-together is a party, not meeting people (#644)", () => {
-  const line = promptOf(kbh).split("\n").find((l) => l.includes('- "fest":'))!;
+  const line = promptOf(KBH).split("\n").find((l) => l.includes('- "fest":'))!;
   expect(line).toContain("a Friday bar (fredagsbar), a bar's or free zone's own get-together");
 });
