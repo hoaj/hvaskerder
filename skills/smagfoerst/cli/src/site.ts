@@ -8,7 +8,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "smagfoerst",
   repo: "hoaj/hvaskerder",
-  version: "0.78.0",
+  version: "0.79.0",
   generatedWith: "0.35.6",
   origin: "https://smagfoerst.dk",
   graphqlPath: "/graphql",

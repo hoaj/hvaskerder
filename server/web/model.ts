@@ -55,7 +55,7 @@ export const dayLabel = (day: string, n: number, now: Time): string => (n === 1 
 
 type State = "later" | "going" | "started" | "over" | "untimed";
 /** How long one with no end is taken to go on after it begins: a concert, a quiz, a talk. */
-export const OPEN_MINUTES = 180;
+export const OPEN_MINUTES = 120;
 /** Minutes from one time to a later one. */
 const between = (a: Time, b: Time): number => (Date.parse(`${b}Z`) - Date.parse(`${a}Z`)) / 60_000;
 /** `now` is null on another day than today: nothing has begun. One with no end has «started» for OPEN_MINUTES, then it is over. */

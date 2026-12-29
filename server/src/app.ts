@@ -11,8 +11,6 @@ import { sendMap, type Site } from "./site";
 
 export type AppConfig = {
   log: Log;
-  /** Take the client address from the proxy's X-Forwarded-For (its last entry), not the socket. */
-  trustProxy?: boolean;
   now?: () => number;
   site?: Site;
   /** By the first word of the address asked for: kbh.hvaskerder.dk. */
@@ -33,7 +31,7 @@ export interface CityServed {
   pages?: ReturnType<typeof createPages>;
 }
 
-export type Handler = (req: Request, socketIp?: string) => Promise<Response>;
+export type Handler = (req: Request) => Promise<Response>;
 
 const bare = (status: number, headers?: Record<string, string>) => new Response(null, { status, headers });
 
@@ -54,23 +52,15 @@ function decode(path: string): string {
 export function createApp(cfg: AppConfig): Handler {
   const now = cfg.now ?? Date.now;
 
-  const ipOf = (req: Request, socketIp?: string) => {
-    if (cfg.trustProxy) {
-      const last = req.headers.get("x-forwarded-for")?.split(",").pop()?.trim();
-      if (last) return last;
-    }
-    return socketIp ?? "unknown";
-  };
-
-  return async (req, socketIp) => {
+  return async (req) => {
     const url = new URL(req.url);
     const path = url.pathname;
-    const ip = ipOf(req, socketIp);
     const { id } = cityAt(url.hostname);
     const city = cfg.cities?.[id] ?? {};
     const started = now();
     const done = (res: Response) => {
-      cfg.log("request", { city: id, method: req.method, path: path.slice(0, 80), status: res.status, ms: now() - started, ip });
+      // never the client's address: the privacy page says so (/privatliv, src/seo.ts)
+      cfg.log("request", { city: id, method: req.method, path: path.slice(0, 80), status: res.status, ms: now() - started });
       return res;
     };
 

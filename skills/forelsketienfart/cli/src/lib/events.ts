@@ -49,10 +49,10 @@ export function linesOf(html: string | null): string[] {
     .filter(Boolean);
 }
 
-/** When the doors open, from the programme's line «18:50. Dørene åbner.»; else null. */
+/** When the doors open, from the programme's line «18:50. Dørene åbner.», or the start of its arrival window («Kl. 17:30-18:30 Alle deltagere skal ankomme»); else null. */
 export function doorsOf(lines: string[]): string | null {
   for (const line of lines) {
-    const m = /^(?:kl\.?\s*)?(\d{1,2})[:.](\d{2})\.?\s+dørene\s+åbner/iu.exec(line);
+    const m = /^(?:kl\.?\s*)?(\d{1,2})[:.](\d{2})(?:\.?\s+dørene\s+åbner|\s*[-–]\s*\d{1,2}[:.]\d{2}\s+.*\bankomme\b)/iu.exec(line);
     if (m && Number(m[1]) < 24 && Number(m[2]) < 60) return `${m[1]!.padStart(2, "0")}:${m[2]}`;
   }
   return null;

@@ -127,6 +127,10 @@ describe("helpers", () => {
     expect(titleParts("Gavekort", "2026-12-18")).toBeNull();
   });
 
+  test("doorsOf: a programme with an arrival window starts when it opens", () => {
+    expect(doorsOf(linesOf("<p>Kl. 17:30-18:30 Alle deltagere skal ankomme i dette tidsrum</p><p>Kl. 18:30-19:00 Vi går til bords</p>"))).toBe("17:30");
+    expect(doorsOf(linesOf("<p>Kl. 18:30-19:00 Vi går til bords</p>"))).toBeNull();
+  });
   test("doorsOf: the doors' time with or without the period after it", () => {
     expect(doorsOf(linesOf("<p><strong>12:50.</strong> Dørene åbner.</p>"))).toBe("12:50");
     expect(doorsOf(linesOf("<p>14:50 Dørene åbner. Du bliver budt velkommen</p>"))).toBe("14:50");

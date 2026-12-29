@@ -70,7 +70,7 @@ Done when you can say of every CLI in `skills/` that it is in the city's `source
 
 A city goes live with these sources. Its own come after, each in its own pull request.
 
-1. **Where the cities are named by hand:** go through each line of `git grep -in svendborg -- '*.md' '*.yml' | grep -v '^skills/'` and of the guide, `skills/hvaskerder/SKILL.md`. The one that is missed without a sound is `URLS` in `.github/workflows/drift-check.yml`, the watch on the website.
+1. **Where the cities are named by hand:** go through each line of `git grep -in svendborg -- '*.md' '*.yml' | grep -v '^skills/'` and of the guide, `skills/hvaskerder/SKILL.md`. The ones that are missed without a sound are `URLS` and `CITIES` in `.github/workflows/drift-check.yml`, the watch on the website.
 2. **The pull request**, reviewed, and merged once CI is green. A test that counts on the cities there are is corrected to hold for any number.
 3. **The visits:** the city's series on hoaj.io, by the "Visits page" section of [its README](https://github.com/hoaj/hoaj.io#readme).
 4. **The search engines**, in the user's Chrome. Google's Search Console and Bing's Webmaster Tools both have `hvaskerder.dk` as one site for every city: no new site and no DNS record. Submit `https://<city>.hvaskerder.dk/sitemap.xml` in both, and at Bing also the sitemap's addresses without `/begivenhed/` under «URL Submission». Bing signs the user out between times: they sign in themselves. In a hidden tab typed text is lost, so set the field's value from the page and dispatch `input`.

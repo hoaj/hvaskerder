@@ -84,7 +84,7 @@ export interface LlmConfig {
 }
 
 /** Raised when the prompt or the answer's shape changes, so every event is asked again. */
-export const PROMPT_VERSION = 15;
+export const PROMPT_VERSION = 17;
 const TEXT_MAX = 1500;
 
 export const promptOf = (city: City): string => `You read one event ${city.words.en.at} and answer with one JSON object, nothing else:
@@ -99,7 +99,7 @@ category, exactly one of, each thing in one only; subcategory, exactly one of th
   - "folk": folk, world music, a fiddler (spillemand), viser, Nordic, Arabic or Latin music, an acoustic singer-songwriter, a listening room
 - "klub": nightlife only: a club night, a DJ, a party, a social dance night. A church's, seniors' or youth club is not klub; a dinner with no party after is mad
   - "klubnat": at a nightclub or with a DJ line-up: techno, house, trance, a rave, a nightclub's New Year. The place decides: a nightclub is klubnat, anywhere else is fest
-  - "fest": a party at a bar, a restaurant, a hotel, a university or a venue that is not a nightclub: a New Year's Eve party, a julefrokost or Christmas party anyone may buy a ticket to
+  - "fest": a party at a bar, a restaurant, a hotel, a university or a venue that is not a nightclub: a New Year's Eve party, a julefrokost or Christmas party anyone may buy a ticket to, a Friday bar (fredagsbar) with nothing else as its point, a bar's or free zone's own get-together for its crowd and friends («friends and family get-together»)
   - "dansefest": a social dance night: salsa, bachata, swing, tango, a ball (bal), a dance jam, also with a short class first. A dance class alone is sport
 - "scene": live on a stage, to watch or to listen to: theatre, comedy, opera, ballet, a musical, a talk, a reading, and a planetarium show. A screening in a cinema is film
   - "teater": theatre, a comic play (komedie, farce), children's and family theatre even when funny or improvised, a musical story for children, a revue (revy), a drag show, circus, a performance
@@ -140,7 +140,7 @@ category, exactly one of, each thing in one only; subcategory, exactly one of th
 - "sport": moving your body for sport or play, and a match to watch: a run, a run club, a walk to move, a dance class, a gym, a ball game, skating. Yoga, pilates, sauna and meditation are wellness; a holiday camp or a youth base is leg, whatever it does
   - "loeb": a run, parkrun, a running club, a social run, a walk to move
   - "dans": dancing yourself: a dance class or workshop, free, morning or conscious dance, dancing with a baby in your arms
-  - "traening": training or a sport played yourself: a gym, badminton, table tennis, an open hall, skating, training with a baby, a club or training bike ride (never "loeb")
+  - "traening": training or a sport played yourself: a gym, badminton, table tennis, an open hall, skating, skiing, training with a baby, a club or training bike ride (never "loeb")
   - "tilskuer": a match, a race, a final, a battle or a contest to watch, a breakdance battle too
 - "spil": games: a quiz (a football quiz too), bingo, banko, board, card and dice games, chess, role-playing, Magic, Warhammer, darts, shuffleboard, pétanque
   - "quiz": a quiz, a pub quiz, bingo, banko, music bingo, drag bingo
@@ -156,7 +156,7 @@ category, exactly one of, each thing in one only; subcategory, exactly one of th
 forKids: true when it is made for children or families, false when children may come but it is not for them. A session made for a parent together with their baby is for children too, for a baby with minAge 0 and maxAge 1 when the text gives no age, also when it is the parent who dances or trains (babydans, yoga or training with your baby); a film or a show the baby is only brought along to (babybio) is not.
 minAge and maxAge: the youngest and the oldest age it is for, in whole years, each when the text says or plainly shows it, else null (a play for 3-8 years: 3 and 8; "fra 5 år": 5 and null; "for 4-10-årige": 4 and 10). Ages in months are not years: a month count is the age in whole years it falls in (babies 3-7 months: 0 and 0; 9-15 months: 0 and 1; 18-36 mdr.: 1 and 3). A school grade is its age (0. klasse is 6, 3. klasse is 9). Made for the whole family or for all ages, with no age given ("for hele familien", "alle aldre", "for store og små", a family show, a family day): 0 and null.
 adultsOnly: true for 18+ or what is plainly only for adults (a whisky tasting, a club night); false otherwise.
-free: true when going is free (free entry, "gratis", "fri entré"), false when it costs, null when nothing says.
+free: true when going is free (free entry, "gratis", "fri entré"), false when it costs, null when nothing says. Price "No Meetup fee" means Meetup takes no fee: true, unless the title or the text names a cost to go (a price in kr, a fee, a pitch or a ticket to pay, pay at the door or the place, a drink or a menu included), which comes first: then false, with lowestPrice from it.
 lowestPrice: the lowest full price for one adult in DKK as a number, when it says; null otherwise.
 language: "en" when it is held in English, "da" in Danish, "none" when language does not matter (music, a market, a dance floor, an exhibition without talks). A Danish text about a talk, a play or a tour means "da" unless it says English. A film: the language spoken in it, when known.
 outdoor: true when it is outside, false inside, null when nothing says.

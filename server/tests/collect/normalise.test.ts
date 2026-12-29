@@ -179,6 +179,10 @@ describe("descriptions", () => {
     expect(r).toMatchObject({ categories: ["Andet motionstilbud", "Børn"], audience: ["børn"], venue: "Skatepark", extra: { description: "Begynder 3-6 år." } });
   });
 
+  test("kultunaut: an event with no hour and no text to read one in is left out", () => {
+    const rows = [{ id: "3", title: "Bare", date: D, time: null }, { id: "4", title: "Told", date: D, time: null, description: "Kl. 14 i salen." }, { id: "5", title: "Timed", date: D, time: "10:00" }];
+    expect(itemsOf("kultunaut", { events: rows }, D).map((i) => i.title)).toEqual(["Told", "Timed"]);
+  });
   test("kultunaut: several showings are kept as times, with the last one's end", () => {
     const row = { id: "3", title: "T", date: D, time: "15:30", endTime: "18:30" };
     const times = [{ time: "15:30", endTime: "18:30" }, { time: "19:30", endTime: "22:30" }];

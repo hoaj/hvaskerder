@@ -68,6 +68,8 @@ function makeDay(store: Store, day: string): Day {
       const analysis: ServedAnalysis | null = a ? { category: a.category, subcategory: a.subcategory, forKids: a.forKids && (a.category !== "marked" || KIDS_MARKET.test(title)), minAge: a.minAge, maxAge: a.maxAge ?? null, adultsOnly: a.adultsOnly, free: a.free && FREE_IF_PAID.test(price.text ?? "") ? false : a.free, lowestPrice: a.lowestPrice } : null;
       // what no source gives a time has the one its text says, if any; its id stays, so a link to it does too (#187)
       const told = !start && a?.startTime ? `${a.startTime < "05:00" ? addDays(day, 1) : day}T${a.startTime}` : null;
+      // every event served has a start: one with none from its sources or its text is left out, and the collector files it (collect/untimed)
+      if (!start && !told) return [];
       const own = venue ? nameQuery(venue) : null;
       const place = placeById.get(placeIds[i] ?? "");
       const named = own && place && own.key !== nameQuery(place.name)?.key ? { venue: own.text } : {};

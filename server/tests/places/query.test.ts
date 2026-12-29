@@ -54,6 +54,14 @@ describe("nameQuery: the house, not its rooms", () => {
   for (const t of ["Alle Tiders", "St. Petri Kirke", "Hospitalshaven", "Hostel Copenhagen", "Privatteatret", "Zen1 @ KU.BE", "Teatret ved Sorte Hest"]) test(`"${t}" is a name, shown as it is written`, () => expect(nameQuery(t)?.text).toBe(t));
   const vague = ["København K", "Biblioteket, 1. sal", "Online", "BIBLIOTEKET", "", "Salen", "Store Sal", "Foyeren", "Værkstedet", "Christianshavn", "Nordhavn", "Ørestad", "Copenhagen", "Webinar", "Online event", "TBA", "Haven", "Hemmelig lokation"];
   for (const t of vague) test(`"${t}" says nothing`, () => expect(nameQuery(t)).toBeNull());
+  const linked: [string, string][] = [
+    ["Cafë Katz (http://indreby-koebenhavn.dk/language/en/butik/cafe-katz-2473.html)", "Cafë Katz"],
+    ["Cafë Katz - https://cafekatz.dk", "Cafë Katz"],
+    ["Cafë Katz www.cafekatz.dk, 1. sal", "Cafë Katz"],
+    ["[https://cafekatz.dk] Cafë Katz", "Cafë Katz"],
+  ];
+  for (const [t, text] of linked) test(`"${t}" is named without its web address`, () => expect(nameQuery(t)).toMatchObject({ key: "n:cafë katz", text }));
+  for (const t of ["https://cafekatz.dk", "(www.cafekatz.dk)"]) test(`"${t}" is only a web address`, () => expect(nameQuery(t)).toBeNull());
   for (const t of ["Hos Planted Person tlf 22334455", "Planted Klinik v/Planted Person", "planted@example.dk", "Planted Person 22 33 44 55", "Hos Planted Person", "Planted c/o Person"]) test(`"${t}" is a person's`, () => expect(nameQuery(t)).toBeNull());
 });
 
