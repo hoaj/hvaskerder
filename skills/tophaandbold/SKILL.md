@@ -2,7 +2,7 @@
 name: tophaandbold
 description: "Use when the user asks for a handball match in Copenhagen, Svendborg or Aarhus, live elite women's sport in a hall, or when København Håndbold (Kvindeligaen, Frederiksberg-Hallerne) or Ajax København (1. division, Bavnehøj Arena), or in Svendborg (`--city svendborg`) GOG (Herreligaen, Arena Svendborg) or GOG Dame Elite (1. division, Gudme), or in Aarhus (`--city aarhus`) SAH (Herreligaen, Djurslands Bank Arena), AGF or Aarhus Håndbold (men and women, 1. division), plays at home, on a day, a weekend or in a period. Reads the match programme of Danish top handball on tophaandbold.dk: opponent, start, hall, league and round, and the club's ticket shop when it has one. Read only."
 ---
-<!-- version: 0.77.0 -->
+<!-- version: 0.78.0 -->
 
 # tophaandbold
 
