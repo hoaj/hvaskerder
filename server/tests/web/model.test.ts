@@ -5,7 +5,7 @@ import "./page";
 import { SOURCES } from "../../src/collect/types";
 import { CATEGORIES, SUBCATEGORIES } from "../../src/analyse";
 import { da, en, pickLang, setLang } from "../../web/i18n";
-import { AREAS, cardBack, choiceFrom, choiceLink, type Choice, colorOf, COLORS, KINDS, kindChosen, SUBS, toggleSub, toggleWhole, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inArea, inWindow, isFree, isNight, mapsUrl, periodLabel, placeAs, pressDay, begun, agesLabel, fitsAges, pillLabel, slotLabel, weekdays, weekendOf, weeks, MAX, meta, MIN, minutes, NO_FILTERS, notes, pins, price, anyReportUrl, reportUrl, sections, slideAge, slotSpans, SOURCE_NAMES, stateOf, tags, timeAt, todayOf, toggled, toggleSlot, whatLabel, where, whereMore, type Event, type Place, subName } from "../../web/model";
+import { AREAS, shortCount, cardBack, choiceFrom, choiceLink, type Choice, colorOf, COLORS, KINDS, kindChosen, SUBS, toggleSub, toggleWhole, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inArea, inWindow, isFree, isNight, mapsUrl, periodLabel, placeAs, pressDay, begun, agesLabel, fitsAges, pillLabel, slotLabel, weekdays, weekendOf, weeks, MAX, meta, MIN, minutes, NO_FILTERS, notes, pins, price, anyReportUrl, reportUrl, sections, slideAge, slotSpans, SOURCE_NAMES, stateOf, tags, timeAt, todayOf, toggled, toggleSlot, whatLabel, where, whereMore, type Event, type Place, subName } from "../../web/model";
 
 const DAY = "2026-12-05";
 const NOW = `${DAY}T13:12`;
@@ -72,6 +72,10 @@ describe("the day", () => {
     expect([dayLabel("2026-12-06", 1, NOW), dayLabel("2026-12-07", 2, NOW)]).toEqual(["I morgen", "Mandag 7. dec."]);
     expect(dayLabel("2026-12-06", 1, NIGHT)).toBe("Søndag 6. dec.");
   });
+});
+
+test("a count above 99 is shown as 99+, so a big day does not widen the chip; other words are kept", () => {
+  expect(["0", "99", "100", "1234", "", "2 af 5"].map(shortCount)).toEqual(["0", "99", "99+", "99+", "", "2 af 5"]);
 });
 
 describe("the time now", () => {

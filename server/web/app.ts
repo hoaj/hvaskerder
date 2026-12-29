@@ -5,7 +5,7 @@ import { city } from "./city";
 import { da, en, lang, pickLang, setLang, t } from "./i18n";
 import type { CityMap } from "./map";
 import { createPicture } from "./picture";
-import { ageName, cardBack, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pillLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, tags, timed, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, weekdays, weekendOf, weeks, whatLabel, where, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
+import { ageName, shortCount, cardBack, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pillLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, tags, timed, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, weekdays, weekendOf, weeks, whatLabel, where, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
 import { heldStill, longPress } from "./press";
 import { boxOf, framing, isDark, oneSpot, type Box, type Pin } from "./view";
 import { registerTools } from "./webmcp";
@@ -553,7 +553,7 @@ function renderPop(): void {
       h("h3", {}, t.colorsTitle),
       h("ul", { class: "colors" }, ...KINDS().map((c) => h("li", {},
         h("button", { type: "button", "data-key": `kind-${c}`, "aria-pressed": String(filters.kinds.includes(c)), click: () => setFilters(toggleWhole(filters, c)) },
-          h("i", { class: "swatch", style: `--c:${COLORS[c]}` }), h("span", {}, h("b", {}, t.categories[c]), h("small", {}, t.kindAbout[c])), h("em", {}, waiting ? "" : String(countOf({ ...filters, kinds: [c], subs: [] }))), h("span", { class: "box" }, icon(14, CHECK)))))),
+          h("i", { class: "swatch", style: `--c:${COLORS[c]}` }), h("span", {}, h("b", {}, t.categories[c]), h("small", {}, t.kindAbout[c])), h("em", {}, waiting ? "" : shortCount(String(countOf({ ...filters, kinds: [c], subs: [] })))), h("span", { class: "box" }, icon(14, CHECK)))))),
       show,
     ];
   }
@@ -701,7 +701,7 @@ const withFlag = (key: "free" | "kids" | "adults"): Filters => toggled({ ...filt
 /** A flag in the categories' box, as under the map. */
 const flagButton = (key: "free" | "kids" | "adults", waiting: boolean) =>
   h("button", { type: "button", class: "flag", "data-key": `flag-${key}`, "aria-pressed": String(filters[key]), click: () => (key === "kids" ? openPop("kids") : setFilters(toggled(filters, key))) },
-    h("span", {}, key === "kids" ? kidsName(filters) : t[`${key}Filter`]), h("small", {}, waiting ? "" : String(countOf(withFlag(key)))));
+    h("span", {}, key === "kids" ? kidsName(filters) : t[`${key}Filter`]), h("small", {}, waiting ? "" : shortCount(String(countOf(withFlag(key))))));
 /** To the overview, the list or the search. On a phone the search has the sheet high, above the keyboard. */
 function setView(v: View): void {
   const from = view;
@@ -771,13 +771,13 @@ function kindNodes(waiting: boolean): HTMLElement[] {
         const on = whole || filters.subs.includes(subKey(c, s));
         const k = only({ subs: [subKey(c, s)] });
         const name = t.subcategories[c]![s]!;
-        return h("button", { type: "button", class: "chip", "data-kind": subKey(c, s), "data-key": `kind-${subKey(c, s)}`, "aria-pressed": String(on), "aria-label": `${name}${k && `, ${k}`}`, click: () => setFilters(toggleSub(filters, c, s)) }, h("span", {}, name), h("small", {}, k));
+        return h("button", { type: "button", class: "chip", "data-kind": subKey(c, s), "data-key": `kind-${subKey(c, s)}`, "aria-pressed": String(on), "aria-label": `${name}${k && `, ${k}`}`, click: () => setFilters(toggleSub(filters, c, s)) }, h("span", {}, name), h("small", {}, shortCount(k)));
       })))];
   }
   return KINDS().map((c) => {
     const { whole, some } = kindChosen(filters, c);
     const k = some ? t.someOf(some, SUBS(c).length) : only({ kinds: [c] });
-    const chip = h("button", { type: "button", class: "chip", "data-kind": c, "data-key": `kind-${c}`, "aria-pressed": whole ? "true" : some ? "mixed" : "false", "aria-label": `${t.categories[c]}${k && `, ${k}`}`, style: `--c:${COLORS[c]}`, click: () => openField(c) }, dot(COLORS[c]), t.kindShort[c], h("small", {}, k));
+    const chip = h("button", { type: "button", class: "chip", "data-kind": c, "data-key": `kind-${c}`, "aria-pressed": whole ? "true" : some ? "mixed" : "false", "aria-label": `${t.categories[c]}${k && `, ${k}`}`, style: `--c:${COLORS[c]}`, click: () => openField(c) }, dot(COLORS[c]), t.kindShort[c], h("small", {}, shortCount(k)));
     // held, all of its kinds at once, or none of them
     longPress(chip, () => setFilters(toggleWhole(filters, c)));
     return chip;
@@ -803,7 +803,7 @@ function renderOverview(): void {
   $("f-kids").setAttribute("aria-expanded", String(pop === "kids"));
   for (const [id, key] of FLAGS) {
     $(id).setAttribute("aria-pressed", String(filters[key]));
-    $(id).querySelector("small")!.textContent = waiting ? "" : String(countOf(withFlag(key)));
+    $(id).querySelector("small")!.textContent = waiting ? "" : shortCount(String(countOf(withFlag(key))));
   }
   const chosenOn = filtersOn({ ...filters, q: "" });
   $("open-filters").classList.toggle("on", chosenOn > 0);

@@ -71,6 +71,8 @@ export const begun = (e: Event, now: Time | null): boolean => ["going", "started
 export const MIN = 300;
 export const MAX = 1740;
 /** "19:30" of 1170, "01:00" of 1500. */
+/** A count beside a category, a kind or a flag, as shown: above 99 «99+», so a big day does not widen the chip; anything else as it is. */
+export const shortCount = (k: string): string => (Number(k) > 99 ? "99+" : k);
 export const hm = (m: number): string => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 /** The minute of `day` that a time is, after midnight the next morning too. */
 /** The first time «Resten af dagen» starts from: now, on the quarter's grid, within the day's minutes. */
