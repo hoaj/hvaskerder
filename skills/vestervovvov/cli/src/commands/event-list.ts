@@ -46,7 +46,9 @@ export default defineCommand({
     const to = args.to ?? from;
     if (to < from) inputFailure("--to is before --from.");
 
-    const { rows, unreadable } = rowsOf(await call(listMovies, { organizerIds: ORGANIZER }));
+    const { rows, unreadable: skipped } = rowsOf(await call(listMovies, { organizerIds: ORGANIZER }));
+    // A showing that could not be read leaves out only its own day, or any day when its start cannot be read.
+    const unreadable = skipped.filter((d) => d === null || (d >= from && d <= to)).length;
     const words = fold(args.query ?? "").split(/\s+/).filter(Boolean);
     const due = rows
       .filter((r) => r.date >= from && r.date <= to && words.every((w) => fold(r.title).includes(w)))

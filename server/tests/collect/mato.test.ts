@@ -42,7 +42,7 @@ describe("mato", () => {
 
   test("leaves out places whose own programme is a source, by the account or the venue's name, and accounts that post no events", () => {
     const kept = (over: Record<string, unknown>) => itemsOf("mato", { events: [row(over)] }, DATE).length;
-    for (const account of ["absaloncph", "vegacph", "gloriabiograf", "grandteatret", "kellervenner", "nordhus_cph", "torvehallernekbh"]) expect([account, kept({ account })]).toEqual([account, 0]);
+    for (const account of ["absaloncph", "vegacph", "vester_vov_vov", "gloriabiograf", "grandteatret", "kellervenner", "nordhus_cph", "torvehallernekbh"]) expect([account, kept({ account })]).toEqual([account, 0]);
     // a promoter's or an act's post about such a place
     for (const venue of ["Absalon", "Tårnværelset, Absalon Cph", "Store Vega", "Lille VEGA", "Plugin Heat Club", "Kellervenner", "Culture Box", "Grand Teatret", "Gloria Biografen", "Grand Teatret and Gloria Biograf"]) expect([venue, kept({ account: "plantedpromoter", venue })]).toEqual([venue, 0]);
     expect(kept({ account: "allthingslivedenmark", venue: "Royal Arena" })).toBe(1);

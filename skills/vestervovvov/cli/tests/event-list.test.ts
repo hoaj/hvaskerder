@@ -13,7 +13,7 @@ const show = (over: Record<string, unknown> = {}) => ({ id: 90001, movieId: 7001
 describe("the programme's rows", () => {
   test("a row a showing, in Copenhagen's clock, its id ebillet's number, linking to the film's page", () => {
     const { rows, unreadable } = rowsOf({ movies: [movie], showtimes: [show(), show({ id: 90002, dateTime: "2030-07-01T08:15:00Z" })] });
-    expect(unreadable).toBe(0);
+    expect(unreadable).toEqual([]);
     expect(rows.map((r) => [r.id, r.title, r.date, r.time, r.priceDKK, r.priceText, r.url, r.description])).toEqual([
       ["90001", "Planted Film", "2030-12-20", "19:30", 110, "110 kr.", "https://vestervovvov.dk/filmdetaljer?movieId=7001", "A planted film."],
       ["90002", "Planted Film", "2030-07-01", "10:15", 110, "110 kr.", "https://vestervovvov.dk/filmdetaljer?movieId=7001", "A planted film."],
@@ -32,7 +32,7 @@ describe("the programme's rows", () => {
   });
 
   test("a showing with no start, or of a film the programme does not name, is counted", () => {
-    expect(rowsOf({ movies: [movie], showtimes: [show({ dateTime: "snart" }), show({ movieId: 1 })] })).toEqual({ rows: [], unreadable: 2 });
+    expect(rowsOf({ movies: [movie], showtimes: [show({ dateTime: "snart" }), show({ movieId: 1 })] })).toEqual({ rows: [], unreadable: [null, "2030-12-20"] });
     expect(copenhagen("2030-12-20T19:30:00")).toBeNull();
   });
 });
@@ -64,6 +64,13 @@ describe("event list", () => {
     expect(r).toMatchObject({ total: 3, complete: false });
     expect(r.events.map((e: any) => e.time)).toEqual(["12:00", "13:00"]);
     expect(await run(programme(day(8)), day(7))).toMatchObject({ total: 0, complete: true });
+  });
+
+  test("a showing that cannot be read counts only on its own day, or on every day when its day cannot be read", async () => {
+    const mixed = (bad: Record<string, unknown>) => ({ movies: [movie], showtimes: [show({ dateTime: `${day(7)}T12:00:00+01:00` }), show({ id: 90009, ...bad })] });
+    expect(await run(mixed({ movieId: 1, dateTime: `${day(9)}T12:00:00+01:00` }), day(7))).toMatchObject({ total: 1, unreadable: 0, complete: true });
+    expect(await run(mixed({ movieId: 1, dateTime: `${day(7)}T18:00:00+01:00` }), day(7))).toMatchObject({ total: 1, unreadable: 1, complete: false });
+    expect(await run(mixed({ dateTime: "snart" }), day(7))).toMatchObject({ total: 1, unreadable: 1, complete: false });
   });
 
   test("an empty programme is empty; showings none of which can be read are Drift", async () => {

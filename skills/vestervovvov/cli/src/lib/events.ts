@@ -2,7 +2,7 @@
 
 /** Vester Vov Vov's number in ebillet, which the app asks its programme by. */
 export const ORGANIZER = "214";
-export const VENUE = "Cafébiograf Vester Vov Vov";
+export const VENUE = "Vester Vov Vov";
 export const ADDRESS = "Absalonsgade 5, 1658 København V";
 const FILM_PAGE = "https://vestervovvov.dk/filmdetaljer?movieId=";
 
@@ -87,15 +87,15 @@ export function rowOf(s: Showtime, movies: ReadonlyMap<number, Movie>): Row | nu
   };
 }
 
-/** The programme's rows, and how many showings could not be read. */
-export function rowsOf(p: Programme): { rows: Row[]; unreadable: number } {
+/** The programme's rows, and for each showing that could not be read its day, or null when its start cannot be read either. */
+export function rowsOf(p: Programme): { rows: Row[]; unreadable: (string | null)[] } {
   const movies = new Map(p.movies.map((m) => [m.id, m]));
   const rows: Row[] = [];
-  let unreadable = 0;
+  const unreadable: (string | null)[] = [];
   for (const s of p.showtimes) {
     const row = rowOf(s, movies);
     if (row) rows.push(row);
-    else unreadable++;
+    else unreadable.push(copenhagen(s.dateTime)?.date ?? null);
   }
   return { rows, unreadable };
 }

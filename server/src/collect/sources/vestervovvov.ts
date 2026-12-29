@@ -6,7 +6,7 @@ import type { SourceDef } from "./source";
 
 const source: SourceDef = {
   name: "Vester Vov Vov",
-  venue: "Cafébiograf Vester Vov Vov",
+  venue: "Vester Vov Vov",
   row: (e) => ({ categories: ["Film"], audience: /børnebiffen/i.test(e.title) ? ["børn"] : [] }),
 };
 export default source;
