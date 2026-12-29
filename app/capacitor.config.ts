@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   appName: "hvaskerder",
   webDir: "www",
   server: {
-    // the bare domain sends on to the city the visitor last chose
+    // the bare domain redirects to a city: the one the visitor last chose once #625 is live
     url: "https://hvaskerder.dk/",
     // every city's address stays in the app; other sites open outside it
     allowNavigation: ["*.hvaskerder.dk"],

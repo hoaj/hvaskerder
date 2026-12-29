@@ -14,11 +14,11 @@
 </style>
 </head>
 <body>
-<h1>Ingen forbindelse</h1>
-<p>hvaskerder skal bruge nettet for at vise, hvad der sker.<br><span lang="en">hvaskerder needs the internet to show what is on.</span></p>
+<h1>hvaskerder kunne ikke hentes</h1>
+<p>Se efter, om der er net, og prøv igen.<br><span lang="en">It could not load. Check your connection and try again.</span></p>
 <button type="button" id="retry">Prøv igen</button>
 <script>
-  // what the app shows when its page does not load (capacitor.config.ts)
+  // what the app shows when its page does not load: without the network, and on Android also when the website answers an error
   const retry = () => location.replace("https://hvaskerder.dk/");
   document.getElementById("retry").addEventListener("click", retry);
   addEventListener("online", retry);
