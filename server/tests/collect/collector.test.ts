@@ -108,12 +108,12 @@ describe("days", () => {
       const seen = new Set<string>();
       await collector({
         sources: ["smk", "forelsketienfart", "sydhavnensvinbar", "cinemateket", "kultunaut"], facebookProxy,
-        fetch: (async (url: string, init?: { proxy?: string; method?: string }) => (seen.add(`${url} ${init?.method} ${init?.proxy ?? "own"}`), new Response())) as unknown as typeof fetch,
+        fetch: (async (url: string, init?: { proxy?: string; method?: string; keepalive?: boolean }) => (seen.add(`${url} ${init?.method} ${init?.proxy ?? "own"}${init?.keepalive === false ? " new tunnel" : ""}`), new Response())) as unknown as typeof fetch,
         fetchDay: async (s, d, o) => (await o!.deps!.fetch!(`https://${s}.example/`, { method: "GET" }), result(s, d, [])),
       }).round();
       return [...seen].sort();
     };
-    const via = (s: string, p = "http://planted:pw@proxy.example:80") => `https://${s}.example/ GET ${p}`;
+    const via = (s: string, p = "http://planted:pw@proxy.example:80 new tunnel") => `https://${s}.example/ GET ${p}`;
     expect(await read("http://planted:pw@proxy.example:80")).toEqual([via("cinemateket"), via("forelsketienfart"), via("kultunaut", "own"), via("smk"), via("sydhavnensvinbar")]);
     store.close();
     store = new Store(":memory:");
