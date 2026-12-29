@@ -1,5 +1,5 @@
 /** What is on the live map (maplibre.ts): the areas, the stations, the pins and the card at a pin. */
-import type maplibregl from "maplibre-gl";
+import type * as maplibregl from "maplibre-gl";
 import type { LayerSpecification, StyleSpecification } from "maplibre-gl";
 import { city } from "./city";
 import { t } from "./i18n";
@@ -41,6 +41,9 @@ export function badge(name: string): ImageData {
   return g.getImageData(0, 0, c.width, c.height);
 }
 
+/** Draws a station's badge when the style first asks for it. */
+export const badges = (map: maplibregl.Map) => map.setMissingStyleImageResolver((id) => void (/^(S|M|SM)(-dark)?$/.test(id) && map.addImage(id, badge(id), { pixelRatio: 2 })));
+
 /** Each area's name, in the middle of its frame. */
 const names = { type: "FeatureCollection", features: city.areas.map(({ name, frame: [w, s, e, n] }) => ({ type: "Feature", properties: { name }, geometry: { type: "Point", coordinates: [(w + e) / 2, (s + n) / 2] } })) };
 /** Those of the city's own files are fetched by the map itself. */
@@ -80,11 +83,11 @@ export const over = (dark: boolean): LayerSpecification[] => [
 /** The pins, the card and the moves. `lib` and `style` are given, so that this file is not what loads them. */
 export function wire(lib: typeof maplibregl, map: maplibregl.Map, container: HTMLElement, o: Options, style: (dark: boolean) => StyleSpecification) {
   map.touchZoomRotate.disableRotation();
-  map.on("styleimagemissing", ({ id }) => /^(S|M|SM)(-dark)?$/.test(id) && map.addImage(id, badge(id), { pixelRatio: 2 }));
+  badges(map);
   // where the visitor is: asked for only when the round button over the map is pressed (the control's own is hidden); outside the tiles (maxBounds) they are in another city, and the map stays where it is, without them
   const geolocate = new lib.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, fitBoundsOptions: { maxZoom: 15 }, showAccuracyCircle: false });
   map.addControl(geolocate, "top-right");
-  for (const type of ["geolocate", "outofmaxbounds", "error"]) geolocate.on(type, (e: { code?: number }) => o.onLocated(e.code === 1, type === "outofmaxbounds"));
+  for (const type of ["geolocate", "outofmaxbounds", "error"] as const) geolocate.on(type, (e) => o.onLocated("code" in e && e.code === 1, type === "outofmaxbounds"));
   map.keyboard.disableRotation();
   map.on("click", o.onEmpty);
   /** The visitor has moved the map themselves. */
@@ -169,7 +172,7 @@ export function wire(lib: typeof maplibregl, map: maplibregl.Map, container: HTM
     resize(grown = 0, dragged = false): void {
       map.resize();
       // not while it eases somewhere: a pan would stop it half way
-      if (grown && !map.isEasing()) alone && !dragged ? fitOn(alone, 0) : map.panBy([0, grown / 2], { duration: 0 });
+      if (grown && !map.isMoving()) alone && !dragged ? fitOn(alone, 0) : map.panBy([0, grown / 2], { duration: 0 });
       // drawn at once: a map made another size is blank, grey, until it is drawn, which it would do a frame later.
       map.redraw();
     },

@@ -7,7 +7,7 @@ test("the map leaves out ramparts, farms and old districts' names, and keeps the
   globalThis.matchMedia ??= (() => ({ matches: false })) as any;
   const { known } = await import("../../web/maplibre");
   const shown = (kind: string, kind_detail: string, name: string) =>
-    featureFilter(known(["in", "kind", kind])).filter({ zoom: 14 } as any, { type: 1, properties: { kind, kind_detail, name } } as any);
+    featureFilter(known(["in", "kind", kind]), "filter").filter({ zoom: 14 } as any, { type: 1, properties: { kind, kind_detail, name } } as any);
   expect([shown("locality", "locality", "Fyns Ravelin"), shown("locality", "locality", "Quinti Lynette"), shown("locality", "farm", "Rågård"), shown("macrohood", "quarter", "Vestervold"), shown("locality", "town", "Sundbyerne"), shown("island", "", "Bjørnsholm")]).toEqual([false, false, false, false, false, false]);
   expect([shown("neighbourhood", "suburb", "Christianshavn"), shown("macrohood", "quarter", "Holmen"), shown("locality", "town", "Frederiksberg"), shown("neighbourhood", "neighbourhood", "Sluseholmen"), shown("island", "", "Amager")]).toEqual([true, true, true, true, true]);
 });
@@ -104,11 +104,12 @@ test("one pin framed alone is kept in the middle as the sheet changes the map's 
   (globalThis as any).location ??= { origin: "http://localhost" };
   const { wire } = await import("../../web/map");
   const calls: string[] = [];
+  let moving = false;
   const on: Record<string, ((e: object) => void)[]> = {};
   const noop: any = new Proxy(() => noop, { get: (_, k) => (k === "getZoom" ? () => 12 : noop), apply: () => noop });
   const fake: any = new Proxy({
     on: (type: string, f: (e: object) => void) => (on[type] ??= []).push(f),
-    isEasing: () => false,
+    isMoving: () => moving,
     fitBounds: () => calls.push("fit"),
     panBy: () => calls.push("pan"),
   } as Record<string, unknown>, { get: (t, k: string) => t[k] ?? noop[k] });
@@ -125,6 +126,9 @@ test("one pin framed alone is kept in the middle as the sheet changes the map's 
   expect(after(() => map.resize(500, true))).toEqual(["pan"]);
   for (const f of on.movestart!) f({ originalEvent: {} });
   expect(after(() => map.resize(39))).toEqual(["pan"]);
+  // not while it moves somewhere: a pan would stop it half way
+  moving = true;
+  expect(after(() => map.resize(39))).toEqual([]);
 });
 
 test("a closed card takes the map back to all the pins, unless the visitor has moved it since, until a filter frames them again", async () => {

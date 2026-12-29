@@ -20,9 +20,9 @@ const tmp = mkdtempSync(join(tmpdir(), "make-pictures-"));
 const page = join(tmp, "page.ts");
 // the whole box, at the zoom each is made at
 writeFileSync(page, `
-import maplibregl from ${JSON.stringify(Bun.resolveSync("maplibre-gl", web))};
+import * as maplibregl from ${JSON.stringify(Bun.resolveSync("maplibre-gl", web))};
 import { style } from ${JSON.stringify(join(web, "maplibre.ts"))};
-import { badge } from ${JSON.stringify(join(web, "map.ts"))};
+import { badges } from ${JSON.stringify(join(web, "map.ts"))};
 import { PICTURED, square } from ${JSON.stringify(join(web, "view.ts"))};
 await document.fonts.load("700 16px Inter");
 for (const [size, { zoom, box: bounds }] of Object.entries(PICTURED)) for (const dark of [false, true]) {
@@ -32,7 +32,7 @@ for (const [size, { zoom, box: bounds }] of Object.entries(PICTURED)) for (const
   box.style.cssText = \`width:\${Math.round((b.x - a.x) * world)}px;height:\${Math.round((b.y - a.y) * world)}px\`;
   document.body.append(box);
   const map = new maplibregl.Map({ container: box, style: style(dark), bounds, interactive: false, attributionControl: false, pixelRatio: 2, fadeDuration: 0, canvasContextAttributes: { preserveDrawingBuffer: true } });
-  map.on("styleimagemissing", ({ id }) => /^(S|M|SM)(-dark)?$/.test(id) && map.addImage(id, badge(id), { pixelRatio: 2 }));
+  badges(map);
   await map.once("idle");
   const blob = await new Promise((done) => map.getCanvas().toBlob(done, "image/webp", 0.75));
   await fetch("/made/" + name, { method: "POST", body: blob });
@@ -43,6 +43,8 @@ await fetch("/done", { method: "POST" });
 `);
 const built = await Bun.build({ entrypoints: [page], target: "browser", publicPath: "/" });
 const js = await built.outputs.find((o) => o.kind === "entry-point")!.text();
+// the map's worker, beside the page
+const files = new Map(built.outputs.map((o) => ["/" + o.path.replace(/^\.?\//, ""), o]));
 const inter = Bun.file(Bun.resolveSync("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", web));
 mkdirSync(pictures, { recursive: true });
 const done = Promise.withResolvers<void>();
@@ -51,6 +53,7 @@ const server = Bun.serve({
   async fetch(req) {
     const path = decodeURIComponent(new URL(req.url).pathname);
     if (path === "/page.js") return new Response(js, { headers: { "content-type": "text/javascript" } });
+    if (path !== "/page.js" && files.has(path)) return new Response(files.get(path)!, { headers: { "content-type": "text/javascript" } });
     if (path === "/inter.woff2") return new Response(inter);
     if (path.startsWith(`${root}/`)) return sendMap(join(import.meta.dir, "..", "map", city.id, path.slice(root.length + 1)));
     const of = (Object.keys(drawn) as (keyof typeof drawn)[]).find((k) => drawn[k] === path);

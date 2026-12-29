@@ -70,6 +70,13 @@ describe("the page", () => {
     expect(csp).toContain("connect-src 'self' https://cloudflareinsights.com;");
     expect(csp.replaceAll(/https:\/\/((static\.)?cloudflareinsights|challenges\.cloudflare)\.com/g, "")).not.toMatch(/https?:|\*/);
   });
+  test("the map's worker is a file of its own, which the map's chunk names and the browser may run", async () => {
+    const chunks = [...(await buildSite(maps)).files].filter(([p]) => p.endsWith(".js"));
+    const path = chunks.map(([, a]) => new TextDecoder().decode(a.body).match(/\/assets\/maplibre-gl-worker-\w+\.mjs/)?.[0]).find(Boolean)!;
+    const r = await get(path);
+    expect([r.status, r.headers.get("content-type")?.split(";")[0], r.headers.get("cache-control")]).toEqual([200, "text/javascript", "public, max-age=31536000, immutable"]);
+    expect((await get("/")).headers.get("content-security-policy")).toContain("worker-src 'self';");
+  });
   test("the map is a chunk of its own, not in what the page starts with", async () => {
     const site = await buildSite(maps);
     const read = (a: { body: Uint8Array }) => new TextDecoder().decode(a.body);

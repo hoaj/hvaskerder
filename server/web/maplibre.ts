@@ -1,11 +1,16 @@
 /** The map on our own tiles: no key, nothing from outside. Loaded only when it is used. */
 import { layers, namedFlavor, type Flavor } from "@protomaps/basemaps";
-import maplibregl, { type FilterSpecification, type StyleSpecification } from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
+import type { FilterSpecification, StyleSpecification } from "maplibre-gl";
+// the map's worker, served as a file of its own (site.ts)
+import worker from "maplibre-gl/dist/maplibre-gl-worker.mjs" with { type: "file" };
 import { Protocol } from "pmtiles";
 import { city } from "./city";
 import { lang } from "./i18n";
 import { FONT, over, sources, tracks, wire, type CityMap } from "./map";
 import { bounded, common, isDark, type Options, type View } from "./view";
+
+maplibregl.setWorkerUrl(worker);
 
 const LAND = "#f4f1ef", GREEN = "#b9ebae", WOOD = "#a6e0a0", SAND = "#f7eed3";
 const ROAD = "#c5cbe2", MAIN = "#b4bcda", MINOR = "#d6daea", PATH = "#e6e3e6", EDGE = "#f9f8fa";
