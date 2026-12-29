@@ -152,7 +152,8 @@ describe("the privacy page", () => {
         expect(html).toContain(`<h1>${heading}</h1>`);
         expect(html).toContain(`<link rel="canonical" href="${origin}/privatliv${query}">`);
         expect(html).toContain('href="mailto:kontakt@hvaskerder.dk"');
-        for (const said of ["Cloudflare Web Analytics", "Turnstile", "Gemt"]) expect(html).toContain(said);
+        for (const said of ["Cloudflare Web Analytics", "Turnstile", "Gemt", "cookie"]) expect(html).toContain(said);
+        expect(html).toContain(lang === "da" ? "gemmes i en cookie i et år" : "kept in a cookie for a year");
       }
     }
     expect((await ask(`${originOf(cities.kbh)}/privatliv`, "POST")).status).toBe(405);
