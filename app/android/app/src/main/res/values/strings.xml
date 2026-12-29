@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">hvaskerder</string>
+    <string name="title_activity_main">hvaskerder</string>
+    <string name="package_name">dk.hvaskerder.app</string>
+    <string name="custom_url_scheme">dk.hvaskerder.app</string>
+</resources>

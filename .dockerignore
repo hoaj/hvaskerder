@@ -7,3 +7,5 @@
 **/tests
 skills/*/captures
 .DS_Store
+# the app (app/README.md) is no part of the server
+app
