@@ -11,7 +11,7 @@ export default defineSite({
   version: "0.78.0",
   generatedWith: "0.35.6",
   origin: "https://www.meetup.com",
-  graphqlPath: "/gql2",
+  graphqlPath: "/graphql",
   auth: "none" as Auth,
   needsChrome: false,
   // The daily check runs Operations, and this skill has none; meetup-plugin checks Meetup itself.
