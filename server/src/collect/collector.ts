@@ -98,11 +98,14 @@ export function createCollector(o: CollectorOptions) {
       abort.signal.addEventListener("abort", stop, { once: true });
     });
 
-  /** A fetch that counts. Billetto's Chrome start is none, so it is not in the count. */
+  /**
+   * A fetch that counts. Billetto's Chrome start is none, so it is not in the count. A proxied request opens a new tunnel
+   * (`keepalive: false`): Bun would else send the retry after a 429, and the next city's read, through the last one (#641).
+   */
   const counted = (source?: Source) => {
     const c = { requests: 0, fetch };
     const proxy = source && SOURCE_DEFS[source].throughProxy ? o.facebookProxy : undefined;
-    c.fetch = ((url: Parameters<typeof fetch>[0], init?: RequestInit) => (c.requests++, (o.fetch ?? fetch)(url, proxy ? { ...init, proxy } : init))) as typeof fetch;
+    c.fetch = ((url: Parameters<typeof fetch>[0], init?: RequestInit) => (c.requests++, (o.fetch ?? fetch)(url, proxy ? { ...init, proxy, keepalive: false } : init))) as typeof fetch;
     return c;
   };
   const depsOf = (f: typeof fetch): FetchDayDeps => ({ fetch: f, stateRoot: o.stateRoot });
