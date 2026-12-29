@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { cities, originOf } from "../cities";
 import { createApp } from "../src/app";
 import { createLogger } from "../src/log";
+import { createPages } from "../src/seo";
 import { startServer } from "../src/server";
 
 const logs: string[] = [];
@@ -8,7 +10,7 @@ let server: ReturnType<typeof startServer>;
 let base: string;
 
 beforeAll(() => {
-  server = startServer({ port: 0, log: createLogger((l) => logs.push(l)), trustProxy: true });
+  server = startServer({ port: 0, log: createLogger((l) => logs.push(l)) });
   base = `http://localhost:${server.port}`;
 });
 afterAll(() => server.stop(true));
@@ -35,11 +37,14 @@ describe("anything else", () => {
     }
   });
 
-  test("is logged with the proxy's client address, and an old /mcp/<secret> address without its secret", async () => {
+  test("is logged without the client's address, and an old /mcp/<secret> address without its secret", async () => {
     await fetch(`${base}/mcp/TOPSECRET`, { headers: { "x-forwarded-for": "9.9.9.9, 1.2.3.4" } });
     const line = logs.at(-1)!;
     expect(line).not.toContain("TOPSECRET");
-    expect(JSON.parse(line)).toMatchObject({ evt: "request", method: "GET", path: "/mcp/<redacted>", status: 404, ip: "1.2.3.4" });
+    expect(JSON.parse(line)).toMatchObject({ evt: "request", method: "GET", path: "/mcp/<redacted>", status: 404 });
+    expect(JSON.parse(line)).not.toHaveProperty("ip");
+    // neither the proxy's header nor the socket's
+    expect(line).not.toMatch(/9\.9\.9\.9|1\.2\.3\.4|127\.0\.0\.1|::1/);
   });
 });
 
@@ -129,5 +134,27 @@ describe("siteKey", () => {
   test("checks nothing without one", async () => {
     const open = createApp({ log: () => {} });
     expect((await open(new Request("https://x/nothing-here"))).status).toBe(404);
+  });
+});
+
+describe("the privacy page", () => {
+  const app = createApp({ log: () => {}, cities: Object.fromEntries(Object.values(cities).map((c) => [c.id, { pages: createPages(c, undefined) }])) });
+  const ask = (url: string, method = "GET") => app(new Request(url, { method }));
+
+  test("is at /privatliv on every city's address, in Danish and in English, without any events", async () => {
+    for (const city of Object.values(cities)) {
+      const origin = originOf(city);
+      for (const [query, lang, heading] of [["", "da", "Privatliv"], ["?lang=en", "en", "Privacy"]]) {
+        const r = await ask(`${origin}/privatliv${query}`);
+        expect([r.status, r.headers.get("content-type")]).toEqual([200, "text/html; charset=utf-8"]);
+        const html = await r.text();
+        expect(html).toContain(`<html lang="${lang}">`);
+        expect(html).toContain(`<h1>${heading}</h1>`);
+        expect(html).toContain(`<link rel="canonical" href="${origin}/privatliv${query}">`);
+        expect(html).toContain('href="mailto:kontakt@hvaskerder.dk"');
+        for (const said of ["Cloudflare Web Analytics", "Turnstile", "Gemt"]) expect(html).toContain(said);
+      }
+    }
+    expect((await ask(`${originOf(cities.kbh)}/privatliv`, "POST")).status).toBe(405);
   });
 });

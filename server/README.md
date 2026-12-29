@@ -29,6 +29,7 @@ A change to only this folder, `GLOSSARY.md` or the root `README.md` makes no rel
 | `GET`/`HEAD /`, `/assets/*`, `/fonts/*` | The page. Its files' names change with their content, so they are kept for good; the two fonts' do not. A Content-Security-Policy lets the page load and run nothing but what is here. |
 | `GET`/`HEAD /api/days/<YYYY-MM-DD>` | One of the 14 days from today's (which begins at 05:00), whole, as `Day` in `src/api`; else `404`. `503` without `DATA_DIR`. |
 | `GET /api/archive/<YYYY-MM-DD>` | A past day for the maintainer routine's weekly check of the analysis ([`maintainer/analysis.md`](../maintainer/analysis.md)): what the model read of each event and what it answered, never the rows. Only to `Authorization: Bearer <ARCHIVE_TOKEN>`, else `401`; `404` when the server has no `ARCHIVE_TOKEN`. |
+| `GET`/`HEAD /privatliv` | The privacy page (`src/seo.ts`), in English at `?lang=en`, linked under «⋯»; the app stores will link to Copenhagen's. It says what is collected, and that the server's request log has no IP address: change its words when what the page or the server collects changes. |
 | `GET`/`HEAD /map/<tag>/*` | The map data, with Range requests. Kept for good, since the tag changes with it. Not logged: one visit makes many. |
 | `GET`/`HEAD /icon.svg`, `/icon.png` (512x512), `/icon-192.png`, `/favicon.ico` | The logo from `public/`, read once at start. `Cache-Control: public, max-age=86400`. |
 | `GET`/`HEAD /i-dag`, `/i-morgen`, `/weekend`, `/gratis`, `/for-boern` (each also `?lang=en`) | The pages for search engines and AI answers (`src/seo.ts`): the events of today, tomorrow, the coming weekend, and the free and the children's of the next 7 days, made on the server, with schema.org `Event` and `FAQPage` data. Remade when a day they show changes. Without `DATA_DIR` they are `404`. |
@@ -198,7 +199,6 @@ To refresh them: `bun server/scripts/make-map.ts <city> <build>`, upload with th
 | Variable | Meaning |
 |---|---|
 | `PORT` | Port to listen on. Default 8080 (Railway sets it). |
-| `TRUST_PROXY` | Default on: the client address in the log is the last entry of `X-Forwarded-For` (what Railway's proxy appends). Set `0` to use the socket address. |
 | `SITE_CLI_CHROME` | Path to Chrome for the Billetto skill. The image sets `/opt/google/chrome/chrome`. |
 | `DATA_DIR` | The collector's folder, on the volume. Unset: nothing is collected. |
 | `GITHUB_TOKEN` | Secret. A fine-grained personal access token for the repository `hoaj/hvaskerder` only, with the single permission **Issues: read and write** (and nothing else). It files Drift issues (`filerFromEnv`). Without it the issue is logged instead (`drift_issue_would_file`). |

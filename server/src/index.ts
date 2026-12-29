@@ -1,4 +1,4 @@
-// Entry point: PORT (default 8080), TRUST_PROXY, DATA_DIR (the collectors run when it is set) and LLM_API_KEY (with
+// Entry point: PORT (default 8080), DATA_DIR (the collectors run when it is set) and LLM_API_KEY (with
 // LLM_BASE_URL, LLM_MODEL: the analysis runs when it is set),
 // ARCHIVE_TOKEN (the maintainer routine reads the archive with it) and FACEBOOK_PROXY (Facebook's pages are read through it when
 // Facebook walls the server, and SMK's calendar always). See server/README.md.
@@ -48,8 +48,6 @@ const server = startServer({
   log,
   site,
   cities: Object.fromEntries(opened.map(([id, { served }]) => [id, served])),
-  // Railway puts the client address last in X-Forwarded-For; set TRUST_PROXY=0 to use the socket.
-  trustProxy: process.env.TRUST_PROXY !== "0",
   siteKey: process.env.HOAJ_SITE_KEY || undefined,
 });
 log("listening", { port: server.port });
