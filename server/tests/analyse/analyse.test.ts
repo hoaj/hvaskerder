@@ -202,5 +202,7 @@ test("a bike ride is filed as training, not as a run", async () => {
 
 test("what a parent comes to with their baby is for children, also a parent's own dance or training (#605)", async () => {
   const { default: kbh } = await import("../../cities/kbh");
-  expect(promptOf(kbh).split("\n").find((l) => l.startsWith("forKids:"))).toContain("What a parent comes to with their baby or child is for them too");
+  const line = promptOf(kbh).split("\n").find((l) => l.startsWith("forKids:"));
+  expect(line).toContain("A session made for a parent together with their baby is for children too, with minAge 0");
+  expect(line).toContain("(babybio) is not");
 });
