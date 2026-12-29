@@ -520,7 +520,7 @@ function renderPop(): void {
       filters.kids && h("button", { type: "button", class: "skip", "data-key": "kids-off", click: () => { setFilters(toggled(filters, "kids")); openPop(popUnder); } }, t.kidsOff),
     ];
   } else if (pop === "others") {
-    // the cities, each a page of its own, which opens at what is chosen here and in this theme (src/theme.ts); then the theme and the language, each one of two, and «Meld fejl»
+    // the cities, each a page of its own, which opens at what is chosen here and in this theme (src/theme.ts); then the theme and the language, each one of two, «Meld fejl» and «Privatliv»
     const choice = choiceLink({ chosen, until, everyDay, times, filters }, today());
     const chose = `${choice || "?"}${choice ? "&" : ""}theme=${isDark() ? "dark" : "light"}`;
     const either = (label: string, key: string, options: [name: string, on: boolean, pick: () => void, lang?: string][]) => h("div", { class: "either" }, h("span", {}, label),
@@ -535,6 +535,7 @@ function renderPop(): void {
       either(t.theme, "theme", [[t.light, !isDark(), () => pickTheme(false)], [t.dark, isDark(), () => pickTheme(true)]]),
       either(t.language, "lang", [en.other, da.other].map((o) => [o.name, o.lang === lang, () => pickLanguage(o.lang), o.lang])),
       h("a", { class: "report-any", "data-key": "report", href: reportHref(), target: "_blank", rel: "noopener" }, icon(TOOL_ICON, REPORT), t.reportAny),
+      h("a", { class: "privacy", "data-key": "privacy", href: lang === "en" ? "/privatliv?lang=en" : "/privatliv" }, t.privacy),
     ];
   } else if (pop === "filters") {
     // the sheet over a phone's list: the flags and the categories as under the map
@@ -618,7 +619,7 @@ function pickTheme(dark: boolean): void {
   store(THEME_KEY, dark === systemDark.matches ? "" : dark ? "dark" : "light");
 }
 systemDark.addEventListener("change", () => !stored(THEME_KEY) && setTheme(systemDark.matches));
-// «⋯»: the city, the theme, the language and «Meld fejl»
+// «⋯»: the city, the theme, the language, «Meld fejl» and «Privatliv»
 const othersButton = $("others");
 othersButton.prepend(icon(TOOL_ICON, '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/>'));
 othersButton.title = t.others;
