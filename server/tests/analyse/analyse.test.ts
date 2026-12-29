@@ -211,3 +211,8 @@ test("a venue's Friday bar or its own get-together is a party, not meeting peopl
   const line = promptOf(KBH).split("\n").find((l) => l.includes('- "fest":'))!;
   expect(line).toContain("a Friday bar (fredagsbar) with nothing else as its point, a bar's or free zone's own get-together");
 });
+
+test("skiing is a sport played yourself, not a run (#653)", () => {
+  const line = promptOf(KBH).split("\n").find((l) => l.includes('- "traening":'))!;
+  expect(line).toContain("skating, skiing, training with a baby");
+});
