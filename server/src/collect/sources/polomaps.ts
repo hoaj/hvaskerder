@@ -6,7 +6,7 @@ import { OWN_ACCOUNTS } from "../own-source";
 import type { SourceDef } from "./source";
 
 /** A clock time that is not an end: «kl. 19», «21:00», «9 pm». */
-const namesStart = (text: string): boolean => /(?<!(?:until|till?|[-–])\s*(?:kl\.?\s*)?)(?<![\d:.])(?:kl\.?\s*\d{1,2}|\d{1,2}[:.][0-5]\d|\d{1,2}\s?[ap]m)(?!\p{L})/iu.test(text);
+const namesStart = (text: string): boolean => /(?<!(?:until|till?|[-–])\s*(?:kl\.?\s*)?)(?<![\d:.])(?:kl\.?\s*\d{1,2}|\d{1,2}[:.][0-5]\d|\d{1,2}\s?[ap]m)(?![\p{L}\d])/iu.test(text);
 
 const source: SourceDef = {
   name: "Polomaps",
