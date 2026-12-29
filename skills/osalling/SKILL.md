@@ -2,7 +2,7 @@
 name: osalling
 description: "Use when the user asks what is on at Øsal Ling, the Buddhist centre at Fredensgade 39C in Aarhus, on a day, a week or in a period, or for meditation, mindfulness or Buddhist teaching in Aarhus one can just turn up to: silent meditation every Monday evening, the open temple and book café on Fridays, talks, days of teaching and silent days. Reads the centre's half-year programme, a PDF linked from osalling.dk: each with day, start, end and name. Read only."
 ---
-<!-- version: 0.77.0 -->
+<!-- version: 0.78.0 -->
 
 # osalling
 

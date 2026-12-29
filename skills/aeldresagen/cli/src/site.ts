@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "aeldresagen",
   repo: "hoaj/hvaskerder",
-  version: "0.77.0",
+  version: "0.78.0",
   generatedWith: "0.35.6",
   origin: "https://www.aeldresagen.dk",
   graphqlPath: "/graphql",

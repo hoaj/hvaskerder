@@ -2,7 +2,7 @@
 name: vestervovvov
 description: "Use when the user asks what runs at Vester Vov Vov, the café cinema on Absalonsgade in Vesterbro, Copenhagen, on a day, a weekend or in a period: art-house and Danish films, many with English subtitles, children's films on Saturdays and special screenings. Reads the cinema's own programme from its ticket app, with each showing's time and price. Read only."
 ---
-<!-- version: 0.77.0 -->
+<!-- version: 0.78.0 -->
 
 # vestervovvov
 
