@@ -27,16 +27,17 @@ describe("barer", () => {
     }
   });
 
-  test("a row keeps its category, price, age limit and a missing hour; the run is outdoors; only the asked day", () => {
+  test("a row keeps its category, price and age limit; a night with no hour is left out; the run is outdoors; only the asked day", () => {
     const rows = [
       row(),
-      row({ id: "2", title: "Onsdags MusikBanko på Willi's", category: "Bingo", time: null, free: null, priceDKK: null, priceText: null, ageFrom: 20 }),
+      row({ id: "2", title: "MusikBingo på To Kolde", category: "Bingo", free: null, priceDKK: null, priceText: null, ageFrom: 20 }),
+      row({ id: "5", title: "Onsdags MusikBanko på Willi's", category: "Bingo", time: null }),
       row({ id: "3", title: "Smagløs Løbeklub: 5 km", category: "Løb" }),
       row({ id: "4", date: "2031-01-15" }),
     ];
     expect(itemsOf("barer", { events: rows }, DATE)).toEqual([
       expect.objectContaining({ id: "barer:pv-standup-2031-01-08", source: "barer", title: "Stand-up hos PV", date: DATE, time: "20:00", area: "aarhus", free: true, ageFrom: null, categories: ["Comedy"], indoor: true, url: PAGES.pv.url }),
-      expect.objectContaining({ id: "barer:2", time: null, free: null, priceMin: null, ageFrom: 20, categories: ["Bingo"], indoor: true }),
+      expect.objectContaining({ id: "barer:2", free: null, priceMin: null, ageFrom: 20, categories: ["Bingo"], indoor: true }),
       expect.objectContaining({ id: "barer:3", categories: ["Løb"], indoor: false }),
     ]);
   });
