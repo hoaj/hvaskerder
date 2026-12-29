@@ -5,7 +5,7 @@ import { da, en, lang, pickLang, setLang, t } from "./i18n";
 import type { CityMap } from "./map";
 import { createPicture } from "./picture";
 import { ageName, cardBack, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pillLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, tags, timed, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, weekdays, weekendOf, weeks, whatLabel, where, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
-import { longPress } from "./press";
+import { heldStill, longPress } from "./press";
 import { boxOf, framing, isDark, oneSpot, type Box, type Pin } from "./view";
 import { registerTools } from "./webmcp";
 
@@ -679,6 +679,8 @@ function leaveField(): void {
   $("chips").removeAttribute("data-field");
   $("kinds-list").style.removeProperty("--kinds-h");
 }
+// the rows of the list and of a place's card
+heldStill(document, (target) => (target as Element).closest(".part li button, .card li button"));
 // «For børn» asks the children's ages first
 for (const [id, key] of FLAGS) {
   $(id).onclick = (e) => {

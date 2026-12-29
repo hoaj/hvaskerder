@@ -51,3 +51,34 @@ function swallow(page: EventTarget): void {
   page.addEventListener("click", click, true);
   page.addEventListener("pointerdown", done, true);
 }
+
+/** How long a finger rests before the row under it is marked. */
+const RESTED = 150;
+
+/**
+ * Marks the row under a resting finger with the class `held`: a browser's own marks it also as the list is scrolled.
+ * A finger that moves or scrolls takes the mark away.
+ */
+export function heldStill(root: EventTarget, find: (target: EventTarget | null) => { classList: Pick<DOMTokenList, "add" | "remove"> } | null, page: EventTarget = window, wait = RESTED): void {
+  let end = () => {};
+  root.addEventListener("pointerdown", (e) => {
+    const p = e as PointerEvent;
+    if (!p.isPrimary) return;
+    end();
+    const row = p.pointerType === "mouse" ? null : find(p.target);
+    if (!row) return;
+    const timer = setTimeout(() => row.classList.add("held"), wait);
+    const ends = ["pointerup", "pointercancel", "scroll"];
+    const move = (m: Event) => {
+      if (Math.hypot((m as PointerEvent).clientX - p.clientX, (m as PointerEvent).clientY - p.clientY) > STILL) end();
+    };
+    end = () => {
+      clearTimeout(timer);
+      row.classList.remove("held");
+      for (const type of ends) page.removeEventListener(type, end, true);
+      page.removeEventListener("pointermove", move, true);
+    };
+    for (const type of ends) page.addEventListener(type, end, true);
+    page.addEventListener("pointermove", move, true);
+  });
+}
