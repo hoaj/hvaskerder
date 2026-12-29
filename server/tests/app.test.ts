@@ -152,7 +152,12 @@ describe("the privacy page", () => {
         expect(html).toContain(`<h1>${heading}</h1>`);
         expect(html).toContain(`<link rel="canonical" href="${origin}/privatliv${query}">`);
         expect(html).toContain('href="mailto:kontakt@hvaskerder.dk"');
-        for (const said of ["Cloudflare Web Analytics", "Turnstile", "Gemt"]) expect(html).toContain(said);
+        for (const said of ["Cloudflare Web Analytics", "Turnstile", "Gemt", "Andreas Jørgensen"]) expect(html).toContain(said);
+        // who runs it, how long, the providers and deletion (#663), each with where it is from
+        const headings = lang === "da" ? ["Hvem står bag", "Hvor længe", "Cloudflare og Railway", "Sletning og dine rettigheder"] : ["Who runs hvaskerder", "How long", "Cloudflare and Railway", "Deletion and your rights"];
+        for (const h2 of headings) expect(html).toContain(`<h2>${h2}</h2>`);
+        for (const url of ["docs.railway.com/observability/logs", "railway.com/legal/privacy", "railway.com/legal/dpa", "developers.cloudflare.com/web-analytics/faq/", "www.cloudflare.com/privacypolicy/", "www.cloudflare.com/cloudflare-customer-dpa/", "www.cloudflare.com/turnstile-privacy-policy/", "www.datatilsynet.dk/borger/klage"])
+          expect(html).toContain(`<a href="https://${url}">`);
       }
     }
     expect((await ask(`${originOf(cities.kbh)}/privatliv`, "POST")).status).toBe(405);
