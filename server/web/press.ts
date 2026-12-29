@@ -10,13 +10,20 @@ const STILL = 10;
 export function longPress(el: EventTarget, long: () => void, page: EventTarget = window, held = HELD): void {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let from = { x: 0, y: 0 };
-  const stop = () => clearTimeout(timer);
+  // the release is heard on the whole page too: a button drawn anew under the finger hears none
+  const ends = ["pointerup", "pointercancel"];
+  const stop = () => {
+    clearTimeout(timer);
+    for (const type of ends) page.removeEventListener(type, stop, true);
+  };
   el.addEventListener("pointerdown", (e) => {
     const p = e as PointerEvent;
     stop();
     if (p.button !== 0 || !p.isPrimary) return;
     from = { x: p.clientX, y: p.clientY };
+    for (const type of ends) page.addEventListener(type, stop, true);
     timer = setTimeout(() => {
+      stop();
       swallow(page);
       long();
     }, held);
@@ -25,7 +32,7 @@ export function longPress(el: EventTarget, long: () => void, page: EventTarget =
     const p = e as PointerEvent;
     if (Math.hypot(p.clientX - from.x, p.clientY - from.y) > STILL) stop();
   });
-  for (const type of ["pointerup", "pointercancel", "pointerleave"]) el.addEventListener(type, stop);
+  for (const type of [...ends, "pointerleave"]) el.addEventListener(type, stop);
   el.addEventListener("contextmenu", (e) => e.preventDefault());
 }
 

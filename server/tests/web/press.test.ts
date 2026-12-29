@@ -58,3 +58,15 @@ test("a key's click after a long press is one, and a phone's menu does not open 
   click({ detail: 0 });
   expect(got()).toEqual([1, 1]);
 });
+
+// the page draws its chips anew while a finger is down (a load, the minute's tick): the removed one hears no release
+test("a release that only the page hears ends the press", async () => {
+  for (const type of ["pointerup", "pointercancel"]) {
+    const { el, page, click, got } = set();
+    el.dispatchEvent(at("pointerdown"));
+    page.dispatchEvent(at(type));
+    await held();
+    click();
+    expect([type, ...got()]).toEqual([type, 0, 1]);
+  }
+});
