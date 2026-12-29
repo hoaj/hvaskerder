@@ -2,7 +2,7 @@
 name: dgibyen
 description: "Use when the user asks what is on at DGI Byen or in Vandkulturhuset (Tietgensgade 65, Copenhagen V by the Central Station) on a day, a weekend or in a period: a saunagus (sauna ritual with a gusmester) in Saunahuset, the regular 40, 60 and 80 minute classes and the themed ones such as the New Year ones; and the events of the house's own calendar: Swim by Night, VandDisco for children, talks, a yoga day, children's camps in the holidays. Reads DGI Byen's booking list on Halbooking and the calendar on dgibyen.dk: each with start, end, price and whether it is full. Read only."
 ---
-<!-- version: 0.78.0 -->
+<!-- version: 0.78.1 -->
 
 # dgibyen
 
