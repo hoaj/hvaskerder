@@ -40,7 +40,9 @@ const dayApart = (word: string): string[] => {
   const da = DA_DAYS[EN_DAYS.indexOf(day)] ?? day;
   return rest ? [da, rest] : [da];
 };
-const words = (title: string): string[] => title.split(" ").flatMap(dayApart).filter((w) => !FILLER.has(w) && !/^\d+$/.test(w));
+const words = (title: string, apart: boolean): string[] => title.split(" ").flatMap((w) => (apart ? dayApart(w) : [w])).filter((w) => !FILLER.has(w) && !/^\d+$/.test(w));
+/** One title names a weekday in English and the other in Danish. */
+const twoLanguages = (a: string, b: string): boolean => [[a, b], [b, a]].some(([x, y]) => x!.split(" ").some((w) => EN_DAYS.includes(WEEKDAY.exec(w)?.[1] ?? "")) && y!.split(" ").some((w) => DA_DAYS.includes(WEEKDAY.exec(w)?.[1] ?? "")));
 const numbers = (title: string): string => [...new Set(title.match(/\d+/g) ?? [])].sort().join();
 /** 3 the same, 2 one contains the other, 1 most words shared, 0 another event. */
 type Likeness = 0 | 1 | 2 | 3;
@@ -54,7 +56,8 @@ export function likeness(a: string, b: string, limits: Limits = LIMITS): Likenes
   const [s, l] = x.length <= y.length ? [x, y] : [y, x];
   if (s.length >= 5 && containsWords(l, s)) return 2;
   if (numbers(s) && numbers(l) && numbers(s) !== numbers(l)) return 0;
-  const [f, m] = [new Set(words(s)), new Set(words(l))];
+  const apart = twoLanguages(s, l);
+  const [f, m] = [new Set(words(s, apart)), new Set(words(l, apart))];
   const shared = [...f].filter((w) => m.has(w)).length;
   return shared >= 2 && shared > Math.min(f.size, m.size) * limits.wordShare ? 1 : 0;
 }
@@ -93,16 +96,18 @@ export function metres(a: Point, b: Point): number {
 
 type Placed = Pick<Row, "title" | "venue" | "point" | "address" | "page" | "source" | "extra">;
 
-/** What follows a 📍 in a text, past a label such as "Meet:". */
-const PINNED = /📍\s*(?:\p{L}+\s*:\s*)?([^\n]{1,80})/gu;
-const pinned = memo((text: string) => [...text.matchAll(PINNED)].map((m) => norm(m[1])).join("\n"));
+/** A label before the place, such as "Meet:" or "Meeting point:". */
+const LABEL = /^\s*(?:\p{L}+\s+){0,2}\p{L}+\s*:/u;
+/** What follows each 📍 in a text. */
+const pinned = memo((text: string) => text.split("📍").slice(1).map((t) => norm(t.split("\n")[0]!.replace(LABEL, ""))).join("\n"));
 /**
  * A row's text says with a 📍 that it is at the other's venue: Facebook gives an event without a place its page's name,
- * which may be a house elsewhere (#587).
+ * which may be a house elsewhere (#587). Not for two that are at one place already, nor for a venue of one word, which
+ * may begin another's name.
  */
-export function namesVenue(a: Pick<Row, "extra" | "page">, b: Pick<Row, "venue">): boolean {
+export function namesVenue(a: Pick<Row, "extra" | "page" | "venue" | "point">, b: Pick<Row, "venue" | "point">): boolean {
   const house = names(b.venue ?? "")[0];
-  if (!house) return false;
+  if (!house?.includes(" ") || sameVenue(a.venue, b.venue) || (a.point && b.point && metres(a.point, b.point) <= LIMITS.pointMetres)) return false;
   return pinned(a.extra.description ?? a.page?.description ?? "").split("\n").some((p) => `${p} `.startsWith(`${house} `));
 }
 /** The same street and number, unless the points say that it is two houses. */

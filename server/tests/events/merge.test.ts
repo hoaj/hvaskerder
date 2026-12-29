@@ -45,6 +45,9 @@ describe("titles", () => {
     ["Mandagsquiz", "Monday Jazz", false],
     // the day alone is not two words
     ["Onsdagsløb", "Wednesday Run", false],
+    // one Danish compound is not two shared words
+    ["Fredagsbar med quiz", "Fredagsbar med karaoke", false],
+    ["Søndagsmarked for børn: Loppemarked", "Søndagsmarked: Julemarked", false],
   ])("%s / %s", (a, b, same) => {
     expect(likeness(a, b) > 0).toBe(same);
     expect(likeness(b, a) > 0).toBe(same);
@@ -74,6 +77,19 @@ describe("a weekly run in two languages (#587)", () => {
   });
   test("with a label after the pin", () => {
     expect(sources([page("📍 Meet: Warpigs Brewpub"), calendar])).toEqual([["facebook", "kulturkbh"]]);
+  });
+  test("after another pin on the line, and after a label of two words", () => {
+    expect(sources([page("📍 Start: Fælledparken 📍 Slut: Warpigs Brewpub"), calendar])).toHaveLength(1);
+    expect(sources([page("📍 Meeting point: Warpigs Brewpub"), calendar])).toHaveLength(1);
+  });
+  test("a venue of one word is not read off the start of a longer name", () => {
+    const far = row({ source: "kulturkbh", title: "MRC Wednesday", venue: "Tivoli", time: "17:30", point: { lat: 55.6736, lng: 12.5681 } });
+    expect(sources([page("📍 Tivoli Congress Center"), far])).toHaveLength(2);
+  });
+  test("a pin does not reorder rows that are at one place already", () => {
+    const lead = row({ source: "billetto", title: "MRC Wednesday", venue: "Warpigs Brewpub", address, time: "17:30", point, extra: { description: "📍 Warpigs Kødbyen" } });
+    const other = row({ source: "kulturkbh", title: "MRC Wednesday", venue: "Warpigs Kødbyen", address: "Kødbyen 1", time: "17:30", point: { lat: 55.6684, lng: 12.5601 } });
+    expect(toEvents([lead, other], DAY)).toMatchObject([{ venue: "Warpigs Brewpub", address, point }]);
   });
   test("two places stay two when the text names another, or the place only in passing", () => {
     expect(sources([page("📍 Mikkeller & Friends, Nørrebro. Beer at Warpigs Brewpub later"), calendar])).toHaveLength(2);
