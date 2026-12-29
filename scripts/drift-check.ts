@@ -175,7 +175,7 @@ export const VOUCH_MS = 24 * 3600 * 1000;
 export function websiteVouches(s: Skill, o: Outcome, exec: Exec, now = Date.now()): Outcome {
   if (o.blocked !== "captcha" || !WEBSITE_VOUCHES.includes(s.skill)) return o;
   const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Copenhagen" }).format(now);
-  const r = exec(["curl", "-fsS", "--max-time", "60", "--retry", "2", "--retry-delay", "30", `${WEBSITE}/api/days/${day}`], { timeoutMs: 300_000, isolated: true });
+  const r = exec(["curl", "-fsS", "--max-time", "60", "--retry", "2", "--retry-delay", "30", "-H", `x-hoaj-key: ${process.env.HOAJ_SITE_KEY ?? ""}`, `${WEBSITE}/api/days/${day}`], { timeoutMs: 300_000, isolated: true });
   if (r.code !== 0) return o;
   try {
     const entry = (JSON.parse(r.stdout).collectedAt as { source: string; at: string | null; ok: boolean }[]).find((c) => c.source === s.skill);

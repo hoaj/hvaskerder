@@ -17,6 +17,8 @@ export type AppConfig = {
   site?: Site;
   /** By the first word of the address asked for: kbh.hvaskerder.dk. */
   cities?: Partial<Record<CityId, CityServed>>;
+  /** When set, every request but /healthz must carry it as `x-hoaj-key`: Cloudflare adds it, so the Railway address cannot be used to get past Cloudflare's rules against scraping (README.md, "Scraping"). */
+  siteKey?: string;
 };
 
 /** What one city's address answers with, beside the page. */
@@ -76,6 +78,8 @@ export function createApp(cfg: AppConfig): Handler {
       if (req.method !== "GET" && req.method !== "HEAD") return bare(405, { allow: "GET, HEAD" });
       return new Response(req.method === "HEAD" ? null : "ok", { status: 200, headers: { "content-type": "text/plain" } });
     }
+
+    if (cfg.siteKey && !same(req.headers.get("x-hoaj-key") ?? "", cfg.siteKey)) return done(bare(403));
 
     const archived = path.startsWith("/api/archive/") && city.archive ? path.slice("/api/archive/".length) : null;
     if (archived !== null) {

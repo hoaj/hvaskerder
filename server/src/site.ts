@@ -24,9 +24,11 @@ const FONTS = ["inter", "space-grotesk"];
 const FOREVER = "public, max-age=31536000, immutable";
 /** Cloudflare Web Analytics' beacon, and where it sends the page views (see app.ts). */
 const INSIGHTS = { script: "https://static.cloudflareinsights.com", connect: "https://cloudflareinsights.com" };
-/** Only its own files and the theme's script in its head, so that a text from a source can never load or run anything, and Cloudflare's cookieless counter of page views. The map's worker is a blob and it sets styles. */
+/** Cloudflare's Turnstile, which shows Cloudflare that the page is a browser when /api/days is challenged (web/clearance.ts). */
+const TURNSTILE = "https://challenges.cloudflare.com";
+/** Only its own files and the theme's script in its head, so that a text from a source can never load or run anything, Cloudflare's cookieless counter of page views and its Turnstile. The map's worker is a blob and it sets styles. */
 const HEADERS = {
-  "content-security-policy": `default-src 'none'; script-src 'self' ${THEME_CSP} ${INSIGHTS.script}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' ${INSIGHTS.connect}; worker-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+  "content-security-policy": `default-src 'none'; script-src 'self' ${THEME_CSP} ${INSIGHTS.script} ${TURNSTILE}; frame-src ${TURNSTILE}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' ${INSIGHTS.connect}; worker-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
   "referrer-policy": "strict-origin-when-cross-origin",
   "x-content-type-options": "nosniff",
 };

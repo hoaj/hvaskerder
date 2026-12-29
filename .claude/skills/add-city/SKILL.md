@@ -93,7 +93,7 @@ Done when every candidate is a source, or stands with the reason it is not: in t
 
 The days after tomorrow are read at 03:00, so look again once the city has had a night:
 
-- `curl -s https://<city>.hvaskerder.dk/api/days/<day> | jq '[.collectedAt[] | select(.ok | not) | .source]'` for each day. Today may lack some, since sources drop what has begun. A later day may not: the page then tells visitors that its events are old.
+- `curl -s -H "x-hoaj-key: $HOAJ_SITE_KEY" https://<city>.hvaskerder.dk/api/days/<day> | jq '[.collectedAt[] | select(.ok | not) | .source]'` for each day. Today may lack some, since sources drop what has begun. A later day may not: the page then tells visitors that its events are old.
 - The open issues whose title names the city.
 - Step 4's three checks, now on the live address.
 

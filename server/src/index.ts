@@ -50,6 +50,7 @@ const server = startServer({
   cities: Object.fromEntries(opened.map(([id, { served }]) => [id, served])),
   // Railway puts the client address last in X-Forwarded-For; set TRUST_PROXY=0 to use the socket.
   trustProxy: process.env.TRUST_PROXY !== "0",
+  siteKey: process.env.HOAJ_SITE_KEY || undefined,
 });
 log("listening", { port: server.port });
 
