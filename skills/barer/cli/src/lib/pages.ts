@@ -23,6 +23,8 @@ export type Night = {
   days: readonly number[];
   /** The words that make it a night, its weekday among them. Groups: `time`, and `end` when the page may state one. */
   says: RegExp;
+  /** Where the night itself is told of, when the bar has a page or a place on its page for it: the event links there, else to the page. */
+  url?: string;
   /** The words that make it free, for this night and not for another. */
   free?: RegExp;
   /** Group `price`, in kroner. */
@@ -65,9 +67,9 @@ export const PAGES = {
     address: "Klostergade 28, 8000 Aarhus C",
     url: "https://cafeguldhornene.dk/aarhus",
     nights: {
-      bingo: { ...guldhornene("Bodega Bingo", "tirsdag"), title: "Bodega Bingo på Café Guldhornene", category: "Bingo", days: [2], about: part("Bodega Bingo", "BOOK EN BÅS", "(?<about>Det er ikke helt bingo.*)") },
-      quiz: { ...guldhornene("Bodega Quiz", "onsdag"), title: "Bodega Quiz på Café Guldhornene", category: "Quiz", days: [3], free: part("Bodega Quiz", "BOOK EN BÅS", "gratis deltagelse"), about: part("Bodega Quiz", "BOOK EN BÅS", "(?<about>Hold af min.*)") },
-      musikquiz: { ...guldhornene("Torsdags Toner", "torsdag"), title: "Torsdags Toner: musikquiz på Café Guldhornene", category: "Quiz", days: [4], free: part("Torsdags Toner", "BOOK EN BÅS", "gratis deltagelse"), about: part("Torsdags Toner", "BOOK EN BÅS", "(?<about>Torsdags Toner er.*)") },
+      bingo: { ...guldhornene("Bodega Bingo", "tirsdag"), url: "https://cafeguldhornene.dk/aarhus#bodega-bingo", title: "Bodega Bingo på Café Guldhornene", category: "Bingo", days: [2], about: part("Bodega Bingo", "BOOK EN BÅS", "(?<about>Det er ikke helt bingo.*)") },
+      quiz: { ...guldhornene("Bodega Quiz", "onsdag"), url: "https://cafeguldhornene.dk/aarhus#bodega-quiz", title: "Bodega Quiz på Café Guldhornene", category: "Quiz", days: [3], free: part("Bodega Quiz", "BOOK EN BÅS", "gratis deltagelse"), about: part("Bodega Quiz", "BOOK EN BÅS", "(?<about>Hold af min.*)") },
+      musikquiz: { ...guldhornene("Torsdags Toner", "torsdag"), url: "https://cafeguldhornene.dk/aarhus#musik-quiz", title: "Torsdags Toner: musikquiz på Café Guldhornene", category: "Quiz", days: [4], free: part("Torsdags Toner", "BOOK EN BÅS", "gratis deltagelse"), about: part("Torsdags Toner", "BOOK EN BÅS", "(?<about>Torsdags Toner er.*)") },
     },
   },
   willis: {
@@ -128,6 +130,7 @@ export const PAGES = {
     url: "https://xn--klderbar-j0a.dk/",
     nights: {
       pool: {
+        url: "https://xn--klderbar-j0a.dk/#tirsdagturnering",
         title: "Tirsdagsturnering i pool på Kælder Bar",
         category: "Pool",
         days: [2],
@@ -152,11 +155,11 @@ export const PAGES = {
     address: "Vesterbrogade 2A, 1620 København V",
     url: "https://proudmarypub.dk/copenhagen",
     nights: {
-      beerpong: proudmary("Beer Pong Tournament", "tirsdag", { title: "Beer pong-turnering på Proud Mary", category: "Beer pong", days: [2] }),
-      musikbingo: proudmary("Music Bingo", "onsdag", { title: "Musikbingo på Proud Mary", category: "Bingo", days: [3] }),
-      quiz: proudmary("Pub Quiz", "torsdag", { title: "Pub quiz på Proud Mary", category: "Quiz", days: [4] }),
-      maryoke: proudmary("Maryoke", "torsdag", { title: "Maryoke: karaoke med liveband på Proud Mary", category: "Karaoke", days: [4] }),
-      livemusik: proudmary("Live musik", "fredag og lørdag", { title: "Livemusik på Proud Mary", category: "Koncert", days: [5, 6] }),
+      beerpong: proudmary("Beer Pong Tournament", "tirsdag", { title: "Beer pong-turnering på Proud Mary", url: "https://proudmarypub.dk/copenhagen/beerpong", category: "Beer pong", days: [2] }),
+      musikbingo: proudmary("Music Bingo", "onsdag", { title: "Musikbingo på Proud Mary", url: "https://proudmarypub.dk/copenhagen/musikbingo", category: "Bingo", days: [3] }),
+      quiz: proudmary("Pub Quiz", "torsdag", { title: "Pub quiz på Proud Mary", url: "https://proudmarypub.dk/copenhagen/pubquiz", category: "Quiz", days: [4] }),
+      maryoke: proudmary("Maryoke", "torsdag", { title: "Maryoke: karaoke med liveband på Proud Mary", url: "https://proudmarypub.dk/copenhagen/maryoke", category: "Karaoke", days: [4] }),
+      livemusik: proudmary("Live musik", "fredag og lørdag", { title: "Livemusik på Proud Mary", url: "https://proudmarypub.dk/copenhagen/livemusik", category: "Koncert", days: [5, 6] }),
     },
   },
   downtownhostel: {
@@ -196,10 +199,10 @@ function guldhornene(name: string, weekday: string): Pick<Night, "says" | "age">
   return { says: part(name, "BOOK EN BÅS", `hver (?:eneste )?${weekday} ${AT}`), age: /^Aldersgrænse$\n(?<age>\d{2})\+/imu };
 }
 function willis(name: string, category: Night["category"], day: number): Night {
-  return { title: `${name} på Willi's`, category, days: [day], says: part("Hverdags koncepter", "Hver dag .*", `^${name}$`), about: part(name, String.raw`\d+`, "(?<about>.*)") };
+  return { title: `${name} på Willi's`, category, days: [day], url: "https://willis.nu/#ugens-program", says: part("Hverdags koncepter", "Hver dag .*", `^${name}$`), about: part(name, String.raw`\d+`, "(?<about>.*)") };
 }
 /** Proud Mary's plan for the week: the night, its weekday and hour, a line on it. The plan is free to join, and Friday and Saturday have an age limit of their own. */
-function proudmary(name: string, days: string, night: Pick<Night, "title" | "category" | "days">): Night {
+function proudmary(name: string, days: string, night: Pick<Night, "title" | "category" | "days" | "url">): Night {
   return {
     ...night,
     says: new RegExp(`^${name}$\\nHver ${days} ${AT}$`, "imu"),
