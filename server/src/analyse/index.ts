@@ -84,7 +84,7 @@ export interface LlmConfig {
 }
 
 /** Raised when the prompt or the answer's shape changes, so every event is asked again. */
-export const PROMPT_VERSION = 15;
+export const PROMPT_VERSION = 16;
 const TEXT_MAX = 1500;
 
 export const promptOf = (city: City): string => `You read one event ${city.words.en.at} and answer with one JSON object, nothing else:
@@ -99,7 +99,7 @@ category, exactly one of, each thing in one only; subcategory, exactly one of th
   - "folk": folk, world music, a fiddler (spillemand), viser, Nordic, Arabic or Latin music, an acoustic singer-songwriter, a listening room
 - "klub": nightlife only: a club night, a DJ, a party, a social dance night. A church's, seniors' or youth club is not klub; a dinner with no party after is mad
   - "klubnat": at a nightclub or with a DJ line-up: techno, house, trance, a rave, a nightclub's New Year. The place decides: a nightclub is klubnat, anywhere else is fest
-  - "fest": a party at a bar, a restaurant, a hotel, a university or a venue that is not a nightclub: a New Year's Eve party, a julefrokost or Christmas party anyone may buy a ticket to
+  - "fest": a party at a bar, a restaurant, a hotel, a university or a venue that is not a nightclub: a New Year's Eve party, a julefrokost or Christmas party anyone may buy a ticket to, a Friday bar (fredagsbar), a bar's or free zone's own get-together for its crowd and friends («friends and family get-together»)
   - "dansefest": a social dance night: salsa, bachata, swing, tango, a ball (bal), a dance jam, also with a short class first. A dance class alone is sport
 - "scene": live on a stage, to watch or to listen to: theatre, comedy, opera, ballet, a musical, a talk, a reading, and a planetarium show. A screening in a cinema is film
   - "teater": theatre, a comic play (komedie, farce), children's and family theatre even when funny or improvised, a musical story for children, a revue (revy), a drag show, circus, a performance
