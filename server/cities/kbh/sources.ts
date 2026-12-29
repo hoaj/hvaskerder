@@ -88,6 +88,7 @@ import brugbyen from "../../src/collect/sources/brugbyen";
 import loppemarkeder from "../../src/collect/sources/loppemarkeder";
 import aof from "../../src/collect/sources/aof";
 import gloria from "../../src/collect/sources/gloria";
+import cinemateket from "../../src/collect/sources/cinemateket";
 import vestervovvov from "../../src/collect/sources/vestervovvov";
 import grandteatret from "../../src/collect/sources/grandteatret";
 import paradisbio from "../../src/collect/sources/paradisbio";
@@ -181,6 +182,7 @@ const ALL = {
   volleyligaen,
   kbhallen,
   gloria,
+  cinemateket,
   vestervovvov,
   grandteatret,
   paradisbio,
