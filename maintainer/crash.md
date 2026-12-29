@@ -10,7 +10,7 @@ An issue about the website's server (`server/`, one Railway service `hvaskerder`
 
 ## 1. What is broken
 
-Read the issue and its comments, the server's log (the collector's events, such as `day_collected`, `analyse_failed`, `analyse_stopped`, and any stack), its deployments, and what the website answers (`https://kbh.hvaskerder.dk/api/days/<today, from 05:00 Copenhagen time>`, its `collectedAt` per source). Then sort it:
+Read the issue and its comments, the server's log (the collector's events, such as `day_collected`, `analyse_failed`, `analyse_stopped`, and any stack), its deployments, and what the website answers (`https://kbh.hvaskerder.dk/api/days/<today, from 05:00 Copenhagen time>` with `-H "x-hoaj-key: $HOAJ_SITE_KEY"`, its `collectedAt` per source). Then sort it:
 
 | Seen | Usually | Do |
 |---|---|---|
@@ -37,6 +37,6 @@ The merge deploys: wait until the newest deployment is `SUCCESS` for the merge's
 
 ## 4. Did it work
 
-Check what the issue was about: the website answers `/api/days/<today>` with fresh data, or the collector's next try of the subject went through (the log's events for it). Wait up to an hour, checking every 5 minutes.
+Check what the issue was about: the website answers `/api/days/<today>` with fresh data (with the key, as above: without it Cloudflare answers a challenge, server/README.md, **Scraping**), or the collector's next try of the subject went through (the log's events for it). Wait up to an hour, checking every 5 minutes.
 
 End with `maintainer/later <n> <a date> "<what was broken, the cause, what you did, whether it works now>"` when it should work again by itself (`maintainer/merge` does it after its merge): the issue closes itself once the subject works. With `maintainer/ask` when the cause is outside the repo and the maintainer has to act (DeepInfra, Railway, a source).
