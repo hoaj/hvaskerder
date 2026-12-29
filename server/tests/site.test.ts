@@ -61,13 +61,14 @@ describe("the page", () => {
     for (const f of fonts) expect([(await get(f)).status, (await get(f)).headers.get("content-type")]).toEqual([200, "font/woff2"]);
     expect(css).not.toMatch(/url\("?https?:/);
   });
-  test("may load and run nothing but what is here, and Cloudflare's counter of page views", async () => {
+  test("may load and run nothing but what is here, Cloudflare's counter of page views and its Turnstile", async () => {
     const csp = (await get("/")).headers.get("content-security-policy")!;
     expect(csp).toContain("default-src 'none'");
     const theme = (await (await fetch(base + "/")).text()).match(/<script>(.*?)<\/script>/)![1]!;
-    expect(csp).toContain(`script-src 'self' 'sha256-${new Bun.CryptoHasher("sha256").update(theme).digest("base64")}' https://static.cloudflareinsights.com;`);
+    expect(csp).toContain(`script-src 'self' 'sha256-${new Bun.CryptoHasher("sha256").update(theme).digest("base64")}' https://static.cloudflareinsights.com https://challenges.cloudflare.com;`);
+    expect(csp).toContain("frame-src https://challenges.cloudflare.com;");
     expect(csp).toContain("connect-src 'self' https://cloudflareinsights.com;");
-    expect(csp.replaceAll(/https:\/\/(static\.)?cloudflareinsights\.com/g, "")).not.toMatch(/https?:|\*/);
+    expect(csp.replaceAll(/https:\/\/((static\.)?cloudflareinsights|challenges\.cloudflare)\.com/g, "")).not.toMatch(/https?:|\*/);
   });
   test("the map is a chunk of its own, not in what the page starts with", async () => {
     const site = await buildSite(maps);
