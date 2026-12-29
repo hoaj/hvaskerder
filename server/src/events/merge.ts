@@ -30,7 +30,19 @@ const keys = (a: string, b: string): [string, string] =>
   codes(a) && codes(b) && codes(a) !== codes(b) ? [titleKey(a), titleKey(b)] : [bareKey(a), bareKey(b)];
 
 const FILLER = new Set("a af and at børn de den der det en er et familier for fra i med of og on på the til ved with år".split(" "));
-const words = (title: string): string[] => title.split(" ").filter((w) => !FILLER.has(w) && !/^\d+$/.test(w));
+const DA_DAYS = "mandag tirsdag onsdag torsdag fredag lørdag søndag".split(" ");
+const EN_DAYS = "monday tuesday wednesday thursday friday saturday sunday".split(" ");
+const WEEKDAY = new RegExp(`^(${[...DA_DAYS, ...EN_DAYS].join("|")})(?:s(\\p{L}*))?$`, "u");
+/** A weekday in Danish or English is one word, and apart from what is written on to it: "Onsdagsløb" is "Wednesday" and "løb" (#587). */
+const dayApart = (word: string): string[] => {
+  const [, day, rest] = WEEKDAY.exec(word) ?? [];
+  if (!day) return [word];
+  const da = DA_DAYS[EN_DAYS.indexOf(day)] ?? day;
+  return rest ? [da, rest] : [da];
+};
+const words = (title: string, apart: boolean): string[] => title.split(" ").flatMap((w) => (apart ? dayApart(w) : [w])).filter((w) => !FILLER.has(w) && !/^\d+$/.test(w));
+/** One title names a weekday in English and the other in Danish. */
+const twoLanguages = (a: string, b: string): boolean => [[a, b], [b, a]].some(([x, y]) => x!.split(" ").some((w) => EN_DAYS.includes(WEEKDAY.exec(w)?.[1] ?? "")) && y!.split(" ").some((w) => DA_DAYS.includes(WEEKDAY.exec(w)?.[1] ?? "")));
 const numbers = (title: string): string => [...new Set(title.match(/\d+/g) ?? [])].sort().join();
 /** 3 the same, 2 one contains the other, 1 most words shared, 0 another event. */
 type Likeness = 0 | 1 | 2 | 3;
@@ -44,7 +56,8 @@ export function likeness(a: string, b: string, limits: Limits = LIMITS): Likenes
   const [s, l] = x.length <= y.length ? [x, y] : [y, x];
   if (s.length >= 5 && containsWords(l, s)) return 2;
   if (numbers(s) && numbers(l) && numbers(s) !== numbers(l)) return 0;
-  const [f, m] = [new Set(words(s)), new Set(words(l))];
+  const apart = twoLanguages(s, l);
+  const [f, m] = [new Set(words(s, apart)), new Set(words(l, apart))];
   const shared = [...f].filter((w) => m.has(w)).length;
   return shared >= 2 && shared > Math.min(f.size, m.size) * limits.wordShare ? 1 : 0;
 }
@@ -81,7 +94,22 @@ export function metres(a: Point, b: Point): number {
   return Math.hypot(x, y) * 6_371_000;
 }
 
-type Placed = Pick<Row, "title" | "venue" | "point" | "address" | "page" | "source">;
+type Placed = Pick<Row, "title" | "venue" | "point" | "address" | "page" | "source" | "extra">;
+
+/** A label before the place, such as "Meet:" or "Meeting point:". */
+const LABEL = /^\s*(?:\p{L}+\s+){0,2}\p{L}+\s*:/u;
+/** What follows each 📍 in a text. */
+const pinned = memo((text: string) => text.split("📍").slice(1).map((t) => norm(t.split("\n")[0]!.replace(LABEL, ""))).join("\n"));
+/**
+ * A row's text says with a 📍 that it is at the other's venue: Facebook gives an event without a place its page's name,
+ * which may be a house elsewhere (#587). Not for two that are at one place already, nor for a venue of one word, which
+ * may begin another's name.
+ */
+export function namesVenue(a: Pick<Row, "extra" | "page" | "venue" | "point">, b: Pick<Row, "venue" | "point">): boolean {
+  const house = names(b.venue ?? "")[0];
+  if (!house?.includes(" ") || sameVenue(a.venue, b.venue) || (a.point && b.point && metres(a.point, b.point) <= LIMITS.pointMetres)) return false;
+  return pinned(a.extra.description ?? a.page?.description ?? "").split("\n").some((p) => `${p} `.startsWith(`${house} `));
+}
 /** The same street and number, unless the points say that it is two houses. */
 function sameHouse(a: Placed, b: Placed): boolean {
   const key = addressQuery(a)?.key;
@@ -91,7 +119,7 @@ function sameHouse(a: Placed, b: Placed): boolean {
 export const HOUSE_METRES = 1000;
 const missing = (p: Placed): boolean => !p.venue && !p.point;
 const together = (a: Placed, b: Placed, limits: Limits): boolean =>
-  sameVenue(a.venue, b.venue) || sameHouse(a, b) || (!!a.point && !!b.point && metres(a.point, b.point) <= limits.pointMetres);
+  namesVenue(a, b) || namesVenue(b, a) || sameVenue(a.venue, b.venue) || sameHouse(a, b) || (!!a.point && !!b.point && metres(a.point, b.point) <= limits.pointMetres);
 function alike(a: Placed, b: Placed, limits: Limits): Likeness {
   const like = likeness(a.title, b.title, limits);
   if (missing(a) || missing(b)) return like === 3 ? 3 : 0;
@@ -112,7 +140,7 @@ function sharedNames(a: Row, b: Row): number {
 /** The lead's title at the group's place, which is the lead's unless it has none. */
 const asPlaced = (g: Group): Placed => {
   const placed = g.find((s) => s.row.venue || s.row.point)?.row;
-  return { title: g[0]!.row.title, venue: placed?.venue ?? null, point: placed?.point ?? null, address: placed?.address ?? null, page: placed?.page, source: (placed ?? g[0]!.row).source };
+  return { title: g[0]!.row.title, venue: placed?.venue ?? null, point: placed?.point ?? null, address: placed?.address ?? null, page: placed?.page, source: (placed ?? g[0]!.row).source, extra: (placed ?? g[0]!.row).extra };
 };
 const minutes = (start: string): number => Date.parse(start + "Z") / 60_000;
 const startOf = (g: Group): string | null => g.find((s) => s.start)?.start ?? null;

@@ -1,7 +1,7 @@
 /** Rows of any sources and dates -> the events of one day (hoaj/hvaskerder#70). Pure: no I/O. */
 import { cleanText } from "../collect/normalise";
 import type { Source } from "../collect/types";
-import { group, type Group, type GroupOptions } from "./merge";
+import { group, type Group, type GroupOptions, namesVenue } from "./merge";
 import { inScope } from "./scope";
 import { byStart, showings, type Point, type Row, type Showing } from "./showings";
 import { endText, plainTitle, saysCancelled, saysSoldOut } from "./text";
@@ -96,15 +96,18 @@ function toEvent(g: Group): Event {
   const rows = g.map((s) => s.row);
   const live = rows.filter((r) => !isCancelled(r));
   const timed = g.find((s) => s.start);
+  // the place a row's text names goes before the one another row was given
+  const named = rows.filter((r) => rows.some((o) => o !== r && namesVenue(o, r) && !namesVenue(r, o)));
+  const placed = [...named, ...rows.filter((r) => !named.includes(r))];
   return {
     day: g[0]!.day,
     title: plainTitle(rows[0]!.title),
     start: timed?.start ?? null,
     end: g.find((s) => s.end && timed && s.end > timed.start!)?.end ?? null,
-    venue: first(rows, (r) => r.venue),
+    venue: first(placed, (r) => r.venue),
     // an address without a street number is often only the venue or its institution again
-    address: first(rows, (r) => [r.address, r.page?.address].find((a) => a && STREET.test(a))) ?? first(rows, (r) => r.address ?? r.page?.address),
-    point: first(rows, (r) => r.point),
+    address: first(placed, (r) => [r.address, r.page?.address].find((a) => a && STREET.test(a))) ?? first(placed, (r) => r.address ?? r.page?.address),
+    point: first(placed, (r) => r.point),
     price: first(rows, priceOf) ?? { kind: "unknown", min: null, max: null, text: first(rows, (r) => r.priceText ?? r.page?.priceText) },
     soldOut: live.some((r) => r.extra.onSale === false || saysSoldOut(r.title)),
     description: first(rows, (r) => { const text = r.extra.description ?? cleanText(r.page?.description, Infinity); return text ? endText(text, r.source) : null; }),
