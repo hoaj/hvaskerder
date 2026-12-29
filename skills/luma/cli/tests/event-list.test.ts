@@ -78,6 +78,7 @@ describe("event list", () => {
       "https://api.luma.com/calendar/get-items?calendar_api_id=cal-b85oWKGMhn8kPzc&period=future&pagination_limit=50",
       "https://api.luma.com/calendar/get-items?calendar_api_id=cal-pem3s3a3N2qdjDJ&period=future&pagination_limit=50",
       "https://api.luma.com/calendar/get-items?calendar_api_id=cal-YL5ucbimhmz6nn0&period=future&pagination_limit=50",
+      "https://api.luma.com/calendar/get-items?calendar_api_id=cal-hOZyzYzlFUNlYh2&period=future&pagination_limit=50",
       "https://api.luma.com/event/get?event_api_id=evt-1",
     ]);
     expect(calls.every((c) => c.method === "GET" && c.headers["user-agent"] === UA)).toBe(true);
