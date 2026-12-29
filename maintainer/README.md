@@ -18,6 +18,7 @@ Everything that fails by itself gets an issue, and starts the routine:
 | a workflow on main (CI after a merge, the release, the daily check itself, the routine's own workflows) | `failed: <workflow> on main`, label `pipeline` | `failures.yml` | `failures.yml` starts `maintainer.yml` (not when `maintainer.yml` itself failed) |
 | a deployment on Railway | `failed: deployment on Railway`, label `pipeline` | `failures.yml`, from the status Railway gives GitHub | the same |
 | the website is down, or its data is 6 hours old | `website: down or not collecting` | the hourly job `website` of `drift-check.yml` | that job starts `maintainer.yml` |
+| a city's page says a source's events may be missing ("… er sidst hentet …") | `website: <city> <source> is old`, closed when the page no longer says it | the same job | the same |
 | a source or a step of the collector, twice in a row | `collector: …` | the server | the new issue itself |
 | a place without a pin on the map | `<city> places: events without a pin`, label `pins` | the server ([Places](../server/README.md)) | the new issue itself |
 | a skill's `check` (Drift, or the check failing) | `hvaskerder:…`, `check: …` | `drift-check.yml` | its job `fix`, after `maintainer/settle`, starts `maintainer.yml` |
