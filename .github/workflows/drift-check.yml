@@ -176,7 +176,8 @@ jobs:
           HOAJ_SITE_KEY: ${{ secrets.HOAJ_SITE_KEY }}
           CITIES: kbh svendborg aarhus
         run: |
-          day="$(TZ=Europe/Copenhagen date +%F)"
+          # the page's day, which begins at 05:00
+          day="$(TZ=Europe/Copenhagen jq -nr 'now - 5 * 3600 | strflocaltime("%Y-%m-%d")')"
           now="$(date -u +%s)"
           run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           open="$(gh issue list --label website --state open --limit 200 --json number,title --jq '.[] | select(.title | test("^website: [a-z]+ [a-z0-9-]+ is old$")) | "\(.number) \(.title)"')"
@@ -195,7 +196,7 @@ jobs:
             [ -n "$title" ] || continue
             if grep -qx "[0-9]* $title" <<<"$open"; then echo "still: $title"; continue; fi
             read -r _ city source _ <<<"$title"
-            printf 'The page of https://%s.hvaskerder.dk tells its visitors that %s'"'"'s newest events may be missing: its %s was last collected whole: %s (`notes()` and `OLD_MS` in `server/web/model.ts`: old 30 hours after a try that failed, 76 after one that worked).\n\nWhy is in the server'"'"'s log (`day_failed` with this `source` and `city`, or for Facebook `page_failed`) and in the collector'"'"'s issues for the source, closed ones too: they close at the first try that works. This issue is closed when the page no longer says it.\n\nRun: %s\n' "$city" "$source" "$day" "$at" "$run" | gh issue create --title "$title" --label website --body-file - >/dev/null
+            printf 'The page of https://%s.hvaskerder.dk tells its visitors that %s'"'"'s newest events may be missing: its %s was last collected whole: %s (`notes()` and `OLD_MS` in `server/web/model.ts`: old 30 hours after a try that failed, 76 after one that worked).\n\nWhy is in the server'"'"'s log (`day_failed` with this `source` and `city`, or for Facebook `page_failed`) and in the collector'"'"'s issues for the source, closed ones too: they close at the first try that works. This issue is closed when the page no longer says it.\n\nRun: %s\n' "$city" "$source" "$day" "$at" "$run" | gh issue create --title "$title" --label website --body-file - >/dev/null || { echo "::warning::could not open: $title"; continue; }
             echo "opened: $title"
             opened=1
           done <<<"$old"
@@ -204,7 +205,7 @@ jobs:
             read -r _ city _ <<<"$title"
             [[ "$answered" == *" $city "* ]] || continue
             grep -qxF "$title" <<<"$(cut -f1 <<<"$old")" && continue
-            gh issue close "$n" --reason completed --comment "The page of $city no longer says the source is old. Run: $run" >/dev/null
+            gh issue close "$n" --reason completed --comment "The page of $city no longer says the source is old. Run: $run" >/dev/null || { echo "::warning::could not close #$n"; continue; }
             echo "closed: #$n $title"
           done <<<"$open"
           # an issue that github.token files starts no workflow

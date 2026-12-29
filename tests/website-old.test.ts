@@ -10,18 +10,19 @@ const HOUR = 3600_000;
 const ago = (hours: number) => new Date(Date.now() - hours * HOUR).toISOString();
 
 /**
- * The step, with a curl that answers each city's day from `days` (a city not there fails) and a gh that lists `open` as
- * the open issues and notes everything else it was asked.
+ * The step, with a curl that answers each city's day from `days` (a city not there fails) and a gh that lists `open`
+ * (`<number> <title>`) as the open issues labelled website and notes everything else it was asked.
  */
 function run(days: Record<string, { source: string; at: string | null; ok: boolean }[]>, open: string[] = []) {
   const dir = mkdtempSync(join(tmpdir(), "website-old-"));
   try {
     for (const [city, collectedAt] of Object.entries(days)) writeFileSync(join(dir, `${city}.json`), JSON.stringify({ collectedAt }));
-    writeFileSync(join(dir, "open.txt"), open.join("\n"));
+    writeFileSync(join(dir, "open.json"), JSON.stringify(open.map((o) => ({ number: Number(o.split(" ")[0]), title: o.slice(o.indexOf(" ") + 1) }))));
     const fakes = {
       curl: `out=; url=; while [ $# -gt 0 ]; do case "$1" in -o) out="$2"; shift ;; https://*) url="$1" ;; esac; shift; done
 city="\${url#https://}"; city="\${city%%.*}"; [ -f "${dir}/$city.json" ] || exit 22; cp "${dir}/$city.json" "$out"`,
-      gh: `if [ "$1 $2" = "issue list" ]; then cat "${dir}/open.txt"; exit 0; fi
+      // the open issues as the step's own --jq picks them
+      gh: `if [ "$1 $2" = "issue list" ]; then while [ "$1" != --jq ]; do shift; done; jq -r "$2" "${dir}/open.json"; exit 0; fi
 echo "$@" >>"${dir}/gh.log"; [ "$1 $2" != "issue create" ] || cat >/dev/null`,
     };
     for (const [name, body] of Object.entries(fakes)) {
