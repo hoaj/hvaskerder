@@ -449,14 +449,28 @@ ${categoriesHtml(city, categories, lang)}`;
   });
 }
 
+/** Where the providers say what the privacy page says of them. */
+const RAILWAY_LOGS = "https://docs.railway.com/observability/logs";
+const RAILWAY_PRIVACY = "https://railway.com/legal/privacy";
+const RAILWAY_DPA = "https://railway.com/legal/dpa";
+const CF_ANALYTICS = "https://developers.cloudflare.com/web-analytics/faq/";
+const CF_PRIVACY = "https://www.cloudflare.com/privacypolicy/";
+const CF_DPA = "https://www.cloudflare.com/cloudflare-customer-dpa/";
+const CF_TURNSTILE = "https://www.cloudflare.com/turnstile-privacy-policy/";
+const COMPLAINT = "https://www.datatilsynet.dk/borger/klage";
+
 /** What the privacy page says (#622), at /privatliv on every city's address; the app stores will link to it. */
-const PRIVACY: Record<Lang, { title: string; lead: string; sections: [heading: string, text: string][]; contact: string }> = {
+const PRIVACY: Record<Lang, { title: string; lead: string; sections: [heading: string, text: string, sources?: [label: string, url: string][]][]; contact: string }> = {
   da: {
     title: "Privatliv",
     lead: "Her står, hvad hvaskerder indsamler, og hvad der bliver på din telefon.",
     sections: [
+      ["Hvem står bag", "hvaskerder drives af Andreas Jørgensen som privatperson i Danmark, der er dataansvarlig. Skriv til kontakt@hvaskerder.dk."],
       ["Ingen konti", "Du opretter ingen konto og logger ikke ind. Vores egen log over, hvilke sider der hentes, indeholder ikke din IP-adresse. Siden hentes gennem Cloudflare og ligger hos Railway, som får din IP-adresse for at kunne sende siden til dig og beskytte den."],
       ["Besøgstal", "Cloudflare Web Analytics tæller sidevisninger anonymt og uden cookies. Cloudflare behandler tallene for os. Vi bruger dem kun til at se, hvor meget siden bliver brugt, ikke til at spore dig."],
+      ["Hvor længe", "Vores egen log (uden IP-adresse) ligger hos Railway, som gemmer den i højst 30 dage. Cloudflare gemmer de detaljerede besøgstal i 7 dage, gemmer derefter en sammenlagt del og viser de seneste seks måneder. For din IP-adresse oplyser hverken Cloudflare eller Railway en fast frist: de gemmer den, så længe formålet kræver det.", [["Railways logge", RAILWAY_LOGS], ["Cloudflares besøgstal", CF_ANALYTICS], ["Cloudflares privatlivspolitik", CF_PRIVACY], ["Railways privatlivspolitik", RAILWAY_PRIVACY]]],
+      ["Cloudflare og Railway", "De er vores databehandlere: de behandler oplysningerne for hvaskerder efter deres databehandleraftaler og skal beskytte dem mindst lige så godt, som denne side lover. En undtagelse: Cloudflare bruger også selv oplysningerne fra robottjekket til at gøre tjekket bedre.", [["Cloudflares databehandleraftale", CF_DPA], ["Railways databehandleraftale", RAILWAY_DPA], ["Om Turnstile", CF_TURNSTILE]]],
+      ["Sletning og dine rettigheder", "hvaskerder gemmer ikke selv oplysninger om dig. Det, der ligger på din telefon eller computer (Gemt og dine valg), sletter du ved at slette appen eller sidens data i browseren. Skriver du til os eller melder en fejl på GitHub, har vi det, du skrev. Du kan bede om indsigt, rettelse eller sletning på kontakt@hvaskerder.dk, og du kan klage til Datatilsynet.", [["Klag til Datatilsynet", COMPLAINT]]],
       ["Tjek for robotter", "Cloudflares tjek (Turnstile) læser nogle tekniske oplysninger om din browser for at se, om du er et menneske eller en robot. Det kan sætte en cookie, der husker, at tjekket er bestået. Cloudflare behandler oplysningerne for os, og de bruges kun til sikkerhed."],
       ["Bliver på din telefon", "Din placering («Vis hvor jeg er»), det du har under Gemt, det du lægger i din kalender, og dine valg, fx tema og sprog, gemmes kun på din telefon eller computer. Vi får ikke din placering og laver ingen profil af dig. Valg som dag og filtre kan stå i sidens adresse, så den kan deles, og følger derfor med, når siden hentes."],
     ],
@@ -466,8 +480,12 @@ const PRIVACY: Record<Lang, { title: string; lead: string; sections: [heading: s
     title: "Privacy",
     lead: "What hvaskerder collects, and what stays on your phone.",
     sections: [
+      ["Who runs hvaskerder", "hvaskerder is run by Andreas Jørgensen, a private person in Denmark, who is the data controller. Write to kontakt@hvaskerder.dk."],
       ["No accounts", "You make no account and never sign in. Our own log of which pages are fetched does not contain your IP address. The site is delivered through Cloudflare and hosted at Railway, which get your IP address to send you the site and protect it."],
       ["Visitor counts", "Cloudflare Web Analytics counts page views anonymously, without cookies. Cloudflare processes the counts for us. We use them only to see how much the site is used, not to track you."],
+      ["How long", "Our own log (without IP addresses) is at Railway, which keeps it for at most 30 days. Cloudflare keeps the detailed visitor counts for 7 days, then keeps an aggregated part, and shows the last six months. For your IP address neither Cloudflare nor Railway states a fixed period: they keep it as long as its purpose needs.", [["Railway's logs", RAILWAY_LOGS], ["Cloudflare's visitor counts", CF_ANALYTICS], ["Cloudflare's privacy policy", CF_PRIVACY], ["Railway's privacy policy", RAILWAY_PRIVACY]]],
+      ["Cloudflare and Railway", "They are our processors: they process the data for hvaskerder under their data processing terms, and must give it the same or equal protection as this page promises. One exception: Cloudflare also uses what the bot check reads to make the check better.", [["Cloudflare's data processing terms", CF_DPA], ["Railway's data processing terms", RAILWAY_DPA], ["About Turnstile", CF_TURNSTILE]]],
+      ["Deletion and your rights", "hvaskerder itself stores nothing about you. What is on your phone or computer (Gemt and your choices) is deleted by deleting the app or the site's data in the browser. If you write to us or report an error on GitHub, we have what you wrote. Ask to see, correct or delete it at kontakt@hvaskerder.dk; you can also complain to the Danish Data Protection Agency (Datatilsynet).", [["Complain to Datatilsynet", COMPLAINT]]],
       ["Check for bots", "Cloudflare's challenge (Turnstile) reads some technical signals from your browser to tell a person from a bot. It may set a cookie that remembers that the check was passed. Cloudflare processes this for us, and it is used only for security."],
       ["Stays on your phone", "Your location («Show where I am»), what you keep under Gemt (saved), what you add to your calendar and your choices, such as theme and language, are kept only on your phone or computer. We do not get your location, and we build no profile of you. Choices such as the day and the filters can be in the page's address, so that it can be shared, and so go along when the page is fetched."],
     ],
@@ -480,7 +498,7 @@ export function privacyHtml(city: City, lang: Lang): string {
   const p = PRIVACY[lang];
   const main = `<h1>${p.title}</h1>
 <p class="lead">${escapeHtml(p.lead)}</p>
-${p.sections.map(([heading, text]) => `<h2>${escapeHtml(heading)}</h2>\n<p>${escapeHtml(text)}</p>`).join("\n")}
+${p.sections.map(([heading, text, sources]) => `<h2>${escapeHtml(heading)}</h2>\n<p>${escapeHtml(text)}</p>${sources ? `\n<p>${sources.map(([label, url]) => `<a href="${url}">${escapeHtml(label)}</a>`).join(" · ")}</p>` : ""}`).join("\n")}
 <p>${p.contact} <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
 <a class="cta" href="${withLang("/", lang)}">${wordsOf(city, lang).map}</a>`;
   return document(city, { title: p.title, description: p.lead, path: PRIVACY_PATH, lang, ld: {}, main });
