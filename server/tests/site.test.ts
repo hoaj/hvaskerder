@@ -48,9 +48,9 @@ describe("the page", () => {
     expect(link).toMatch(/^<\/api\/days\/\d{4}-\d{2}-\d{2}>; rel=preload; as=fetch; crossorigin$/);
     expect((await get("/?d=2026-12-05")).headers.get("link")).toBeNull();
   });
-  test("«⋯» links to the privacy page, in the page's language", async () => {
+  test("the page's script has the privacy page's link in both languages, for «⋯»", async () => {
     const js = await (await fetch(base + (await (await fetch(base + "/")).text()).match(/\/assets\/[^"]+\.js/)![0])).text();
-    expect(js).toContain("/privatliv?lang=en");
+    expect(js).toContain('"/privatliv?lang=en":"/privatliv"');
   });
   test("the search has no line under its field", async () => {
     expect(await (await get("/")).text()).toMatch(/id="search-cancel"[^\n]*\n<\/div>\n<\/div>/);

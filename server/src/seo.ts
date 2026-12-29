@@ -449,16 +449,16 @@ ${categoriesHtml(city, categories, lang)}`;
   });
 }
 
-/** What the privacy page says (#622), at /privatliv on every city's address; the app stores link to it. */
+/** What the privacy page says (#622), at /privatliv on every city's address; the app stores will link to it. */
 const PRIVACY: Record<Lang, { title: string; lead: string; sections: [heading: string, text: string][]; contact: string }> = {
   da: {
     title: "Privatliv",
     lead: "Her står, hvad hvaskerder indsamler, og hvad der bliver på din telefon.",
     sections: [
-      ["Ingen konti", "Du opretter ingen konto og logger ikke ind. Vores servers log over, hvilke sider der hentes, indeholder ikke din IP-adresse."],
+      ["Ingen konti", "Du opretter ingen konto og logger ikke ind. Vores egen log over, hvilke sider der hentes, indeholder ikke din IP-adresse. Siden hentes gennem Cloudflare og ligger hos Railway, som får din IP-adresse for at kunne sende siden til dig og beskytte den."],
       ["Besøgstal", "Cloudflare Web Analytics tæller sidevisninger anonymt og uden cookies. Cloudflare behandler tallene for os. Vi bruger dem kun til at se, hvor meget siden bliver brugt, ikke til at spore dig."],
       ["Tjek for robotter", "Cloudflares tjek (Turnstile) læser nogle tekniske oplysninger om din browser for at se, om du er et menneske eller en robot. Det kan sætte en cookie, der husker, at tjekket er bestået. Cloudflare behandler oplysningerne for os, og de bruges kun til sikkerhed."],
-      ["Bliver på din telefon", "Din placering («Vis hvor jeg er»), det du har under Gemt, dine kalenderaftaler og dine valg, fx tema og sprog, bliver på din telefon eller computer. Vi får dem ikke."],
+      ["Bliver på din telefon", "Din placering («Vis hvor jeg er»), det du har under Gemt, det du lægger i din kalender, og dine valg, fx tema og sprog, gemmes kun på din telefon eller computer. Vi får ikke din placering og laver ingen profil af dig. Valg som dag og filtre kan stå i sidens adresse, så den kan deles, og følger derfor med, når siden hentes."],
     ],
     contact: "Spørgsmål? Skriv til",
   },
@@ -466,10 +466,10 @@ const PRIVACY: Record<Lang, { title: string; lead: string; sections: [heading: s
     title: "Privacy",
     lead: "What hvaskerder collects, and what stays on your phone.",
     sections: [
-      ["No accounts", "You make no account and never sign in. Our server's log of which pages are fetched does not contain your IP address."],
+      ["No accounts", "You make no account and never sign in. Our own log of which pages are fetched does not contain your IP address. The site is delivered through Cloudflare and hosted at Railway, which get your IP address to send you the site and protect it."],
       ["Visitor counts", "Cloudflare Web Analytics counts page views anonymously, without cookies. Cloudflare processes the counts for us. We use them only to see how much the site is used, not to track you."],
       ["Check for bots", "Cloudflare's challenge (Turnstile) reads some technical signals from your browser to tell a person from a bot. It may set a cookie that remembers that the check was passed. Cloudflare processes this for us, and it is used only for security."],
-      ["Stays on your phone", "Your location («Show where I am»), what you keep under Gemt (saved), your calendar entries and your choices, such as theme and language, stay on your phone or computer. We do not get them."],
+      ["Stays on your phone", "Your location («Show where I am»), what you keep under Gemt (saved), what you add to your calendar and your choices, such as theme and language, are kept only on your phone or computer. We do not get your location, and we build no profile of you. Choices such as the day and the filters can be in the page's address, so that it can be shared, and so go along when the page is fetched."],
     ],
     contact: "Questions? Write to",
   },
