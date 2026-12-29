@@ -30,7 +30,7 @@ Run the command the user's question needs. There is no setup step; recover only 
 ## Reading the rows
 
 - One search a day: Meetup's search of a longer period stops at about 46 events and leaves some out.
-- `free` is null: an event without a Meetup fee may still be paid at the place. `priceDKK` is the Meetup fee when it is in DKK; a fee in another currency is left out, since groups set it in their own account's currency.
+- `free` is null: an event without a Meetup fee may still be paid at the place. `priceText` is "No Meetup fee" then, a hint and no price: read the description for one. `priceDKK` is the Meetup fee when it is in DKK; a fee in another currency is left out, since groups set it in their own account's currency.
 - `soldOut` is true when the RSVPs are closed or the places are taken (a waitlist may be open); null otherwise.
 - `categories` are the group's category and the event's topics; `group` is the group's name.
 - **Left out:** online events, events without a point or outside the city (the postcode, from the address when Meetup's field holds a placeholder, else the town), private groups' events, events whose place is sent only to those who sign up, and cancelled events unless `--include-cancelled`.

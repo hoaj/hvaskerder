@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import AARHUS from "../../cities/aarhus";
 import KBH from "../../cities/kbh";
+import { promptOf } from "../../src/analyse";
 import { fetchDay } from "../../src/collect/fetch-day";
 import { itemsOf } from "../../src/collect/sources";
 import { sourcesOf } from "../../src/collect/types";
@@ -41,6 +42,14 @@ describe("meetup", () => {
     expect(run).toMatchObject({ categories: ["Løb", "Sports & Fitness"], indoor: false });
     expect(hike).toMatchObject({ categories: ["Sports & Fitness"], indoor: false });
     expect(paid).toMatchObject({ priceMin: 50, extra: { onSale: false, cancelled: true } });
+  });
+
+  test("«No Meetup fee» is the price's words, read by the analysis, never free and never shown as a price", () => {
+    const [item] = itemsOf("meetup", { events: [row({ priceText: "No Meetup fee" })] }, DATE);
+    expect(item).toMatchObject({ priceText: "No Meetup fee", priceMin: null, free: null });
+    const line = promptOf(KBH).split("\n").find((l) => l.startsWith("free:"));
+    expect(line).toContain('Price "No Meetup fee"');
+    expect(line).toContain("comes first");
   });
 
   test("fetchDay runs the real command on the program's answer and maps its rows", async () => {
