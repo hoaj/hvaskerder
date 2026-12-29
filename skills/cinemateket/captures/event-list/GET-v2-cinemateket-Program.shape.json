@@ -1,0 +1,434 @@
+{
+  "operation": "GET /v2/cinemateket/Program",
+  "kind": "rest",
+  "effect": "read",
+  "navigation": true,
+  "resourceType": "document",
+  "host": "data.dfi.dk",
+  "method": "GET",
+  "path": "/v2/cinemateket/Program",
+  "request": {
+    "headers": {
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "upgrade-insecure-requests": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "content-length": null,
+        "content-type": "application/json",
+        "date": null,
+        "server": null,
+        "x-cache": null,
+        "x-powered-by": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "created": {
+              "type": "string",
+              "format": "datetime"
+            },
+            "showtimeCount": {
+              "type": "number"
+            },
+            "screenCount": {
+              "type": "number"
+            },
+            "seriesGroupCount": {
+              "type": "number"
+            },
+            "seriesCount": {
+              "type": "number"
+            },
+            "eventCount": {
+              "type": "number"
+            },
+            "filmCount": {
+              "type": "number"
+            },
+            "tagCount": {
+              "type": "number"
+            },
+            "imageUrlRoot": {
+              "type": "string"
+            },
+            "showtimes": {
+              "type": "record",
+              "values": {
+                "type": "object",
+                "fields": {
+                  "date": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "duration": {
+                    "type": "number"
+                  },
+                  "ticketUrl": {
+                    "type": "string"
+                  },
+                  "screenId": {
+                    "type": "number"
+                  },
+                  "eventId": {
+                    "type": "number"
+                  },
+                  "filmIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "seriesIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "optional": [
+                  "filmIds",
+                  "ticketUrl"
+                ]
+              }
+            },
+            "screens": {
+              "type": "record",
+              "values": {
+                "type": "object",
+                "fields": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "aliasId": {
+                    "type": "string"
+                  },
+                  "capacity": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "seriesGroups": {
+              "type": "record",
+              "values": {
+                "type": "object",
+                "fields": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "sortKey": {
+                    "type": "number"
+                  },
+                  "seriesIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "layout": {
+                    "type": "string"
+                  },
+                  "theme": {
+                    "type": "string"
+                  }
+                },
+                "optional": [
+                  "layout",
+                  "theme"
+                ]
+              }
+            },
+            "series": {
+              "type": "record",
+              "values": {
+                "type": "object",
+                "fields": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "aliasId": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "teaser": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "endDate": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "sortKey": {
+                    "type": "number"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "defaultImageId": {
+                    "type": "string"
+                  },
+                  "images": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "fields": {
+                        "imageId": {
+                          "type": "string"
+                        },
+                        "key": {
+                          "type": "string"
+                        },
+                        "focalPointX": {
+                          "type": "number"
+                        },
+                        "focalPointY": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  },
+                  "eventIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "filmIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "showtimeIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "optional": [
+                  "defaultImageId",
+                  "description",
+                  "endDate",
+                  "images",
+                  "startDate",
+                  "subtitle",
+                  "teaser"
+                ]
+              }
+            },
+            "events": {
+              "type": "record",
+              "values": {
+                "type": "object",
+                "fields": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "aliasId": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "defaultImageId": {
+                    "type": "string"
+                  },
+                  "images": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "fields": {
+                        "imageId": {
+                          "type": "string"
+                        },
+                        "key": {
+                          "type": "string"
+                        },
+                        "focalPointX": {
+                          "type": "number"
+                        },
+                        "focalPointY": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  },
+                  "showtimeIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "filmIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "seriesIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "eventAttributeTagIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "optional": [
+                  "defaultImageId",
+                  "description",
+                  "eventAttributeTagIds",
+                  "images",
+                  "subtitle",
+                  "title"
+                ]
+              }
+            },
+            "films": {
+              "type": "record",
+              "values": {
+                "type": "object",
+                "fields": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "aliasId": {
+                    "type": "string"
+                  },
+                  "originalTitle": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "director": {
+                    "type": "string"
+                  },
+                  "starring": {
+                    "type": "string"
+                  },
+                  "year": {
+                    "type": "string",
+                    "format": "numeric"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "format": {
+                    "type": "string"
+                  },
+                  "language": {
+                    "type": "string"
+                  },
+                  "contentRating": {
+                    "type": "string"
+                  },
+                  "runningTime": {
+                    "type": "number"
+                  },
+                  "defaultImageId": {
+                    "type": "string"
+                  },
+                  "images": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "fields": {
+                        "imageId": {
+                          "type": "string"
+                        },
+                        "key": {
+                          "type": "string"
+                        },
+                        "focalPointX": {
+                          "type": "number"
+                        },
+                        "focalPointY": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  },
+                  "showtimeIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "seriesIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "eventIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "optional": [
+                  "contentRating",
+                  "country",
+                  "director",
+                  "format",
+                  "language",
+                  "originalTitle",
+                  "starring",
+                  "year"
+                ]
+              }
+            },
+            "tags": {
+              "type": "record",
+              "values": {
+                "type": "object",
+                "fields": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "aliasId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

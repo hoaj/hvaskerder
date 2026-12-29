@@ -1,0 +1,22 @@
+{
+  "task": "event-list",
+  "startPath": "/v2/cinemateket/Program",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /v2/cinemateket/Program",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "method": "GET",
+      "host": "data.dfi.dk",
+      "path": "/v2/cinemateket/Program",
+      "file": "GET-v2-cinemateket-Program.shape.json",
+      "pages": [
+        "/v2/cinemateket/Program"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}
