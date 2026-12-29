@@ -57,7 +57,7 @@ describe("event list", () => {
       events: [
         {
           id: "a", title: "Planted a", date: day(3), time: clock(at(3)), endTime: clock(at(3, 20)), venue: "Planted Bar", address: "Plantevej 1, 2200 København", point: { lat: 55.6, lng: 12.5 }, area: "kbh",
-          priceText: null, priceDKK: null, free: null, soldOut: null, cancelled: false, url: "https://www.meetup.com/planted/events/a/", ticketUrl: "https://www.meetup.com/planted/events/a/",
+          priceText: "No Meetup fee", priceDKK: null, free: null, soldOut: null, cancelled: false, url: "https://www.meetup.com/planted/events/a/", ticketUrl: "https://www.meetup.com/planted/events/a/",
           description: "About a.", categories: ["Social Activities", "Board Games"], group: "Planted Group",
         },
       ],
@@ -112,6 +112,8 @@ describe("event list", () => {
     const r = await run({ to: day(1) });
     const by = Object.fromEntries(r.events.map((e: any) => [e.id, e]));
     expect([by.dkk.priceDKK, by.usd.priceDKK, by.dkk.free]).toEqual([50, null, null]);
+    // no fee is a hint in the price's words, never free; a fee in any currency is no such hint
+    expect([by.full.priceText, by.full.free, by.dkk.priceText, by.usd.priceText]).toEqual(["No Meetup fee", null, null, null]);
     expect([by.full.soldOut, by.closed.soldOut, by.dkk.soldOut]).toEqual([true, true, null]);
     expect(by.long.endTime).toBeNull();
   });
