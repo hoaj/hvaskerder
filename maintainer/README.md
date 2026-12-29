@@ -21,6 +21,7 @@ Everything that fails by itself gets an issue, and starts the routine:
 | a city's page says a source's events may be missing ("… er sidst hentet …") | `website: <city> <source> is old`, closed when the page no longer says it | the same job | the same |
 | a source or a step of the collector, twice in a row | `collector: …` | the server | the new issue itself |
 | a place without a pin on the map | `<city> places: events without a pin`, label `pins` | the server ([Places](../server/README.md)) | the new issue itself |
+| an event without a start time, which the website leaves out | `<city> events without a start time`, label `untimed` | the server ([Issues](../server/README.md#issues)) | the new issue itself |
 | a skill's `check` (Drift, or the check failing) | `hvaskerder:…`, `check: …` | `drift-check.yml` | its job `fix`, after `maintainer/settle`, starts `maintainer.yml` |
 
 There is one `failed:` issue for each subject: another failure comments on it, and the next run that works closes it (CI's not when `browser-tests` failed: a later run may have none to run). A job that ran out of time counts as failed, though GitHub calls it cancelled. When `maintainer.yml` itself failed, the maintainer is assigned: the routine cannot start. CI on a pull request files nothing: its author sees it, and the routine fixes its own.
@@ -42,7 +43,7 @@ Once a week it also looks for faults nobody reported: the issue *Weekly analysis
 | `merge` | merges a pull request from `claude/maintainer-<n>-<time>` into main, running main's copy of itself and of the gate (a worktree), never the branch's: the gate and every check green on the very commit it merges (`sha`), the branch brought up to date when main moved, a squash with its own message (`Fixes #n`; `Refs #n` for a `collector`, `website` or `pins` issue, which then waits a day: it closes itself once the subject works again; and for the weekly check's, which stays open). A revert (`Revert "…`) is merged also when its issue is closed. It keeps the issue's lock while the deploy is checked: the next `next` lets it go. Exits 0 merged, 3 stopped and asked, 4 CI failed (fix it and run again), 10 not done yet (at most six times); six hours unmerged (from when it was opened, or the issue last taken up) asks. Tested by `tests/maintainer-merge.test.ts` |
 | `ask` | a question as a comment, `needs-you`, the maintainer assigned |
 | `later` | a comment with a date after today (`<!-- maintainer waiting YYYY-MM-DD -->`), and `waiting` |
-| `close` | the reason as a comment, then closed; refuses a `collector`, `website`, `pins` or `analysis-check` issue but a `TEST:` one |
+| `close` | the reason as a comment, then closed; refuses a `collector`, `website`, `pins`, `untimed` or `analysis-check` issue but a `TEST:` one |
 | `failed` | opens, comments on or closes a `failed: …` issue, for `failures.yml`; tested by `tests/maintainer-failed.test.ts` |
 | `comment` | a comment with the mark, without ending the issue (what it found, a plan) |
 | `report-fault` | opens an issue on `hoaj/site-cli-creator`, `hoaj/instagram-posts-plugin` or `hoaj/facebook-groups-plugin` for a fault that is that repo's (`prompt.md`, *A fault in another repo*), as the maintainer: the bot is on this repo only. It names the issue here and comments its link on it; an issue here with an open report there gets no second one |
