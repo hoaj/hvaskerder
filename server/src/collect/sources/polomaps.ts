@@ -3,10 +3,8 @@
  * Collected: events from the Instagram feeds of the places in its guide; its 19:00 is a guess and shown as no start; an event with no start is left out unless its title or text names an hour the analysis can read (an end, «until 00:30», is none); places whose own programme is a source are left to it.
  */
 import { OWN_ACCOUNTS } from "../own-source";
+import { namesStart } from "../normalise";
 import type { SourceDef } from "./source";
-
-/** A clock time that is not an end: «kl. 19», «21:00», «9 pm». */
-const namesStart = (text: string): boolean => /(?<!(?:until|till?|[-–])\s*(?:kl\.?\s*)?)(?<![\d:.])(?:kl\.?\s*\d{1,2}|\d{1,2}[:.][0-5]\d|\d{1,2}\s?[ap]m)(?![\p{L}\d])/iu.test(text);
 
 const source: SourceDef = {
   name: "Polomaps",
