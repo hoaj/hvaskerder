@@ -10,6 +10,8 @@ import site from "../site";
  * Each city's name in Meetup's search, in Denmark. Svendborg is left out on purpose: Meetup lists no event there.
  */
 export const PLACES = { kbh: "Copenhagen", aarhus: "Aarhus" } as const satisfies Partial<Record<CityId, string>>;
+/** The price's words when Meetup takes no fee: a hint for the website's analysis, which reads the text for a price. */
+export const NO_FEE = "No Meetup fee";
 /** Between two searches, to be gentle with Meetup. */
 export const PAUSE = { ms: 1000 };
 
@@ -26,7 +28,7 @@ const row = z.object({
   address: z.string().nullable(),
   point: z.object({ lat: z.number(), lng: z.number() }),
   area: z.string().min(1),
-  priceText: z.null(),
+  priceText: z.literal(NO_FEE).nullable(),
   priceDKK: z.number().nullable(),
   free: z.null(),
   soldOut: z.literal(true).nullable(),
@@ -81,8 +83,8 @@ function rowOf(e: Event, city: CityId): z.output<typeof row> {
   return {
     id: e.id, title: e.name.trim(), date, time, endTime: endTimeOf(e), venue: name, address: fullAddress?.replace(/,\s*Denmark$/, "") ?? null,
     point: { lat: latitude!, lng: longitude! }, area: city,
-    // Meetup's fee only; most pay at the place, if at all, so «no fee» says nothing about the price
-    priceText: null, priceDKK: e.currency === "DKK" && e.priceMin ? e.priceMin : null, free: null,
+    // Meetup's fee only; some pay at the place, so «no fee» is a hint, never free: a price in the text comes first
+    priceText: e.isFree === true ? NO_FEE : null, priceDKK: e.currency === "DKK" && e.priceMin ? e.priceMin : null, free: null,
     soldOut: full ? true : null, cancelled: e.status === "cancelled",
     url: e.url, ticketUrl: e.url, description: e.description, categories: [...(e.group?.category ? [e.group.category] : []), ...e.topics], group: e.group?.name ?? null,
   };
