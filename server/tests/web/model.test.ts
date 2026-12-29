@@ -75,9 +75,9 @@ describe("the day", () => {
 });
 
 describe("the time now", () => {
-  test("an event with no end has started for three hours, then it is over", () => {
+  test("an event with no end has started for two hours, then it is over", () => {
     const at = (start: string | null, end: string | null = null) => stateOf(ev({ start, end }), NOW);
-    expect([at(`${DAY}T13:13`), at(`${DAY}T13:12`), at(`${DAY}T10:13`), at(`${DAY}T10:12`), at(`${DAY}T10:00`, `${DAY}T13:13`), at(`${DAY}T10:00`, `${DAY}T13:12`), at("2026-12-06T01:00"), at(null)]).toEqual(["later", "started", "started", "over", "going", "over", "later", "untimed"]);
+    expect([at(`${DAY}T13:13`), at(`${DAY}T13:12`), at(`${DAY}T11:13`), at(`${DAY}T11:12`), at(`${DAY}T10:00`, `${DAY}T13:13`), at(`${DAY}T10:00`, `${DAY}T13:12`), at("2026-12-06T01:00"), at(null)]).toEqual(["later", "started", "started", "over", "going", "over", "later", "untimed"]);
   });
   test("what has begun, and goes on or may, says «i gang» beside its time", () => {
     expect([begun(ev({ start: `${DAY}T12:00`, end: `${DAY}T14:00` }), NOW), begun(ev({ start: `${DAY}T12:00` }), NOW), begun(ev(), NOW), begun(ev({ start: `${DAY}T09:00` }), NOW), begun(ev({ start: `${DAY}T12:00` }), null)]).toEqual([true, true, false, false, false]);
@@ -98,10 +98,10 @@ describe("the time chosen", () => {
     const at = (start: string | null, end: string | null = null) => inWindow(ev({ start, end }), from, to);
     expect([at(`${DAY}T18:00`), at(`${DAY}T21:59`), at(`${DAY}T22:00`), at(`${DAY}T17:00`), at(`${DAY}T17:00`, `${DAY}T18:30`), at(`${DAY}T17:00`, `${DAY}T18:00`), at(null)]).toEqual([true, true, false, false, true, false, true]);
   });
-  test("«Resten af dagen» also has what began without an end less than three hours ago; the parts of the day do not", () => {
+  test("«Resten af dagen» also has what began without an end less than two hours ago; the parts of the day do not", () => {
     const [from, to] = [`${DAY}T18:00`, `${DAY}T22:00`];
     const at = (start: string, live: boolean) => inWindow(ev({ start, end: null }), from, to, live);
-    expect([at(`${DAY}T17:00`, true), at(`${DAY}T15:01`, true), at(`${DAY}T15:00`, true), at(`${DAY}T17:00`, false)]).toEqual([true, true, false, false]);
+    expect([at(`${DAY}T17:00`, true), at(`${DAY}T16:01`, true), at(`${DAY}T16:00`, true), at(`${DAY}T17:00`, false)]).toEqual([true, true, false, false]);
   });
   test("«Hvornår?»'s times: none is the rest of today or a whole other day, «Resten af dagen» begins now, the night runs to 05:00", () => {
     expect([slotSpans([], 792, true), slotSpans([], 792, false), slotSpans(["all"], 792, false), slotSpans(["now"], 792, true), slotSpans(["morning"], 792, false), slotSpans(["night"], 792, false)]).toEqual([[[792, MAX]], [[MIN, MAX]], [[MIN, MAX]], [[792, MAX]], [[MIN, 600]], [[1380, MAX]]]);
