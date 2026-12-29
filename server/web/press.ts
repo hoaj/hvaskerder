@@ -63,6 +63,7 @@ export function heldStill(root: EventTarget, find: (target: EventTarget | null) 
   let end = () => {};
   root.addEventListener("pointerdown", (e) => {
     const p = e as PointerEvent;
+    if (!p.isPrimary) return;
     end();
     const row = p.pointerType === "mouse" ? null : find(p.target);
     if (!row) return;

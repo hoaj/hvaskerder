@@ -125,3 +125,12 @@ test("no style follows a finger's touch as if it hovered", () => {
   }
   expect(rest.match(/[^{}\n]*:hover[^{}\n]*/g)).toBeNull();
 });
+
+test("a second finger leaves the first's mark; a tremble does too", async () => {
+  const { page, marks, down } = list();
+  down({ isPrimary: true });
+  await held();
+  down({ isPrimary: false, clientY: 200 });
+  page.dispatchEvent(at("pointermove", { clientY: 4 }));
+  expect(marks.has("held")).toBe(true);
+});
