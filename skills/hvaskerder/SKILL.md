@@ -2,7 +2,7 @@
 name: hvaskerder
 description: Use when the user asks what to do in Copenhagen, Aarhus or Svendborg (a date, an evening out, the weekend, plans with a friend, a sibling or kids, "what's on Wednesday"). Finds the few activities that fit the user's need across this plugin's sources (kulturkbh, billetto, eventbrite, kultunaut, brugbyen, teaterbilletter, kglteater, absalon, visitorservice, culturebox, hangaren, vega, icc, parken, rort, thepond, salsaacademy, salsavida, jernbanecafeen, rallys, femoeren, ffi, bellacenter, bartof, citizen, dyremark, parkrun, cykom, sydhavnensvinbar, forelsketienfart, mojo, nationalmuseet, rust, smk, knockknock, tivoli, rundetaarn, sjaellandsgadebad, centralhjornet, stengade, tapperietbrus, dialektbar, cafebopa, kayakbar, taphouse, dortheasbar, kareten, nordhus, yogo, inipi, pluginheatclub, flexybox, frederiksbergbadene, dgibyen, kbhbadeklub, saunasvala, luma, bodenhoffs, amagerrecords, cafeen, mato, polomaps, instagram, kellervenner, quizforliv, kappabar, theglobe, dac, designmuseum, nordatlantens, vartov, swingshoes, tangodk, empirebio, tophaandbold, basketligaen, kbhallen, gloria, grandteatret, vestervovvov, paradisbio, ungdomshuset, loppemarkeder, aof, folkeuni, kbhfolkeuni, kongeligesamling, davidssamling, hirschsprung, bookspot, kjaersommerfeldt, tanken, aeldresagen, barer, volleyligaen, facebook, migogkbh, in Aarhus aros, moesgaard, robertas, alberts, smagfoerst, danseparaplyen, osalling, dokk1, faellesskabetshus, vigirbyenpuls, aarhusklatreklub, and in Svendborg kammerateriet, sundbryg, svendborgfolkeuni, sydfynskalenderen), asks first when the need is unclear, and merges events several sources list.
 ---
-<!-- version: 0.76.1 -->
+<!-- version: 0.77.0 -->
 
 # hvaskerder: the right plan, not a list
 

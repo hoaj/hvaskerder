@@ -2,7 +2,7 @@
 name: danseparaplyen
 description: "Use when the user asks where to dance or what the dance societies have on in Aarhus, on a day, a week or in a period: a swing or lindy hop practice evening, Balkan or folk dance, a ball (nytårsbal), 5Rhythms or a silent disco, salsa, blues, a single dance workshop or a free intro evening, or the BlaBla language exchange. Reads DanseParaplyen, the calendar Aarhus's dance societies share, on danseparaplyen.dk: each event's title, day, start, end, place, organiser, stated price, text and Facebook event, months ahead. Aarhus only. Read only."
 ---
-<!-- version: 0.76.1 -->
+<!-- version: 0.77.0 -->
 
 # danseparaplyen
 
