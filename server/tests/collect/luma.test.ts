@@ -1,6 +1,6 @@
-/** Luma: events in Copenhagen and Frederiksberg from Luma's Copenhagen page and three hosts' calendars on luma.com. Values are planted. */
+/** Luma: events in Copenhagen and Frederiksberg from Luma's search near Copenhagen and four hosts' calendars, read by the luma program of hoaj/luma-plugin. Values are planted. */
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, rmSync } from "node:fs";
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fetchDay } from "../../src/collect/fetch-day";
@@ -46,39 +46,31 @@ describe("luma", () => {
     expect(one({ cancelled: true }).extra).toMatchObject({ cancelled: true });
   });
 
-  test("fetchDay runs the real command on the lists and the event pages, and maps its rows", async () => {
-    const urls: string[] = [];
-    const entry = (id: string, start: string, full: string) => ({
-      event: {
-        api_id: id, name: "Planted Runners", start_at: start, end_at: null, url: id.slice(4), location_type: "offline",
-        geo_address_info: { address: "Planted Bageri", full_address: full, country_code: "DK" }, coordinate: { latitude: 55.67, longitude: 12.53 },
-      },
-      ticket_info: { price: null, is_free: true, max_price: null, is_sold_out: false },
-    });
-    const fake = (async (input: RequestInfo | URL) => {
-      const u = new URL(String(input instanceof Request ? input.url : input));
-      urls.push(u.pathname);
-      if (u.pathname === "/event/get") {
-        return Response.json({
-          event: { api_id: u.searchParams.get("event_api_id") }, description_mirror: { type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "A & B" }] }] },
-          categories: [{ name: "Running" }], sold_out: false, ticket_types: [{ membership_restriction: null, is_hidden: false, is_disabled: false }],
-        });
-      }
-      if (u.pathname === "/discover/get-paginated-events") {
-        return Response.json({
-          entries: [
-            entry("evt-planted1", "2030-12-24T06:00:00.000Z", "Planted Bageri, Vesterbrogade 196, 1800 Frederiksberg, Denmark"),
-            entry("evt-planted2", "2030-12-24T08:00:00.000Z", "Planted Bageri, Strandvejen 1, 2900 Hellerup, Denmark"),
-            entry("evt-planted3", "2030-12-25T06:00:00.000Z", "Planted Bageri, Vesterbrogade 196, 1800 Frederiksberg, Denmark"),
-          ],
-          has_more: false,
-        });
-      }
-      return Response.json({ entries: [], has_more: false });
-    }) as unknown as typeof fetch;
-    const r = await fetchDay("luma", DATE, { deps: { fetch: fake, stateRoot, retryDelays: [] } });
-    expect(r).toMatchObject({ errors: [], calls: 1, complete: true });
-    expect(urls).toEqual(["/discover/get-paginated-events", "/calendar/get-items", "/calendar/get-items", "/calendar/get-items", "/calendar/get-items", "/event/get"]);
-    expect(r.items).toMatchObject([{ id: "luma:evt-planted1", title: "Planted Runners", time: "07:00", endTime: null, venue: "Planted Bageri", point: { lat: 55.67, lng: 12.53 }, free: true, categories: ["Løb"], extra: { description: "A & B" } }]);
+  test("fetchDay runs the real command on the luma program's lists and event pages, and maps its rows", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "collect-luma-bin-"));
+    const saved = process.env.LUMA_BIN;
+    try {
+      const event = (id: string, start: string, full: string) => ({
+        id, external: false, url: `https://luma.com/${id.slice(4)}`, name: "Planted Runners", startUtc: start, endUtc: null, locationType: "offline", visibility: "public",
+        venue: { name: "Planted Bageri", fullAddress: full, countryCode: "DK", latitude: 55.67, longitude: 12.53 }, isFree: true, priceMin: 0, priceMax: 0, currency: null, registration: "open",
+      });
+      const one = event("evt-planted1", "2030-12-24T06:00:00.000Z", "Planted Bageri, Vesterbrogade 196, 1800 Frederiksberg, Denmark");
+      writeFileSync(join(dir, "search"), JSON.stringify({ events: [one, event("evt-planted2", "2030-12-24T08:00:00.000Z", "Planted Bageri, Strandvejen 1, 2900 Hellerup, Denmark")], nextCursor: null }));
+      writeFileSync(join(dir, "calendar"), JSON.stringify({ events: [], nextCursor: null }));
+      writeFileSync(join(dir, "show"), JSON.stringify({ ...one, description: "A & B", categories: ["Running"], soldOut: false, ticketTypes: [{ flexible: false, available: true, membersOnly: false }] }));
+      const bin = join(dir, "bin");
+      writeFileSync(bin, `#!/bin/sh\necho "$1 $2" >> ${join(dir, "calls")}\ncase "$1" in event) [ "$2" = search ] && cat ${join(dir, "search")} || cat ${join(dir, "show")};; *) cat ${join(dir, "calendar")};; esac\n`);
+      chmodSync(bin, 0o755);
+      // the command reads process.env, as on the server
+      process.env.LUMA_BIN = bin;
+      const r = await fetchDay("luma", DATE, { deps: { stateRoot } });
+      expect(r).toMatchObject({ errors: [], calls: 1, complete: true });
+      expect(readFileSync(join(dir, "calls"), "utf8").trim().split("\n")).toEqual(["event search", "calendar events", "calendar events", "calendar events", "calendar events", "event show"]);
+      expect(r.items).toMatchObject([{ id: "luma:evt-planted1", title: "Planted Runners", time: "07:00", endTime: null, venue: "Planted Bageri", point: { lat: 55.67, lng: 12.53 }, free: true, categories: ["Løb"], extra: { description: "A & B" } }]);
+    } finally {
+      if (saved === undefined) delete process.env.LUMA_BIN;
+      else process.env.LUMA_BIN = saved;
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

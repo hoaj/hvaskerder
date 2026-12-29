@@ -1,13 +1,14 @@
-// Pure helpers that turn Luma's list entries and event details into the command's rows.
+// Pure helpers that turn the luma program's events and event pages into the command's rows.
 import { inCity, type CityId } from "../../../../cities";
+import type { Detail, Event } from "./luma";
 
 /**
- * What Luma has for each city: `place`, Luma's own page of it (luma.com/copenhagen), the events Luma itself picks, and
- * `calendars` of hosts there whose events that page leaves out. Copenhagen is the only Danish city with such a page.
+ * What Luma has for each city: `city`, Luma's word for it in its search (the events near its centre), and `calendars` of
+ * hosts there whose events the search may leave out. Copenhagen is the only Danish city Luma's search knows by name.
  */
-export const LISTS: Partial<Record<CityId, { place: string; calendars: { id: string; name: string }[] }>> = {
+export const LISTS: Partial<Record<CityId, { city: string; calendars: { id: string; name: string }[] }>> = {
   kbh: {
-    place: "discplace-CmmHAjPdBSsqmJf",
+    city: "copenhagen",
     calendars: [
       { id: "cal-b85oWKGMhn8kPzc", name: "Kani Events (Kani bakery, Frederiksberg)" },
       { id: "cal-pem3s3a3N2qdjDJ", name: "Dear World (runs, quizzes, bar nights)" },
@@ -16,38 +17,10 @@ export const LISTS: Partial<Record<CityId, { place: string; calendars: { id: str
     ],
   },
 };
-/** Entries asked for a page, and the most pages read of one list in a run. */
-export const PAGE_SIZE = 50;
+/** The most pages (of 50 events) read of one list in a run. */
 export const MAX_PAGES = 4;
-export const EVENT_URL = "https://luma.com/";
 
 type Text = string | null | undefined;
-export type Entry = {
-  platform?: Text;
-  event: {
-    api_id?: Text;
-    name: string;
-    start_at: string;
-    end_at?: Text;
-    url?: Text;
-    location_type?: Text;
-    visibility?: Text;
-    geo_address_info?: { address?: Text; full_address?: Text; country_code?: Text } | null;
-    coordinate?: { latitude: number; longitude: number } | null;
-  };
-  ticket_info?: {
-    is_free?: boolean | null;
-    is_sold_out?: boolean | null;
-    price?: { cents: number; currency: string; is_flexible?: boolean | null } | null;
-    max_price?: { cents: number; currency: string } | null;
-  } | null;
-};
-export type Detail = {
-  description_mirror?: unknown;
-  categories?: { name: string }[] | null;
-  sold_out?: boolean | null;
-  ticket_types?: { membership_restriction?: unknown; is_hidden?: boolean | null; is_disabled?: boolean | null }[] | null;
-};
 
 export type Row = {
   id: string;
@@ -93,64 +66,56 @@ export function postcodeOf(full: Text): number | null {
 }
 
 /** Where an event is: its place's name, its address without the name and the country, its point. */
-export function placeOf(e: Entry["event"]): { venue: string; address: string | null; point: Row["point"] } | null {
-  const geo = e.geo_address_info;
-  // An address the host typed (type manual) is in `address` alone.
-  const full = (geo?.full_address || geo?.address || "").replace(/,\s*(?:Denmark|Danmark)\s*$/i, "").trim();
-  const name = (geo?.full_address && geo.address?.trim()) || full.split(",")[0]?.trim() || "";
+export function placeOf(e: Pick<Event, "venue">): { venue: string; address: string | null; point: Row["point"] } | null {
+  const v = e.venue;
+  // An address the host typed is in `name` alone.
+  const full = (v?.fullAddress || v?.name || "").replace(/,\s*(?:Denmark|Danmark)\s*$/i, "").trim();
+  const name = (v?.fullAddress && v.name?.trim()) || full.split(",")[0]?.trim() || "";
   if (!name) return null;
   const rest = full.startsWith(`${name},`) ? full.slice(name.length + 1).trim() : full;
   // A place that is a street address itself keeps its street: "Amagerfælledvej 108, 2300 København".
   const address = /^\d{4}\s/.test(rest) ? full : rest;
-  const c = e.coordinate;
-  return { venue: name, address: address || null, point: c && Number.isFinite(c.latitude) && Number.isFinite(c.longitude) ? { lat: c.latitude, lng: c.longitude } : null };
+  const point = v && v.latitude !== null && v.longitude !== null ? { lat: v.latitude, lng: v.longitude } : null;
+  return { venue: name, address: address || null, point };
 }
 
 /** In the city: a place in Denmark (not online) whose address has a postcode of the city's. */
-export function isInside(e: Entry["event"], city: CityId): boolean {
-  const geo = e.geo_address_info;
-  if (e.location_type !== "offline" || !geo) return false;
-  if (geo.country_code && geo.country_code !== "DK") return false;
-  return inCity(city, postcodeOf(geo.full_address || geo.address)) === true;
+export function isInside(e: Pick<Event, "locationType" | "venue">, city: CityId): boolean {
+  const v = e.venue;
+  if (e.locationType !== "offline" || !v) return false;
+  if (v.countryCode && v.countryCode !== "DK") return false;
+  return inCity(city, postcodeOf(v.fullAddress || v.name)) === true;
 }
 
-const kr = (cents: number) => (cents / 100).toLocaleString("da-DK", { maximumFractionDigits: 2 });
-/** Luma's ticket price: free to register is free; a price in kroner is its lowest ticket's, with the range in the text. */
-export function priceOf(t: Entry["ticket_info"]): Pick<Row, "priceDKK" | "free" | "priceText"> {
-  // is_free: the cheapest ticket is free; dearer ones may stand beside it.
-  if (t?.is_free) {
-    const m = t.max_price;
-    const top = m && m.cents > 0 ? `${kr(m.cents)} ${m.currency.toLowerCase() === "dkk" ? "kr." : m.currency.toUpperCase()}` : null;
+const kr = (n: number) => n.toLocaleString("da-DK", { maximumFractionDigits: 2 });
+/**
+ * Luma's ticket price: free to register is free; a price in kroner is its lowest ticket's, with the range in the text.
+ * `flexible`: the guest pays what they like from the lowest price.
+ */
+export function priceOf(e: Pick<Event, "isFree" | "priceMin" | "priceMax" | "currency">, flexible = false): Pick<Row, "priceDKK" | "free" | "priceText"> {
+  const cur = e.currency?.toUpperCase() ?? null;
+  // isFree: the cheapest ticket is free; dearer ones may stand beside it.
+  if (e.isFree) {
+    const top = e.priceMax && e.priceMax > 0 ? `${kr(e.priceMax)} ${cur === "DKK" || !cur ? "kr." : cur}` : null;
     return { priceDKK: 0, free: true, priceText: top ? `Gratis eller op til ${top}` : "Gratis" };
   }
-  const p = t?.price;
-  if (!p) return { priceDKK: null, free: null, priceText: null };
-  const cur = p.currency.toLowerCase();
-  if (cur !== "dkk") return { priceDKK: null, free: false, priceText: `${kr(p.cents)} ${cur.toUpperCase()}` };
-  const max = t?.max_price && t.max_price.currency.toLowerCase() === "dkk" && t.max_price.cents > p.cents ? t.max_price.cents : null;
-  const priceText = p.is_flexible ? `Fra ${kr(p.cents)} kr. (betal hvad du vil)` : max ? `${kr(p.cents)}-${kr(max)} kr.` : `${kr(p.cents)} kr.`;
-  return { priceDKK: p.cents / 100, free: p.cents > 0 ? false : null, priceText };
+  const min = e.priceMin;
+  if (min === null || !cur) return { priceDKK: null, free: null, priceText: null };
+  if (cur !== "DKK") return { priceDKK: null, free: false, priceText: `${kr(min)} ${cur}` };
+  const max = e.priceMax !== null && e.priceMax > min ? e.priceMax : null;
+  const priceText = flexible ? `Fra ${kr(min)} kr. (betal hvad du vil)` : max ? `${kr(min)}-${kr(max)} kr.` : `${kr(min)} kr.`;
+  return { priceDKK: min, free: min > 0 ? false : null, priceText };
 }
 
-/** The event's text, from Luma's rich-text document, on one line; null when there is none. */
-export function textOf(doc: unknown): string | null {
-  const parts: string[] = [];
-  const walk = (n: unknown) => {
-    if (!n || typeof n !== "object") return;
-    const node = n as { text?: unknown; content?: unknown };
-    if (typeof node.text === "string") parts.push(node.text);
-    if (Array.isArray(node.content)) for (const c of node.content) walk(c), parts.push(" ");
-  };
-  walk(doc);
-  return parts.join("").replace(/[\u200b-\u200d\ufeff]/g, "").replace(/\s+/g, " ").trim() || null;
-}
-
-const openTickets = (d: Detail) => (d.ticket_types ?? []).filter((t) => !t.is_hidden && !t.is_disabled);
-const forMembers = (t: { membership_restriction?: unknown }) => t.membership_restriction !== null && t.membership_restriction !== undefined;
+/** The tickets a guest can pick: the available ones, or all when none is (a sold-out event). */
+const openTickets = (d: Pick<Detail, "ticketTypes">) => {
+  const available = d.ticketTypes.filter((t) => t.available);
+  return available.length ? available : d.ticketTypes;
+};
 /** Every ticket a guest can pick needs a membership of the host's calendar: not for hvaskerder. A member discount beside a ticket for all is fine. */
-export function membersOnly(d: Detail): boolean {
+export function membersOnly(d: Pick<Detail, "ticketTypes">): boolean {
   const open = openTickets(d);
-  return open.length > 0 && open.every(forMembers);
+  return open.length > 0 && open.every((t) => t.membersOnly);
 }
 
 // A host that calls an event off often says so in its title: "CANCELLED: Run club", "Quiz night (aflyst)".
@@ -160,64 +125,65 @@ export function statusOf(raw: string): { title: string; cancelled: boolean } {
   return m ? { title: (raw.slice(0, m.index) + raw.slice(m.index + m[0].length)).trim(), cancelled: true } : { title: raw.trim(), cancelled: false };
 }
 
-/** An entry as a row without what only its detail gives; null when its start or its title cannot be read. */
-export function toRow(entry: Entry, city: CityId): Row | null {
-  const e = entry.event;
-  const start = copenhagen(e.start_at);
+/** An event as a row without what only its page gives; null when its start, its title or its place cannot be read. */
+export function toRow(e: Event, city: CityId): Row | null {
+  const start = copenhagen(e.startUtc);
   const { title, cancelled } = statusOf(e.name ?? "");
   const place = placeOf(e);
-  if (!e.api_id || !start || !title || !place) return null;
-  const endAt = Date.parse(e.end_at ?? "");
+  if (!start || !title || !place) return null;
+  const endAt = Date.parse(e.endUtc ?? "");
+  const startAt = Date.parse(e.startUtc);
   // An event of more than a day is a row on its first day, with no end.
-  const end = endAt > Date.parse(e.start_at) && endAt - Date.parse(e.start_at) <= 24 * 3600_000 ? copenhagen(e.end_at) : null;
-  const url = `${EVENT_URL}${e.url || e.api_id}`;
+  const end = endAt > startAt && endAt - startAt <= 24 * 3600_000 ? copenhagen(e.endUtc) : null;
   return {
-    id: e.api_id,
+    id: e.id,
     title,
     date: start.date,
     time: start.time,
     endTime: end?.time ?? null,
     ...place,
     area: city,
-    ...priceOf(entry.ticket_info),
-    soldOut: entry.ticket_info?.is_sold_out ? true : null,
+    ...priceOf(e),
+    soldOut: e.registration === "sold-out" ? true : null,
     cancelled,
     categories: [],
-    url,
-    ticketUrl: url,
+    url: e.url,
+    ticketUrl: e.url,
     description: null,
   };
 }
 
-/** The row with what the event's own page adds: its text, Luma's categories, and sold out when the page says so. */
-export const withDetail = (row: Row, d: Detail): Row => ({
-  ...row,
-  description: textOf(d.description_mirror),
-  categories: (d.categories ?? []).map((c) => c.name).filter(Boolean),
-  soldOut: row.soldOut ?? (d.sold_out ? true : null),
-  // The list's price may be the members' ticket: unknown rather than a price not everyone can get.
-  ...(openTickets(d).some(forMembers) ? { priceDKK: null, free: null, priceText: null } : {}),
-});
+/** The row with what the event's own page adds: its text, Luma's categories, its tickets' price, and sold out when the page says so. */
+export function withDetail(row: Row, d: Detail): Row {
+  const open = openTickets(d);
+  return {
+    ...row,
+    description: d.description?.replace(/\s+/g, " ").trim() || null,
+    categories: d.categories.filter(Boolean),
+    soldOut: row.soldOut ?? (d.soldOut ? true : null),
+    // The list's price may be the members' ticket: unknown rather than a price not everyone can get.
+    ...(open.some((t) => t.membersOnly) ? { priceDKK: null, free: null, priceText: null } : priceOf(d, open.some((t) => t.flexible))),
+  };
+}
 
 export type Selection = { today: string; from: string; to: string; city: CityId; includeCancelled: boolean };
 
-/** The period's rows in the city, each event once, soonest first, and how many entries could not be read. */
-export function candidates(entries: readonly Entry[], sel: Selection): { rows: Row[]; unreadable: number } {
+/** The period's rows in the city, each event once, soonest first, and how many events could not be read. */
+export function candidates(events: readonly Event[], sel: Selection): { rows: Row[]; unreadable: number } {
   const seen = new Set<string>();
   const rows: Row[] = [];
   let unreadable = 0;
-  for (const entry of entries) {
+  for (const e of events) {
     // A link to an event on another site: Luma has no page, price or end for it, so who may come cannot be told.
-    if (entry.platform === "external") continue;
-    if (entry.event.visibility === "members-only") continue;
-    const id = entry.event.api_id;
-    if (id && seen.has(id)) continue;
-    if (id) seen.add(id);
-    const start = copenhagen(entry.event.start_at);
-    // An entry dated outside the period says nothing about it; online and far-away events are no rows.
+    if (e.external) continue;
+    if (e.visibility === "members-only") continue;
+    if (seen.has(e.id)) continue;
+    seen.add(e.id);
+    const start = copenhagen(e.startUtc);
+    // An event dated outside the period says nothing about it; online and far-away events are no rows.
     if (start && (start.date < sel.from || start.date > sel.to)) continue;
-    if (start && !isInside(entry.event, sel.city)) continue;
-    const row = toRow(entry, sel.city);
+    if (start && !isInside(e, sel.city)) continue;
+    const row = toRow(e, sel.city);
     if (!row) {
       unreadable++;
       continue;

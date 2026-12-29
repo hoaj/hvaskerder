@@ -10,6 +10,9 @@ ARG INSTAGRAM_POSTS_SHA256=9937b464a1963048b0707f196ac821d94f9cfe1fa6e4e1c7146c6
 # The eventbrite skill reads Eventbrite's search with this program (https://github.com/hoaj/eventbrite-plugin), pinned the same way.
 ARG EVENTBRITE_VERSION=0.2.2
 ARG EVENTBRITE_SHA256=64767a2aeeef6c8e552ee4bd807e893e457f36811d59a636852799df88425960
+# The luma skill reads Luma with this program (https://github.com/hoaj/luma-plugin), pinned the same way.
+ARG LUMA_VERSION=0.2.0
+ARG LUMA_SHA256=67321c12220977f712e919c468826cb188fd5c8238815f9afe131c66c034afd6
 
 # Google Chrome stable from Google's apt repo (installs to /opt/google/chrome/chrome) and Noto fonts.
 RUN apt-get update \
@@ -24,6 +27,9 @@ RUN apt-get update \
  && curl -fsSL -o /usr/local/bin/eventbrite "https://github.com/hoaj/eventbrite-plugin/releases/download/v${EVENTBRITE_VERSION}/eventbrite-linux-x64" \
  && echo "${EVENTBRITE_SHA256}  /usr/local/bin/eventbrite" | sha256sum -c - \
  && chmod 755 /usr/local/bin/eventbrite \
+ && curl -fsSL -o /usr/local/bin/luma "https://github.com/hoaj/luma-plugin/releases/download/v${LUMA_VERSION}/luma-linux-x64" \
+ && echo "${LUMA_SHA256}  /usr/local/bin/luma" | sha256sum -c - \
+ && chmod 755 /usr/local/bin/luma \
  && apt-get purge -y --auto-remove curl gnupg \
  && rm -rf /var/lib/apt/lists/*
 ENV SITE_CLI_CHROME=/opt/google/chrome/chrome

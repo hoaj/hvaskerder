@@ -1,6 +1,6 @@
 /**
- * An event on Luma in Copenhagen or Frederiksberg, from Luma's Copenhagen page and the calendars of Kani bakery, Dear World, Zoku Copenhagen and Film Society Denmark: a free social run, a quiz or bar night, a meetup, a talk, a party. Luma gives the place's point and its own categories; one registers on the event's Luma page.
- * Collected: Luma's Copenhagen events, with the calendars of Kani, Dear World, Zoku and Film Society Denmark (Kino Klub at Park Bio).
+ * An event on Luma in Copenhagen or Frederiksberg, from Luma's search near Copenhagen and the calendars of Kani bakery, Dear World, Zoku Copenhagen and Film Society Denmark: a free social run, a quiz or bar night, a meetup, a talk, a party. Luma gives the place's point and its own categories; one registers on the event's Luma page.
+ * Collected: the events Luma's search finds near Copenhagen, with the calendars of Kani, Dear World, Zoku and Film Society Denmark (Kino Klub at Park Bio).
  */
 import { num } from "../normalise";
 import type { SourceDef } from "./source";

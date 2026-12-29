@@ -1,7 +1,8 @@
-// The site this CLI skill wraps. Public, no sign-in: Luma's own JSON API, which luma.com's pages call.
+// What is on on Luma in a city. This CLI sends Luma nothing itself: the events come from the binary of
+// https://github.com/hoaj/luma-plugin (lib/luma.ts).
 import { defineSite, type Auth } from "./runtime/site";
 
-const WRITES = "Registering, buying tickets, subscribing to a calendar or sending anything to Luma is the user's own, on the site";
+const WHY = "This skill sends Luma nothing itself: the luma program of hoaj/luma-plugin reads it, and registering is the user's own, on luma.com";
 
 export default defineSite({
   plugin: "hvaskerder",
@@ -13,20 +14,11 @@ export default defineSite({
   graphqlPath: "/graphql",
   auth: "none" as Auth,
   needsChrome: false,
-  // Whether the plugin repo's daily drift check (.github/workflows/drift-check.yml) runs this skill's read-only `check`.
-  dailyCheck: true,
-  // Public JSON lists (operations/); no cookie or token needed.
+  // The daily check runs Operations, and this skill has none; luma-plugin checks Luma itself.
+  dailyCheck: false,
   bootstrap: async () => ({ headers: {} }),
-  // The user-agent says what this is, as for rust.dk, rather than claiming a Chrome it is not.
-  headers: { accept: "application/json", "user-agent": "hvaskerder (+https://github.com/hoaj/hvaskerder)" },
-  // Non-GET requests the pages send that change no data, so check --writes lets them through.
   readOnlyRequests: [],
-  // Requests this CLI never sends, whatever a command or --confirm says.
-  never: [
-    { method: "POST", path: "/*", why: WRITES },
-    { method: "PUT", path: "/*", why: WRITES },
-    { method: "PATCH", path: "/*", why: WRITES },
-    { method: "DELETE", path: "/*", why: WRITES },
-  ],
+  // the API the program reads
+  never: [{ path: "/*", why: WHY }],
   accounts: async () => [],
 });
