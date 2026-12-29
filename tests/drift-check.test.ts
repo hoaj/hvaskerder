@@ -31,10 +31,10 @@ test("discover finds the CLI skills in skills/*, reading plugin, skill, version 
 
 test("the sites that refuse GitHub's runners are off the daily check, the others on", () => {
   // absalon: Cloudflare (#60). parkrun: AWS WAF answers every request from the runner with a captcha page as HTTP 405,
-  // which check reads as Drift (#311, #312). instagram, eventbrite and luma: no Operations, they are read by instagram-posts-plugin, eventbrite-plugin and luma-plugin, which check themselves.
+  // which check reads as Drift (#311, #312). instagram, eventbrite, luma and meetup: no Operations, they are read by instagram-posts-plugin, eventbrite-plugin, luma-plugin and meetup-plugin, which check themselves.
   // moesgaard: robots.txt asks to be visited between 00 and 04 UTC only, and the check starts later.
   const off = discover(join(import.meta.dir, "..")).filter((s) => !s.dailyCheck).map((s) => s.skill);
-  expect(off).toEqual(["absalon", "eventbrite", "instagram", "luma", "moesgaard", "parkrun"]);
+  expect(off).toEqual(["absalon", "eventbrite", "instagram", "luma", "meetup", "moesgaard", "parkrun"]);
 });
 
 test("secretName and sessionText", () => {

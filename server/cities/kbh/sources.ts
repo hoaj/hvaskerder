@@ -75,6 +75,7 @@ import kbhallen from "../../src/collect/sources/kbhallen";
 import facebook from "../../src/collect/sources/facebook";
 import billetto from "../../src/collect/sources/billetto";
 import eventbrite from "../../src/collect/sources/eventbrite";
+import meetup from "../../src/collect/sources/meetup";
 import teaterbilletter from "../../src/collect/sources/teaterbilletter";
 import kulturkbh from "../../src/collect/sources/kulturkbh";
 import cykom from "../../src/collect/sources/cykom";
@@ -190,6 +191,7 @@ const ALL = {
   facebook,
   billetto,
   eventbrite,
+  meetup,
   teaterbilletter,
   // calendars
   kulturkbh,
