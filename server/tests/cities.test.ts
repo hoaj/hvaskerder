@@ -110,7 +110,7 @@ test("the bare domain sends a visitor on to the city they last chose, or to Cope
     expect(await get("www.hvaskerder.dk", "/gratis?lang=en", "city=svendborg")).toEqual(to("https://svendborg.hvaskerder.dk/gratis?lang=en"));
     for (const cookie of ["city=odense", "city=constructor", "oldcity=aarhus", "city="]) expect(await get("hvaskerder.dk", "/", cookie)).toEqual(to("https://kbh.hvaskerder.dk/"));
     // a path that looks like another host stays on the city's
-    expect(new URL((await get("hvaskerder.dk", "//example.com/x"))[1]!).hostname).toBe("kbh.hvaskerder.dk");
+    expect(new URL((await get("hvaskerder.dk", "//example.com/x"))[1] as string).hostname).toBe("kbh.hvaskerder.dk");
     expect((await get("hvaskerder.dk", "/", undefined, "no"))[0]).toBe(403);
     // a city's own address answers itself, whatever was chosen
     expect((await get("kbh.hvaskerder.dk", "/", "city=aarhus"))[1]).toBeNull();
