@@ -2,7 +2,7 @@
 name: tanken
 description: "Use when the user asks what is on at Tanken, the bar and kiosk on Nørrebro in Copenhagen (Tanken i Guldbergsgade, Ahornsgade 24) and in Aarhus (Tanken i Graven, `--city aarhus`), on a day, a week or in a period: its pub quiz on Wednesdays (TænkeTanken in Aarhus) and its 5 km run on Tuesdays (Tanken Runners), both without signing up. Reads the calendar on tankenkiosk.dk: each with date, start, end, place, text and link. Read only."
 ---
-<!-- version: 0.76.0 -->
+<!-- version: 0.76.1 -->
 
 # tanken
 
