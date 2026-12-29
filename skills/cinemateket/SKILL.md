@@ -26,7 +26,7 @@ Run the command the user's question needs. There is no setup step; recover only 
 ## Reading the rows
 
 - A row is one showing: `date`, `time` and `endTime` in Copenhagen's clock (the end from its length, after midnight too), `title`, `url` (the event's page on dfi.dk) and `ticketUrl` (ebillet.dk, where the user buys the ticket).
-- `series` names the series it is part of (`Børnebiffen`, `Klassikere`, `Musik i Mørket` …); `description` is the event's subtitle and text.
+- `series` names the series it is part of (`Børnebiffen`, `Klassikere`, `Musik i Mørket` …); `description` is the event's subtitle and text. `film` is false for a showing with no film (a listening evening, a talk).
 - No price: the programme gives none (members of Cinemateket get a discount). `priceText` and `free` are null, never say a showing is free.
 - The programme reaches months ahead.
 - `complete: false` means something may be missing: the period takes in today or earlier (a showing that has begun may be gone), `unreadable` counts showings in the period that could not be read, or `--limit` cut the list.

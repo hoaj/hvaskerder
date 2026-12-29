@@ -30,6 +30,8 @@ export type Row = {
   url: string;
   ticketUrl: string | null;
   series: string[];
+  /** Whether it shows a film: a listening evening or a talk has none. */
+  film: boolean;
   description: string | null;
 };
 
@@ -80,6 +82,7 @@ export function rowOf(id: string, s: Showtime, p: Program): Row | null {
     url: `${EVENT_PAGE}${alias}`,
     ticketUrl: /^https:\/\//.test(s.ticketUrl ?? "") ? s.ticketUrl! : null,
     series: (s.seriesIds ?? []).map((x) => oneLine(p.series[String(x)]?.title)).filter((t): t is string => t !== null),
+    film: (s.filmIds?.length ?? 0) > 0,
     description: text || null,
   };
 }

@@ -23,6 +23,7 @@ const row = z.object({
   url: z.string().min(1),
   ticketUrl: z.string().nullable(),
   series: z.array(z.string()),
+  film: z.boolean(),
   description: z.string().nullable(),
 });
 

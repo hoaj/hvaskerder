@@ -35,6 +35,10 @@ describe("the programme's rows", () => {
     expect(startOf("2030-02-30T10:00:00")).toBeNull();
   });
 
+  test("a showing with no film (a listening evening, a talk) says so", () => {
+    expect(rowsOf(program({ "90001": show(), "90003": show({ filmIds: [] }) })).rows.map((r) => r.film)).toEqual([true, false]);
+  });
+
   test("a showing with no start, or whose event is not in the programme, is counted with its day", () => {
     expect(rowsOf(program({ a: show({ date: "snart" }), b: show({ eventId: 1 }) }))).toEqual({ rows: [], unreadable: [null, "2030-12-20"] });
   });

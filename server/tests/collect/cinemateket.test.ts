@@ -13,7 +13,7 @@ process.on("exit", () => rmSync(stateRoot, { recursive: true, force: true }));
 const row = (over: Record<string, unknown> = {}) => ({
   id: "90001", title: "Planted Noir", date: DATE, time: "17:00", endTime: "18:40", venue: "Cinemateket", address: "Gothersgade 55, 1123 København K", area: "kbh",
   priceDKK: null, free: null, priceText: null, soldOut: null, cancelled: false, url: "https://www.dfi.dk/cinemateket/biograf/events/event/planted-noir-5001",
-  ticketUrl: "https://flow.ebillet.dk/billetter/1/90001/?org=156", series: ["Planted Noir Series"], description: "A planted film.", ...over,
+  ticketUrl: "https://flow.ebillet.dk/billetter/1/90001/?org=156", series: ["Planted Noir Series"], film: true, description: "A planted film.", ...over,
 });
 
 describe("cinemateket", () => {
@@ -26,6 +26,10 @@ describe("cinemateket", () => {
         url: "https://www.dfi.dk/cinemateket/biograf/events/event/planted-noir-5001",
       }),
     ]);
+  });
+
+  test("a showing with no film, a listening evening or a talk, is no film: only its series are its categories", () => {
+    expect(itemsOf("cinemateket", { events: [row({ film: false, series: ["Musik i Mørket"] })] }, DATE)[0]!.categories).toEqual(["Musik i Mørket"]);
   });
 
   test("BørneBiffen, the family films, the myths and the film clubs are for children", () => {
