@@ -92,4 +92,4 @@ export function dedupe(items: Item[]): Item[] {
 }
 
 /** A clock time that is not an end: «kl. 19», «21:00», «9 pm». */
-export const namesStart = (text: string): boolean => /(?<!(?:until|till?|[-–])\s*(?:kl\.?\s*)?)(?<![\d:.])(?:kl\.?\s*\d{1,2}|\d{1,2}[:.][0-5]\d|\d{1,2}\s?[ap]m)(?![\p{L}\d])/iu.test(text);
+export const namesStart = (text: string): boolean => /(?<!(?:until|till?|[-–])\s*(?:kl\.?\s*)?)(?<![\d:.])(?:(?:kl\.?|klokken)\s*\d{1,2}|\d{1,2}[:.][0-5]\d|\d{1,2}\s?[ap]m)(?![\p{L}\d])/iu.test(text);

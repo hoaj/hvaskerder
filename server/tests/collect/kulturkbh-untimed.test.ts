@@ -8,7 +8,8 @@ test("an event with no hour is kept only when its title or text names one for th
   const rows = [
     { title: "Open all day", time: null, description: "Free in the museum's opening hours." },
     { title: "Told", time: null, description: "Kl. 14 in the hall." },
+    { title: "Spelled", time: null, description: "Vi mødes klokken 19." },
     { title: "Timed", time: "10:00", description: null },
   ];
-  expect(itemsOf("kulturkbh", { events: rows }, D).map((i) => i.title)).toEqual(["Told", "Timed"]);
+  expect(itemsOf("kulturkbh", { events: rows }, D).map((i) => i.title)).toEqual(["Told", "Spelled", "Timed"]);
 });
