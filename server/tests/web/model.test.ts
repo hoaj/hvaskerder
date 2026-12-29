@@ -74,6 +74,10 @@ describe("the day", () => {
   });
 });
 
+test("a count has the language's thousands separator", () => {
+  expect([da.show(2500), da.count(1), da.num(999), en.show(2500), en.searchCount(12345, "jazz")]).toEqual(["Vis 2.500 begivenheder", "1 begivenhed", "999", "Show 2,500 events", "12,345 events with “jazz”"]);
+});
+
 describe("the time now", () => {
   test("an event with no end has started for two hours, then it is over", () => {
     const at = (start: string | null, end: string | null = null) => stateOf(ev({ start, end }), NOW);

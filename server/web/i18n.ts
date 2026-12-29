@@ -15,8 +15,12 @@ export interface CityWords {
   credit?: string;
 }
 
+/** A count with the language's thousands separator: «2.500», «2,500». */
+const inLocale = (locale: string) => (n: number): string => n.toLocaleString(locale);
+
 export const da = {
   locale: "da-DK",
+  num: inLocale("da-DK"),
   title: (c: CityWords) => `${c.short}, hva' sker der`,
   description: (c: CityWords) => `Hvad sker der ${c.at} i dag og de næste 2 uger? Koncerter, teater, udstillinger, markeder, foredrag og meget mere, samlet fra byens kalendere og vist på et kort.`,
   /** The pages made on the server (src/seo.ts), by path: each one's title. */
@@ -63,7 +67,7 @@ export const da = {
   notFound: "Din placering kan ikke findes",
   notHere: (c: CityWords) => `Du er ikke ${c.at}`,
   onlyHere: "Din placering vises kun i den by, du er i.",
-  pin: (n: number) => `${n} ${n === 1 ? "begivenhed" : "begivenheder"}`,
+  pin: (n: number) => `${da.num(n)} ${n === 1 ? "begivenhed" : "begivenheder"}`,
   credit: "© OpenStreetMap m.fl.",
   mapCredit: (c: CityWords) => c.credit ?? "",
   and: "og",
@@ -149,13 +153,13 @@ export const da = {
   what: "Hvad vil du opleve?",
   city: "By",
   otherCity: "De andre byer åbner med samme dag, tid og filtre.",
-  show: (n: number) => `Vis ${n} ${n === 1 ? "begivenhed" : "begivenheder"}`,
+  show: (n: number) => `Vis ${da.num(n)} ${n === 1 ? "begivenhed" : "begivenheder"}`,
   everything: "Alt",
   slots: { all: ["Hele dagen", "05 til 05"], now: ["Resten af dagen", ""], morning: ["Morgen", "05 til 10"], day: ["Dag", "10 til 17"], evening: ["Aften", "17 til 23"], night: ["Nat", "23 til 05"] },
   fromTime: (time: string) => `fra ${time}`,
   slotWord: { all: "", now: "resten af dagen", morning: "morgen", day: "dag", evening: "aften", night: "nat" },
-  count: (n: number) => `${n} ${n === 1 ? "begivenhed" : "begivenheder"}`,
-  searchCount: (n: number, q: string) => `${n} ${n === 1 ? "begivenhed" : "begivenheder"} med “${q}”`,
+  count: (n: number) => `${da.num(n)} ${n === 1 ? "begivenhed" : "begivenheder"}`,
+  searchCount: (n: number, q: string) => `${da.num(n)} ${n === 1 ? "begivenhed" : "begivenheder"} med “${q}”`,
   searchNone: (q: string) => `Intet fundet for “${q}”.`,
   searchNoneMore: "Prøv et andet ord, eller gå tilbage til dine valg.",
   cancel: "Annullér",
@@ -168,7 +172,7 @@ export const da = {
   moreKinds: "Flere slags",
   allDays: (name: string) => `${name} alle dage`,
   venueKicker: "Alle dage her",
-  venueCount: (n: number) => `${n} ${n === 1 ? "begivenhed" : "begivenheder"} på 14 dage`,
+  venueCount: (n: number) => `${da.num(n)} ${n === 1 ? "begivenhed" : "begivenheder"} på 14 dage`,
   venueNone: "Ingen begivenheder her de næste 14 dage.",
   closePlace: "Luk stedet",
   kidsTag: "Børn · alder ikke oplyst",
@@ -190,6 +194,7 @@ export const da = {
 
 export const en: typeof da = {
   locale: "en-GB",
+  num: inLocale("en-GB"),
   title: (c) => `${c.short}, hva' sker der`,
   description: (c) => `What's on ${c.at} today and the next 2 weeks? Concerts, theatre, exhibitions, markets, talks and more, gathered from the city's calendars and shown on a map.`,
   landings: {
@@ -233,7 +238,7 @@ export const en: typeof da = {
   notFound: "Your location cannot be found",
   notHere: (c) => `You are not ${c.at}`,
   onlyHere: "Your location is only shown in the city you are in.",
-  pin: (n) => `${n} ${n === 1 ? "event" : "events"}`,
+  pin: (n) => `${en.num(n)} ${n === 1 ? "event" : "events"}`,
   credit: "© OpenStreetMap et al.",
   mapCredit: (c) => c.credit ?? "",
   and: "and",
@@ -307,13 +312,13 @@ export const en: typeof da = {
   what: "What do you fancy?",
   city: "City",
   otherCity: "The other cities open at the same day, time and filters.",
-  show: (n) => `Show ${n} ${n === 1 ? "event" : "events"}`,
+  show: (n) => `Show ${en.num(n)} ${n === 1 ? "event" : "events"}`,
   everything: "Everything",
   slots: { all: ["All day", "05 to 05"], now: ["Rest of the day", ""], morning: ["Morning", "05 to 10"], day: ["Daytime", "10 to 17"], evening: ["Evening", "17 to 23"], night: ["Night", "23 to 05"] },
   fromTime: (time) => `from ${time}`,
   slotWord: { all: "", now: "the rest of the day", morning: "morning", day: "daytime", evening: "evening", night: "night" },
-  count: (n) => `${n} ${n === 1 ? "event" : "events"}`,
-  searchCount: (n, q) => `${n} ${n === 1 ? "event" : "events"} with “${q}”`,
+  count: (n) => `${en.num(n)} ${n === 1 ? "event" : "events"}`,
+  searchCount: (n, q) => `${en.num(n)} ${n === 1 ? "event" : "events"} with “${q}”`,
   searchNone: (q) => `Nothing found for “${q}”.`,
   searchNoneMore: "Try another word, or go back to your choices.",
   cancel: "Cancel",
@@ -325,7 +330,7 @@ export const en: typeof da = {
   moreKinds: "More kinds",
   allDays: (name) => `${name}, every day`,
   venueKicker: "Every day here",
-  venueCount: (n) => `${n} ${n === 1 ? "event" : "events"} in 14 days`,
+  venueCount: (n) => `${en.num(n)} ${n === 1 ? "event" : "events"} in 14 days`,
   venueNone: "No events here in the next 14 days.",
   closePlace: "Close the place",
   kidsTag: "Kids · age not given",
