@@ -35,7 +35,7 @@ type Page = { entries: Entry[]; has_more: boolean; next_cursor?: string | null }
 export default defineCommand({
   name: "event list",
   summary:
-    "Events on Luma in Copenhagen and Frederiksberg on a day or period, soonest first: Luma's Copenhagen page (meetups, talks, social runs, quizzes) and the calendars of Kani bakery (Kani Runners on Tuesday mornings), Dear World (runs, quizzes, bar nights) and Zoku Copenhagen; each event with start, end, place, price, text and its Luma page; not online events, nor ones only for members",
+    "Events on Luma in Copenhagen and Frederiksberg on a day or period, soonest first: Luma's Copenhagen page (meetups, talks, social runs, quizzes) and the calendars of Kani bakery (Kani Runners on Tuesday mornings), Dear World (runs, quizzes, bar nights), Zoku Copenhagen and Film Society Denmark (Kino Klub at Park Bio); each event with start, end, place, price, text and its Luma page; not online events, nor ones only for members",
   args: z.object({
     from: isoDate.optional().describe("first date an event starts on, YYYY-MM-DD (default: today)"),
     to: isoDate.optional().describe("last date an event starts on, YYYY-MM-DD (default: the same as --from)"),

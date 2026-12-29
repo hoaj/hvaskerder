@@ -7,6 +7,7 @@
   { "id": "1834495697843213", "title": "Ørestad Runners: the last run of the year & New Year's bubbles", "date": "2026-12-31", "time": "12:00", "venue": "Ørestad Runners", "address": "Robert Jacobsens Vej 97, 2300 København S" },
   { "id": "1856405625495563", "title": "Nytårskur i Herrernes Magasin", "date": "2026-12-31", "time": "12:00", "venue": "Herrernes Magasin", "address": "Nørregade 20, 1165 København K" },
   { "id": "1777618767130629", "title": "Søndagsintroduktion: Fragments and Foci", "date": "2027-01-03", "time": "13:00", "venue": "Kunsthal n", "address": "Baldersgade 14, 2200 København N" },
+  { "id": "1029901982714472", "title": "Fusions Flow: Jule- & Nytårstræning", "date": "2027-01-03", "time": "10:30", "venue": "All in Yoga", "address": "Teglgårdstræde 8B, 1452 København K" },
   { "id": "1106578002184204", "title": "New Year Ceremony: Breathwork & Ceremonial Cacao", "date": "2027-01-03", "time": "13:00", "venue": "Balancerummet", "address": "Amager Strandvej 18C, 2300 København S" },
   { "id": "1176649481893512", "title": "Nytårsgus: intention, meditation & englekort", "date": "2027-01-03", "time": "17:15", "venue": "Inipi", "address": "Havkajakvej 8, 2300 København S" },
   { "id": "1850864426196671", "title": "Sound Sessions January", "date": "2027-01-05", "time": "17:00", "venue": "Stengade", "address": "Stengade 18, 2200 København N" },
@@ -23,5 +24,7 @@
   { "id": "1150798180904484", "title": "Ecstatic Dance", "date": "2027-01-08", "time": "18:00", "venue": "Dansekapellet", "address": "Bispebjerg Torv 1, 2400 København NV" },
   { "id": "1868976094541722", "title": "Konference: Våben, Velfærd, Fagforeninger og Palæstina", "date": "2027-01-09", "time": "10:00", "venue": "Peter Ipsens Allé 25", "address": "Peter Ipsens Allé 25, 2400 København NV" },
   { "id": "1386047840101424", "title": "A Fresh Start! New Year's Candlelit Soundbath", "date": "2027-01-09", "time": "11:00", "venue": "House of Awakening", "address": "Shetlandsgade 3, 2300 København S" },
-  { "id": "1515301787179373", "title": "Rueda Meet-up", "date": "2027-01-09", "time": "13:00", "venue": "Ryparkens Idrætsanlæg", "address": "Lyngbyvej 110, 2100 København Ø" }
+  { "id": "1515301787179373", "title": "Rueda Meet-up", "date": "2027-01-09", "time": "13:00", "venue": "Ryparkens Idrætsanlæg", "address": "Lyngbyvej 110, 2100 København Ø" },
+  { "id": "1777618773797295", "title": "Søndagsintroduktion: Fragments and Foci", "date": "2027-01-10", "time": "13:00", "venue": "Kunsthal n", "address": "Baldersgade 14, 2200 København N" },
+  { "id": "1109735665073640", "title": "Django Reinhardt Sundays: jam session", "date": "2027-01-10", "time": "20:00", "venue": "Dispensary", "address": "Nørrebrogade 184, 2200 København N" }
 ]
