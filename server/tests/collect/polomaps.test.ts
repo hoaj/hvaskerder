@@ -27,6 +27,12 @@ describe("polomaps", () => {
     expect(itemsOf("polomaps", { events: [row({ soldOut: true, cancelled: true })] }, DATE)[0]!.extra).toMatchObject({ onSale: false, cancelled: true });
   });
 
+  test("an event with no start is kept only when its text names one for the analysis to read", () => {
+    const untimed = (description: string) => itemsOf("polomaps", { events: [row({ time: null, description })] }, DATE).length;
+    for (const told of ["Doors kl. 21.", "We start at 19:00", "From 9 pm until late"]) expect([told, untimed(told)]).toEqual([told, 1]);
+    for (const not of ["A planted evening.", "Six courses and a party until 00:30", "Open til kl. 02", "Menu for 12.500 guests"]) expect([not, untimed(not)]).toEqual([not, 0]);
+  });
+
   test("leaves out venues whose own programme is a source", () => expect(itemsOf("polomaps", { events: [row({ account: "vegacph" })] }, DATE)).toEqual([]));
 
   test("fetchDay runs the real command on the list and the event's page; an event at the guessed 19:00 is left out", async () => {
