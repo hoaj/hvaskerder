@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createCollector, type CollectorOptions } from "../../src/collect/collector";
-import { daysOf, EVENT_PAGE_EVERY, FRESH_FOR, KEEP_FOR, pagesDue, pagesGone, READ_EVERY, RETRY_AFTER, type Reading } from "../../src/collect/facebook";
+import { daysOf, EVENT_PAGE_EVERY, FRESH_FOR, KEEP_FOR, pagesDue, pagesGone, READ_EVERY, RETRY_AFTER, type Attempt, type Reading } from "../../src/collect/facebook";
 import { placedDay } from "../../src/places";
 import type { SourceError } from "../../src/collect/fetch-day";
 import { Store } from "../../src/store";
@@ -51,6 +51,14 @@ describe("daysOf", () => {
     expect(complete({ ...fresh, b: reading("b", {}, { wholeBefore: "2026-12-03" }) })).toBe(true);
     expect(complete({ ...fresh, b: reading("b", {}, { unreadable: 1 }) })).toBe(false);
     expect(complete({ ...fresh, b: reading("b", {}, { total: 2 }) })).toBe(false);
+  });
+  test("a page Facebook hid twice in a row, which has its own issue, does not make the days old", () => {
+    // 27-29 December 2026: Restaurant Montre's page went hidden, and every day of Copenhagen said Facebook was old
+    const complete = (b: Attempt) => daysOf(["a", "b"], { a: reading("a") }, ["2026-12-03"], START, [], { b })[0]!.complete;
+    expect(complete({ at: START, ok: false, kind: "input", failed: 2 })).toBe(true);
+    // once may be a blip, and a wall is Facebook's: the page is still waited for
+    expect(complete({ at: START, ok: false, kind: "input", failed: 1 })).toBe(false);
+    expect(complete({ at: START, ok: false, kind: "network", failed: 2 })).toBe(false);
   });
   test("a single event of the city's is on its day, and once when a page lists it too, as the page has it", () => {
     const single = { id: "1", title: "Planted single", date: "2026-12-03", time: "18:00", venue: "Planted hall", address: "Plantevej 1, 2100 København Ø" };
