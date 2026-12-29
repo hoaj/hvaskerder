@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "bellacenter",
   repo: "hoaj/hvaskerder",
-  version: "0.78.0",
+  version: "0.78.1",
   generatedWith: "0.35.6",
   origin: "https://bellacenter.dk",
   graphqlPath: "/graphql",

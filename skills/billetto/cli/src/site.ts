@@ -17,7 +17,7 @@ const site: Site = defineSite({
   plugin: "hvaskerder",
   skill: "billetto",
   repo: "hoaj/hvaskerder",
-  version: "0.78.0",
+  version: "0.78.1",
   generatedWith: "0.35.6",
   origin: "https://yneuy03z8q-dsn.algolia.net",
   graphqlPath: "/graphql",

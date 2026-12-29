@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "rallys",
   repo: "hoaj/hvaskerder",
-  version: "0.78.0",
+  version: "0.78.1",
   generatedWith: "0.35.6",
   origin: "https://rallys.dk",
   graphqlPath: "/graphql",

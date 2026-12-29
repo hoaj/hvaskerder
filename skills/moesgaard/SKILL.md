@@ -2,7 +2,7 @@
 name: moesgaard
 description: "Use when the user asks what is on in Aarhus at Moesgaard Museum (Moesgård Allé 15, Højbjerg), the museum of archaeology and ethnography south of the city, on a day, a weekend or in a period: a guided tour of an exhibition (guidet tur, omvisning), an evening talk (foredrag), a concert, a workshop or a Saturday brunch with a talk. Reads the museum's own calendar on moesgaardmuseum.dk: each showing with start, end, price, text and ticket link, months ahead. Aarhus only. Read only."
 ---
-<!-- version: 0.78.0 -->
+<!-- version: 0.78.1 -->
 
 # moesgaard
 

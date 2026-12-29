@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "vestervovvov",
   repo: "hoaj/hvaskerder",
-  version: "0.78.0",
+  version: "0.78.1",
   generatedWith: "0.35.6",
   origin: "https://billet.vestervovvov.dk",
   graphqlPath: "/graphql",

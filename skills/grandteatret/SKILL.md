@@ -2,7 +2,7 @@
 name: grandteatret
 description: "Use when the user asks which films are on at Grand Teatret (the art-house cinema on Mikkel Bryggers Gade by the City Hall Square, Copenhagen), or when a film shows there, on a day or in the coming week. Reads the programme on grandteatret.dk: each showing with its time, film page and ticket link. Read only."
 ---
-<!-- version: 0.78.0 -->
+<!-- version: 0.78.1 -->
 
 # grandteatret
 

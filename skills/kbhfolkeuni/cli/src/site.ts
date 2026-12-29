@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "kbhfolkeuni",
   repo: "hoaj/hvaskerder",
-  version: "0.78.0",
+  version: "0.78.1",
   generatedWith: "0.35.6",
   origin: "https://www.fukbh.dk",
   graphqlPath: "/graphql",
