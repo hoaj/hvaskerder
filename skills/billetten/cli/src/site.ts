@@ -9,7 +9,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "billetten",
   repo: "hoaj/hvaskerder",
-  version: "0.79.0",
+  version: "0.79.1",
   generatedWith: "0.35.6",
   origin: "https://teaterbilletter.billetten.dk",
   graphqlPath: "/graphql",

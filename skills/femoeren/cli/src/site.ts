@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "femoeren",
   repo: "hoaj/hvaskerder",
-  version: "0.79.0",
+  version: "0.79.1",
   generatedWith: "0.35.6",
   origin: "https://5oeren.dk",
   graphqlPath: "/graphql",

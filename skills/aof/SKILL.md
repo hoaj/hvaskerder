@@ -2,7 +2,7 @@
 name: aof
 description: "Use when the user wants to make or learn something in one go in Copenhagen or in Svendborg (`--city svendborg`): a one-day workshop (embroidery, bookbinding, drawing, sewing), a cooking course of a single day, a guided tour or a city walk with a guide, a talk, a sound bath or a mindfulness day, on a day, a weekend or in a period. Reads aof.dk, the evening school AOF, for only what meets once and is paid for once: start, end, place, price, whether it is full. Read only."
 ---
-<!-- version: 0.79.0 -->
+<!-- version: 0.79.1 -->
 
 # aof
 

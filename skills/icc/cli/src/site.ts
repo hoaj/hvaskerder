@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "icc",
   repo: "hoaj/hvaskerder",
-  version: "0.79.0",
+  version: "0.79.1",
   generatedWith: "0.35.6",
   origin: "https://icc.culmas.io",
   graphqlPath: "/graphql",
