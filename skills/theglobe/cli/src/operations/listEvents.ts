@@ -5,7 +5,7 @@ import { defineOperation } from "../runtime/operation";
 import { withDates } from "../lib/events";
 
 // The number each filter's link in the bar has.
-const SHOW: Record<string, string> = { "Live Music": "?show=80", Events: "?show=82", Sports: "?show=79" };
+const SHOW: Record<string, string> = { "Live Music": "?show=80", Events: "?show=82" };
 
 const event = z.object({
   month: z.string().nullable() /* 2027 January, on the first of a month; the year only when it is not this one */,
@@ -53,10 +53,13 @@ export default defineOperation({
     .superRefine((page, ctx) => {
       // "No events found." is an empty list; items none of which has a day and a title, or a list with no times at all, are a changed layout.
       const { events, filter, links } = page;
-      // With no current filter: the page must say it is empty, and each filter in the bar have the name and number we know,
-      // so that one which was renumbered or renamed is not read as empty.
-      const known = links.every(({ text, href }) => text === "All" || (text !== null && SHOW[text] !== undefined && href?.endsWith(SHOW[text])));
-      if (filter === null && !(events.length === 0 && page.none === "No events found." && links.some((l) => l.text === "All") && known)) {
+      if (events.length === 0 && page.none !== "No events found.") {
+        ctx.addIssue({ code: "custom", path: ["events"], message: "the page lists no events and does not say there are none" });
+      }
+      // With no current filter: the list must be empty, and each filter in the bar have a name and number we know, so that
+      // one which was renumbered or renamed is not read as empty. Sports, the matches, is never read: any number will do.
+      const known = links.every(({ text, href }) => text === "All" || text === "Sports" || (text !== null && SHOW[text] !== undefined && href?.endsWith(SHOW[text])));
+      if (filter === null && !(events.length === 0 && links.some((l) => l.text === "All") && known)) {
         ctx.addIssue({ code: "custom", path: ["filter"], message: "the page shows no current filter, and is not a plain empty list" });
       }
       const readable = withDates(events, new Date().toISOString().slice(0, 10)).some((e) => e.date && e.entry.title);

@@ -130,12 +130,20 @@ describe("event list", () => {
     expect(out.events[0].category).toBe("Events");
   });
 
+  test("the Sports filter, which is never read, may change its number", async () => {
+    const { out } = await run(page([DAY]), PERIOD, unlisted(link("82", "Events") + link("95", "Sports")));
+    expect(out.total).toBe(1);
+  });
+
   test("a filter left out of the bar is Drift when the bar has it under another number or a new name, or the page says no more than that", async () => {
     for (const body of [
       unlisted(link("82", "Events") + link("91", "Live Music")),
       unlisted(link("82", "Events") + link("91", "Gigs")),
       unlisted(link("82", "Events"), ""),
       unlisted(link("82", "Events"), event(DAY)),
+      unlisted(link("82", "Events"), `<p>No events found.</p>${event(DAY)}`),
+      unlisted(link("82", "Events")).replace(/<div class="list-filter">.*?<\/a><\/div>/g, ""),
+      page([DAY]).replace("globe-item event", "globe-item gig"),
     ])
       expect((await failure(run(page([DAY]), PERIOD, body))).kind).toBe("drift");
   });
