@@ -218,6 +218,13 @@ describe("event list", () => {
     expect(out.events.filter((e: any) => e.category === "Koncert").map((e: any) => e.date)).toEqual(["2030-12-26"]);
   });
 
+  test("a period with no night due, as a holiday in Copenhagen, is empty and whole, and asks no page", async () => {
+    setSystemTime(new Date("2030-12-30T10:00:00Z"));
+    const { out, calls } = await run({ city: "kbh", from: "2030-12-31" });
+    expect(out).toMatchObject({ events: [], complete: true, unreadable: 0, notRead: [] });
+    expect(calls).toHaveLength(0);
+  });
+
   test("the days a page says it is closed are left out, for that bar alone", async () => {
     const { out } = await run({ ...WEEK, to: "2031-01-20" }, {
       studenterbaren: page(`Obs! Baren holder ferielukket fra d. 18. december til og med den 10. januar.\n${TEXT.studenterbaren}`),
