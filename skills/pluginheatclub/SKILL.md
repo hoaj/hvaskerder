@@ -60,7 +60,7 @@ On Drift the site has changed away from what the CLI understands. Stop the task 
 
 - Booking a session, buying a ticket or a membership: never. Give the user the `ticketUrl`.
 - Who has booked, private sessions, and the user's own bookings.
-- Other saunas: `yogo event list` (seven studios), `inipi event list`, `flexybox event list` (Sauna House), `sjaellandsgadebad event list`, `saunasvala event list`, `rort event list`.
+- Other saunas: `yogo event list` (eight studios), `inipi event list`, `flexybox event list` (Sauna House), `sjaellandsgadebad event list`, `saunasvala event list`, `rort event list`.
 - Anything the Commands table does not list: offer a feature request instead of improvising, except what the lines at the end of this list name, which the user always does on the site.
 - Bulk scraping or automated polling of the site.
 <!-- never:start -->

@@ -46,7 +46,7 @@ const pass = (p: P = {}) => ({
 });
 const TICKETS = [pass(), pass({ id: 71, classes: 10, price: 1095 })];
 
-/** Each studio's answers by its client id: 1172 Butchers Heat, 1671 Sidste Mole, 2294 Hitaya, 321 Innercise, 1651 Sauna Yard, 1917 Sauna Club Sydhavn, 1134 Analog Sauna. */
+/** Each studio's answers by its client id: 1172 Butchers Heat, 1671 Sidste Mole, 2294 Hitaya, 321 Innercise, 1651 Sauna Yard, 1917 Sauna Club Sydhavn, 1134 Analog Sauna, 1362 Hot n' Cold Nordhavn. */
 type Studios = Record<string, { classes: unknown; passes?: unknown }>;
 const run = async (studios: Studios, args: Record<string, unknown>) => {
   const f = fakeFetch((req) => {
@@ -85,6 +85,7 @@ describe("event list", () => {
       ["GET", `https://api.yogo.dk/classes?client=1651&startDate=2030-12-01&endDate=2030-12-31&${populate}`],
       ["GET", `https://api.yogo.dk/classes?client=1917&startDate=2030-12-01&endDate=2030-12-31&${populate}`],
       ["GET", `https://api.yogo.dk/classes?client=1134&startDate=2030-12-01&endDate=2030-12-31&${populate}`],
+      ["GET", `https://api.yogo.dk/classes?client=1362&startDate=2030-12-01&endDate=2030-12-31&${populate}`],
     ]);
     expect(calls[0]!.headers["user-agent"]).toBe("hvaskerder (+https://github.com/hoaj/hvaskerder)");
     expect(out).toMatchObject({ total: 1, complete: true, unreadable: 0 });
@@ -209,6 +210,14 @@ describe("event list", () => {
     expect(out.events).toMatchObject([
       { id: "analogsauna-1", venue: "Analog Sauna", address: "Færgehavnsvej 35, 2150 Nordhavn", priceDKK: 149, priceText: "fra 149 kr." },
       { id: "analogsauna-2", priceDKK: 180, priceText: "180 kr." },
+    ]);
+  });
+
+  test("Hot n' Cold Nordhavn: the single ticket is the price, not its member ticket or voucher card", async () => {
+    const passes = [pass({ name: "Saunagus ticket ", price: 200 }), pass({ id: 71, name: "Saunagus member-ticket", price: 150 }), pass({ id: 72, name: "Voucher card | 5 Sessions", classes: 5, price: 800 })];
+    const { out } = await run({ "1362": { classes: [cls({ id: 1, name: "Saunagus" })], passes } }, PERIOD);
+    expect(out.events).toMatchObject([
+      { id: "hotncoldnordhavn-1", title: "Saunagus", venue: "Hot n' Cold Nordhavn", address: "Sundkrogskaj 19, 2100 København Ø", priceDKK: 200, priceText: "200 kr.", ticketUrl: "https://hotncoldnordhavn.yogo.dk/frontend/index.html#/schedule" },
     ]);
   });
 
