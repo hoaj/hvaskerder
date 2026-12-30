@@ -19,7 +19,7 @@ export default defineSite({
   bootstrap: async () => ({ headers: {} }),
   readOnlyRequests: [],
   never: [
-    { path: "/api/*", why: WHY },
+    { path: "/api/graphql/*", why: WHY },
     { path: "/groups/*", why: WHY },
   ],
   accounts: async () => [],
