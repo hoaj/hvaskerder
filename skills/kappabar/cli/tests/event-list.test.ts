@@ -114,6 +114,13 @@ describe("event list", () => {
     expect((await failure(run(page(list([{ start: "" }, { start: "18. december" }])), PERIOD))).kind).toBe("drift");
   });
 
+  // the page as it was on 2030-12-31 (#771): every event past, the next month's not yet added
+  test("a list that says it has no pages and holds no tile is no events, and complete", async () => {
+    const empty = `<div class="ecs-posts elementor-posts-container" data-settings="{&quot;current_page&quot;:1,&quot;max_num_pages&quot;:0,&quot;load_method&quot;:&quot;&quot;}"><div class="elementor-posts-nothing-found"></div></div>`;
+    expect((await run(page(empty), PERIOD)).out).toMatchObject({ events: [], unreadable: 0, complete: true });
+    expect((await run(page(empty), { to: "2030-12-31" })).out).toMatchObject({ complete: false });
+  });
+
   test("bad input fails before any request", async () => {
     expect((eventList.args as any).safeParse({ from: "2030-02-30" }).success).toBe(false);
     expect((await failure(run(page(list([{}])), { from: "2030-12-02", to: "2030-12-01" }))).kind).toBe("input");
