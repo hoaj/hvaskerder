@@ -2,7 +2,7 @@
 name: meetup
 description: "Use when the user asks what Meetup's groups hold in person in Copenhagen or Aarhus: social runs, hikes, language cafés, talks, philosophy and book clubs, game nights, art and cocktail evenings, with date, start, place, the group and a link to sign up. No prices but a fee in DKK. Read only."
 ---
-<!-- version: 0.79.1 -->
+<!-- version: 0.80.0 -->
 
 # meetup
 

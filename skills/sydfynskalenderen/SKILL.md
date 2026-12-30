@@ -2,7 +2,7 @@
 name: sydfynskalenderen
 description: "Use when the user asks what local organisers have on in and around Svendborg in the next ten days or so, or names Sydfynskalenderen (sydfynskalenderen.dk), South Funen's shared events calendar: concerts, talks, sport, yoga and dance workshops, family events, knitting and board game cafés, markets and meet-ups. Reads the calendar's front page: title, day, start, end, place, price, text and the organiser's link. Svendborg Kommune only, no exhibitions, nothing further ahead. Read only."
 ---
-<!-- version: 0.79.1 -->
+<!-- version: 0.80.0 -->
 
 # sydfynskalenderen
 

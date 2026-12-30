@@ -2,7 +2,7 @@
 name: smagfoerst
 description: "Use when the user asks for a wine, Champagne, port, rum, whisky or gin tasting (vinsmagning, romsmagning, ginsmagning) or a blind tasting in Aarhus, or what is on at the wine shop Smag Først (Jægergårdsgade 32), on a day, a week or in a period. Reads the tastings its shop sells tickets for: each with date, start, end, price, text and whether it is sold out, about three months ahead. Aarhus only. Read only."
 ---
-<!-- version: 0.79.1 -->
+<!-- version: 0.80.0 -->
 
 # smagfoerst
 

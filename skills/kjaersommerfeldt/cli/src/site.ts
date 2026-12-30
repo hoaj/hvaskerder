@@ -8,7 +8,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "kjaersommerfeldt",
   repo: "hoaj/hvaskerder",
-  version: "0.79.1",
+  version: "0.80.0",
   generatedWith: "0.35.6",
   origin: "https://www.kjaersommerfeldt.dk",
   graphqlPath: "/graphql",
