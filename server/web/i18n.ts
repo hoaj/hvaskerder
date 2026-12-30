@@ -137,7 +137,7 @@ export const da = {
   goingNow: "I gang nu",
   goingAt: (t: string) => `I gang kl. ${t}`,
   noTime: "Ingen begivenheder i det tidsrum.",
-  /** «⋯»: the city, the theme, the language, «Meld fejl» and «Privatliv». */
+  /** «⋯»: the city, the theme, the language, «Meld fejl», «Om hvaskerder» and «Privatliv». */
   others: "Mere",
   theme: "Tema",
   light: "Lyst",
@@ -148,6 +148,7 @@ export const da = {
   peekMore: (n: number) => `+${n} mere`,
   /** The map's button: a GitHub issue about something wrong, or an event the page does not have. */
   reportAny: "Meld fejl eller manglende begivenhed",
+  about: "Om hvaskerder",
   privacy: "Privatliv",
   when: "Hvornår vil du afsted?",
   what: "Hvad vil du opleve?",
@@ -307,6 +308,7 @@ export const en: typeof da = {
   language: "Language",
   peekMore: (n) => `+${n} more`,
   reportAny: "Report a bug or a missing event",
+  about: "About hvaskerder",
   privacy: "Privacy",
   when: "When are you heading out?",
   what: "What do you fancy?",
