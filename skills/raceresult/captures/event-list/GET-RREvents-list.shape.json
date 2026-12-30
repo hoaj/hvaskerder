@@ -1,0 +1,156 @@
+{
+  "operation": "GET /RREvents/list",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "my.raceresult.com",
+  "method": "GET",
+  "path": "/RREvents/list",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "group": {
+          "type": "string"
+        },
+        "user": {
+          "type": "string"
+        },
+        "userID": {
+          "type": "string"
+        },
+        "geoLocation": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "modes": {
+          "type": "string"
+        },
+        "dateFrom": {
+          "type": "string"
+        },
+        "dateTo": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "string"
+        },
+        "bounds": {
+          "type": "string"
+        }
+      },
+      "optional": [
+        "bounds",
+        "dateFrom",
+        "dateTo",
+        "limit"
+      ]
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-headers": null,
+        "access-control-allow-methods": null,
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "cache-control": null,
+        "content-encoding": null,
+        "content-length": null,
+        "content-type": "application/json",
+        "date": null,
+        "strict-transport-security": null,
+        "x-content-type-options": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "fields": {
+              "Mode": {
+                "type": "string"
+              },
+              "Label": {
+                "type": "string"
+              },
+              "HasMore": {
+                "type": "boolean"
+              },
+              "Events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "fields": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "eventType": {
+                      "type": "number"
+                    },
+                    "eventTypeName": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "dateFrom": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "dateTo": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "location": {
+                      "type": "string"
+                    },
+                    "countryCode": {
+                      "type": "string"
+                    },
+                    "lat": {
+                      "type": "number"
+                    },
+                    "lng": {
+                      "type": "number"
+                    },
+                    "countryName": {
+                      "type": "string"
+                    },
+                    "region": {
+                      "type": "string"
+                    },
+                    "hasLogo": {
+                      "type": "boolean"
+                    },
+                    "isFavorite": {
+                      "type": "boolean"
+                    },
+                    "distances": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 3,
+  "aborted": 0
+}

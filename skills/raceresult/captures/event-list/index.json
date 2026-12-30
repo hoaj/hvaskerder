@@ -1,0 +1,97 @@
+{
+  "task": "event-list",
+  "startPath": "/events/",
+  "write": false,
+  "operations": [
+    {
+      "operation": "GET /events/",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "my.raceresult.com",
+      "path": "/events/",
+      "file": "GET-events.shape.json",
+      "pages": [
+        "/events/"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /RREvents/list",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "my.raceresult.com",
+      "path": "/RREvents/list",
+      "file": "GET-RREvents-list.shape.json",
+      "pages": [
+        "/events/"
+      ],
+      "seen": 3,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /user/userproposals",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "my.raceresult.com",
+      "path": "/user/userproposals",
+      "file": "GET-user-userproposals.shape.json",
+      "pages": [
+        "/events/"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /:id/",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "my.raceresult.com",
+      "path": "/:id/",
+      "file": "GET-id.shape.json",
+      "pages": [
+        "/:id/"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /:id/registration",
+      "kind": "rest",
+      "effect": "read",
+      "navigation": true,
+      "html": true,
+      "method": "GET",
+      "host": "my.raceresult.com",
+      "path": "/:id/registration",
+      "file": "GET-id-registration.shape.json",
+      "pages": [
+        "/:id/registration"
+      ],
+      "seen": 1,
+      "aborted": 0
+    },
+    {
+      "operation": "GET /:id/registration/config",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "my.raceresult.com",
+      "path": "/:id/registration/config",
+      "file": "GET-id-registration-config.shape.json",
+      "pages": [
+        "/:id/registration"
+      ],
+      "seen": 1,
+      "aborted": 0
+    }
+  ]
+}

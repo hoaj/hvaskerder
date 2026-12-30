@@ -23,6 +23,7 @@ import bartof from "../../src/collect/sources/bartof";
 import citizen from "../../src/collect/sources/citizen";
 import dyremark from "../../src/collect/sources/dyremark";
 import parkrun from "../../src/collect/sources/parkrun";
+import raceresult from "../../src/collect/sources/raceresult";
 import sydhavnensvinbar from "../../src/collect/sources/sydhavnensvinbar";
 import forelsketienfart from "../../src/collect/sources/forelsketienfart";
 import mojo from "../../src/collect/sources/mojo";
@@ -127,6 +128,7 @@ const ALL = {
   citizen,
   dyremark,
   parkrun,
+  raceresult,
   sydhavnensvinbar,
   kjaersommerfeldt,
   forelsketienfart,

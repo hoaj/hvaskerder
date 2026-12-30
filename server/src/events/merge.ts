@@ -143,16 +143,44 @@ const asPlaced = (g: Group): Placed => {
   return { title: g[0]!.row.title, venue: placed?.venue ?? null, point: placed?.point ?? null, address: placed?.address ?? null, page: placed?.page, source: (placed ?? g[0]!.row).source, extra: (placed ?? g[0]!.row).extra };
 };
 const minutes = (start: string): number => Date.parse(start + "Z") / 60_000;
+/** Two starts close enough to be one showing's. */
+export const nearStart = (a: string, b: string, limits: Limits = LIMITS): boolean => Math.abs(minutes(a) - minutes(b)) <= limits.startMinutes;
 const startOf = (g: Group): string | null => g.find((s) => s.start)?.start ?? null;
 const identical = (a: Showing, b: Showing): boolean =>
   a.start === b.start && (titleKey(a.row.title) || a.row.title) === (titleKey(b.row.title) || b.row.title) && norm(a.row.venue) === norm(b.row.venue) && norm(a.row.address) === norm(b.row.address);
+
+/** A link as one page: a page below the site's front page, without what trackers add; null for a front page. */
+const linkKey = memo((url: string): string | null => {
+  if (!URL.canParse(url)) return null;
+  const u = new URL(url);
+  if (!/^https?:$/.test(u.protocol)) return null;
+  for (const k of [...u.searchParams.keys()]) if (k === "fbclid" || k.startsWith("utm_")) u.searchParams.delete(k);
+  const path = u.pathname.replace(/\/+$/, "");
+  return path ? `${u.hostname.replace(/^www\./, "").toLowerCase()}${path}${u.search}` : null;
+});
+const ownLink = (r: Row): string | null => (r.url ? linkKey(r.url) : null);
+const homeLink = (r: Row): string | null => (r.page?.home ? linkKey(r.page.home) : null);
+/**
+ * The organiser's link of one (Facebook's ticket link) is the other's own page, and no other showing that day has that
+ * link: the organiser says they are one event, whatever their starts (a host's wrong clock on Facebook: the CPH Urban
+ * New Year Half, 2026). A show's page that several showings link to ties none of them (the Royal Theatre's New Year
+ * concert at 11:00 and 19:00).
+ */
+function linked(a: Row, b: Row, single: (link: string) => boolean): boolean {
+  const ties = (x: Row, y: Row) => {
+    const home = homeLink(x);
+    return !!home && home === ownLink(y) && single(home);
+  };
+  return ties(a, b) || ties(b, a);
+}
 
 /**
  * Source by source in lead order: each showing joins the matching group with the nearest start (of several, the one
  * with the likest title), or becomes a lead. A group takes one showing of a source, unless two are identical. Where one
  * has no start, the titles must be the same or one contain the other, and the day may hold no second start of it.
  * Titles that are not alike, as in two languages, are of one event when both rows name the same two people at the same
- * place and the very same start: nobody is at two things at once.
+ * place and the very same start: nobody is at two things at once. Two whose organiser's link is the other's own page are
+ * one event, at any start and place (`linked`): the lead's start is the event's.
  */
 export function group(showings: Showing[], { limits = LIMITS, lead = SOURCES }: GroupOptions = {}): Group[] {
   const groups: Group[] = [];
@@ -161,6 +189,10 @@ export function group(showings: Showing[], { limits = LIMITS, lead = SOURCES }: 
     const at = showings.filter((s) => s.start && alike(p, s.row, { ...limits, wordShare: 1 })).map((s) => minutes(s.start!));
     return at.length > 0 && Math.max(...at) - Math.min(...at) <= limits.startMinutes;
   };
+  /** How many showings have the link, as their own page or as the organiser's. */
+  const uses = new Map<string, number>();
+  for (const s of showings) for (const k of new Set([ownLink(s.row), homeLink(s.row)])) if (k) uses.set(k, (uses.get(k) ?? 0) + 1);
+  const single = (link: string) => uses.get(link) === 2;
   for (const source of lead) {
     const unique: Showing[][] = [];
     const own = showings.filter((s) => s.row.source === source).sort((a, b) => byStart(a, b) || key(a).localeCompare(key(b)));
@@ -174,9 +206,13 @@ export function group(showings: Showing[], { limits = LIMITS, lead = SOURCES }: 
       for (const g of groups) {
         const [a, b] = [startOf(g), u[0]!.start];
         const samePeople = () => a !== null && a === b && together(asPlaced(g), u[0]!.row, limits) && sharedNames(g[0]!.row, u[0]!.row) >= 2;
+        const extra = Math.abs(titleKey(g[0]!.row.title).length - titleKey(u[0]!.row.title).length);
+        if (likeness(g[0]!.row.title, u[0]!.row.title, limits) && g.some((s) => linked(s.row, u[0]!.row, single))) {
+          pairs.push({ u, g, gap: a && b ? Math.abs(minutes(a) - minutes(b)) : Infinity, like: 1, extra });
+          continue;
+        }
         const like = alike(asPlaced(g), u[0]!.row, limits) || (samePeople() ? 1 : 0);
         if (!like) continue;
-        const extra = Math.abs(titleKey(g[0]!.row.title).length - titleKey(u[0]!.row.title).length);
         if (a && b) {
           const gap = Math.abs(minutes(a) - minutes(b));
           if (gap <= limits.startMinutes) pairs.push({ u, g, gap, like, extra });
