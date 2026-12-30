@@ -445,9 +445,10 @@ export function detail(e: Event, p: Place | undefined, day: string, now: Time | 
 }
 
 /**
- * How old a date's last whole fetch may be before the page says so. When the last try failed or was incomplete, 30
- * hours: many venues' today is always incomplete, and was last whole the evening before. When it succeeded, the date is
- * only waiting its turn, at most 3 days (WAIT_MAX in src/collect/schedule.ts): older than that, nothing is fetched.
+ * How old a date's last whole fetch may be before the page says so. When the last try failed, or was incomplete before
+ * the date itself, 30 hours. When it succeeded, the date is only waiting its turn, at most 3 days (WAIT_MAX in
+ * src/collect/schedule.ts): older than that, nothing is fetched. An incomplete try on the date itself counts as one that
+ * succeeded (`ok`, src/api): many venues' today is always incomplete, and was last whole the evening before.
  */
 const OLD_MS = { failed: 30 * 3600_000, ok: 76 * 3600_000 };
 /** What the page says of sources whose events are old or missing: the source's names, and the rest of the sentence. */

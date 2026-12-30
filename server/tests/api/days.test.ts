@@ -33,6 +33,21 @@ describe("a day", () => {
     expect(day.collectedAt.map((c) => c.source)).toEqual(sourcesOf(KBH));
     expect(day.collectedAt.filter((c) => c.at)).toEqual([{ source: "kultunaut", at: AT, ok: true }]);
   });
+  // many sources call today's answer incomplete, and its last whole fetch is of the evening before: the page shows the date
+  // until 05:00 the next morning, past the 30 hours it gives a source whose last try did not work (#668)
+  test("a source whose answer was incomplete on the date itself is only waiting its turn; one that failed, or was incomplete before the date, is not", () => {
+    const rows = [row({ title: "Planted concert" })];
+    const ok = () => (now += 3600_000, get().collectedAt.find((c) => c.source === "kultunaut")!.ok);
+    store.saveDay("kultunaut", DAY, rows, "2026-12-04T19:00:00.000Z");
+    store.saveDay("kultunaut", DAY, rows, "2026-12-04T22:00:00.000Z", false);
+    expect(ok()).toBe(false);
+    // 00:00 in Copenhagen on the date
+    store.saveDay("kultunaut", DAY, rows, "2026-12-04T23:00:00.000Z", false);
+    expect(ok()).toBe(true);
+    expect(get().collectedAt.find((c) => c.source === "kultunaut")!.at).toBe("2026-12-04T19:00:00.000Z");
+    store.failDay("kultunaut", DAY, "network", AT);
+    expect(ok()).toBe(false);
+  });
   test("an event at an address another place's name is shown for has its own place's name; one of that name has none (#309)", () => {
     save(
       row({ id: "dyremark:1", source: "dyremark", title: "Planted tree sale", venue: "Børnenes Dyremark", address: "Wagnersvej 19, 2450 København SV", time: "10:00" }),
