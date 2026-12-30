@@ -1397,6 +1397,19 @@
                         }
                       }
                     }
+                  },
+                  {
+                    "tag": "script",
+                    "attrs": [
+                      "type"
+                    ],
+                    "type": "module",
+                    "jsVars": {
+                      "o": {
+                        "type": "object",
+                        "fields": {}
+                      }
+                    }
                   }
                 ]
               }

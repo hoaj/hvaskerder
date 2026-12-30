@@ -46,7 +46,11 @@ export default defineCommand({
     if (to < from) inputFailure("--to is before --from.");
     const music = await call(listEvents, { show: "80" });
     const events = await call(listEvents, { show: "82" });
-    const pages = [music, events].map((p) => ({ category: p.filter, events: p.events }));
+    // a filter with nothing coming up is not named by the page
+    const pages = [
+      { category: music.filter ?? "Live Music", events: music.events },
+      { category: events.filter ?? "Events", events: events.events },
+    ];
     return selectEvents(pages, { today: now, from, to, query: args.query, includeCancelled: args.includeCancelled, limit: args.limit });
   },
 });
