@@ -2,7 +2,7 @@
 name: kbhfolkeuni
 description: "Use when the user asks for a talk or lecture (foredrag, forelæsning) in Copenhagen or Frederiksberg by a researcher or an author, or what Københavns Folkeuniversitet (Folkeuniversitetet i København, fukbh.dk) has on a day, a Saturday or in a period: history, philosophy, art, architecture, literature, film, music, religion, society, health, psychology or science, a theme day (temadag), a talk with a film or a play, or a city walk in spring, at Domkirkens Hus, CBS or Københavns Universitet. Reads its programme: title, day, start, end, place, price, sold out and text. Only what is held once; no courses. Read only."
 ---
-<!-- version: 0.79.0 -->
+<!-- version: 0.79.1 -->
 
 # kbhfolkeuni
 

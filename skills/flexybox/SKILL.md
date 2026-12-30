@@ -2,7 +2,7 @@
 name: flexybox
 description: "Use when the user asks for a saunagus (a guided sauna session) in Copenhagen with a single ticket, or what is on at Sauna House (Dunkerquegade, Nordhavn), on a day, a weekend or in a period. Reads the public schedule of Flexybox, the booking system the studio sells its sessions through: each session with start, end, the ticket price and whether it is sold out. Read only."
 ---
-<!-- version: 0.79.0 -->
+<!-- version: 0.79.1 -->
 
 # flexybox
 

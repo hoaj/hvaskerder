@@ -2,7 +2,7 @@
 name: kammerateriet
 description: "Use when the user asks what is on in Svendborg at the bars Kammerateriet (Frederiksø 16) or Bogholderiet (Frederiksø 2) on the harbour, on a day, a week or in a period: a quiz show, music bingo (musikbanko), DiscoBrunch, the Thursday dinner BearnaiseKlubben, a concert, a beer tasting (ølsmagning) or a tap takeover. Reads the bars' shared calendar on kammerateriet.dk: each event's title, day, start, bar and text, months ahead. Svendborg only. Read only."
 ---
-<!-- version: 0.79.0 -->
+<!-- version: 0.79.1 -->
 
 # kammerateriet
 

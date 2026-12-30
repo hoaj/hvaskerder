@@ -2,7 +2,7 @@
 name: paradisbio
 description: "Use when the user asks what runs at the cinema Park Bio in Copenhagen (Østerbrogade 79, Østerbro) on a day, a weekend or in a period: art-house and new films, classics, previews (forpremiere), children's films, Børnebiffen for 3-6 year olds on Saturday mornings; every showing that anyone can buy a ticket to. Or, with `--city aarhus`, for a special film evening at the cinema Øst for Paradis (Paradisgade 9C, Aarhus C): a premiere or a preview (forpremiere) with a drink, a film with an introduction (oplæg) or the director, a film from Cinemateket, Opera i Paradis, a Tænkepauser lecture, an author talk (forfattertalk), Filosofiske Filmdage, Grøn Bio, Pitchblack Playback (albums played in the dark) or a free film for children. Reads Park Bio's programme on parkbio.dk and Øst for Paradis's events page on paradisbio.dk (not its ordinary film programme): each showing's date, start, text and ticket link. Read only."
 ---
-<!-- version: 0.79.0 -->
+<!-- version: 0.79.1 -->
 
 # paradisbio
 

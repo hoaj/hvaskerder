@@ -2,7 +2,7 @@
 name: dokk1
 description: "Use when the user asks what is on at Dokk1, Aarhus's main library and culture house on the harbour (Hack Kampmanns Plads 2), on a day, a week or in a period, or for talks, concerts, films, children's readings, workshops, book, game and knitting clubs or help with phones and computers in Aarhus: each with day, start, end, price, ticket link and whether it is cancelled. Reads dokk1.dk's own calendar. Read only."
 ---
-<!-- version: 0.79.0 -->
+<!-- version: 0.79.1 -->
 
 # dokk1
 

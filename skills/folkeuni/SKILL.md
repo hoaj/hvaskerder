@@ -2,7 +2,7 @@
 name: folkeuni
 description: "Use when the user asks for a talk or a lecture (foredrag, forelæsning) in Copenhagen or Aarhus, or what Folkeuniversitetet has on a day, a week or in a period in Emdrup (Campus Emdrup, CBS) or Aarhus (the university, Vor Frue Kirkes sognegård), or at its festival Århundredets Festival in March: history, philosophy, literature, art, music, psychology, health, science and society. Reads the programme on fuau.dk: each lecture that is held once, with day, start, end, hall, price, whether it is full, and its text. Not courses of several meetings. Read only."
 ---
-<!-- version: 0.79.0 -->
+<!-- version: 0.79.1 -->
 
 # folkeuni
 

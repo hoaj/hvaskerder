@@ -2,7 +2,7 @@
 name: cinemateket
 description: "Use when the user asks what runs at Cinemateket, the Danish Film Institute's cinema in Gothersgade in central Copenhagen, on a day, a weekend or in a period: film classics and series, BørneBiffen and family films for children, talks, introductions and listening evenings in Asta Bar. Reads the cinema's whole programme, months ahead, with each showing's start, end and ticket link. Read only."
 ---
-<!-- version: 0.79.0 -->
+<!-- version: 0.79.1 -->
 
 # cinemateket
 

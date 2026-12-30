@@ -2,7 +2,7 @@
 name: aeldresagen
 description: "Use when the user asks what Ældre Sagen (DaneAge) holds for everyone in Copenhagen, Aarhus or Svendborg on a day, a week or in a period, or for a calm daytime activity for older people that needs no membership: talks (foredrag, temamøder), IT cafés and workshops, song afternoons, shared suppers, visits and weekly walks (gåture, stavgang) one just turns up to. Reads the local branches' activities on aeldresagen.dk: each with day, start, end, place, the price for who is no member, whether sign-up is over, and its text. Not the season's classes, clubs or members' meetings. Read only."
 ---
-<!-- version: 0.79.0 -->
+<!-- version: 0.79.1 -->
 
 # aeldresagen
 
