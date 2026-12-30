@@ -93,6 +93,7 @@ import cinemateket from "../../src/collect/sources/cinemateket";
 import vestervovvov from "../../src/collect/sources/vestervovvov";
 import grandteatret from "../../src/collect/sources/grandteatret";
 import paradisbio from "../../src/collect/sources/paradisbio";
+import fbgroups from "../../src/collect/sources/fbgroups";
 import mato from "../../src/collect/sources/mato";
 import polomaps from "../../src/collect/sources/polomaps";
 import bookspot from "../../src/collect/sources/bookspot";
@@ -205,6 +206,7 @@ const ALL = {
   brugbyen,
   loppemarkeder,
   aof,
+  fbgroups,
   mato,
   polomaps,
   instagram,

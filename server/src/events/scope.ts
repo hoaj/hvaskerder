@@ -28,8 +28,11 @@ const says = (text: string | null | undefined): boolean => !!text && TRAINING.te
 /** A run club names itself so, and may still say "trænere": the analysis judges whether anyone may come. The maintainer's call, 2026-12-16. */
 const RUN_CLUB = /(?<!\p{L})(?:løbeklub(?:ben)?|løbefællesskab(?:et)?|run(?:ning)? club|social run(?:ners?)?|runners|parkrun)(?!\p{L})/iu;
 
+/** A public Facebook group's runs are chosen by hand as open to all (skills/fbgroups), so a «træning» in its weekly post is no class; the analysis still judges who may come. The maintainer's call, 2026-12-30. */
+const OPEN_GROUPS = "fbgroups";
+
 export const inScope = (row: Pick<Row, "source" | "title" | "categories" | "area" | "extra" | "page">): boolean =>
   row.area !== "outside" &&
-  (RUN_CLUB.test(row.title) || (!says(row.title) && !says(row.extra.description) && !says(row.page?.description))) &&
+  (row.source === OPEN_GROUPS || RUN_CLUB.test(row.title) || (!says(row.title) && !says(row.extra.description) && !says(row.page?.description))) &&
   (row.source !== "kultunaut" || !(row.categories.some((c) => OUT.has(c)) || CLASS.test(row.title))) &&
   (row.source !== "ffi" || !row.categories.some((c) => FFI_SERVICE.test(c)));
