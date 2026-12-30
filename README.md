@@ -13,7 +13,7 @@ hvaskerder shows single events that anyone can go to on equal terms: one time, a
 - **In:** a concert, a talk, a one-day workshop, a guided tour, a quiz, a drop-in class, a training or a group run that anyone may join without a membership, a weekly club night. Each date is an event of its own that one can go to alone, recurring or not.
 - **Out:** a course of several meetings one signs up for as a whole («forløb»), a class or a meeting for members, what needs a membership, a subscription or a season card, an event only for those who work or study at a place (a workplace's or a school's own), an event for a club's, an association's or a group's own members or friends (a hall of residence, a club's friends), and a private booking.
 
-Every source keeps to this: its skill leaves out what does not belong when it can tell, and the analysis leaves out the rest («Hører til» in [server/README.md](server/README.md)).
+Every source keeps to this: its skill leaves out what does not belong when it can tell, and the analysis leaves out the rest («Hører til» in [server/README.md](server/README.md)). Visitors read the same rules, in Danish and English, on the map's about page, «Om hvaskerder» under «⋯» ([kbh.hvaskerder.dk/om](https://kbh.hvaskerder.dk/om), `ABOUT` in [server/src/seo.ts](server/src/seo.ts)): change the two together.
 
 **Maintainer:** [@hoaj](https://github.com/hoaj). Generated with [site-cli-creator](https://github.com/hoaj/site-cli-creator).
 

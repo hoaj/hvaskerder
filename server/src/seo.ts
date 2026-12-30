@@ -179,6 +179,7 @@ const eventPath = (day: string, e: Event) => `/?d=${day}&e=${encodeURIComponent(
 
 const EVENTS = "/begivenhed/";
 const PRIVACY_PATH = "/privatliv";
+const ABOUT_PATH = "/om";
 /** An event's own page. The same title at the same place is one page with all its dates, so what is on every day or every week has one address that lasts. */
 export function eventPagePath(e: Event): string {
   const title = e.title.toLowerCase().trim();
@@ -289,6 +290,8 @@ li.event a.title:hover { text-decoration: underline; }
 li.event span { color: var(--mute); font-size: 14px; }
 .cta { display: inline-block; margin-top: 24px; font-weight: 600; }
 .cta + nav { margin-top: 32px; }
+ul.rules { margin: 8px 0 0; padding-left: 20px; }
+ul.rules li { margin: 4px 0; }
 dl dt { margin-top: 16px; color: var(--ink); font-weight: 600; }
 dl dd { margin: 4px 0 0; }`;
 
@@ -486,6 +489,111 @@ ${p.sections.map(([heading, text]) => `<h2>${escapeHtml(heading)}</h2>\n<p>${esc
   return document(city, { title: p.title, description: p.lead, path: PRIVACY_PATH, lang, ld: {}, main });
 }
 
+/**
+ * What the about page says, at /om on every city's address: which events the map shows and which it leaves out. The same
+ * rules as «What belongs on the map» in the README, which the sources and the analysis keep to; change them together.
+ */
+const ABOUT: Record<Lang, (around: string) => { title: string; lead: string; sections: { heading: string; text: string; items?: string[] }[]; contact: string }> = {
+  da: (around) => ({
+    title: "Om hvaskerder",
+    lead: `hvaskerder samler på ét kort, hvad der sker ${around} i dag og de næste 14 dage. Her står, hvilke begivenheder vi tager med, og hvilke vi lader være.`,
+    sections: [
+      {
+        heading: "Det viser vi",
+        text: "Enkelte begivenheder, som alle kan komme til på lige fod: én gang, ét sted, gratis eller betalt for netop den gang. Det er fint, at man skal tilmelde sig, når alle må. Hver dato er sin egen begivenhed, også når den gentager sig hver uge.",
+        items: [
+          "Koncerter, teater, film, foredrag, udstillinger og rundvisninger",
+          "Workshops og kurser på én dag",
+          "Quiz, banko, spilaftener og klubaftener, også dem der er hver uge",
+          "Træning, fællesløb og hold, som alle kan møde op til uden at være medlem",
+          "Markeder og andet, der er åbent i en periode",
+          "Begivenheder for en gruppe, som alle i gruppen kan komme til, fx for kvinder, for børn i en bestemt alder eller for forældre med babyer",
+        ],
+      },
+      {
+        heading: "Det viser vi ikke",
+        text: "Det, der kræver, at man hører til et sted i forvejen, og det, der ikke er én begivenhed:",
+        items: [
+          "Forløb over flere gange, som man tilmelder sig samlet",
+          "Træning og hold kun for medlemmer af en klub, en forening eller et fitnesscenter",
+          "Det, der kræver medlemskab, abonnement eller sæsonkort",
+          "Begivenheder kun for dem, der arbejder eller går i skole et sted",
+          "Begivenheder for en klubs, en forenings eller en gruppes egne medlemmer eller venner",
+          "Private fester og lukkede selskaber",
+          "Gudstjenester. Koncerter, morgensang og andet i kirken, som alle kan komme til, viser vi gerne",
+          "Rådgivning og hjælp, også når alle kan komme, fx retshjælp, lektiehjælp og madudlevering",
+          "Reklamer og sider, der ikke handler om én begivenhed",
+          "Begivenheder, der kun foregår online, og dem uden for det område, kortet viser",
+        ],
+      },
+      {
+        heading: "Sådan finder vi dem",
+        text: "Vi henter begivenhederne fra stedernes egne kalendere, fra billetsider og byens kalendere og fra nogle Facebook-sider, Facebook-grupper og Instagram-profiler. En sprogmodel læser hver begivenhed og sorterer det fra, der ikke hører til efter reglerne ovenfor. Kortet bliver opdateret flere gange om dagen, og hver begivenhed linker til kilden, hvor du kan læse mere og købe billet.",
+      },
+      {
+        heading: "Mangler der noget?",
+        text: "Hvis en begivenhed mangler, eller noget er forkert, så brug «Meld fejl eller manglende begivenhed» under «⋯» på kortet.",
+      },
+    ],
+    contact: "Du kan også skrive til",
+  }),
+  en: (around) => ({
+    title: "About hvaskerder",
+    lead: `hvaskerder gathers what is on ${around} today and in the next 14 days on one map. This is which events we take in, and which we leave out.`,
+    sections: [
+      {
+        heading: "What we show",
+        text: "Single events that anyone can go to on equal terms: one time, at one place, free or paid for that one time. Signing up beforehand is fine, when anyone may. Each date is an event of its own, also when it repeats every week.",
+        items: [
+          "Concerts, theatre, films, talks, exhibitions and guided tours",
+          "Workshops and one-day courses",
+          "Quizzes, bingo, game nights and club nights, also the weekly ones",
+          "Training, group runs and classes that anyone may drop in on without a membership",
+          "Markets and what is open for a time",
+          "Events for a group that anyone of that group may join, such as for women, for children of an age or for parents with babies",
+        ],
+      },
+      {
+        heading: "What we leave out",
+        text: "What needs you to belong somewhere already, and what is not one event:",
+        items: [
+          "Courses of several meetings that one signs up for as a whole",
+          "Training and classes for the members of a club, an association or a gym only",
+          "What needs a membership, a subscription or a season card",
+          "Events only for those who work or study at a place",
+          "Events for a club's, an association's or a group's own members or friends",
+          "Private parties and closed bookings",
+          "Church services. Concerts, morning songs and other things in a church that anyone may come to are welcome",
+          "Aid and counselling, even when anyone may come, such as legal aid, homework help and food handouts",
+          "Adverts, and pages that are not about one event",
+          "Events that are online only, and those outside the area the map shows",
+        ],
+      },
+      {
+        heading: "How we find them",
+        text: "We gather the events from the places' own calendars, from ticket sites and the city's calendars, and from some Facebook pages, Facebook groups and Instagram accounts. A language model reads each event and leaves out what does not belong by the rules above. The map is updated several times a day, and each event links to its source, where you can read more and buy a ticket.",
+      },
+      {
+        heading: "Something missing?",
+        text: "If an event is missing, or something is wrong, use «Report a bug or a missing event» under «⋯» on the map.",
+      },
+    ],
+    contact: "You can also write to",
+  }),
+};
+
+export function aboutHtml(city: City, lang: Lang): string {
+  const p = ABOUT[lang](city.words[lang].around);
+  const main = `<h1>${p.title}</h1>
+<p class="lead">${escapeHtml(p.lead)}</p>
+${p.sections
+  .map(({ heading, text, items }) => `<h2>${escapeHtml(heading)}</h2>\n<p>${escapeHtml(text)}</p>${items ? `\n<ul class="rules">\n${items.map((i) => `<li>${escapeHtml(i)}</li>`).join("\n")}\n</ul>` : ""}`)
+  .join("\n")}
+<p>${p.contact} <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
+<a class="cta" href="${withLang("/", lang)}">${wordsOf(city, lang).map}</a>`;
+  return document(city, { title: p.title, description: p.lead, path: ABOUT_PATH, lang, ld: {}, main });
+}
+
 /** For an event's address that is none of the 14 days' any more: a search engine's link outlives the event. */
 const goneHtml = (city: City, path: string, lang: Lang, categories: CategoryPage[]) => {
   const w = wordsOf(city, lang);
@@ -659,6 +767,7 @@ export function createPages(city: City, days: ((day: string) => Asset | null) | 
     }
     // it needs no events
     if (path === PRIVACY_PATH) return { page: asset(privacyHtml(city, lang), HTML, "public, max-age=3600"), headers: PAGE_HEADERS };
+    if (path === ABOUT_PATH) return { page: asset(aboutHtml(city, lang), HTML, "public, max-age=3600"), headers: PAGE_HEADERS };
     if (!days) return null;
     if (path.startsWith(EVENTS)) {
       let r = read();

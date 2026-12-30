@@ -158,3 +158,24 @@ describe("the privacy page", () => {
     expect((await ask(`${originOf(cities.kbh)}/privatliv`, "POST")).status).toBe(405);
   });
 });
+
+describe("the about page", () => {
+  const app = createApp({ log: () => {}, cities: Object.fromEntries(Object.values(cities).map((c) => [c.id, { pages: createPages(c, undefined) }])) });
+  const ask = (url: string) => app(new Request(url));
+
+  test("is at /om on every city's address, in Danish and in English, with what the map shows and leaves out", async () => {
+    for (const city of Object.values(cities)) {
+      const origin = originOf(city);
+      for (const [query, lang, heading, said] of [["", "da", "Om hvaskerder", ["Det viser vi", "Det viser vi ikke", "uden at være medlem", "Forløb over flere gange"]], ["?lang=en", "en", "About hvaskerder", ["What we show", "What we leave out", "without a membership", "Courses of several meetings"]]] as const) {
+        const r = await ask(`${origin}/om${query}`);
+        expect([r.status, r.headers.get("content-type")]).toEqual([200, "text/html; charset=utf-8"]);
+        const html = await r.text();
+        expect(html).toContain(`<html lang="${lang}">`);
+        expect(html).toContain(`<h1>${heading}</h1>`);
+        expect(html).toContain(`<link rel="canonical" href="${origin}/om${query}">`);
+        expect(html).toContain(city.words[lang].around);
+        for (const s of said) expect(html).toContain(s);
+      }
+    }
+  });
+});
