@@ -327,6 +327,20 @@ describe("one organiser's link", () => {
     expect(toEvents(rows, DAY).map((e) => [e.start, e.rows.map((r) => r.source)])).toEqual([[`${DAY}T11:00`, ["kultunaut"]], [`${DAY}T19:00`, ["kglteater", "kulturkbh"]]]);
   });
 
+  test("the linked row joins its race though another alike row starts nearer", () => {
+    const shakeout = fb({ title: "Cph Urban New Year Half shakeout", venue: "Langelinie", time: "08:40", endTime: null, url: "https://www.facebook.com/events/2/", page: {} });
+    const events = toEvents([race({ venue: "Langelinie" }), fb(), shakeout], DAY);
+    const raceEvent = events.find((e) => e.rows.some((r) => r.source === "raceresult"))!;
+    expect(raceEvent.rows.map((r) => [r.source, r.time])).toEqual([["raceresult", "09:00"], ["facebook", "21:30"]]);
+    expect(events).toHaveLength(2);
+  });
+
+  test("a venue that lists one showing of a show: another source's matinee linking to the show's page stays its own", () => {
+    const show = "https://venue.dk/forestilling/juleshow";
+    const rows = [row({ source: "kglteater", title: "Juleshow", venue: "Operaen", time: "19:00", url: show }), row({ source: "kultunaut", title: "Juleshow", venue: "Operaen", time: "14:00", page: { home: show } })];
+    expect(toEvents(rows, DAY).map((e) => e.start)).toEqual([`${DAY}T14:00`, `${DAY}T19:00`]);
+  });
+
   test("a showing whose own start is near the lead's still gives the end", () => {
     const events = toEvents([fb({ time: "09:15", endTime: "12:00" }), race()], DAY);
     expect(events).toHaveLength(1);

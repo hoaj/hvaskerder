@@ -115,6 +115,13 @@ describe("event list", () => {
     expect(both.out.complete).toBe(false);
   });
 
+  test("one odd page beside a race outside the city is not Drift, only incomplete", async () => {
+    const events = [listed({ id: 1, location: "Hvidovre" }), listed({ id: 2 })];
+    const pages = { "1": html(page(ld({ location: { address: { addressLocality: "Hvidovre", postalCode: "2650" } } }))), "2": html("<html><body>no json-ld</body></html>") };
+    const { out } = await run(siteOf(events, pages, {}), { from: "2030-12-31" });
+    expect(out).toMatchObject({ events: [], complete: false });
+  });
+
   test("every event's page changed: Drift", async () => {
     const two = [listed({ id: 1 }), listed({ id: 2 })];
     const bad = html("<html><body>no json-ld</body></html>");
@@ -160,6 +167,14 @@ describe("races", () => {
     expect(categoryOf("Trail Running")).toEqual(["Løb"]);
     expect(categoryOf("Other")).toEqual([]);
     expect(categoryOf("Equestrian")).toEqual(["Equestrian"]);
+  });
+
+  test("toRow: a sign-up window with the form's empty end, or no currency, is open", () => {
+    const fee = (o: Record<string, unknown>) => ({ Registrations: [{ Contests: [{ Name: "5K", Start: "2030-03-18T17:30:00+01:00", EntryFees: [{ RegStart: "2020-01-01T00:00:00Z", RegEnd: "0001-01-01T00:00:00Z", Fee: 150, Currency: "DKK", ...o }] }] }] }) as Registration;
+    const at = Date.parse("2030-01-01T00:00:00Z");
+    expect(toRow(listed({ dateFrom: "2030-03-18" }), ld() as Page, fee({}), "kbh", at)).toMatchObject({ registrationOpen: true, priceMinDKK: 150 });
+    expect(toRow(listed({ dateFrom: "2030-03-18" }), ld() as Page, fee({ RegEnd: "2031-01-01T00:00:00Z", Currency: "" }), "kbh", at)).toMatchObject({ registrationOpen: true, priceMinDKK: 150 });
+    expect(toRow(listed({ dateFrom: "2030-03-18" }), ld() as Page, fee({ RegStart: "0001-01-01T00:00:00Z", RegEnd: "2029-01-01T00:00:00Z" }), "kbh", at)).toMatchObject({ registrationOpen: false, priceMinDKK: null });
   });
 
   test("toRow: the open fee only, and sold out when every contest is", () => {

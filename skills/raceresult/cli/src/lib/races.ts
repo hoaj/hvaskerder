@@ -88,8 +88,12 @@ export const categoryOf = (sport: string | null | undefined): string[] => {
 
 /** The fees one can sign up for at `now`, in DKK. */
 function openFees(contests: Contest[], now: number): number[] {
+  // the form's empty date, "0001-01-01T00:00:00Z", as for a start: no bound
+  const set = (t: string | null | undefined) => (t && !t.startsWith("0001-") && !Number.isNaN(Date.parse(t)) ? Date.parse(t) : null);
   return contests.flatMap((c) =>
-    (c.EntryFees ?? []).filter((f) => (f.Currency ?? "DKK") === "DKK" && (!f.RegStart || Date.parse(f.RegStart) <= now) && (!f.RegEnd || now < Date.parse(f.RegEnd))).map((f) => f.Fee),
+    (c.EntryFees ?? [])
+      .filter((f) => (f.Currency || "DKK") === "DKK" && (set(f.RegStart) ?? -Infinity) <= now && now < (set(f.RegEnd) ?? Infinity))
+      .map((f) => f.Fee),
   );
 }
 const kr = (n: number) => `${Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")} kr.`;

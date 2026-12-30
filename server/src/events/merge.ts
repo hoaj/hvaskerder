@@ -160,16 +160,19 @@ const linkKey = memo((url: string): string | null => {
 });
 const ownLink = (r: Row): string | null => (r.url ? linkKey(r.url) : null);
 const homeLink = (r: Row): string | null => (r.page?.home ? linkKey(r.page.home) : null);
+/** Sources whose row is the only showing of its event, at its own page: a race's registration. A show's page is not. */
+const ONE_SHOWING: readonly Source[] = ["raceresult"];
 /**
- * The organiser's link of one (Facebook's ticket link) is the other's own page, and no other showing that day has that
- * link: the organiser says they are one event, whatever their starts (a host's wrong clock on Facebook: the CPH Urban
- * New Year Half, 2026). A show's page that several showings link to ties none of them (the Royal Theatre's New Year
- * concert at 11:00 and 19:00).
+ * The organiser's link of one (Facebook's ticket link) is the other's own page, the other's source gives one row per
+ * event (`ONE_SHOWING`), and no other showing that day has that link: the organiser says they are one event, whatever
+ * their starts (a host's wrong clock on Facebook: the CPH Urban New Year Half, 2026). A show's page, which several
+ * showings link to though a source may list only one of them, ties none (the Royal Theatre's New Year concert at 11:00
+ * and 19:00).
  */
 function linked(a: Row, b: Row, single: (link: string) => boolean): boolean {
   const ties = (x: Row, y: Row) => {
     const home = homeLink(x);
-    return !!home && home === ownLink(y) && single(home);
+    return ONE_SHOWING.includes(y.source) && !!home && home === ownLink(y) && single(home);
   };
   return ties(a, b) || ties(b, a);
 }
@@ -208,7 +211,8 @@ export function group(showings: Showing[], { limits = LIMITS, lead = SOURCES }: 
         const samePeople = () => a !== null && a === b && together(asPlaced(g), u[0]!.row, limits) && sharedNames(g[0]!.row, u[0]!.row) >= 2;
         const extra = Math.abs(titleKey(g[0]!.row.title).length - titleKey(u[0]!.row.title).length);
         if (likeness(g[0]!.row.title, u[0]!.row.title, limits) && g.some((s) => linked(s.row, u[0]!.row, single))) {
-          pairs.push({ u, g, gap: a && b ? Math.abs(minutes(a) - minutes(b)) : Infinity, like: 1, extra });
+          // before any pair of alike titles: the organiser has said which event it is
+          pairs.push({ u, g, gap: -1, like: 1, extra });
           continue;
         }
         const like = alike(asPlaced(g), u[0]!.row, limits) || (samePeople() ? 1 : 0);

@@ -87,6 +87,7 @@ export default defineCommand({
     const toRead = listed.slice(0, MAX_EVENTS);
     let missed = listed.length - toRead.length;
     let read = 0;
+    let pages = 0;
     let requests = 1;
     let firstDrift: Failure | null = null;
     const rows: Row[] = [];
@@ -104,6 +105,7 @@ export default defineCommand({
         missed += toRead.length - i - 1; // the site is not answering: send it nothing more
         break;
       }
+      pages++;
       const a = page.value.event.location?.address;
       if (!isIn(args.city, a?.postalCode, [a?.addressLocality, e.location])) continue;
       requests++;
@@ -120,8 +122,8 @@ export default defineCommand({
       read++;
       rows.push(toRow(e, page.value.event, reg.value, args.city, Date.now()));
     }
-    // Every event failed the same way: the pages changed, not one odd event.
-    if (read === 0 && firstDrift && toRead.length > 1) throw firstDrift;
+    // Every page failed the same way, and more than one: the pages changed, not one odd event.
+    if (pages === 0 && firstDrift && toRead.length > 1) throw firstDrift;
     note(`${requests} requests`);
 
     const shown = rows
