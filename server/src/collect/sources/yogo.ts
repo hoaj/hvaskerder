@@ -1,9 +1,9 @@
 /**
  * A session with a single ticket at Butchers Heat (Margretheholm Havn), Sidste Mole (Sydhavn), Hitaya Sauna
- * (Sluseholmen), Innercise (Sydhavn and Vanløse), Sauna Yard, Sauna Club Sydhavn or Analog Sauna (Nordhavn), or at La Sauna or YO Studios Højbjerg in Aarhus, from the studios' schedules in the YOGO booking system: mostly a saunagus led by a gus master, now and
+ * (Sluseholmen), Innercise (Sydhavn and Vanløse), Sauna Yard, Sauna Club Sydhavn, Analog Sauna (Nordhavn) or Hot n' Cold Nordhavn, or at La Sauna or YO Studios Højbjerg in Aarhus, from the studios' schedules in the YOGO booking system: mostly a saunagus led by a gus master, now and
  * then an open sauna, a banya or another event at the studio (a yoga class, a flea market); indoors, with dips in the
  * harbour between the sauna rounds. The price is the single ticket's.
- * Collected: The public saunagus of Butchers Heat, Sidste Mole, Hitaya Sauna, Innercise, Sauna Yard, Sauna Club Sydhavn and Analog Sauna, and in Aarhus of La Sauna and YO Studios Højbjerg, booked on YOGO.
+ * Collected: The public saunagus of Butchers Heat, Sidste Mole, Hitaya Sauna, Innercise, Sauna Yard, Sauna Club Sydhavn, Analog Sauna and Hot n' Cold Nordhavn, and in Aarhus of La Sauna and YO Studios Højbjerg, booked on YOGO.
  */
 import { base, describe, hhmm, num } from "../normalise";
 import type { Item } from "../types";

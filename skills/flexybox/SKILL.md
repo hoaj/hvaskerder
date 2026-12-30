@@ -61,7 +61,7 @@ On Drift the site has changed away from what the CLI understands. Stop the task 
 
 - Booking a session, buying a ticket or a membership: never. Give the user the `ticketUrl`; they book in the studio's booking.
 - Memberships, members' sessions, private events and renting a sauna: the CLI lists only sessions with a single ticket.
-- Other saunas: `yogo event list` (Butchers Heat, Sidste Mole, Hitaya, Innercise, Sauna Yard, Sauna Club Sydhavn, Analog Sauna), `inipi event list` (Inipi), `pluginheatclub event list` (Plugin Heat Club), `sjaellandsgadebad event list`, `saunasvala event list`, `rort event list`.
+- Other saunas: `yogo event list` (Butchers Heat, Sidste Mole, Hitaya, Innercise, Sauna Yard, Sauna Club Sydhavn, Analog Sauna, Hot n' Cold Nordhavn), `inipi event list` (Inipi), `pluginheatclub event list` (Plugin Heat Club), `sjaellandsgadebad event list`, `saunasvala event list`, `rort event list`.
 - Other studios that book through Flexybox (fitness, yoga): the CLI reads only the ones in the table.
 - Anything the Commands table does not list: offer a feature request instead of improvising, except what the lines at the end of this list name, which the user always does on the site.
 - Bulk scraping or automated polling of the site.

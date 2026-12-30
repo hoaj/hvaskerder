@@ -29,6 +29,7 @@ export const STUDIOS: Partial<Record<CityId, readonly Studio[]>> = {
     { client: "1651", app: "saunayard", venue: "Sauna Yard", address: "Otto Busses Vej 7X, 2450 København SV", url: "https://www.saunayard.dk/book-saunagus", skips: (room) => /open sauna/i.test(room) },
     { client: "1917", app: "saunaclubsydhavn1", venue: "Sauna Club Sydhavn", address: "Christian Langes Plads 7, 2450 København SV", url: "https://saunaclubsydhavn.dk/saunagus/" },
     { client: "1134", app: "analogsauna", venue: "Analog Sauna", address: "Færgehavnsvej 35, 2150 Nordhavn", url: "https://analogsauna.dk" },
+    { client: "1362", app: "hotncoldnordhavn", venue: "Hot n' Cold Nordhavn", address: "Sundkrogskaj 19, 2100 København Ø", url: "https://hotncoldnordhavn.dk/en/book-saunagus/" },
   ],
   svendborg: [
     { client: "1264", app: "oesauna", venue: "Ø Sauna", address: "Østre Havnevej 16, 5700 Svendborg", url: "https://oesauna.dk" },
@@ -42,7 +43,7 @@ export const STUDIOS: Partial<Record<CityId, readonly Studio[]>> = {
 };
 /** The studios as the answer's source names them. */
 const NAMES: Partial<Record<CityId, string>> = {
-  kbh: "Butchers Heat, Sidste Mole, Hitaya Sauna, Innercise, Sauna Yard, Sauna Club Sydhavn and Analog Sauna",
+  kbh: "Butchers Heat, Sidste Mole, Hitaya Sauna, Innercise, Sauna Yard, Sauna Club Sydhavn, Analog Sauna and Hot n' Cold Nordhavn",
   svendborg: "Ø Sauna",
   aarhus: "La Sauna and YO Studios Højbjerg",
 };
