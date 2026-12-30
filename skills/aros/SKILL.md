@@ -2,7 +2,7 @@
 name: aros
 description: "Use when the user asks what is on at ARoS, the art museum in Aarhus (Aros Allé 2), on a day, a weekend or in a period: a guided tour (rundvisning, omvisning) on a Sunday, an evening, for children (Børnetime) or on parental leave (Kunst på barsel), yoga, mindfulness or music in James Turrell's dome As Seen Below, a talk, a workshop, slow looking, an opening (ARoS After Hours), or the open workshop for children in the school holidays (Ferie i farver). Reads the museum's own calendar on aros.dk: each showing with start, end, room, price, sold out and text. Read only."
 ---
-<!-- version: 0.79.1 -->
+<!-- version: 0.80.0 -->
 
 # aros
 
