@@ -123,12 +123,14 @@ export function selectEvents(page: { list: string | null; events: readonly Entry
     rows.push(row);
   }
   rows.sort((a, b) => `${a.date} ${a.time ?? "99:99"}`.localeCompare(`${b.date} ${b.time ?? "99:99"}`));
+  const pages = pagesOf(page.list);
   return {
     source: "Kappa Bar CPH (kappabar.dk)",
     total: rows.length,
     // The programme is of upcoming events, and may drop today's once it has begun. A list of more than one page shows only
-    // its first; no list at all is an empty programme or a changed page, which look the same.
-    complete: sel.from > sel.today && unreadable === 0 && rows.length <= sel.limit && pagesOf(page.list) === 1,
+    // its first; a list of 0 pages is the site's own word that there is nothing. No list at all is an empty programme or a
+    // changed page, which look the same.
+    complete: sel.from > sel.today && unreadable === 0 && rows.length <= sel.limit && (pages === 0 || pages === 1),
     unreadable,
     events: rows.slice(0, sel.limit),
   };

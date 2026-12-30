@@ -2,7 +2,7 @@
 // WordPress (Elementor), with one tile per upcoming event: its title, and its start as "2026-12-23 19:00:00".
 import { z } from "zod";
 import { defineOperation } from "../runtime/operation";
-import { toRow } from "../lib/events";
+import { pagesOf, toRow } from "../lib/events";
 
 const event = z.object({
   id: z.string().nullable() /* post-1913 */,
@@ -16,7 +16,7 @@ export default defineOperation({
   rest: { method: "GET", path: "/copenhagen/events/" },
   html: {
     fields: {
-      // the list's own settings, with its number of pages; Elementor leaves the list out when it has nothing to show
+      // the list's own settings, with its number of pages; a list with nothing to show is left out, or says it has 0
       list: { css: "#events .ecs-posts", attr: "data-settings" },
       events: {
         // the type is the Copenhagen bar's: an event of another Kappa Bar is not one of these
@@ -32,8 +32,9 @@ export default defineOperation({
   },
   variables: z.object({}),
   response: z.object({ list: z.string().nullable(), events: z.array(event) }).superRefine((page, ctx) => {
-    // No list is an empty programme; a list none of whose tiles can be read is a changed layout.
-    if ((page.list !== null || page.events.length > 0) && !page.events.some((e) => toRow(e) !== null)) {
+    // No list, or one of 0 pages without a tile, is an empty programme; another list none of whose tiles can be read is a changed layout.
+    const empty = page.events.length === 0 && (page.list === null || pagesOf(page.list) === 0);
+    if (!empty && !page.events.some((e) => toRow(e) !== null)) {
       ctx.addIssue({ code: "custom", path: ["events"], message: "no event on the events page has an id, a date and a title" });
     }
   }),
