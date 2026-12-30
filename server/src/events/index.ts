@@ -66,8 +66,8 @@ const HOLIDAY = /-(12-24|12-25|12-31|01-01)$/;
 /** By Date's getUTCDay. */
 const WEEKDAYS = ["sunday|søndag", "monday|mandag", "tuesday|tirsdag", "wednesday|onsdag", "thursday|torsdag", "friday|fredag", "saturday|lørdag"];
 
-/** These read Instagram posts, so their date may be worked out from a pattern. A venue's own listing gives its own dates. */
-const FROM_POSTS = new Set<Source>(["mato", "instagram", "polomaps"]);
+/** These read Instagram or Facebook group posts, so their date may be worked out from a pattern. A venue's own listing gives its own dates. */
+const FROM_POSTS = new Set<Source>(["mato", "instagram", "polomaps", "fbgroups"]);
 
 /** "through to December", "frem til december": where a weekly pattern's season ends, and then its hours are the season's too. */
 const SEASON = /(?<!\p{L})(?:through(?:\s+to)?|until|till|indtil|frem\s+til)\s+(?:the\s+end\s+of\s+|udgangen\s+af\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|januar|februar|marts|maj|juni|juli|oktober)(?!\p{L})/iu;

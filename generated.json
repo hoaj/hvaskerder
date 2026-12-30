@@ -121,6 +121,7 @@
     "eventbrite": "0.35.6",
     "vestervovvov": "0.35.6",
     "cinemateket": "0.35.6",
-    "meetup": "0.35.6"
+    "meetup": "0.35.6",
+    "fbgroups": "0.35.6"
   }
 }

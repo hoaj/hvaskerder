@@ -16,6 +16,9 @@ ARG LUMA_SHA256=67321c12220977f712e919c468826cb188fd5c8238815f9afe131c66c034afd6
 # The meetup skill reads Meetup with this program (https://github.com/hoaj/meetup-plugin), pinned the same way.
 ARG MEETUP_VERSION=0.1.1
 ARG MEETUP_SHA256=83e66f4471fbea3d914079c6880a9bfea0130350a5c8ac870f8b2db6144d8928
+# The fbgroups skill reads public Facebook groups with this program (https://github.com/hoaj/facebook-groups-plugin), pinned the same way.
+ARG FACEBOOK_GROUPS_VERSION=0.2.1
+ARG FACEBOOK_GROUPS_SHA256=f5c0e7403ad1da87849dd0eb3bcb02441f76cd8e5865d9b1877b188504e61f61
 
 # Google Chrome stable from Google's apt repo (installs to /opt/google/chrome/chrome) and Noto fonts.
 RUN apt-get update \
@@ -36,6 +39,9 @@ RUN apt-get update \
  && curl -fsSL -o /usr/local/bin/meetup "https://github.com/hoaj/meetup-plugin/releases/download/v${MEETUP_VERSION}/meetup-linux-x64" \
  && echo "${MEETUP_SHA256}  /usr/local/bin/meetup" | sha256sum -c - \
  && chmod 755 /usr/local/bin/meetup \
+ && curl -fsSL -o /usr/local/bin/facebook-groups "https://github.com/hoaj/facebook-groups-plugin/releases/download/v${FACEBOOK_GROUPS_VERSION}/facebook-groups-linux-x64" \
+ && echo "${FACEBOOK_GROUPS_SHA256}  /usr/local/bin/facebook-groups" | sha256sum -c - \
+ && chmod 755 /usr/local/bin/facebook-groups \
  && apt-get purge -y --auto-remove curl gnupg \
  && rm -rf /var/lib/apt/lists/*
 ENV SITE_CLI_CHROME=/opt/google/chrome/chrome

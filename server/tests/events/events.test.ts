@@ -39,6 +39,7 @@ describe("scope", () => {
       [{ title: "Planted Løbetræning", extra: { description: "Træningen foregår på banen." } }, false],
       [{ title: "Børneløbeklub", extra: { description: "Med vores træner." } }, false],
       [{ source: "kultunaut", title: "Planted Løbeklub", categories: ["Løbetræning/Jogging"] }, false],
+      [{ source: "fbgroups", title: "Søndagsløb: 16 km", extra: { description: "Søndagens træning går til Charlottenlund." } }, true],
     ] as [Partial<Row>, boolean][])
       expect([o.title, inScope(row(o))]).toEqual([o.title, scope]);
   });
