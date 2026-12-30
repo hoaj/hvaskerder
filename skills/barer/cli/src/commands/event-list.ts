@@ -161,7 +161,8 @@ export default defineCommand({
         }
       }),
     );
-    if (!answered) throw failures.find((f) => f.kind === "drift") ?? failures[0]!;
+    // No page failed and none answered when no night is due (a holiday): an empty answer, not a failure.
+    if (!answered && failures.length) throw failures.find((f) => f.kind === "drift") ?? failures[0]!;
 
     // A weekly night has no last day: one row over the limit is enough to know that there are more.
     let weekly = 0;
