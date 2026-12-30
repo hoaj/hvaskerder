@@ -1,7 +1,7 @@
 /** Rows of any sources and dates -> the events of one day (hoaj/hvaskerder#70). Pure: no I/O. */
 import { cleanText } from "../collect/normalise";
 import type { Source } from "../collect/types";
-import { group, type Group, type GroupOptions, namesVenue } from "./merge";
+import { group, type Group, type GroupOptions, namesVenue, nearStart } from "./merge";
 import { inScope } from "./scope";
 import { byStart, showings, type Point, type Row, type Showing } from "./showings";
 import { endText, plainTitle, saysCancelled, saysSoldOut } from "./text";
@@ -103,7 +103,8 @@ function toEvent(g: Group): Event {
     day: g[0]!.day,
     title: plainTitle(rows[0]!.title),
     start: timed?.start ?? null,
-    end: g.find((s) => s.end && timed && s.end > timed.start!)?.end ?? null,
+    // a showing joined at another start (merge's `linked`) ends at another time too
+    end: g.find((s) => s.end && timed && s.end > timed.start! && (!s.start || nearStart(s.start, timed.start!)))?.end ?? null,
     venue: first(placed, (r) => r.venue),
     // an address without a street number is often only the venue or its institution again
     address: first(placed, (r) => [r.address, r.page?.address].find((a) => a && STREET.test(a))) ?? first(placed, (r) => r.address ?? r.page?.address),

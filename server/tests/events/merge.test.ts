@@ -296,3 +296,54 @@ test("every row must match the lead: no chaining from one row to the next", () =
   expect(sources([t("billetto", "Planted Show"), t("kulturkbh", "Planted Show Winter Edition"), t("kultunaut", "Winter Edition")])).toEqual([["billetto", "kulturkbh"], ["kultunaut"]]);
   expect(sources([t("billetto", "Planted Show", "Gamle Scene"), t("kulturkbh", "Planted Show", "Det Kongelige Teater - Gamle Scene"), t("kultunaut", "Planted Show", "Det Kongelige Teater")])).toEqual([["billetto", "kulturkbh"], ["kultunaut"]]);
 });
+
+describe("one organiser's link", () => {
+  const reg = "https://my.raceresult.com/377617/registration";
+  // the race's own registration at 09:00; Facebook's event, which links to it, at the host's wrong 21:30
+  const race = (over: Partial<Row> = {}) => row({ source: "raceresult", title: "Cph Urban New Year Half", venue: null, address: "Langelinekej 65, 1152 København", time: "09:00", url: reg, ...over });
+  const fb = (over: Partial<Row> = {}) =>
+    row({ source: "facebook", title: "Cph Urban New Year Half 2026", venue: "Trailman Denmark", time: "21:30", endTime: "23:45", url: "https://www.facebook.com/events/1/", page: { home: `${reg}?fbclid=x` }, ...over });
+
+  test("Facebook's event whose ticket link is the race's own page is that race, at the lead's start and without Facebook's end", () => {
+    const events = toEvents([fb(), race()], DAY);
+    expect(events.map((e) => e.rows.map((r) => r.source))).toEqual([["raceresult", "facebook"]]);
+    expect(events[0]).toMatchObject({ start: `${DAY}T09:00`, end: null, venue: "Trailman Denmark" });
+  });
+
+  test("not when the titles are of other events, the link is a front page, or the page is several showings' own", () => {
+    expect(sources([fb({ title: "Planted Brunch" }), race()])).toHaveLength(2);
+    expect(sources([fb({ page: { home: "https://my.raceresult.com/" } }), race({ url: "https://my.raceresult.com/" })])).toHaveLength(2);
+    expect(sources([fb(), race(), race({ time: "14:00" })])).toHaveLength(3);
+  });
+
+  test("a show's page that several showings link to ties none of them", () => {
+    const show = "https://www.kglteater.dk/koncert/2627/nytaarskoncert-i-operaen-2026/";
+    const concert = (source: Row["source"], time: string, over: Partial<Row> = {}) => row({ source, title: "Nytårskoncert i Operaen 2026", venue: "Operaen", time, ...over });
+    const rows = [
+      concert("kglteater", "19:00", { url: "https://billet.kglteater.dk/da/buyingflow/tickets/1/2/", page: { home: show } }),
+      concert("kulturkbh", "19:00", { url: show }),
+      concert("kultunaut", "11:00", { venue: "Det Kongelige Teater", page: { home: show } }),
+    ];
+    expect(toEvents(rows, DAY).map((e) => [e.start, e.rows.map((r) => r.source)])).toEqual([[`${DAY}T11:00`, ["kultunaut"]], [`${DAY}T19:00`, ["kglteater", "kulturkbh"]]]);
+  });
+
+  test("the linked row joins its race though another alike row starts nearer", () => {
+    const shakeout = fb({ title: "Cph Urban New Year Half shakeout", venue: "Langelinie", time: "08:40", endTime: null, url: "https://www.facebook.com/events/2/", page: {} });
+    const events = toEvents([race({ venue: "Langelinie" }), fb(), shakeout], DAY);
+    const raceEvent = events.find((e) => e.rows.some((r) => r.source === "raceresult"))!;
+    expect(raceEvent.rows.map((r) => [r.source, r.time])).toEqual([["raceresult", "09:00"], ["facebook", "21:30"]]);
+    expect(events).toHaveLength(2);
+  });
+
+  test("a venue that lists one showing of a show: another source's matinee linking to the show's page stays its own", () => {
+    const show = "https://venue.dk/forestilling/juleshow";
+    const rows = [row({ source: "kglteater", title: "Juleshow", venue: "Operaen", time: "19:00", url: show }), row({ source: "kultunaut", title: "Juleshow", venue: "Operaen", time: "14:00", page: { home: show } })];
+    expect(toEvents(rows, DAY).map((e) => e.start)).toEqual([`${DAY}T14:00`, `${DAY}T19:00`]);
+  });
+
+  test("a showing whose own start is near the lead's still gives the end", () => {
+    const events = toEvents([fb({ time: "09:15", endTime: "12:00" }), race()], DAY);
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ start: `${DAY}T09:00`, end: `${DAY}T12:00` });
+  });
+});

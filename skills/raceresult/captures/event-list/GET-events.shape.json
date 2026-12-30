@@ -1,0 +1,641 @@
+{
+  "operation": "GET /events/",
+  "kind": "rest",
+  "effect": "read",
+  "navigation": true,
+  "resourceType": "document",
+  "host": "my.raceresult.com",
+  "method": "GET",
+  "path": "/events/",
+  "request": {
+    "headers": {
+      "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "upgrade-insecure-requests": null,
+      "user-agent": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/html",
+      "headers": {
+        "access-control-allow-headers": null,
+        "access-control-allow-methods": null,
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "cache-control": null,
+        "content-encoding": null,
+        "content-type": "text/html",
+        "date": null,
+        "strict-transport-security": null,
+        "x-content-type-options": null
+      },
+      "body": {
+        "kind": "html",
+        "outline": [
+          {
+            "tag": "body",
+            "classes": [
+              "StickyHeaderMobile"
+            ],
+            "children": [
+              {
+                "tag": "header",
+                "id": "mainHeader",
+                "children": [
+                  {
+                    "tag": "div",
+                    "children": [
+                      {
+                        "tag": "div",
+                        "id": "divBurgerMenu",
+                        "attrs": [
+                          "onclick"
+                        ],
+                        "children": [
+                          {
+                            "tag": "img",
+                            "attrs": [
+                              "src"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "img",
+                        "id": "imgLogo",
+                        "attrs": [
+                          "alt",
+                          "src"
+                        ]
+                      },
+                      {
+                        "tag": "nav",
+                        "id": "mainNav"
+                      },
+                      {
+                        "tag": "div",
+                        "id": "divProfileChip"
+                      },
+                      {
+                        "tag": "div",
+                        "id": "divLogin",
+                        "attrs": [
+                          "title"
+                        ],
+                        "children": [
+                          {
+                            "tag": "img",
+                            "attrs": [
+                              "src"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "id": "divLanguageA",
+                        "text": true,
+                        "children": [
+                          {
+                            "tag": "div",
+                            "children": [
+                              {
+                                "tag": "div",
+                                "attrs": [
+                                  "data-lang"
+                                ],
+                                "text": true,
+                                "children": [
+                                  {
+                                    "tag": "span",
+                                    "text": true
+                                  }
+                                ],
+                                "many": true
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "id": "divMenuHead",
+                "children": [
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "button"
+                    ],
+                    "attrs": [
+                      "onclick"
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "id": "divLanguageB",
+                    "text": true,
+                    "children": [
+                      {
+                        "tag": "div",
+                        "children": [
+                          {
+                            "tag": "div",
+                            "attrs": [
+                              "data-lang"
+                            ],
+                            "text": true,
+                            "children": [
+                              {
+                                "tag": "span",
+                                "text": true
+                              }
+                            ],
+                            "many": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "id": "divMyRRHeader",
+                "children": [
+                  {
+                    "tag": "div",
+                    "children": [
+                      {
+                        "tag": "div",
+                        "classes": [
+                          "mw"
+                        ],
+                        "children": [
+                          {
+                            "tag": "div",
+                            "id": "divMyRRHeaderTeaser",
+                            "children": [
+                              {
+                                "tag": "h2",
+                                "text": true
+                              },
+                              {
+                                "tag": "h3",
+                                "text": true
+                              },
+                              {
+                                "tag": "p",
+                                "text": true,
+                                "many": true
+                              },
+                              {
+                                "tag": "div",
+                                "children": [
+                                  {
+                                    "tag": "button",
+                                    "id": "btnCreateProfile",
+                                    "text": true
+                                  },
+                                  {
+                                    "tag": "p",
+                                    "text": true,
+                                    "children": [
+                                      {
+                                        "tag": "a",
+                                        "id": "aLogin",
+                                        "attrs": [
+                                          "href"
+                                        ],
+                                        "text": true
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "id": "divProposals"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "id": "divMyRRValues",
+                    "children": [
+                      {
+                        "tag": "div",
+                        "text": true,
+                        "children": [
+                          {
+                            "tag": "h3",
+                            "text": true
+                          },
+                          {
+                            "tag": "h4",
+                            "text": true,
+                            "many": true
+                          }
+                        ],
+                        "many": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "classes": [
+                  "menuWrapper"
+                ],
+                "children": [
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "mw"
+                    ],
+                    "children": [
+                      {
+                        "tag": "div",
+                        "id": "divMenu",
+                        "classes": [
+                          "menu"
+                        ],
+                        "attrs": [
+                          "onscroll"
+                        ],
+                        "children": [
+                          {
+                            "tag": "div",
+                            "classes": [
+                              "selected"
+                            ],
+                            "attrs": [
+                              "onclick"
+                            ],
+                            "children": [
+                              {
+                                "tag": "a",
+                                "attrs": [
+                                  "href"
+                                ],
+                                "text": true
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "attrs": [
+                              "onclick"
+                            ],
+                            "children": [
+                              {
+                                "tag": "a",
+                                "attrs": [
+                                  "href"
+                                ],
+                                "text": true
+                              }
+                            ],
+                            "many": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "classes": [
+                  "EventSelectorWrapper"
+                ],
+                "children": [
+                  {
+                    "tag": "script",
+                    "jsVars": {
+                      "userSettings": {
+                        "type": "object",
+                        "fields": {}
+                      }
+                    }
+                  },
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "EventSelectorParent"
+                    ],
+                    "children": [
+                      {
+                        "tag": "div",
+                        "classes": [
+                          "EventSelectorSearch"
+                        ],
+                        "children": [
+                          {
+                            "tag": "div",
+                            "id": "divSearch",
+                            "children": [
+                              {
+                                "tag": "input",
+                                "id": "txtSearch",
+                                "attrs": [
+                                  "enterkeyhint",
+                                  "placeholder",
+                                  "type"
+                                ],
+                                "type": "text"
+                              },
+                              {
+                                "tag": "div",
+                                "id": "divClearSearch"
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "id": "divCountry",
+                            "attrs": [
+                              "placeholder"
+                            ],
+                            "children": [
+                              {
+                                "tag": "div",
+                                "id": "divCountry2",
+                                "text": true
+                              },
+                              {
+                                "tag": "div",
+                                "id": "divCountryIcon",
+                                "classes": [
+                                  "EventSelectorIcon"
+                                ]
+                              },
+                              {
+                                "tag": "div",
+                                "id": "divClearCountry"
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "id": "divDateSpan",
+                            "children": [
+                              {
+                                "tag": "input",
+                                "id": "txtDateSpan",
+                                "attrs": [
+                                  "placeholder",
+                                  "readonly",
+                                  "type"
+                                ],
+                                "type": "text"
+                              },
+                              {
+                                "tag": "div",
+                                "id": "divClearDateSpan"
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "id": "divType",
+                            "attrs": [
+                              "placeholder"
+                            ],
+                            "children": [
+                              {
+                                "tag": "div",
+                                "id": "divType2",
+                                "text": true
+                              },
+                              {
+                                "tag": "div",
+                                "id": "divTypeIcon",
+                                "classes": [
+                                  "EventSelectorIcon"
+                                ]
+                              },
+                              {
+                                "tag": "div",
+                                "id": "divClearType"
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "id": "divShowMap"
+                          },
+                          {
+                            "tag": "div",
+                            "id": "divSearchIcon"
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "id": "divMapListToggle",
+                        "children": [
+                          {
+                            "tag": "div",
+                            "id": "divToggleList",
+                            "classes": [
+                              "active"
+                            ],
+                            "children": [
+                              {
+                                "tag": "img",
+                                "attrs": [
+                                  "alt",
+                                  "src"
+                                ]
+                              },
+                              {
+                                "tag": "span",
+                                "text": true
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "id": "divToggleMap",
+                            "children": [
+                              {
+                                "tag": "img",
+                                "attrs": [
+                                  "alt",
+                                  "src"
+                                ]
+                              },
+                              {
+                                "tag": "span",
+                                "text": true
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "id": "divTypeValues",
+                        "classes": [
+                          "EventSelectorValues"
+                        ],
+                        "children": [
+                          {
+                            "tag": "div",
+                            "id": "divFilterPicker",
+                            "classes": [
+                              "FilterPicker"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "id": "divCountryValues",
+                        "classes": [
+                          "EventSelectorValues"
+                        ],
+                        "children": [
+                          {
+                            "tag": "div",
+                            "id": "divCountryFilterPicker",
+                            "classes": [
+                              "FilterPicker"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "classes": [
+                  "EventMapAndListWrapper"
+                ],
+                "children": [
+                  {
+                    "tag": "div",
+                    "id": "divMap",
+                    "classes": [
+                      "Map"
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "EventTableWrapper"
+                    ],
+                    "children": [
+                      {
+                        "tag": "div",
+                        "id": "tEventTable",
+                        "classes": [
+                          "EventTable"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "footer",
+                "classes": [
+                  "mwp"
+                ],
+                "children": [
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "mw"
+                    ],
+                    "text": true,
+                    "children": [
+                      {
+                        "tag": "div",
+                        "children": [
+                          {
+                            "tag": "a",
+                            "attrs": [
+                              "href"
+                            ],
+                            "children": [
+                              {
+                                "tag": "img",
+                                "attrs": [
+                                  "src"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "children": [
+                              {
+                                "tag": "div",
+                                "classes": [
+                                  "th"
+                                ],
+                                "text": true
+                              },
+                              {
+                                "tag": "div",
+                                "text": true,
+                                "children": [
+                                  {
+                                    "tag": "a",
+                                    "attrs": [
+                                      "href",
+                                      "target"
+                                    ],
+                                    "text": true,
+                                    "many": true
+                                  },
+                                  {
+                                    "tag": "br",
+                                    "many": true
+                                  },
+                                  {
+                                    "tag": "span",
+                                    "attrs": [
+                                      "onclick"
+                                    ],
+                                    "text": true
+                                  }
+                                ]
+                              }
+                            ],
+                            "many": true
+                          }
+                        ],
+                        "many": true
+                      }
+                    ],
+                    "many": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0,
+  "html": true
+}

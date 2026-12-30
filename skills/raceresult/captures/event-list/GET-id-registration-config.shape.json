@@ -1,0 +1,415 @@
+{
+  "operation": "GET /:id/registration/config",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "my.raceresult.com",
+  "method": "GET",
+  "path": "/:id/registration/config",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "user-event-token": null,
+      "vc": null
+    },
+    "query": {
+      "type": "object",
+      "fields": {
+        "lang": {
+          "type": "string"
+        },
+        "test": {
+          "type": "string"
+        },
+        "sanitize": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "access-control-allow-headers": null,
+        "access-control-allow-methods": null,
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "cache-control": null,
+        "content-encoding": null,
+        "content-length": null,
+        "content-type": "application/json",
+        "date": null,
+        "strict-transport-security": null,
+        "x-content-type-options": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "Tab": {
+              "type": "object",
+              "fields": {
+                "Label": {
+                  "type": "string"
+                },
+                "URLName": {
+                  "type": "string"
+                },
+                "Enabled": {
+                  "type": "boolean"
+                },
+                "ShowInMenu": {
+                  "type": "boolean"
+                },
+                "ShowInMenu2": {
+                  "type": "string"
+                },
+                "ActiveFrom": {
+                  "type": "string",
+                  "format": "datetime"
+                },
+                "ActiveUntil": {
+                  "type": "string",
+                  "format": "datetime"
+                },
+                "Type": {
+                  "type": "string"
+                },
+                "Config": {
+                  "type": "object",
+                  "fields": {
+                    "InfoText": {
+                      "type": "string"
+                    },
+                    "RegTestModeUntil": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "RegistrationLogin": {
+                      "type": "object",
+                      "fields": {
+                        "Enabled": {
+                          "type": "boolean"
+                        },
+                        "InfoText": {
+                          "type": "string"
+                        },
+                        "LoginNameField": {
+                          "type": "string"
+                        },
+                        "Fields": {
+                          "type": "array"
+                        }
+                      }
+                    },
+                    "RegistrationForms": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "fields": {
+                          "Form": {
+                            "type": "string"
+                          },
+                          "InfoText": {
+                            "type": "string"
+                          },
+                          "ShowContests": {
+                            "type": "boolean"
+                          },
+                          "HideEntryFees": {
+                            "type": "boolean"
+                          },
+                          "ButtonText": {
+                            "type": "string"
+                          },
+                          "IfLoggedIn": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "TabConfig": {
+              "type": "object",
+              "fields": {
+                "InfoText": {
+                  "type": "string"
+                },
+                "RegTestModeUntil": {
+                  "type": "string",
+                  "format": "datetime"
+                },
+                "RegistrationLogin": {
+                  "type": "object",
+                  "fields": {
+                    "Enabled": {
+                      "type": "boolean"
+                    },
+                    "InfoText": {
+                      "type": "string"
+                    },
+                    "LoginNameField": {
+                      "type": "string"
+                    },
+                    "Fields": {
+                      "type": "array"
+                    }
+                  }
+                },
+                "RegistrationForms": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "Form": {
+                        "type": "string"
+                      },
+                      "InfoText": {
+                        "type": "string"
+                      },
+                      "ShowContests": {
+                        "type": "boolean"
+                      },
+                      "HideEntryFees": {
+                        "type": "boolean"
+                      },
+                      "ButtonText": {
+                        "type": "string"
+                      },
+                      "IfLoggedIn": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Registrations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "fields": {
+                  "Name": {
+                    "type": "string"
+                  },
+                  "Title": {
+                    "type": "string"
+                  },
+                  "Key": {
+                    "type": "string"
+                  },
+                  "Type": {
+                    "type": "string"
+                  },
+                  "TestModeKey": {
+                    "type": "string"
+                  },
+                  "EnabledFrom": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "EnabledTo": {
+                    "type": "string",
+                    "format": "datetime"
+                  },
+                  "InfoText": {
+                    "type": "string"
+                  },
+                  "ShowContests": {
+                    "type": "boolean"
+                  },
+                  "HideEntryFees": {
+                    "type": "boolean"
+                  },
+                  "ButtonText": {
+                    "type": "string"
+                  },
+                  "SlotsLeft": {
+                    "type": "number"
+                  },
+                  "Contests": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "fields": {
+                        "ID": {
+                          "type": "number"
+                        },
+                        "EnabledFrom": {
+                          "type": "string",
+                          "format": "datetime"
+                        },
+                        "EnabledTo": {
+                          "type": "string",
+                          "format": "datetime"
+                        },
+                        "Start": {
+                          "type": "string",
+                          "format": "datetime"
+                        },
+                        "Name": {
+                          "type": "string"
+                        },
+                        "Sex": {
+                          "type": "string"
+                        },
+                        "AgeStart": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "AgeEnd": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "EntryFees": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "fields": {
+                              "DateStart": {
+                                "type": "string",
+                                "format": "date"
+                              },
+                              "DateEnd": {
+                                "type": "string",
+                                "format": "date"
+                              },
+                              "RegStart": {
+                                "type": "string",
+                                "format": "datetime"
+                              },
+                              "RegEnd": {
+                                "type": "string",
+                                "format": "datetime"
+                              },
+                              "Fee": {
+                                "type": "number"
+                              },
+                              "Currency": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "SlotsLeft": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  },
+                  "IfLoggedIn": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "Date": {
+              "type": "string",
+              "format": "date"
+            },
+            "Now": {
+              "type": "string",
+              "format": "datetime"
+            },
+            "EventDate": {
+              "type": "string",
+              "format": "datetime"
+            },
+            "EventDate2": {
+              "type": "string",
+              "format": "datetime"
+            },
+            "SpecialDateFormat": {
+              "type": "string"
+            },
+            "TimerLogo": {
+              "type": "string"
+            },
+            "BrandColorDark": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "htmlInJson": [
+        {
+          "path": "Tab.Config.InfoText",
+          "outline": [
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "span",
+                  "text": true,
+                  "children": [
+                    {
+                      "tag": "span",
+                      "children": [
+                        {
+                          "tag": "span",
+                          "text": true,
+                          "children": [
+                            {
+                              "tag": "br",
+                              "many": true
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "many": true
+            }
+          ]
+        },
+        {
+          "path": "TabConfig.InfoText",
+          "outline": [
+            {
+              "tag": "p",
+              "children": [
+                {
+                  "tag": "span",
+                  "text": true,
+                  "children": [
+                    {
+                      "tag": "span",
+                      "children": [
+                        {
+                          "tag": "span",
+                          "text": true,
+                          "children": [
+                            {
+                              "tag": "br",
+                              "many": true
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "many": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

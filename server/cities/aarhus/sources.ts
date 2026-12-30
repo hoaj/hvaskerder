@@ -29,6 +29,7 @@ import moesgaard from "../../src/collect/sources/moesgaard";
 import paradisbio from "../../src/collect/sources/paradisbio";
 import polomaps from "../../src/collect/sources/polomaps";
 import quizforliv from "../../src/collect/sources/quizforliv";
+import raceresult from "../../src/collect/sources/raceresult";
 import robertas from "../../src/collect/sources/robertas";
 import smagfoerst from "../../src/collect/sources/smagfoerst";
 import tanken from "../../src/collect/sources/tanken";
@@ -45,6 +46,7 @@ const ALL = {
   aros,
   moesgaard,
   dokk1,
+  raceresult,
   paradisbio,
   robertas,
   alberts,
