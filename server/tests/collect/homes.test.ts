@@ -210,7 +210,7 @@ describe("which pages are read", () => {
       r({ id: "tomorrow", date: "2026-12-06" }),
       r({ id: "later", date: "2026-12-07" }, at(23)),
       r({ id: "later-old", date: "2026-12-07" }, at(24)),
-      r({ id: "training", date: "2026-12-05", title: "Prøvetræning" }),
+      r({ id: "outside", date: "2026-12-05", area: "outside" }),
       r({ id: "no-home", date: "2026-12-05", page: {} }),
     ];
     expect(homesDue(rows, NOW).map((x) => x.id)).toEqual(["today", "tomorrow", "later-old"]);

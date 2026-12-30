@@ -20,26 +20,13 @@ describe("scope", () => {
   test.each([["Babysalmesang hold 2", false], ["Basketball for børn (U7)", false], ["Keramik forløb", false], ["Årgang 2016", false], ["Keramik, hold A", false], ["Dans: hold for begyndere", false], ["Holdet", false], ["Hold da op!", true], ["Hold kæft - en forestilling", true], ["Hold dig skarp - tips til hjernen", true], ["Holdbar mode", true]])("the title %s", (title, scope) => {
     expect(inScope(row({ title }))).toBe(scope);
   });
-  test("a training that says so is out, whatever the source; a word that has it inside is not", () => {
+  test("a training is in whatever it says, outside KultuNaut's genres and titles: the analysis judges who may go", () => {
     for (const [o, scope] of [
-      [{ title: "Judo for børn (5-7 år)", extra: { description: "Træningen foregår i vores sal." } }, false],
-      [{ source: "absalon", title: "Planted Fitness", extra: { description: "Med vores træner." } }, false],
-      [{ source: "brugbyen", title: "Planted Hold", page: { description: "TILMELD GRATIS PRØVETRÆNING" } }, false],
-      [{ source: "kulturkbh", title: "Gratis prøvetime i Planted Qigong" }, false],
-      [{ source: "kulturkbh", title: "Hjernetræning: et foredrag", extra: { description: "Med landstræneren." } }, true],
-      [{ source: "billetto", title: "Planted Koncert", extra: { description: "Hver onsdag." } }, true],
-    ] as [Partial<Row>, boolean][])
-      expect([o.title, inScope(row(o))]).toEqual([o.title, scope]);
-  });
-  test("a run club that names itself so stays though it says træning; the analysis judges who may come", () => {
-    for (const [o, scope] of [
-      [{ source: "kulturkbh", title: "Absalon Løbeklub", extra: { description: "Intervaltræning med styrkeøvelser, ledet af klubbens 4-5 trænere." } }, true],
-      [{ title: "Planted Run Club", extra: { description: "Fælles træning hver torsdag." } }, true],
-      [{ title: "Fællesløb med Planted Social Runners", extra: { description: "Vores trænere sætter tempoet." } }, true],
-      [{ title: "Planted Løbetræning", extra: { description: "Træningen foregår på banen." } }, false],
-      [{ title: "Børneløbeklub", extra: { description: "Med vores træner." } }, false],
+      [{ title: "Judo for børn (5-7 år)", extra: { description: "Træningen foregår i vores sal." } }, true],
+      [{ source: "kulturkbh", title: "Gratis prøvetime i Planted Qigong" }, true],
+      [{ title: "Træn med til Planted Run", extra: { description: "Kom til gratis træning hver onsdag." } }, true],
       [{ source: "kultunaut", title: "Planted Løbeklub", categories: ["Løbetræning/Jogging"] }, false],
-      [{ source: "fbgroups", title: "Søndagsløb: 16 km", extra: { description: "Søndagens træning går til Charlottenlund." } }, true],
+      [{ source: "kultunaut", title: "Planted træning for øvede", categories: ["Foredrag"] }, false],
     ] as [Partial<Row>, boolean][])
       expect([o.title, inScope(row(o))]).toEqual([o.title, scope]);
   });
@@ -334,8 +321,8 @@ describe("the recorded snapshot (18, 21 and 22 November)", () => {
   const events = days.map((d) => toEvents(rows, d));
 
   test("its rows become about 190 events a day", () => {
-    expect(rows.filter(inScope)).toHaveLength(731);
-    expect(events.map((e) => e.length)).toEqual([203, 210, 151]);
+    expect(rows.filter(inScope)).toHaveLength(738);
+    expect(events.map((e) => e.length)).toEqual([206, 211, 153]);
   });
   test("every row in scope is in an event of its day, and in one only", () => {
     days.forEach((day, i) => {

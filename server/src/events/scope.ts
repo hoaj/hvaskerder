@@ -21,18 +21,8 @@ const FFI_SERVICE = /(?<!\p{L})(?:services?|gudstjenester?|mass(?:es)?|messe)(?!
 /** Training and courses filed under another genre. "Hold 2" is a class; "Hold dig skarp" is a talk. */
 const CLASS = /(?<!\p{L})(?:kursus|weekendkursus|forløb|sæsonkort|medlemskab|tilmelding|u\d{1,2}(?![\p{L}\d])|årgang|hold(?=\s*(?:\d|\(|$|[a-d](?!\p{L})|for\s))|holdet|træning|trin \d|ugentlig)/iu;
 
-/** A fixed training says so, in any source: "Træningen foregår…", "prøvetime". The maintainer's call, 2026-12-02. */
-const TRAINING = /(?<!\p{L})(?:(?:prøve)?træning(?:en|er|erne)?|træner(?:en|e|ne)?|prøvetime(?:n|r)?)(?!\p{L})/iu;
-const says = (text: string | null | undefined): boolean => !!text && TRAINING.test(text);
-
-/** A run club names itself so, and may still say "trænere": the analysis judges whether anyone may come. The maintainer's call, 2026-12-16. */
-const RUN_CLUB = /(?<!\p{L})(?:løbeklub(?:ben)?|løbefællesskab(?:et)?|run(?:ning)? club|social run(?:ners?)?|runners|parkrun)(?!\p{L})/iu;
-
-/** A public Facebook group's runs are chosen by hand as open to all (skills/fbgroups), so a «træning» in its weekly post is no class; the analysis still judges who may come. The maintainer's call, 2026-12-30. */
-const OPEN_GROUPS = "fbgroups";
-
-export const inScope = (row: Pick<Row, "source" | "title" | "categories" | "area" | "extra" | "page">): boolean =>
+/** A training is judged by who may go, not by its word: the analysis leaves out one only for members, or a course of several meetings. The maintainer's call, 2026-12-30. */
+export const inScope = (row: Pick<Row, "source" | "title" | "categories" | "area">): boolean =>
   row.area !== "outside" &&
-  (row.source === OPEN_GROUPS || RUN_CLUB.test(row.title) || (!says(row.title) && !says(row.extra.description) && !says(row.page?.description))) &&
   (row.source !== "kultunaut" || !(row.categories.some((c) => OUT.has(c)) || CLASS.test(row.title))) &&
   (row.source !== "ffi" || !row.categories.some((c) => FFI_SERVICE.test(c)));
