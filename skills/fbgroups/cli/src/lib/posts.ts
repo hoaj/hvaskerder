@@ -9,14 +9,18 @@ export const SINCE_DAYS = 10;
 const LIMIT = 60;
 const TIMEOUT_MS = 120_000;
 
-const post = z.object({ legacyId: z.string(), url: z.string(), time: z.string(), text: z.string().nullish().transform((s) => s ?? null) });
-export type Post = z.infer<typeof post>;
-const answer = z.object({ posts: z.array(post) });
+// a post shared into the group has its words in the shared post
+const post = z
+  .object({ legacyId: z.string(), url: z.string(), time: z.string(), text: z.string().nullish(), sharedPost: z.object({ text: z.string().nullish() }).nullish() })
+  .transform(({ sharedPost, ...p }) => ({ ...p, text: p.text || sharedPost?.text || null }));
+export type Post = z.output<typeof post>;
+const answer = z.object({ posts: z.array(post), reachedSince: z.boolean().nullish().transform((b) => b === true) });
+export type Reading = z.output<typeof answer>;
 
 type Env = Record<string, string | undefined>;
 
-/** Runs `facebook-groups post list`. Throws a Failure: `blocked` in its details when Facebook showed its sign-in page. */
-export async function readPosts(group: string, home: string, env: Env, now: number, proxy?: string): Promise<Post[]> {
+/** Runs `facebook-groups post list`. `reachedSince`: the reading went back the whole SINCE_DAYS. Throws a Failure: `blocked` in its details when Facebook showed its sign-in page. */
+export async function readPosts(group: string, home: string, env: Env, now: number, proxy?: string): Promise<Reading> {
   const bin = env.FACEBOOK_GROUPS_BIN ?? "facebook-groups";
   const since = new Date(now - SINCE_DAYS * 86_400_000).toISOString();
   let child;
@@ -39,5 +43,5 @@ export async function readPosts(group: string, home: string, env: Env, now: numb
   if (code === 5) throw new Failure("network", `Facebook did not answer for ${group}`, json.error?.blocked ? { blocked: json.error.blocked } : {});
   // the program's own message holds no site data
   if (code !== 0) throw new Failure("bug", `facebook-groups failed for ${group} (exit ${code}): ${json.error?.fingerprint ?? json.error?.message ?? "no message"}`);
-  return answer.parse(json).posts;
+  return answer.parse(json);
 }

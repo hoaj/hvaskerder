@@ -7,7 +7,7 @@ import { Failure, type Kind } from "../runtime/envelope";
 import { ensureStateDir, stateDir, writePrivateJson } from "../runtime/session";
 import site from "../site";
 import type { Group } from "./groups";
-import { readPosts, SINCE_DAYS, type Post } from "./posts";
+import { readPosts, SINCE_DAYS } from "./posts";
 import { copenhagen, PROMPT_VERSION, readEvents, type Llm, type PostEvent } from "./read";
 
 const HOUR = 3600_000;
@@ -22,7 +22,7 @@ interface Read {
   time: string;
   url: string;
   text: string | null;
-  /** Of the text: an edited one is read again. */
+  /** Of the text: an edited one is read again. "" while the model has not answered for it: asked again at every run. */
   hash: string;
   events: PostEvent[];
 }
@@ -36,7 +36,7 @@ interface State {
 type Env = Record<string, string | undefined>;
 /** On the website's server its data folder, which outlives a release; else the skill's own state folder. */
 const homeOf = (env: Env): string => (env.DATA_DIR ? join(env.DATA_DIR, "state", "fbgroups") : stateDir(site, env));
-const hashOf = (p: Post): string => createHash("sha256").update(p.text ?? "").digest("hex").slice(0, 16);
+const hashOf = (text: string | null): string => createHash("sha256").update(text ?? "").digest("hex").slice(0, 16);
 
 function load(file: string): State {
   try {
@@ -86,30 +86,41 @@ export async function collect(groups: readonly Group[], llm: Llm, env: Env, note
     return readPosts(group, home, env, now, proxy);
   };
 
+  /** The model's answer for a post's text; a post it does not answer for is kept as asked for again, with what it said before. */
+  const ask = async (name: string, p: { time: string; url: string; text: string | null }, before?: Read): Promise<Read> => {
+    try {
+      const events = await readEvents(llm, name, p);
+      answered++;
+      return { time: p.time, url: p.url, text: p.text, hash: hashOf(p.text), events };
+    } catch (e) {
+      unread++;
+      note(`${name}: a post could not be read: ${(e as Error).name}`);
+      return { time: p.time, url: p.url, text: p.text, hash: "", events: before?.events ?? [] };
+    }
+  };
+
   for (const { group, name } of groups) {
     const kept = (state.groups[group] ??= { at: 0, posts: {} });
-    if (now - kept.at < READ_EVERY) continue;
-    try {
+    if (now - kept.at < READ_EVERY) {
+      // between readings only the posts the model has not answered for are asked again, from their kept text
+      const pending = Object.entries(kept.posts).filter(([, p]) => !p.hash);
+      if (!pending.length) continue;
+      await Promise.all(pending.map(async ([id, p]) => void (kept.posts[id] = await ask(name, p, p))));
+    } else try {
       const { failed } = kept;
       if (failed && now - failed.at < REST) throw new Failure(failed.kind, failed.message, failed.blocked ? { blocked: failed.blocked } : {});
-      const posts = await read(group);
+      const { posts, reachedSince } = await read(group);
       const before = kept.posts;
-      // a post older than the reading is kept while an event of it is to come; a newer one that is gone was deleted
+      // a post older than the reading is kept while an event of it is to come; a newer one that is gone was deleted. A
+      // reading that stopped short of its ten days (the limit, or Facebook's paging stopped) reaches only its oldest post.
       const since = new Date(now - SINCE_DAYS * 24 * HOUR).toISOString();
-      const next = Object.fromEntries(Object.entries(before).filter(([id, p]) => !posts.some((q) => q.legacyId === id) && p.time < since && p.events.some((e) => e.dates.some((d) => d >= copenhagen(now)))));
+      const oldest = posts.map((p) => p.time).sort()[0];
+      const reached = reachedSince || !oldest ? since : oldest;
+      const next = Object.fromEntries(Object.entries(before).filter(([id, p]) => !posts.some((q) => q.legacyId === id) && p.time < reached && p.events.some((e) => e.dates.some((d) => d >= copenhagen(now)))));
       await Promise.all(
         posts.map(async (p) => {
-          const hash = hashOf(p);
-          if (before[p.legacyId]?.hash === hash) return void (next[p.legacyId] = before[p.legacyId]!);
-          try {
-            next[p.legacyId] = { time: p.time, url: p.url, text: p.text, hash, events: await readEvents(llm, name, p) };
-            answered++;
-          } catch (e) {
-            // tried again at the group's next reading, since it is not kept
-            unread++;
-            note(`${name}: a post could not be read: ${(e as Error).name}`);
-            if (before[p.legacyId]) next[p.legacyId] = before[p.legacyId]!;
-          }
+          const old = before[p.legacyId];
+          next[p.legacyId] = old?.hash && old.hash === hashOf(p.text) ? old : await ask(name, p, old);
         }),
       );
       state.groups[group] = { at: now, posts: next };

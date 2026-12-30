@@ -47,7 +47,8 @@ describe("fbgroups", () => {
       chmodSync(bin, 0o755);
       // the command reads process.env, as on the server
       Object.assign(process.env, { FACEBOOK_GROUPS_BIN: bin, LLM_API_KEY: "planted", LLM_BASE_URL: String(model.url).replace(/\/$/, "") });
-      delete process.env.DATA_DIR;
+      // the skill keeps its readings under DATA_DIR, as on the server: a fresh one, so the planted program is run
+      process.env.DATA_DIR = dir;
       const r = await fetchDay("fbgroups", DATE, { deps: { stateRoot: dir } });
       expect(r.errors).toEqual([]);
       expect(r).toMatchObject({ calls: 1, complete: true });

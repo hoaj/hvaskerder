@@ -49,7 +49,8 @@ afterEach(() => {
   process.env = { ...saved };
   home.cleanup();
 });
-const posts = (group: string, ...ps: object[]) => writeFileSync(join(home.dir, group), JSON.stringify({ group: { id: group }, posts: ps, reachedSince: true }));
+const reading = (group: string, reachedSince: boolean, ps: object[]) => writeFileSync(join(home.dir, group), JSON.stringify({ group: { id: group }, posts: ps, reachedSince }));
+const posts = (group: string, ...ps: object[]) => reading(group, true, ps);
 const calls = () => (existsSync(join(home.dir, "calls")) ? readFileSync(join(home.dir, "calls"), "utf8").trim().split("\n") : []);
 const run = async (args: object = {}) => {
   process.env = { ...env };
@@ -107,6 +108,24 @@ describe("event list", () => {
     expect((await later(24)).found.map((f) => f.event.title)).toEqual(["Old"]);
   });
 
+  test("a reading that stopped short of its ten days drops no post older than its oldest", async () => {
+    const at = (d: number) => ({ time: new Date(Date.now() - d * DAY).toISOString() });
+    posts(SPARTA, post("NEW", at(1)), post("WEEK", at(5)));
+    answers["text of NEW"] = [event({ title: "New", dates: [day(2)] })];
+    answers["text of WEEK"] = [event({ title: "Week" })];
+    await run();
+    reading(SPARTA, false, [post("NEWEST", at(0)), post("NEW", at(1))]);
+    expect((await later(7)).found.map((f) => f.event.title).sort()).toEqual(["New", "Week"]);
+    posts(SPARTA, post("NEWEST", at(0)), post("NEW", at(1)));
+    expect((await later(14)).found.map((f) => f.event.title)).toEqual(["New"]);
+  });
+
+  test("a post shared into the group is read by its shared text", async () => {
+    posts(SPARTA, post("SHARED", { text: null, sharedPost: { text: "shared words" } }));
+    answers["shared words"] = [event()];
+    expect((await run()).total).toBe(1);
+  });
+
   test("two cities read at once: neither forgets what the other has read", async () => {
     posts(SPARTA, post("P1"));
     posts("planted", post("S1"));
@@ -123,12 +142,26 @@ describe("event list", () => {
     expect(asked).toEqual([]);
   });
 
-  test("a post the model cannot read makes the answer incomplete, and is asked again at the next reading", async () => {
+  test("a post the model cannot read keeps the answer incomplete, and is asked again at every run, without reading the group", async () => {
     posts(SPARTA, post("P1"));
     answers["text of P1"] = 500;
     expect(await run()).toMatchObject({ events: [], complete: false, unreadable: 1 });
+    expect(await run()).toMatchObject({ events: [], complete: false, unreadable: 1 });
     answers["text of P1"] = [event()];
-    expect((await later(7)).found).toHaveLength(1);
+    expect(await run()).toMatchObject({ total: 1, complete: true, unreadable: 0 });
+    expect([calls().length, asked.length]).toEqual([1, 3]);
+    await run();
+    expect(asked).toHaveLength(3);
+  });
+
+  test("an edited post the model cannot read keeps what it said before until it answers", async () => {
+    posts(SPARTA, post("P1"));
+    answers["text of P1"] = [event()];
+    await run();
+    posts(SPARTA, post("P1", { text: "edited" }));
+    answers["edited"] = 500;
+    const r = await later(7);
+    expect([r.whole, r.found.length]).toEqual([false, 1]);
   });
 
   test("no answer for several posts fails the run: the model is gone", async () => {
