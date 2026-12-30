@@ -119,6 +119,35 @@ describe("event list", () => {
       expect((await failure(run(body, PERIOD))).kind).toBe("drift");
   });
 
+  // The filter bar as the pub shows it on ?show=80 with no live music coming up: no Live Music at all, and no current filter.
+  const link = (show: string, text: string) => `<div class="list-filter"><a href="https://www.the-globe.dk/events/?show=${show}">${text}</a></div>`;
+  const unlisted = (links: string, rest = "<p>No events found.</p>") =>
+    `<!doctype html><html><body><aside id="page-list-all-events"><div class="widget-inside"><div id="filter-listed-items"><div class="list-filter">Filter events:</div><div class="list-filter"><a href="https://www.the-globe.dk/events/">All</a></div>${links}</div>${rest}</div></aside></body></html>`;
+
+  test("a filter with nothing coming up is left out of the pub's filter bar, and reads as an empty list", async () => {
+    const { out } = await run(page([DAY]), PERIOD, unlisted(link("82", "Events") + link("79", "Sports")));
+    expect(out).toMatchObject({ total: 1, complete: true });
+    expect(out.events[0].category).toBe("Events");
+  });
+
+  test("the Sports filter, which is never read, may change its number", async () => {
+    const { out } = await run(page([DAY]), PERIOD, unlisted(link("82", "Events") + link("95", "Sports")));
+    expect(out.total).toBe(1);
+  });
+
+  test("a filter left out of the bar is Drift when the bar has it under another number or a new name, or the page says no more than that", async () => {
+    for (const body of [
+      unlisted(link("82", "Events") + link("91", "Live Music")),
+      unlisted(link("82", "Events") + link("91", "Gigs")),
+      unlisted(link("82", "Events"), ""),
+      unlisted(link("82", "Events"), event(DAY)),
+      unlisted(link("82", "Events"), `<p>No events found.</p>${event(DAY)}`),
+      unlisted(link("82", "Events")).replace(/<div class="list-filter">.*?<\/a><\/div>/g, ""),
+      page([DAY]).replace("globe-item event", "globe-item gig"),
+    ])
+      expect((await failure(run(page([DAY]), PERIOD, body))).kind).toBe("drift");
+  });
+
   test("bad input fails before any request", async () => {
     expect((eventList.args as any).safeParse({ from: "2030-02-30" }).success).toBe(false);
     expect((await failure(run(page([]), { from: "2030-12-02", to: "2030-12-01" }))).kind).toBe("input");
