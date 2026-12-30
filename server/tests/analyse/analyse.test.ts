@@ -216,3 +216,8 @@ test("skiing is a sport played yourself, not a run (#653)", () => {
   const line = promptOf(KBH).split("\n").find((l) => l.includes('- "traening":'))!;
   expect(line).toContain("skating, skiing, training with a baby");
 });
+
+test("a bar that only says it is open on New Year's Eve is a party, not meeting people (#759)", () => {
+  const line = promptOf(KBH).split("\n").find((l) => l.includes('- "fest":'))!;
+  expect(line).toContain("a bar or café that only says it is open on New Year's Eve («Åbent nytårsaften»)");
+});
