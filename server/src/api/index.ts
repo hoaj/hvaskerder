@@ -24,7 +24,7 @@ export type ServedAnalysis = Pick<Analysis, "category" | "subcategory" | "forKid
 export interface Day {
   day: string;
   /** When each source's date was last fetched whole (ISO); null when it never was. */
-  /** `at`: the last whole fetch of the date. `ok`: what is older is so by the schedule: the last try was one, or was incomplete on or after the date itself. */
+  /** `at`: the last whole fetch of the date. `ok`: what is older is so by the schedule: the last try was one, or was incomplete on or after the date itself, the date whole on its eve or later. */
   collectedAt: { source: Source; at: string | null; ok: boolean }[];
   places: Place[];
   events: Event[];
@@ -52,8 +52,8 @@ function makeDay(store: Store, day: string): Day {
   const { events, places, placeIds } = placed;
   const analyses = analysesOf(store, placed);
   // many sources call their answer for today incomplete, as their lists drop what has begun: the date was then last whole the evening before (#668)
-  const onDay = (triedAt: string) => copenhagen(triedAt).slice(0, 10) >= day;
-  const age = new Map(store.states(day, day).map((s) => [s.source, { at: s.okAt, ok: s.error === null || (s.error === "incomplete" && onDay(s.triedAt)) }]));
+  const since = (at: string | null, from: string) => !!at && copenhagen(at).slice(0, 10) >= from;
+  const age = new Map(store.states(day, day).map((s) => [s.source, { at: s.okAt, ok: s.error === null || (s.error === "incomplete" && since(s.triedAt, day) && since(s.okAt, addDays(day, -1))) }]));
   const seen = new Map<string, number>();
   const placeById = new Map(places.map((p) => [p.id, p]));
   return {

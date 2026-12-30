@@ -35,7 +35,7 @@ describe("a day", () => {
   });
   // many sources call today's answer incomplete, and its last whole fetch is of the evening before: the page shows the date
   // until 05:00 the next morning, past the 30 hours it gives a source whose last try did not work (#668)
-  test("a source whose answer was incomplete on the date itself is only waiting its turn; one that failed, or was incomplete before the date, is not", () => {
+  test("a source whose answer was incomplete on the date itself is only waiting its turn; one that failed, was incomplete before the date, or was last whole before the eve, is not", () => {
     const rows = [row({ title: "Planted concert" })];
     const ok = () => (now += 3600_000, get().collectedAt.find((c) => c.source === "kultunaut")!.ok);
     store.saveDay("kultunaut", DAY, rows, "2026-12-04T19:00:00.000Z");
@@ -47,6 +47,10 @@ describe("a day", () => {
     expect(get().collectedAt.find((c) => c.source === "kultunaut")!.at).toBe("2026-12-04T19:00:00.000Z");
     store.failDay("kultunaut", DAY, "network", AT);
     expect(ok()).toBe(false);
+    // last whole two days before the date: incomplete answers since are no schedule
+    store.saveDay("billetto", DAY, [], "2026-12-03T22:00:00.000Z");
+    store.saveDay("billetto", DAY, [], AT, false);
+    expect(get().collectedAt.find((c) => c.source === "billetto")!.ok).toBe(false);
   });
   test("an event at an address another place's name is shown for has its own place's name; one of that name has none (#309)", () => {
     save(
