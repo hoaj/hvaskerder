@@ -2,7 +2,7 @@
 name: aarhusklatreklub
 description: "Use when the user wants to try climbing or bouldering in Aarhus without being a member of a club, alone, with friends or with children, or asks when Aarhus Klatreklub in Brabrand has an open Friday (Åben fredag, 16:00-19:00, shoes and harness lent), on a day or in a period. Reads the club's calendar and what its front page says of the open Friday: date, start, end, price, who may come and the equipment. Read only."
 ---
-<!-- version: 0.80.0 -->
+<!-- version: 0.80.1 -->
 
 # aarhusklatreklub
 
