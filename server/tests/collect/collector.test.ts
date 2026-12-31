@@ -833,6 +833,20 @@ describe("places", () => {
     expect(asked).toHaveLength(3);
     for (const i of [1, 2]) expect(asked[i]! - asked[i - 1]!).toBeGreaterThanOrEqual(30);
   });
+  test("a request sent late does not shorten the pause after it", async () => {
+    const asked: number[] = [];
+    let n = 1;
+    const c = collector({ sources: ["absalon"], geocodePauseMs: 100, fetchDay: (s, d) => days(Array.from({ length: n }, (_, k) => at(`Planted Gade ${k + 1}`)))(s, d), geocode: async () => (asked.push(performance.now()), null) });
+    await c.round();
+    // the loop is busy when the second request is due, so its timer fires 50 ms late
+    setTimeout(() => { while (performance.now() < asked[0]! + 150); }, asked[0]! + 80 - performance.now());
+    for (const hour of ["13", "16"]) {
+      n++;
+      time = Date.parse(`2026-12-01T${hour}:00:00+01:00`);
+      await c.round();
+    }
+    expect(asked[2]! - asked[1]!).toBeGreaterThanOrEqual(90);
+  });
   test("those nobody knew are kept in one issue, which follows the list and closes with it", async () => {
     let rows: Item[] = [row({ id: "a1", source: "absalon", date: "2026-12-02", address: undefined, venue: "Planted Venue" }), row({ id: "a2", source: "absalon", date: "2026-12-02", address: undefined, venue: "Known Venue", title: "Another evening" })];
     const c = collector({ sources: ["absalon"], fetchDay: (s, d) => days(rows)(s, d), geocode: async (_, q) => (q.key === "n:known venue" ? { point: POINT, by: "nominatim" } : null) });

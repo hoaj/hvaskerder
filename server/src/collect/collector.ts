@@ -457,8 +457,12 @@ export function createCollector(o: CollectorOptions) {
   const geocodePause = async () => {
     const now = performance.now();
     const turn = Math.max(now, share.geocodeAt);
-    share.geocodeAt = turn + (o.geocodePauseMs ?? 15_000);
-    if (turn > now) await sleep(turn - now);
+    const pause = o.geocodePauseMs ?? 15_000;
+    share.geocodeAt = turn + pause;
+    if (turn === now) return;
+    await sleep(turn - now);
+    // a timer that fires late sends late: the next pause counts from here
+    share.geocodeAt = Math.max(share.geocodeAt, performance.now() + pause);
   };
   /** When no source is at work: the sources' own points come first. A second call joins the one under way. */
   const places = (): Promise<void> =>
