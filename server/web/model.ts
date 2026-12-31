@@ -221,6 +221,10 @@ export function toggleWhole(f: Filters, c: Category): Filters {
   const subs = f.subs.filter((k) => !k.startsWith(`${c}/`));
   return { ...f, kinds: f.kinds.includes(c) ? f.kinds.filter((k) => k !== c) : [...f.kinds, c], subs };
 }
+/** The category off, whole or any of its kinds: its chip's ✕. */
+export function unpick(f: Filters, c: Category): Filters {
+  return { ...f, kinds: f.kinds.filter((k) => k !== c), subs: f.subs.filter((k) => !k.startsWith(`${c}/`)) };
+}
 /** One kind on or off. Off in a category chosen whole leaves its other kinds; all its kinds on is the category whole. */
 export function toggleSub(f: Filters, c: Category, s: string): Filters {
   const all = SUBS(c).map((x) => subKey(c, x));

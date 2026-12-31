@@ -5,7 +5,7 @@ import { city } from "./city";
 import { da, en, lang, pickLang, setLang, t } from "./i18n";
 import type { CityMap } from "./map";
 import { createPicture } from "./picture";
-import { ageName, cardBack, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pillLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, tags, timed, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, weekdays, weekendOf, weeks, whatLabel, where, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
+import { ageName, cardBack, choiceFrom, choiceLink, colorOf, kidsName, startClock, startMinute, subName, COLORS, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inWindow, isNight, KINDS, kindChosen, meta, anyReportUrl, NO_FILTERS, notes, periodLabel, pillLabel, pins, placeAs, begun, pressDay, reportUrl, sections, slideAge, PARTS, slotLabel, slotSpans, SUBS, subKey, tags, timed, timeAt, timeNow, todayOf, toggled, toggleSlot, toggleSub, toggleWhole, unpick, weekdays, weekendOf, weeks, whatLabel, where, whereMore, type Category, type Day, type Event, type Filters, type Place, type Slot, type Time } from "./model";
 import { heldStill, longPress } from "./press";
 import { boxOf, framing, isDark, oneSpot, type Box, type Pin } from "./view";
 import { registerTools } from "./webmcp";
@@ -772,16 +772,26 @@ function kindNodes(waiting: boolean): HTMLElement[] {
         const on = whole || filters.subs.includes(subKey(c, s));
         const k = only({ subs: [subKey(c, s)] });
         const name = t.subcategories[c]![s]!;
-        return h("button", { type: "button", class: "chip", "data-kind": subKey(c, s), "data-key": `kind-${subKey(c, s)}`, "aria-pressed": String(on), "aria-label": `${name}${k && `, ${k}`}`, click: () => setFilters(toggleSub(filters, c, s)) }, h("span", {}, name), h("small", {}, k));
+        // as a category's chip: its dot, and chosen its light colour, a ring and an ✕
+        return h("button", { type: "button", class: "chip", "data-kind": subKey(c, s), "data-key": `kind-${subKey(c, s)}`, "aria-pressed": String(on), "aria-label": `${name}${k && `, ${k}`}`, click: () => setFilters(toggleSub(filters, c, s)) }, dot(COLORS[c]), h("span", {}, name), h("small", {}, k), on && h("span", { class: "x", "aria-hidden": "true" }, icon(10, CLOSE)));
       })))];
   }
   return KINDS().map((c) => {
     const { whole, some } = kindChosen(filters, c);
-    const k = some ? t.someOf(some, SUBS(c).length) : only({ kinds: [c] });
+    // some of its kinds chosen: how many those have
+    const k = some ? only({ subs: filters.subs.filter((x) => x.startsWith(`${c}/`)) }) : only({ kinds: [c] });
     const chip = h("button", { type: "button", class: "chip", "data-kind": c, "data-key": `kind-${c}`, "aria-pressed": whole ? "true" : some ? "mixed" : "false", "aria-label": `${t.categories[c]}${k && `, ${k}`}`, style: `--c:${COLORS[c]}`, click: () => openField(c) }, dot(COLORS[c]), t.kindShort[c], h("small", {}, k));
     // held, all of its kinds at once, or none of them
     longPress(chip, () => setFilters(toggleWhole(filters, c)));
-    return chip;
+    if (!whole && !some) return chip;
+    // chosen, whole or some of its kinds: an ✕ beside it clears it, and the chip is pressed again from there
+    const clear = (e: globalThis.Event) => {
+      const box = (e.currentTarget as HTMLElement).closest<HTMLElement>("#kinds-list, #pop");
+      setFilters(unpick(filters, c));
+      box?.querySelector<HTMLElement>(`[data-kind="${c}"]`)?.focus({ preventScroll: true });
+    };
+    return h("span", { class: "picked", style: `--c:${COLORS[c]}` }, chip,
+      h("button", { type: "button", class: "unpick", "data-key": `unpick-${c}`, "aria-label": t.unpick(t.categories[c]), click: clear }, h("span", {}, icon(10, CLOSE))));
   });
 }
 /** The overview: how many there are and of what, and each flag and kind with how many it would show. */
