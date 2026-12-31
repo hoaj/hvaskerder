@@ -107,7 +107,7 @@
   { "key": "n:absalon", "source": "mato", "name": "Folkehuset Absalon, Sønder Boulevard 73", "lat": 55.66539, "lng": 12.55031 },
   { "key": "n:absalon cph", "name": "Folkehuset Absalon, Sønder Boulevard 73", "lat": 55.66539, "lng": 12.55031 },
   { "key": "n:knock knock comedy club", "name": "Knock Knock Comedy Club, Vimmelskaftet 41", "lat": 55.678561, "lng": 12.575364 },
-  { "key": "a:niels hemmingsensgade 10", "name": "Hotel Cecil, Niels Hemmingsens Gade 10, misspelled", "lat": 55.679359, "lng": 12.57771 },
+  { "key": "a:niels hemmingsens gade 10", "name": "Hotel Cecil, Niels Hemmingsens Gade 10", "lat": 55.679359, "lng": 12.57771 },
   { "key": "a:axel torv 5", "name": "Axeltorv 5 (Den Anden Side), misspelled", "lat": 55.676013, "lng": 12.56331 },
   { "key": "n:museum of illusions københavn", "name": "Museum of Illusions", "lat": 55.677172, "lng": 12.570675 },
   { "key": "n:copenhagen suborbitals rocket workshop", "name": "Copenhagen Suborbitals, Refshalevej", "lat": 55.690967, "lng": 12.615363 },

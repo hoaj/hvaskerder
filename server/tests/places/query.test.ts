@@ -23,6 +23,7 @@ describe("addressQuery: the street and the number, however the address is writte
     ["a:lygten 2", ["Lygten 2, 2400 København NV"]],
     ["a:sankt hans torv 30", ["St. Hans Torv 30, København N", "Sankt Hans Torv 30", "Skt. Hans Torv 30"]],
     ["a:ole rømers vej 57", ["Ole Rømersvej 57, 5700 Svendborg", "Ole Rømers Vej 57, 5700 Svendborg"]],
+    ["a:niels hemmingsens gade 5", ["Niels Hemmingsensgade 5, 1153 København K", "Niels Hemmingsens Gade 5, 1153 København K"]],
     ["a:landgreven 3", ["Landgreven 3 3. sal, København K", "Landgreven 3, 1301 København K"]],
     ["a:lygten 2", ["Lygten 2, 2400 København NV.", "Lygten 2, Nørrebro"]],
     ["a:rådhuspladsen 59", ["Rådhuspladsen 59", "Gloria Biograf, Rådhuspladsen 59, 1550 København V"]],
