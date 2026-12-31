@@ -5,7 +5,7 @@ import "./page";
 import { SOURCES } from "../../src/collect/types";
 import { CATEGORIES, SUBCATEGORIES } from "../../src/analyse";
 import { da, en, pickLang, setLang } from "../../web/i18n";
-import { AREAS, cardBack, choiceFrom, choiceLink, type Choice, colorOf, COLORS, KINDS, kindChosen, SUBS, toggleSub, toggleWhole, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inArea, inWindow, isFree, isNight, mapsUrl, periodLabel, placeAs, pressDay, begun, agesLabel, fitsAges, pillLabel, slotLabel, weekdays, weekendOf, weeks, MAX, meta, MIN, minutes, NO_FILTERS, notes, pins, price, anyReportUrl, reportUrl, sections, slideAge, slotSpans, SOURCE_NAMES, stateOf, tags, timeAt, todayOf, toggled, toggleSlot, whatLabel, where, whereMore, type Event, type Place, subName } from "../../web/model";
+import { AREAS, cardBack, choiceFrom, choiceLink, type Choice, colorOf, COLORS, KINDS, kindChosen, SUBS, toggleSub, toggleWhole, unpick, dayChoice, dayLabel, dayTitle, detail, filtered, filtersOn, heading, hm, inAddressBar, inArea, inWindow, isFree, isNight, mapsUrl, periodLabel, placeAs, pressDay, begun, agesLabel, fitsAges, pillLabel, slotLabel, weekdays, weekendOf, weeks, MAX, meta, MIN, minutes, NO_FILTERS, notes, pins, price, anyReportUrl, reportUrl, sections, slideAge, slotSpans, SOURCE_NAMES, stateOf, tags, timeAt, todayOf, toggled, toggleSlot, whatLabel, where, whereMore, type Event, type Filters, type Place, subName } from "../../web/model";
 
 const DAY = "2026-12-05";
 const NOW = `${DAY}T13:12`;
@@ -218,6 +218,12 @@ describe("the filters", () => {
     expect(ids({ kinds: ["koncert"], subs: ["scene/foredrag"] })).toEqual(["jazz", "talk"]);
     expect(ids({ subs: ["scene/teater"] })).toEqual([]);
     expect(filtersOn({ ...NO_FILTERS, kinds: ["koncert"], subs: ["scene/foredrag", "scene/comedy"] })).toBe(3);
+  });
+  test("a category's ✕ clears it, whole or some of its kinds, and leaves the others", () => {
+    const f: Filters = { ...NO_FILTERS, kinds: ["spil", "film"], subs: ["koncert/jazz", "koncert/folk", "scene/comedy"] };
+    expect(unpick(f, "koncert")).toMatchObject({ kinds: ["spil", "film"], subs: ["scene/comedy"] });
+    expect(unpick(f, "spil")).toMatchObject({ kinds: ["film"], subs: ["koncert/jazz", "koncert/folk", "scene/comedy"] });
+    expect(unpick(f, "mad")).toEqual(f);
   });
   test("a category whole on or off forgets its kinds; a kind off in a category whole keeps the others; all its kinds are the category whole", () => {
     const one = toggleSub(NO_FILTERS, "spil", "quiz");
@@ -485,8 +491,8 @@ describe("a category's kinds on a phone", () => {
   test("a name on two lines has as much room above and below it as a name on one line", () => {
     // the sizes follow the phone, so the room is worked out from them: half of what one line (1.15 em) leaves of min-height
     expect(values("line-height")).toEqual(["1.15"]);
-    expect(values("min-height")).toEqual(["calc(var(--chip-h) + 2px)"]);
-    expect(values("padding-block")).toEqual(["calc((var(--chip-h) + 2px - 1.15em) / 2)"]);
+    expect(values("min-height")).toEqual(["var(--chip-h)"]);
+    expect(values("padding-block")).toEqual(["calc((var(--chip-h) - 1.15em) / 2)"]);
     // and no rule sets it another way
     expect(declared.filter(([n]) => n === "padding" || n === "padding-top" || n === "padding-bottom")).toEqual([]);
   });

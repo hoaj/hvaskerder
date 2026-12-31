@@ -115,8 +115,8 @@ export const da = {
   backToKinds: "Tilbage til alle kategorier",
   pickAll: "Vælg alle",
   unpickAll: "Fravælg alle",
-  /** On a category's chip when some of its kinds are chosen: "2 af 6". */
-  someOf: (n: number, of: number) => `${n} af ${of}`,
+  /** The ✕ on a chosen category's chip: it clears the category, whole or some of its kinds. */
+  unpick: (name: string) => `Fravælg ${name}`,
   colorsTitle: "Farverne på kortet",
   toList: "Liste",
   toMap: "Kort",
@@ -282,7 +282,7 @@ export const en: typeof da = {
   backToKinds: "Back to all categories",
   pickAll: "Choose all",
   unpickAll: "Clear all",
-  someOf: (n, of) => `${n} of ${of}`,
+  unpick: (name) => `Clear ${name}`,
   colorsTitle: "The colours on the map",
   toList: "List",
   toMap: "Map",
