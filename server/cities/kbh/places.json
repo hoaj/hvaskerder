@@ -234,5 +234,6 @@
   { "key": "n:yōnobi", "name": "YŌNOBI, Nybrogade 28", "lat": 55.676045, "lng": 12.575417 },
   { "key": "n:llama restaurante bar", "name": "Llama Restaurante & Bar, Lille Kongensgade 14", "lat": 55.679633, "lng": 12.583828 },
   { "key": "n:chịba", "name": "CHỊBA, Vesterbrogade 56", "lat": 55.67268, "lng": 12.553733 },
-  { "key": "n:nordisk film cinemas", "none": "Nordisk Film Cinemas: several cinemas, and the post names no one of them" }
+  { "key": "n:nordisk film cinemas", "none": "Nordisk Film Cinemas: several cinemas, and the post names no one of them" },
+  { "key": "n:arnold busck købmagergade", "name": "Arnold Busck, Købmagergade 49", "lat": 55.681108, "lng": 12.576066 }
 ]
