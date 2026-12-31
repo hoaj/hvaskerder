@@ -440,9 +440,10 @@ li.sold .title { text-decoration: line-through; }
   #pop.sheet .flags .flag { flex: 1 1 auto; height: var(--chip-h); font-size: var(--chip-font); }
   #pop.sheet .kinds { gap: 8px 6px; }
   #pop.sheet .kinds .chip { height: var(--chip-h); font-size: var(--chip-font); }
+  #pop.sheet .kinds .picked { height: var(--chip-h); }
+  #pop.sheet .kinds .unpick { width: var(--chip-h); }
   #pop.sheet .field { height: auto; min-height: 0; }
-  #pop.sheet .field .chip { min-width: 0; height: auto; min-height: calc(var(--chip-h) + 2px); padding: 6px 12px 6px 14px; border-radius: 22px; white-space: normal; line-height: 1.15; text-align: left; }
-  #pop.sheet .field .chip small { margin-left: auto; }
+  #pop.sheet .field .chip { max-width: 100%; height: auto; min-height: var(--chip-h); padding-block: calc((var(--chip-h) - 1.15em) / 2); white-space: normal; line-height: 1.15; text-align: left; }
   #searchbar { padding: 4px 20px 4px; }
   /* the sheet is uncovered to the search (setView), and nothing in it moves */
   #searchbar:not([hidden]) :is(#search, #search-cancel), #searchbar:not([hidden]) ~ #results { animation: none; }
