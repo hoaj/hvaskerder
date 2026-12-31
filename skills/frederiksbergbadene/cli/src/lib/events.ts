@@ -156,8 +156,9 @@ export function selectEvents(page: Page, sel: Selection) {
     source: "Frederiksberg Badene (frederiksbergbadene.halbooking.dk)",
     total: rows.length,
     // Today's sessions may leave the list once they are over; a period past the list's last day is not all there,
-    // nor is a list whose infinite scroll has a further page to load.
-    complete: sel.from > sel.today && !!start && start <= sel.from && !!last && sel.to <= last && !page.more && unreadable === 0 && rows.length <= sel.limit,
+    // nor is a list whose infinite scroll has a further page to load. The list starts at the next day with a session
+    // (asked for an earlier day, the site answers from that one), so the days after today before it have none.
+    complete: sel.from > sel.today && !!last && sel.to <= last && !page.more && unreadable === 0 && rows.length <= sel.limit,
     unreadable,
     events: rows.slice(0, sel.limit),
   };

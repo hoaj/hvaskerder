@@ -117,12 +117,23 @@ describe("event list", () => {
     expect((await run(page([{ id: 1 }]), { to: "2030-12-30" })).out).toMatchObject({ total: 1, complete: false });
     // the list runs from 1 December and 30 days on: 30 December is its last whole day
     expect((await run(page([{ id: 1 }]), { from: "2030-12-02", to: "2030-12-31" })).out).toMatchObject({ total: 1, complete: false });
-    // a list that starts after --from, or does not say how far it reaches
-    expect((await run(page([{ id: 1 }], "05-12-2030"), PERIOD)).out).toMatchObject({ complete: false });
+    // a list that does not say how far it reaches
     expect((await run(page([{ id: 1 }], "01-12-2030", "Tider"), PERIOD)).out).toMatchObject({ complete: false });
     // a list whose infinite scroll has another page to load
     const paged = page([{ id: 1 }]).replace("</tbody></table>", "</tbody></table><a class='infinite-more-link' href='proc_liste.asp?type=266&side=2'>Flere</a>");
     expect((await run(paged, PERIOD)).out).toMatchObject({ total: 1, complete: false });
+  });
+
+  test("days before the list's first day have no session: the list starts at the next day with one", async () => {
+    const body = page([{ id: 1, date: "Tor 5. dec 2030" }], "05-12-2030");
+    expect((await run(body, { from: "2030-12-02" })).out).toMatchObject({ total: 0, complete: true });
+    expect((await run(body, { from: "2030-12-02", to: "2030-12-06" })).out).toMatchObject({ total: 1, complete: true });
+    // the 30 days count from the list's first day, not from --from
+    expect((await run(body, { from: "2030-12-02", to: "2031-01-03" })).out).toMatchObject({ complete: true });
+    expect((await run(body, { from: "2030-12-02", to: "2031-01-04" })).out).toMatchObject({ complete: false });
+    // today stays incomplete, also when the list starts later
+    const now = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
+    expect((await run(body, { from: now })).out).toMatchObject({ complete: false });
   });
 
   test("an empty list is an empty list; another page, or sessions none of which can be read, is Drift", async () => {
