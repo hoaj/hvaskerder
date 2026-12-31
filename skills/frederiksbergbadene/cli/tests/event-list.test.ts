@@ -128,6 +128,12 @@ describe("event list", () => {
     const body = page([{ id: 1, date: "Tor 5. dec 2030" }], "05-12-2030");
     expect((await run(body, { from: "2030-12-02" })).out).toMatchObject({ total: 0, complete: true });
     expect((await run(body, { from: "2030-12-02", to: "2030-12-06" })).out).toMatchObject({ total: 1, complete: true });
+    // the 30 days count from the list's first day, not from --from
+    expect((await run(body, { from: "2030-12-02", to: "2031-01-03" })).out).toMatchObject({ complete: true });
+    expect((await run(body, { from: "2030-12-02", to: "2031-01-04" })).out).toMatchObject({ complete: false });
+    // today stays incomplete, also when the list starts later
+    const now = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
+    expect((await run(body, { from: now })).out).toMatchObject({ complete: false });
   });
 
   test("an empty list is an empty list; another page, or sessions none of which can be read, is Drift", async () => {
