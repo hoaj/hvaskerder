@@ -455,14 +455,9 @@ export function createCollector(o: CollectorOptions) {
   const unasked = new Set<string>();
   /** Between two requests of any time and any city, not only of one looking. */
   const geocodePause = async () => {
-    const now = performance.now();
-    const turn = Math.max(now, share.geocodeAt);
-    const pause = o.geocodePauseMs ?? 15_000;
-    share.geocodeAt = turn + pause;
-    if (turn === now) return;
-    await sleep(turn - now);
-    // a timer that fires late sends late: the next pause counts from here
-    share.geocodeAt = Math.max(share.geocodeAt, performance.now() + pause);
+    // the turn is taken as the request is sent, not ahead of it: a timer that fires late holds back those that wait too
+    while (!abort.signal.aborted && share.geocodeAt > performance.now()) await sleep(share.geocodeAt - performance.now());
+    share.geocodeAt = performance.now() + (o.geocodePauseMs ?? 15_000);
   };
   /** When no source is at work: the sources' own points come first. A second call joins the one under way. */
   const places = (): Promise<void> =>

@@ -847,6 +847,18 @@ describe("places", () => {
     }
     expect(asked[2]! - asked[1]!).toBeGreaterThanOrEqual(90);
   });
+  test("a request sent late holds back another city that already waits its turn", async () => {
+    const asked: number[] = [];
+    const share = createShare();
+    const geocode = async () => (asked.push(performance.now()), null);
+    const [a, b, c] = [1, 2, 3].map((k) => collector({ store: new Store(":memory:"), sources: ["absalon"], share, geocodePauseMs: 100, fetchDay: (s, d) => days([at(`Planted Gade ${k}`)])(s, d), geocode }));
+    await a!.round();
+    // the loop is busy when the second request is due, so its timer fires 50 ms late
+    setTimeout(() => { while (performance.now() < asked[0]! + 150); }, asked[0]! + 80 - performance.now());
+    await Promise.all([b!.round(), c!.round()]);
+    expect(asked).toHaveLength(3);
+    expect(asked[2]! - asked[1]!).toBeGreaterThanOrEqual(90);
+  });
   test("those nobody knew are kept in one issue, which follows the list and closes with it", async () => {
     let rows: Item[] = [row({ id: "a1", source: "absalon", date: "2026-12-02", address: undefined, venue: "Planted Venue" }), row({ id: "a2", source: "absalon", date: "2026-12-02", address: undefined, venue: "Known Venue", title: "Another evening" })];
     const c = collector({ sources: ["absalon"], fetchDay: (s, d) => days(rows)(s, d), geocode: async (_, q) => (q.key === "n:known venue" ? { point: POINT, by: "nominatim" } : null) });
