@@ -2,7 +2,7 @@
 name: vigirbyenpuls
 description: "Use when the user asks what is on at Aarhus Kommune's swimming halls or its ice rinks, on a day, a week or in a period: saunagus at Badeanstalten Spanien (Tuesdays and Thursdays) and Aarhus Svømmestadion, Spanien's yoga og velvære, Nytårskur or Valentinsgus, a disco on the ice in Aarhus Skøjtehal, Isdisco, fastelavn or another event at Skøjtebanen by Musikhuset, or a pool party for children at Lyseng Svømmebad. Reads the halls' pages on vigirbyenpuls.dk: each event with date, start, end, price, age, place and ticket link. Read only."
 ---
-<!-- version: 0.80.0 -->
+<!-- version: 0.80.1 -->
 
 # vigirbyenpuls
 

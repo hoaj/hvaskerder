@@ -2,7 +2,7 @@
 name: pluginheatclub
 description: "Use when the user asks for a saunagus (a guided sauna session) at Plugin Heat Club in Copenhagen (Sydhavn, Amager or 1 Hotel in Krystalgade), such as its Deep, Peak and Club sessions or kids' sauna, on a day, a weekend or in a period. Reads the public schedule of its booking system: each session with start, end, the ticket price and whether it is sold out. Read only."
 ---
-<!-- version: 0.80.0 -->
+<!-- version: 0.80.1 -->
 
 # pluginheatclub
 

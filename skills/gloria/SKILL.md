@@ -2,7 +2,7 @@
 name: gloria
 description: "Use when the user asks which films are on at Gloria Biograf (the small art-house cinema on Rådhuspladsen, Copenhagen), or when a film shows there, on a day, a weekend or in a period. Reads the full programme on gloria.dk: films, opera and theatre recordings and special events, each showing with its time, film page and ticket link. Read only."
 ---
-<!-- version: 0.80.0 -->
+<!-- version: 0.80.1 -->
 
 # gloria
 
