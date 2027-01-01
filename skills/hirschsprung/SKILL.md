@@ -2,7 +2,7 @@
 name: hirschsprung
 description: "Use when the user asks what Den Hirschsprungske Samling (The Hirschsprung Collection, the art museum in Østre Anlæg, Copenhagen Ø) holds on a day, a Sunday or in a period: the guided tour most Sundays at 14 on the Skagen painters, P.S. Krøyer, Hammershøi, women in art or the current exhibition, talks, creative workshops and the late openings Hirschsprung LATE on the last Thursday of the month. Reads the museum's own list on hirschsprung.dk: title, day, start, end, price, ticket link and text. No exhibitions and no opening hours. Read only."
 ---
-<!-- version: 0.80.1 -->
+<!-- version: 0.80.2 -->
 
 # hirschsprung
 

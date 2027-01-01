@@ -10,7 +10,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "amagerrecords",
   repo: "hoaj/hvaskerder",
-  version: "0.80.1",
+  version: "0.80.2",
   generatedWith: "0.35.6",
   origin: "https://place2book.com",
   graphqlPath: "/graphql",
