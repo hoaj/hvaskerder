@@ -24,7 +24,7 @@ export type ServedAnalysis = Pick<Analysis, "category" | "subcategory" | "forKid
 export interface Day {
   day: string;
   /** When each source's date was last fetched whole (ISO); null when it never was. */
-  /** `at`: the last whole fetch of the date. `ok`: what is older is so by the schedule, since the last try was a whole one, or answered as a try on the date itself does (`bySchedule`). */
+  /** `at`: the last whole fetch of the date. `ok`: what is older is so by the schedule: the last try was a whole one, or the date ran out before it was old (`bySchedule`). */
   collectedAt: { source: Source; at: string | null; ok: boolean }[];
   places: Place[];
   events: Event[];
@@ -35,12 +35,15 @@ const KIDS_MARKET = /\bbørne(?:loppe|bytte|tøjs?|jule)?-?(?:marked|bazar|basar
 /** «Gratis med entrébillet eller årskort», «Medlemmer: Gratis»: free only to those who have paid for the entrance or are members, so not free, whatever the LLM makes of it. */
 const FREE_IF_PAID = /\bgratis (?:med|for|ved køb af|når) (?:\S+ )?(?:entr[eé]|årskort|medlem)|\bmedlem\S*:? gratis\b/i;
 
+/** The page's limit after a try that was not whole (`OLD_MS.failed` in web/model.ts). */
+const OLD_FAILED_MS = 30 * 3600_000;
 /**
- * A list asked on the date itself drops what has begun, and many skills then call it incomplete; after midnight the date
- * is not asked again, while it is still the day until 05:00 (#788). Facebook's incomplete is a page that did not read.
+ * A date is not asked again once it is over, while it is still the day until 05:00, and its list on the date itself is
+ * often incomplete, as it drops what has begun. So an incomplete one that was not old when the date ended does not get
+ * old after that (#788); one that was is named as before.
  */
-const bySchedule = ({ source, date, triedAt, error }: FetchState): boolean =>
-  error === null || (error === "incomplete" && source !== "facebook" && copenhagen(triedAt).slice(0, 10) >= date);
+const bySchedule = ({ date, okAt, error }: FetchState): boolean =>
+  error === null || (error === "incomplete" && okAt !== null && copenhagen(Date.parse(okAt) + OLD_FAILED_MS) >= `${addDays(date, 1)}T00:00`);
 
 /** Each event's analysis, in today's categories; null until it has been asked. */
 export function analysesOf(store: Store, placed: PlacedDay): (Analysis | null)[] {
