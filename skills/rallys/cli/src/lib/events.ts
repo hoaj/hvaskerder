@@ -77,7 +77,8 @@ export function toRow(item: Item): Row | null | "empty" {
   const place = rest.at(-1) ?? null;
   const text = rest.slice(0, -1).join("\n") || null;
   const venue = place ?? VENUE;
-  const atRallys = venue.toLowerCase() === VENUE.toLowerCase();
+  // The page writes the name both ways, "Rallys" and "Rally's".
+  const atRallys = venue.replace(/['’]/g, "").toLowerCase() === VENUE.toLowerCase();
   const link = item.link?.trim() || null;
   const fbEvent = link ? /facebook\.com\/events\/(?:s\/[^/]+\/)?(\d+)/.exec(link) : null;
   return {
@@ -86,7 +87,7 @@ export function toRow(item: Item): Row | null | "empty" {
     title,
     date,
     time,
-    venue,
+    venue: atRallys ? VENUE : venue,
     address: atRallys ? ADDRESS : null,
     area: "kbh",
     ...priceOf(priceAt === -1 ? null : after[priceAt]!),
