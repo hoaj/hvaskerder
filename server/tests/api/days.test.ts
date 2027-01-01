@@ -33,6 +33,18 @@ describe("a day", () => {
     expect(day.collectedAt.map((c) => c.source)).toEqual(sourcesOf(KBH));
     expect(day.collectedAt.filter((c) => c.at)).toEqual([{ source: "kultunaut", at: AT, ok: true }]);
   });
+  test("an incomplete answer to a try on the date itself is the schedule's: a list drops what has begun, and after midnight the date is not asked again (#788)", () => {
+    const before = "2026-12-04T19:02:00.000Z";
+    for (const source of ["vega", "parken", "icc", "facebook"] as const) store.saveDay(source, DAY, [], before);
+    // 21:05 on the date in Copenhagen
+    store.saveDay("vega", DAY, [], "2026-12-05T20:05:00.000Z", false);
+    // the day before in Copenhagen: the date was a later one, whose list should be whole
+    store.saveDay("parken", DAY, [], "2026-12-04T22:05:00.000Z", false);
+    store.failDay("icc", DAY, "network", "2026-12-05T20:05:00.000Z");
+    // a page that did not read
+    store.saveDay("facebook", DAY, [], "2026-12-05T20:05:00.000Z", false, true);
+    expect(Object.fromEntries(get().collectedAt.filter((c) => c.at).map((c) => [c.source, [c.at, c.ok]]))).toEqual({ vega: [before, true], parken: [before, false], icc: [before, false], facebook: [before, false] });
+  });
   test("an event at an address another place's name is shown for has its own place's name; one of that name has none (#309)", () => {
     save(
       row({ id: "dyremark:1", source: "dyremark", title: "Planted tree sale", venue: "Børnenes Dyremark", address: "Wagnersvej 19, 2450 København SV", time: "10:00" }),

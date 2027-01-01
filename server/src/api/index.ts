@@ -1,5 +1,5 @@
 /** What the website asks for: one day, whole (hoaj/hvaskerder#70, #89). Types only are the browser's too. */
-import { addDays, days } from "../clock";
+import { addDays, copenhagen, days } from "../clock";
 import { today } from "../collect/schedule";
 import { sourcesOf, type Source } from "../collect/types";
 import { keysOf, upgraded, type Analysis } from "../analyse";
@@ -7,7 +7,7 @@ import type { Event as Built } from "../events";
 import { placedDay, type Place, type PlacedDay } from "../places";
 import { nameQuery } from "../places/query";
 import { asset, type Asset } from "../assets";
-import type { Store } from "../store";
+import type { FetchState, Store } from "../store";
 
 export type { Place, Source };
 /** Not its `rows`, which are not served, nor the texts and the point its place has. */
@@ -24,7 +24,7 @@ export type ServedAnalysis = Pick<Analysis, "category" | "subcategory" | "forKid
 export interface Day {
   day: string;
   /** When each source's date was last fetched whole (ISO); null when it never was. */
-  /** `at`: the last whole fetch of the date. `ok`: the last try was one, so what is older is so by the schedule. */
+  /** `at`: the last whole fetch of the date. `ok`: what is older is so by the schedule, since the last try was a whole one, or answered as a try on the date itself does (`bySchedule`). */
   collectedAt: { source: Source; at: string | null; ok: boolean }[];
   places: Place[];
   events: Event[];
@@ -34,6 +34,13 @@ export interface Day {
 const KIDS_MARKET = /\bbørne(?:loppe|bytte|tøjs?|jule)?-?(?:marked|bazar|basar)|\bfor børn\b|\b(?:kids|children)['’]?s?['’]?\s+(?:\w+\s+)?market|\bfor (?:kids|children)\b/i;
 /** «Gratis med entrébillet eller årskort», «Medlemmer: Gratis»: free only to those who have paid for the entrance or are members, so not free, whatever the LLM makes of it. */
 const FREE_IF_PAID = /\bgratis (?:med|for|ved køb af|når) (?:\S+ )?(?:entr[eé]|årskort|medlem)|\bmedlem\S*:? gratis\b/i;
+
+/**
+ * A list asked on the date itself drops what has begun, and many skills then call it incomplete; after midnight the date
+ * is not asked again, while it is still the day until 05:00 (#788). Facebook's incomplete is a page that did not read.
+ */
+const bySchedule = ({ source, date, triedAt, error }: FetchState): boolean =>
+  error === null || (error === "incomplete" && source !== "facebook" && copenhagen(triedAt).slice(0, 10) >= date);
 
 /** Each event's analysis, in today's categories; null until it has been asked. */
 export function analysesOf(store: Store, placed: PlacedDay): (Analysis | null)[] {
@@ -51,7 +58,7 @@ function makeDay(store: Store, day: string): Day {
   const placed = placedDay(store, day);
   const { events, places, placeIds } = placed;
   const analyses = analysesOf(store, placed);
-  const age = new Map(store.states(day, day).map((s) => [s.source, { at: s.okAt, ok: s.error === null }]));
+  const age = new Map(store.states(day, day).map((s) => [s.source, { at: s.okAt, ok: bySchedule(s) }]));
   const seen = new Map<string, number>();
   const placeById = new Map(places.map((p) => [p.id, p]));
   return {
