@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, setSystemTime, test } from "bun:test";
 import { Client } from "../src/runtime/call";
 import eventList from "../src/commands/event-list";
 import { dateOf, dayOf, priceOf, slugOf, statusOf, timeOf } from "../src/lib/events";
@@ -6,8 +6,14 @@ import site from "../src/site";
 import { failure, fakeFetch, html, json, makeDeps, tempHome } from "./helpers";
 
 let home: ReturnType<typeof tempHome>;
-beforeEach(() => (home = tempHome()));
-afterEach(() => home.cleanup());
+beforeEach(() => {
+  home = tempHome();
+  setSystemTime(new Date("2026-12-28T12:00:00Z")); // before PERIOD: a period with today in it is never complete
+});
+afterEach(() => {
+  setSystemTime();
+  home.cleanup();
+});
 
 type Card = { slug?: string; tags?: string[]; cats?: string[]; title?: string; subtitle?: string };
 // One card of the events list, as the theme's admin-ajax answer carries it (the ticket link in a comment, as captured).
