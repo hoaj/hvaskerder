@@ -2,7 +2,7 @@
 name: luma
 description: "Use when the user asks for a meetup, a talk, a free social run (Kani Runners, Dear World's run club, a New Year's run), a quiz or bar night, a launch or another one-off event in Copenhagen or Frederiksberg that is announced on Luma (luma.com), or what Luma lists there on a day, a weekend or in a period. Reads Luma's search near Copenhagen and the calendars of Kani bakery, Dear World, Zoku Copenhagen and Film Society Denmark: each event with start, end, place, price, text and its Luma page. Read only."
 ---
-<!-- version: 0.80.1 -->
+<!-- version: 0.80.2 -->
 
 # luma
 

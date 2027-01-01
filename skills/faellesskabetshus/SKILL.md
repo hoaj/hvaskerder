@@ -2,7 +2,7 @@
 name: faellesskabetshus
 description: "Use when the user asks what is on at Fællesskabets Hus, the community house at Ringen 6 in Nye (Aarhus N), on a day, a week or in a period, or for drop-in yoga, breathing and meditation, a dance evening, a concert or a film for children in the north of Aarhus. Reads the house's own calendar on faellesskabetshus.dk: each event with start, end, price and text. Not the church services held there. Read only."
 ---
-<!-- version: 0.80.1 -->
+<!-- version: 0.80.2 -->
 
 # faellesskabetshus
 

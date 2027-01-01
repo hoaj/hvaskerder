@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "alberts",
   repo: "hoaj/hvaskerder",
-  version: "0.80.1",
+  version: "0.80.2",
   generatedWith: "0.35.6",
   origin: "https://albertsbar.dk",
   graphqlPath: "/graphql",

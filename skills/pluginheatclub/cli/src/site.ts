@@ -9,7 +9,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "pluginheatclub",
   repo: "hoaj/hvaskerder",
-  version: "0.80.1",
+  version: "0.80.2",
   generatedWith: "0.35.6",
   origin: "https://pluginheatclub.marianatek.com",
   graphqlPath: "/graphql",

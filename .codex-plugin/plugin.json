@@ -1,7 +1,7 @@
 {
   "name": "hvaskerder",
   "description": "Find events and things to do in Copenhagen, with links to book them yourself.",
-  "version": "0.80.1",
+  "version": "0.80.2",
   "author": {
     "name": "hoaj"
   },

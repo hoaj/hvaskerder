@@ -2,7 +2,7 @@
 name: basketligaen
 description: "Use when the user asks for a basketball match in Copenhagen, Svendborg or Aarhus, live top sport in a hall in the evening or at the weekend, or when BC Copenhagen (Nørrebrohallen, Valbyhallen) or in Svendborg (`--city svendborg`) Svendborg Rabbits (Arena Svendborg) or in Aarhus (`--city aarhus`) Bakken Bears or Bears Academy (Sparekassen Danmark Basketball Center) plays at home in Basketligaen, on a day, a weekend or in a period. Reads the match programme of Denmark's top men's basketball league on basketligaen.dk: opponent, start, hall and the club's ticket shop, play-offs included. Read only."
 ---
-<!-- version: 0.80.1 -->
+<!-- version: 0.80.2 -->
 
 # basketligaen
 
