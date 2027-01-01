@@ -3,6 +3,7 @@ import { Client } from "../src/runtime/call";
 import { Failure } from "../src/runtime/envelope";
 import eventList from "../src/commands/event-list";
 import site from "../src/site";
+import { toRow } from "../src/lib/events";
 import { fakeFetch, makeDeps, tempHome, type Recorded } from "./helpers";
 
 let home: ReturnType<typeof tempHome>;
@@ -44,6 +45,12 @@ const failure = async (p: Promise<unknown>) => {
 };
 
 describe("event list", () => {
+  test("the venue written with an apostrophe is the venue", () => {
+    const row = toRow({ title: "TTO Sofia Electric", cols: ["14-01-27", "TTO Sofia Electric", "Rally\u2019s"], link: null });
+    const plain = toRow({ title: "TTO Sofia Electric", cols: ["14-01-27", "TTO Sofia Electric", "Rally's"], link: null });
+    for (const r of [row, plain]) expect(r).toMatchObject({ venue: "Rallys", address: "Mozartsvej 9, 2450 København SV" });
+  });
+
   test("reads the quiz into a row with one plain GET of the front page", async () => {
     const { out, calls } = await run(() => html(page([item({})])));
     expect(calls).toHaveLength(1);
