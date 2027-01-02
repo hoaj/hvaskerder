@@ -53,6 +53,10 @@ describe("a day", () => {
     }
     expect(Object.fromEntries(get().collectedAt.filter((c) => c.at).map((c) => [c.source, [c.at, c.ok]]))).toEqual({ sydhavnensvinbar: [at, true], forelsketienfart: [at, true], vega: [at, false] });
   });
+  test("a row left by a source that is gone does not stop the day", () => {
+    store.failDay("gone-source" as Row["source"], DAY, "network", AT);
+    expect(get().day).toBe(DAY);
+  });
   test("an event at an address another place's name is shown for has its own place's name; one of that name has none (#309)", () => {
     save(
       row({ id: "dyremark:1", source: "dyremark", title: "Planted tree sale", venue: "Børnenes Dyremark", address: "Wagnersvej 19, 2450 København SV", time: "10:00" }),

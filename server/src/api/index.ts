@@ -62,7 +62,7 @@ function makeDay(store: Store, day: string): Day {
   const placed = placedDay(store, day);
   const { events, places, placeIds } = placed;
   const analyses = analysesOf(store, placed);
-  const age = new Map(store.states(day, day).map((s) => [s.source, { at: s.okAt, ok: SOURCE_DEFS[s.source].oldLate === true || bySchedule(s) }]));
+  const age = new Map(store.states(day, day).map((s) => [s.source, { at: s.okAt, ok: SOURCE_DEFS[s.source]?.oldLate === true || bySchedule(s) }]));
   const seen = new Map<string, number>();
   const placeById = new Map(places.map((p) => [p.id, p]));
   return {
