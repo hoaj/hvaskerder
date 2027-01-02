@@ -96,6 +96,13 @@ describe("event list", () => {
     expect((await run({ herrer: programme("Herrer", [{}]) }, PERIOD, { [slugOf({})]: page({ start: "01/01-1970 kl. 00:00" }) })).out).toMatchObject({ events: [], complete: true });
   });
 
+  test("a row without a day that has lost a team to a PHP warning of the site's is passed over; one with a day is Drift", async () => {
+    // as the site drew a postponed match on 2027-01-02: the home team's class takes in the warning, and its name is gone
+    const broken = (m: M) => programme("Kvinder", [m, { slug: "ok" }]).replace('<div class="name_link">Gone VK</div>', '<div class="name_link<br />\n<b>Warning</b>:  Attempt to read property &#8220;ID&#8221; on null in <b>/x/schedule.php</b> on line <b>334</b><br />\n winner&#8221;><br />\n</div>');
+    expect((await run({ kvinder: broken({ when: "01-01 00:00", home: "Gone VK" }) }, PERIOD)).out).toMatchObject({ events: [{ date: D }], complete: true, unreadable: 0 });
+    expect((await failure(run({ kvinder: broken({ home: "Gone VK" }) }, PERIOD))).kind).toBe("drift");
+  });
+
   test("the page's day and hour are the match's: moved out of the period, or without an hour", async () => {
     expect((await run({ herrer: programme("Herrer", [{}]) }, PERIOD, { [slugOf({})]: page({ day: inDays(60) }) })).out.events).toEqual([]);
     expect((await run({ herrer: programme("Herrer", [{}]) }, PERIOD, { [slugOf({})]: page({ time: "00:00" }) })).out.events).toMatchObject([{ date: D, time: null }]);
