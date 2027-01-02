@@ -45,6 +45,18 @@ describe("a day", () => {
     store.failDay("icc", DAY, "network", "2026-12-05T20:05:00.000Z");
     expect(Object.fromEntries(get().collectedAt.filter((c) => c.at).map((c) => [c.source, [c.at, c.ok]]))).toEqual({ vega: [late, true], parken: [early, false], icc: [late, false] });
   });
+  test("a shop that refuses some reads is old only as late as a source that waits its turn, whatever its last try (#893)", () => {
+    const at = "2026-12-04T06:00:00.000Z";
+    for (const source of ["sydhavnensvinbar", "forelsketienfart", "vega"] as const) {
+      store.saveDay(source, DAY, [], at);
+      store.failDay(source, DAY, "network", "2026-12-05T10:00:00.000Z");
+    }
+    expect(Object.fromEntries(get().collectedAt.filter((c) => c.at).map((c) => [c.source, [c.at, c.ok]]))).toEqual({ sydhavnensvinbar: [at, true], forelsketienfart: [at, true], vega: [at, false] });
+  });
+  test("a row left by a source that is gone does not stop the day", () => {
+    store.failDay("gone-source" as Row["source"], DAY, "network", AT);
+    expect(get().day).toBe(DAY);
+  });
   test("an event at an address another place's name is shown for has its own place's name; one of that name has none (#309)", () => {
     save(
       row({ id: "dyremark:1", source: "dyremark", title: "Planted tree sale", venue: "Børnenes Dyremark", address: "Wagnersvej 19, 2450 København SV", time: "10:00" }),
