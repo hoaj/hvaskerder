@@ -28,6 +28,8 @@ export interface SourceDef {
   retryDelays?: number[];
   /** Its site refuses some reads as too many now and then: such a failure (HTTP 429) is filed only once no read of the source has worked for a day. */
   rateLimits?: true;
+  /** A shop that refuses the server now and then (HTTP 429): the page calls it old only as late as a source that waits its turn, 76 hours, whatever its last try (#893). */
+  oldLate?: true;
   /** Its site refuses the server's own address: always read through the proxy, when there is one. */
   throughProxy?: true;
   /** Its skill sends every request from its own Chrome (transport "browser"): a fetch handed to it would replace it. */
