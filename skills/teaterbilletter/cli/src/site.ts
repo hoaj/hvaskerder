@@ -8,7 +8,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "teaterbilletter",
   repo: "hoaj/hvaskerder",
-  version: "0.80.2",
+  version: "0.80.3",
   generatedWith: "0.35.6",
   // The apex answers; www redirects every request to it, which the runtime reads as Drift.
   origin: "https://teaterbilletter.dk",

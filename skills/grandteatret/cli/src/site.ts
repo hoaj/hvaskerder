@@ -8,7 +8,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "grandteatret",
   repo: "hoaj/hvaskerder",
-  version: "0.80.2",
+  version: "0.80.3",
   generatedWith: "0.35.6",
   origin: "https://grandteatret.dk",
   graphqlPath: "/graphql",

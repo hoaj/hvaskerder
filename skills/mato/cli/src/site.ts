@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "mato",
   repo: "hoaj/hvaskerder",
-  version: "0.80.2",
+  version: "0.80.3",
   generatedWith: "0.35.6",
   origin: "https://ma.to",
   graphqlPath: "/graphql",
