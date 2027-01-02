@@ -2,7 +2,7 @@
 name: alberts
 description: "Use when the user asks about stand-up comedy in Aarhus at Alberts (Alberts Bar, Store Torv 3, Stand Up Comedy Aarhus, English Stand Up Comedy Aarhus) on a day, a week or in a period: the free open mic in Danish Monday to Thursday and in English on Sundays, or whether it is on a break. Reads the stand-up page on albertsbar.dk: each show's day, start and end, about two weeks ahead, without the shows in an announced break. Aarhus only. Read only."
 ---
-<!-- version: 0.80.2 -->
+<!-- version: 0.80.3 -->
 
 # alberts
 

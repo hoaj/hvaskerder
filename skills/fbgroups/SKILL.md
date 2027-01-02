@@ -2,7 +2,7 @@
 name: fbgroups
 description: "Use when the user asks for Sparta's free Sunday group run from Østerbro Stadion in Copenhagen, or what a club or community announces in its public Facebook group only: read by a model from the group's posts; every row links to its post. Read only."
 ---
-<!-- version: 0.80.2 -->
+<!-- version: 0.80.3 -->
 
 # fbgroups
 

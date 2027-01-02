@@ -2,7 +2,7 @@
 name: svendborgfolkeuni
 description: "Use when the user asks for a talk (foredrag, forelæsning) in Svendborg, or what Folkeuniversitetet i Svendborg (Svendborg Folkeuniversitet) has on a day, a week or in a period: world politics, society, cultural history, genealogy (slægtsforskning), or a science talk streamed live from Aarhus Universitet, at SEF (Fåborgvej 44) or Skallen (Møllergade 99). Reads the season's list on svendborgfolkeuniversitet.dk and each talk's own page: title, day, start, end, place, price, ticket link and text. Svendborg only. Read only."
 ---
-<!-- version: 0.80.2 -->
+<!-- version: 0.80.3 -->
 
 # svendborgfolkeuni
 

@@ -2,7 +2,7 @@
 name: raceresult
 description: "Use when the user asks for races (runs, trail runs, rides, swims, triathlons) in Copenhagen or Frederiksberg, or in Aarhus or Svendborg, on a day or in a period, as race result's event calendar lists them (my.raceresult.com, the timer behind many Danish races). Reads the calendar, each event's page and its registration form: first start, each distance and its start, address, organiser, the entry fee one can sign up at now, sold-out and cancelled state, and the registration page. Read only."
 ---
-<!-- version: 0.80.2 -->
+<!-- version: 0.80.3 -->
 
 # raceresult
 

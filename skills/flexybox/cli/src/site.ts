@@ -8,7 +8,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "flexybox",
   repo: "hoaj/hvaskerder",
-  version: "0.80.2",
+  version: "0.80.3",
   generatedWith: "0.35.6",
   origin: "https://flexybox-proxy.azurewebsites.net",
   graphqlPath: "/graphql",

@@ -8,7 +8,7 @@ export default defineSite({
   plugin: "hvaskerder",
   skill: "pylonen",
   repo: "hoaj/hvaskerder",
-  version: "0.80.2",
+  version: "0.80.3",
   generatedWith: "0.35.6",
   origin: "https://pylonen.horse",
   graphqlPath: "/graphql",

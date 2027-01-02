@@ -2,7 +2,7 @@
 name: robertas
 description: "Use when the user asks what is on in Aarhus at Roberta's Society (Robertas, Møllegade 3A, Roberta's Stage) on a day, a week or in a period: the free weekly quiz (quiz-aften, Tuesdays), karaoke (Wednesdays), comedy open mic, the Friday DJ (Fredags Beats), a concert, a creative workshop (croquis, bullet journal, knitting) or a big shared dinner (New Year, julefrokost). Reads the house's calendar on robertassociety.dk: each event's day, start, end, text, price and booking link, months ahead. Not what it offers every day (breakfast, games, Wine O'Clock, Mystery hour). Aarhus only. Read only."
 ---
-<!-- version: 0.80.2 -->
+<!-- version: 0.80.3 -->
 
 # robertas
 
